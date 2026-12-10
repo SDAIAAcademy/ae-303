@@ -1,0 +1,47 @@
+# The release gate as a GitHub Actions workflow.
+# Copy this file to .github/workflows/eval-gate.yml at the root of the repository that holds labs/.
+# It runs on every pull request that touches the assistant, its prompts, its data or the suite.
+name: eval-gate
+
+on:
+  pull_request:
+    paths:
+      - "labs/bayan.py"
+      - "labs/bayan_suite.py"
+      - "labs/data/golden/**"
+      - "labs/ci/**"
+  workflow_dispatch:
+    inputs:
+      config:
+        description: "Configuration to gate (A, B or v3)"
+        default: "A"
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: labs
+    env:
+      # No secret is needed: without a key the gate runs on the scripted stand-in.
+      # To gate a hosted model, add a repository secret LLM_API_KEY and remove EVAL_STANDIN.
+      EVAL_STANDIN: "1"
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run the gate (standard library only, nothing to install)
+        run: python ci/eval_gate.py --config "${{ github.event.inputs.config || 'A' }}" --log ci/logs/gate.json
+      - name: Keep the log as evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: eval-gate-log
+          path: labs/ci/logs/gate.json

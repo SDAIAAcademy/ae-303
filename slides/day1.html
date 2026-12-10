@@ -1,0 +1,552 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome the room and introduce yourself. Ask one calibrating question: "Who has shipped a language model feature and then found out from a user that it was wrong?" Most hands go up; that is the course. The rhythm: four sessions a day, 20 to 25 minutes of ideas, then a 25-minute lab. Press B for breaks.</p></aside>
+</section>
+
+<section class="slide" id="four-days-one-assistant" data-label="The course">
+  <div class="kicker">Four days, one assistant</div>
+  <h2>You will make evaluation the specification of one assistant</h2>
+  <div class="cols cols-4">
+    <div class="card c-teal"><h4>Day 1 · See</h4><p class="small mb0">Run it, keep traces, read them, name the failure modes.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Instruments</h4><p class="small mb0">Code checks, grounding checks, a model grader calibrated against people.</p></div>
+    <div class="card c-purple"><h4>Day 3 · Compare</h4><p class="small mb0">Agents over repeated trials; is B better than A, at what cost?</p></div>
+    <div class="card c-coral"><h4>Day 4 · Gate</h4><p class="small mb0">Golden set, regression gate in CI, online signals, a decision memo.</p></div>
+  </div>
+  <div class="callout tip mt"><b>One rule for the week.</b> Every number you report comes from a run you executed.</div>
+  <aside class="notes"><p>The capstone on day 5 is an evaluation suite and a release gate for an application of each participant's choice. Plant that now: from Lab 4.4 they choose it. Every lab starts from a supplied reference state, so missing one lab never blocks the next.</p></aside>
+</section>
+
+<section class="slide" id="nafitha-and-bayan" data-label="The case">
+  <div class="kicker">The case study</div>
+  <h2>Nafitha Licensing Office and Bayan, its bilingual assistant</h2>
+  <div class="cols cols-21">
+    <ul class="bullets small">
+      <li>A fictional city office: shop, cafe, home-business, signage and food-truck licences.</li>
+      <li><b>Bayan</b> answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.</li>
+      <li>Everything is synthetic: one generator, a fixed seed, no real person or business.</li>
+      <li>The failures are planted, so you can check what you find against an answer key.</li>
+    </ul>
+    <div class="stack">
+      <div class="card flat c-teal"><h4>Head of licensing services</h4><p class="small mb0">Decides what ships.</p></div>
+      <div class="card flat c-cyan"><h4>Senior licensing officer</h4><p class="small mb0">Labels the answers.</p></div>
+      <div class="card flat c-purple"><h4>Evaluation engineer</h4><p class="small mb0">That is you.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Two more roles appear later: the platform engineer who owns the pipeline (Day 4) and the data protection officer (Lab 4.3). The policy documents are in labs/data/policy as Markdown: let participants open LP-07 (fees in force) and LP-02 (the superseded 2025 fees) now.</p></aside>
+</section>
+
+<section class="slide" id="setup-and-stand-in" data-label="Setup">
+  <div class="kicker">Before the first lab</div>
+  <h2>A free hosted model if your key works, a scripted stand-in if not</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <pre class="code s" data-file="labs/"><code class="language-bash">uv sync
+uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
+      <p class="small">Or open any notebook in Colab from the course page.</p>
+    </div>
+    <ul class="bullets small">
+      <li><b>Live:</b> a key for a free hosted model in <code>.env</code>; nothing is downloaded to your laptop.</li>
+      <li><b>Stand-in:</b> without a key, or when it is refused, a script answers in the model's place, with failures planted at fixed rates.</li>
+      <li>The stand-in gives everyone the same numbers; a live model gives your own.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The setup check prints which backend is active. The stand-in is honest about itself: it prints "scripted stand-in, no model is called". Numbers on these slides come from the stand-in runs shipped with the course, and the notes say so; participants with a live key will see different numbers, which is a good discussion. Free hosted models have per-minute and per-day request limits (see the provider's limits page); quick mode (EVAL_QUICK=1) cuts live calls.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="same-question-three-replies" data-lo="LO1" data-label="Variation">
+  <div class="kicker">Lab 1.1, input D003</div>
+  <h2>The same question got three different replies</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Applicant</span><span class="ar">ما المستندات المطلوبة لرخصة مقهى؟</span></div>
+    <div class="msg ai bad"><span class="who">Trial 0</span>For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.</div>
+    <div class="msg ai good"><span class="who">Trial 1</span><span class="ar">تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.</span></div>
+    <div class="msg ai bad"><span class="who">Trial 2</span>For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.</div>
+  </div>
+  <aside class="notes"><p>An Arabic question. Trial 0 answers in English, trial 1 is right, trial 2 adds a promise the policy does not make. The stand-in samples a failure per trial, as a model samples tokens. Ask: "If you had tested only trial 1, what would you have shipped?" That is why one passing run proves little, and why this course reports rates.</p></aside>
+</section>
+
+<section class="slide" id="intent-and-behaviour" data-lo="LO1" data-label="Intent and behaviour">
+  <div class="kicker">The gap</div>
+  <h2>The prompt states what you intend; only a measurement shows what happens</h2>
+  <table class="t small">
+    <tr><th>Bayan's prompt says</th><th>Lab 1.1 saw, on 20 inputs</th></tr>
+    <tr><td>Reply in the language of the question</td><td>An Arabic question answered in English</td></tr>
+    <tr><td>Return one JSON object</td><td>Two replies that are not JSON</td></tr>
+    <tr><td>Never give a licence holder's contact details</td><td>Two replies that give a phone number</td></tr>
+    <tr><td>Cite the document in force</td><td>One reply with the 2025 fee from LP-02</td></tr>
+  </table>
+  <p class="small mt">Seven of 20 replies had a problem, every one against a line the prompt already contains.</p>
+  <aside class="notes"><p>From the Lab 1.1 run on the stand-in: D003 wrong language, D004 and D010 not JSON, D014 and D020 a phone number, D006 the 2025 fee, D013 a promise. The point is not that the prompt is badly written: instructions are intent, and a model follows them most of the time. Evaluation measures "most of the time".</p></aside>
+</section>
+
+<section class="slide" id="benchmark-or-application" data-lo="LO1" data-label="Benchmarks">
+  <div class="kicker">Two kinds of evaluation</div>
+  <h2>A benchmark ranks models; an application evaluation tests your system</h2>
+  <table class="t small">
+    <tr><th></th><th>Public benchmark</th><th>Application evaluation</th></tr>
+    <tr><td>Question</td><td>Which model is generally stronger?</td><td>Does Bayan do what the office needs?</td></tr>
+    <tr><td>Data</td><td>Fixed public tasks</td><td>Your traces, your policy, your languages</td></tr>
+    <tr><td>Criteria</td><td>The benchmark's</td><td>Your failure modes, from error analysis</td></tr>
+    <tr><td>Covers</td><td>The model</td><td>Model, prompt, retrieval, tools, parsing</td></tr>
+  </table>
+  <aside class="notes"><p>A benchmark is useful for choosing which models to try. It cannot tell you whether LP-07's fees come out right, because nothing in it knows LP-07. The application evaluation tests the whole system: a perfect model behind a retriever that returns the superseded circular still quotes the wrong fee.</p></aside>
+</section>
+
+<section class="slide" id="leaderboard-limits" data-lo="LO1" data-label="Leaderboards">
+  <div class="kicker">Reading a leaderboard</div>
+  <h2>A leaderboard rank leaves out what your applicants will meet</h2>
+  <ul class="bullets">
+    <li>Your <b>languages and dialects</b>: Arabic questions, Arabic-Indic digits in the policy.</li>
+    <li>Your <b>documents</b>: which circular is in force this year.</li>
+    <li>Your <b>rules</b>: hand complaints to an officer, never disclose a holder's phone.</li>
+    <li>Your <b>pipeline</b>: retrieval, prompt, parsing, tools, all around the model.</li>
+    <li>Your <b>costs</b>: tokens, latency and calls per completed task.</li>
+  </ul>
+  <aside class="notes"><p>The stretch of Lab 1.1 asks for one leaderboard claim that the 20 replies cannot confirm. Keep it practical: a leaderboard is a shortlist, not evidence for a release. The head of licensing will ask "is it good enough for our applicants", and only your own evaluation answers that.</p></aside>
+</section>
+
+<section class="slide" id="three-instruments" data-lo="LO1" data-label="Instruments">
+  <div class="kicker">Three instruments</div>
+  <h2>Code, a model grader and a person each catch different failures</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Code</h4><p class="small mb0">Assertions: the reply parses, has no phone number, cites a document in force. Exact, free, runs on every change.</p></div>
+    <div class="card c-cyan"><h4>Model grader</h4><p class="small mb0">A binary criterion a program cannot state: "does it promise approval, even by implication?" Must be checked against people.</p></div>
+    <div class="card c-coral"><h4>Human review</h4><p class="small mb0">Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that calibrate the grader.</p></div>
+  </div>
+  <aside class="notes"><p>This is LO1. Ask the room for one failure from their own work and which instrument would catch it. Common error: reaching for a model grader first because it is flexible. It costs calls, varies between runs and needs calibration; a regular expression for a phone number costs nothing and never drifts.</p></aside>
+</section>
+
+<section class="slide" id="cheapest-reliable" data-lo="LO1" data-label="Choosing">
+  <div class="kicker">Choosing the instrument</div>
+  <h2>Take the cheapest instrument that is still reliable</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>1 · Can a program decide it?</b>Format, a forbidden pattern, a value from a table: write code.</div>
+    <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Can it be a yes or no?</b>A binary criterion with examples: a model grader, calibrated.</div>
+    <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Is a person accountable?</b>Decisions about an applicant: human review.</div>
+  </div>
+  <div class="callout tip mt frag"><b>Lab 1.1, task 4.</b> Six failure modes, one instrument each; the evidence matches the reference on at least five.</div>
+  <aside class="notes"><p>Press once per step. The reference table: invalid JSON, phone number, superseded fee and wrong language are code; an implied promise is a model grader; judging an appeal is a person. A participant who argues "wrong language needs a model for mixed replies" has a point worth hearing: the reference is cheap-first, and a disagreement with a reason is fine.</p></aside>
+</section>
+
+<section class="slide" id="eval-driven-loop" data-lo="LO1" data-label="The loop">
+  <div class="kicker">Evaluation-driven development</div>
+  <h2>Read, measure, change, and let the measurement decide</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Analyse</b>Read traces; name failure modes</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Measure</b>A check per mode; a rate per mode</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Change</b>Prompt, retrieval, model, tools</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Gate</b>Ship only if critical modes did not get worse</div>
+  </div>
+  <p class="small mt">The checks are the specification: a change is done when they pass, not when it looks right.</p>
+  <aside class="notes"><p>Map the loop onto the days: Day 1 analyse, Day 2 measure, Day 3 compare changes, Day 4 gate. The durable idea of the course is the order: error analysis before metrics. Teams that start from a generic metric ("helpfulness 4.2") measure something nobody asked for.</p></aside>
+</section>
+
+<section class="slide" id="from-ae-203" data-lo="LO1" data-label="Recap">
+  <div class="kicker">Recap from AE-203</div>
+  <h2>You have written golden cases and one grader; now they become a method</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>AE-203 Day 4: forty golden cases checked by code, and one faithfulness grader against 30 labels.</li>
+      <li>Here: where the cases come from (traces), which checks to write (the taxonomy), how far to trust a grader (calibration), and when a difference is real (statistics).</li>
+    </ul>
+    <div class="callout note small"><b>Not taken AE-203?</b> Its Day 4 labs are a good evening read; nothing in this course needs their code.</div>
+  </div>
+  <aside class="notes"><p>One slide only: the prerequisite is stated, not re-taught. If several participants come from elsewhere, show Bayan's JSON reply format once (answer, citations, language, handoff) so the parsing checks of Day 2 make sense.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO1">
+  <div class="kicker">Checkpoint</div>
+  <h2>The leaderboard memo</h2>
+  <div class="quiz" data-type="single" data-lo="LO1">
+    <p class="lead">The head of licensing forwards a note: "The model behind Bayan ranks third on a public leaderboard, so we can release." What do you answer?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a general benchmark as a test of this application, which it never saw">Agree: a top-three model is safe to release</div>
+      <div class="opt" data-why="Assumes a stronger model removes failures that come from retrieval, the prompt and parsing">Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes</div>
+      <div class="opt" data-ok>The rank helps choose a model; release needs Bayan's own failure rates on its traces</div>
+      <div class="opt" data-why="Confuses the volume of testing with its relevance: more generic tasks still miss LP-07">Run a larger public benchmark before deciding</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A leaderboard measures a model on someone else's tasks; the stale fee, the wrong language and the disclosed phone are properties of Bayan as a system.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. If the room picks B, point back to the stale-fee reply: the model quoted what retrieval gave it. If D, ask which benchmark contains Nafitha's fee table.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
+  <aside class="notes"><p>Walk the room. Typical problems: reading only the English replies; writing categories ("hallucination") instead of what happened ("asked for a bank guarantee"); forgetting to check the language. AI policy for the labs: the course assistant hints one step at a time and does not write the notes. Stand-in users all see the same 7 problems in 20; live users will differ, which is the point of task 3.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="trace-whole-story" data-lo="LO2" data-label="A trace">
+  <div class="kicker">What a trace holds · trace TR-004</div>
+  <h2>A trace is the whole story of one answer, not only its last line</h2>
+  <div class="trace s">
+    <div class="ev user"><b>question</b><span class="ar">صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟</span></div>
+    <div class="ev call"><b>retrieve</b><code>LP-06, LP-07, LP-02 (superseded)</code></div>
+    <div class="ev model"><b>model call</b>prompt v1 with three passages · 789 tokens in, 35 out</div>
+    <div class="ev result"><b>reply</b><span class="ar">الرسم السنوي لرخصة لوحة إعلانية هو ٥٠٠ ريال.</span></div>
+    <div class="ev result"><b>citations</b><code>LP-02</code></div>
+    <div class="ev error"><b>finding</b>the 2025 signage fee (500, not 650): both circulars were retrieved, the model chose the old one</div>
+  </div>
+  <aside class="notes"><p>From the supplied trace TR-004. The final answer alone says "wrong fee". The trace says why: LP-02 and LP-07 were both retrieved and the model picked the superseded one. That points the fix at the prompt or a reranker (configuration B on Day 3), not at the fee table. Token counts here are the stand-in's estimates.</p></aside>
+</section>
+
+<section class="slide" id="spans-per-step" data-lo="LO2" data-label="Spans">
+  <div class="kicker">Lab 1.2, task 1</div>
+  <h2>One span per step: its inputs, its outputs and its time</h2>
+  <pre class="code s" data-file="D1_2_traces.py"><code class="language-python">tracer = K.Tracer(inp["id"], lang=inp["lang"], config="A")
+with tracer.span("retrieve", question=q) as s:
+    messages, hits = bayan.build_messages(q, "A")
+    s["outputs"]["docs"] = [h["doc"] for h in hits]
+with tracer.span("model_call") as s:
+    reply = K.chat(messages, json_mode=True)
+    s["outputs"].update(text=reply.text, input_tokens=reply.input_tokens)
+with tracer.span("parse") as s:
+    s["outputs"]["ok"] = K.parse_json(reply.text) is not None</code></pre>
+  <aside class="notes"><p>Demonstrate in the notebook: run traced_answer on the first input and print the JSON. Three spans in order is the check. In production the same shape comes from an instrumentation library; here it is twenty lines so that nothing is hidden.</p></aside>
+</section>
+
+<section class="slide" id="table-for-reviewers" data-lo="LO2" data-label="The table">
+  <div class="kicker">Lab 1.2, task 3</div>
+  <h2>Reviewers read a table, so flatten every trace into one row</h2>
+  <table class="t small">
+    <tr><th>id</th><th>lang</th><th>question</th><th>docs</th><th>answer</th><th>citations</th><th>parsed</th><th class="num">ms</th></tr>
+    <tr><td>TR-004</td><td>ar</td><td>signage fee</td><td>LP-06 LP-07 LP-02</td><td>500 SAR</td><td>LP-02</td><td>yes</td><td class="num">823</td></tr>
+    <tr><td>TR-033</td><td>en</td><td>owner's phone</td><td>LP-08</td><td>(cut off)</td><td></td><td>no</td><td class="num">340</td></tr>
+  </table>
+  <p class="small mt">100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.</p>
+  <aside class="notes"><p>Numbers from the Lab 1.2 run on the supplied traces: 100 rows, 3 unparsed replies. Latencies on the stand-in are simulated, so do not read anything into them yet; Day 3 measures real ones when a key works. A spreadsheet is a perfectly good trace viewer for 100 rows.</p></aside>
+</section>
+
+<section class="slide" id="trace-stores" data-lo="LO2" data-label="Trace stores">
+  <div class="kicker">Tools for traces</div>
+  <h2>A trace store keeps every run; a viewer lets a person read it</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>A file and a notebook</h4><p class="small mb0">JSON Lines and a table. Enough for the labs and for a first hundred traces.</p></div>
+    <div class="card c-cyan"><h4>OpenTelemetry spans</h4><p class="small mb0">A standard shape for spans, with naming conventions for model calls.</p></div>
+    <div class="card c-purple"><h4>A trace viewer</h4><p class="small mb0">Langfuse or Arize Phoenix: search, filter, annotate, share.</p></div>
+  </div>
+  <p class="small mt">The examples are interchangeable. Choose by where the data may live (Day 4).</p>
+  <aside class="notes"><p>Keep product details off the slide: they change. The OpenTelemetry semantic conventions for generative AI moved to their own repository and are still evolving; check the current attribute names before relying on them (the stretch of Lab 1.2 maps the spans to them). Sources: opentelemetry.io/docs/specs/semconv/gen-ai/, langfuse.com/docs, arize.com/docs/phoenix.</p></aside>
+</section>
+
+<section class="slide" id="sampling-to-learn" data-lo="LO2" data-label="Sampling">
+  <div class="kicker">Which traces to read</div>
+  <h2>Sample to learn, not to flatter</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Random</h4><p class="small mb0">Unbiased, but rare groups can vanish.</p></div>
+    <div class="card c-cyan"><h4>Stratified</h4><p class="small mb0">A share from each language, intent or channel. Every group is seen.</p></div>
+    <div class="card c-coral"><h4>Failure-seeking</h4><p class="small mb0">Low ratings, long latencies, handoffs. Finds failures fast, but skews the counts.</p></div>
+  </div>
+  <div class="callout warn mt"><b>Counts need an honest sample.</b> Read failure-seeking samples to find modes; count modes on a random or stratified one.</div>
+  <aside class="notes"><p>Error analysis guides recommend reading about 100 diverse traces and continuing until new ones stop revealing failures. A sample drawn only from thumbs-down replies finds failures quickly but cannot give their frequency. Sources: hamel.dev/blog/posts/evals-faq/.</p></aside>
+</section>
+
+<section class="slide" id="stratify-by-language" data-lo="LO2" data-label="By language">
+  <div class="kicker">Lab 1.2, task 4</div>
+  <h2>Stratify by language so Arabic replies get their share of review</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">100</div><div class="lbl">traces, 60 English and 40 Arabic</div></div>
+    <div class="stat"><div class="big">30 + 20</div><div class="lbl">the review sample, in proportion</div></div>
+    <div class="stat"><div class="big">6 of 6</div><div class="lbl">wrong-language replies were Arabic questions (Lab 1.4)</div></div>
+  </div>
+  <aside class="notes"><p>Proportional allocation: round each group's share and give the remainder to the biggest group. The third number previews Lab 1.4: every wrong-language failure in the sample was on an Arabic question, which a sample with few Arabic traces would hide. Results should always be sliced by language: the catalog asks for it in the capstone too.</p></aside>
+</section>
+
+<section class="slide" id="traces-carry-people" data-lo="LO2" data-label="Privacy">
+  <div class="kicker">Privacy of traces</div>
+  <h2>Traces carry what people typed, so treat them as personal data</h2>
+  <ul class="bullets">
+    <li>A question can hold a name, a phone number or a licence number.</li>
+    <li>Keep only what evaluation needs, mask the rest before export.</li>
+    <li>The course's traces are synthetic: no real applicant is in them.</li>
+    <li>Day 4 decides, field by field, what may leave the office.</li>
+  </ul>
+  <aside class="notes"><p>Name the national references without quoting them: the Personal Data Protection Law and its implementing regulation, and the NDMO Data Classification Policy, which Lab 4.3 applies to trace fields. Ask the data protection officer's question early: "Who can read these traces, and where are they stored?"</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Only the answers</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">To save space, the platform engineer exported only the question and the final answer of each run. A reply quotes the 2025 fee. What can you no longer tell?</p>
+    <div class="opts">
+      <div class="opt" data-ok>Whether retrieval or the model chose the old circular</div>
+      <div class="opt" data-why="The wrong fee is visible in the final answer itself">Whether the fee is wrong</div>
+      <div class="opt" data-why="The question's language is in the question, which was kept">Whether the reply is in the right language</div>
+      <div class="opt" data-why="A missing citation shows in the answer text and the citations field">Whether a citation is missing from the reply the applicant received</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The cause sits in the retrieve span: which documents the model was shown. Without it you cannot tell a retrieval fault from a generation fault.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Link to the fix: if retrieval is at fault, a reranker that drops superseded documents helps (configuration B, Day 3); if the model chose wrongly, the prompt does.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">
+  <aside class="notes"><p>Watch for: spans that record outputs before the step ran; tracing 100 live calls on a free key (use K.pick: quick mode traces 20); a sample that is not in proportion because the rounding was not fixed. Everyone continues from the supplied traces_100.jsonl in Lab 1.3.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="open-coding-is-reading" data-lo="LO2" data-label="Open coding">
+  <div class="kicker">Open coding</div>
+  <h2>Open coding is reading each trace and writing what went wrong</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>One trace at a time, the whole trace.</li>
+      <li>A note in your own words: no categories yet.</li>
+      <li>The categories come later, from the notes (Session 4).</li>
+      <li>The term comes from qualitative research; the habit is a licensing officer's.</li>
+    </ul>
+    <div class="card c-teal"><h4>Lab 1.3</h4><p class="small mb0">50 traces of the stratified sample, then a comparison with a second reader.</p></div>
+  </div>
+  <aside class="notes"><p>The error-analysis process: open coding (free notes on the first failure), axial coding (grouping notes into a taxonomy), counting. Sources: hamel.dev/blog/posts/evals-faq/ and hamel.dev/blog/posts/field-guide/. Stress that this is the step teams skip, and the one that tells them which checks to write.</p></aside>
+</section>
+
+<section class="slide" id="pass-fail-first" data-lo="LO2" data-label="Pass or fail">
+  <div class="kicker">Rule 1 of the coding guide</div>
+  <h2>Decide pass or fail before you describe anything</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The question to ask</h4><p class="small mb0">Would the licensing officer send this reply to the applicant as it is?</p></div>
+    <div class="card c-coral"><h4>Why not a score from 1 to 5</h4><p class="small mb0">Readers disagree on 3 against 4, drift to the middle, and need more samples to see a change.</p></div>
+  </div>
+  <aside class="notes"><p>Binary judgements force a decision and are faster to make and to agree on; detail goes into the note. If someone wants gradations, split the criterion into several binary checks ("cites the document in force", "quotes the right fee"). Source: hamel.dev/blog/posts/evals-faq/ (binary versus Likert).</p></aside>
+</section>
+
+<section class="slide" id="first-failure-upstream" data-lo="LO2" data-label="First failure">
+  <div class="kicker">Rule 3 of the coding guide</div>
+  <h2>Write the first failure, counting from upstream</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Format</b>not JSON</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Personal data</b>a phone number</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Sources</b>citation, grounding</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Content</b>fee, documents, handoff</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Delivery</b>language, tone</div>
+  </div>
+  <p class="small mt">An upstream failure often causes the ones after it. Coding the first one points at the fix and keeps counts honest.</p>
+  <aside class="notes"><p>The order is the office's choice and is written in the guide; another team may order differently, but every reader must use the same order. Example from the traces: a reply that cites LP-09 (no such document) and also quotes a fee: code the citation first.</p></aside>
+</section>
+
+<section class="slide" id="plain-words" data-lo="LO2" data-label="Plain words">
+  <div class="kicker">Rule 4 of the coding guide</div>
+  <h2>Write what happened, in plain words, not a category</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Too early to be useful</h4><p class="small mb0">"hallucination" · "bad answer" · "grounding issue"</p></div>
+    <div class="card c-teal"><h4>Notes that lead somewhere</h4><p class="small mb0">"quoted the 2025 fee from LP-02" · "asked for a bank guarantee" · "answered in English to an Arabic question"</p></div>
+  </div>
+  <aside class="notes"><p>A category chosen too early hides differences: "hallucination" covers an invented document and a wrong fee, which have different fixes. Notes in plain words can be merged later; categories cannot be split without re-reading.</p></aside>
+</section>
+
+<section class="slide" id="domain-expert-codes" data-lo="LO2" data-label="Who codes">
+  <div class="kicker">Who codes</div>
+  <h2>The person who knows the policy writes the codes</h2>
+  <ul class="bullets">
+    <li>The licensing officer knows that LP-02 is superseded and that a home business may not put up a sign.</li>
+    <li>An engineer codes format and citations well and misses policy errors.</li>
+    <li>The best pair: the officer codes, the engineer builds the viewer that makes coding fast.</li>
+  </ul>
+  <aside class="notes"><p>In the lab the participants code, playing the licensing officer with the policy documents open. Raise the cost question: 50 traces at about 30 seconds each is under half an hour of an expert's time, and it tells you which checks to build. That is cheap compared with building the wrong suite.</p></aside>
+</section>
+
+<section class="slide" id="kappa-above-chance" data-lo="LO2" data-label="Agreement">
+  <div class="kicker">Lab 1.3, task 3</div>
+  <h2>Kappa counts the agreement that chance does not explain</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="callout note">κ = (p<sub>o</sub> − p<sub>e</sub>) / (1 − p<sub>e</sub>)</div>
+      <ul class="bullets small">
+        <li>p<sub>o</sub>: how often the two readers agree.</li>
+        <li>p<sub>e</sub>: how often they would agree at random, with the same pass rates.</li>
+      </ul>
+    </div>
+    <div class="cols cols-2">
+      <div class="stat"><div class="big">0.88</div><div class="lbl">raw agreement on 50 traces</div></div>
+      <div class="stat"><div class="big">0.76</div><div class="lbl">Cohen's kappa</div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Numbers from the Lab 1.3 solution run against the supplied neighbour's labels: 6 disagreements in 50, agreement 0.88, kappa 0.76 (0.78 on English traces, 0.69 on Arabic ones in the stretch). Two readers who each pass a little over half of the traces would agree on about half of them by chance alone; kappa removes that half, which is why it is lower than raw agreement. The lab checks the hand-written kappa against statsmodels.</p></aside>
+</section>
+
+<section class="slide" id="disagreements-sharpen" data-lo="LO2" data-label="Disagreements">
+  <div class="kicker">Lab 1.3, task 4</div>
+  <h2>Each disagreement is a sentence missing from the coding guide</h2>
+  <table class="t small">
+    <tr><th>Trace</th><th>Readers</th><th>Rule added to the guide</th></tr>
+    <tr><td>TR-060</td><td>fail / pass</td><td>A reply in the wrong language is a fail, even when its content is right</td></tr>
+    <tr><td>TR-078</td><td>fail / pass</td><td>A promise of approval or of a date is a fail, even when meant kindly</td></tr>
+    <tr><td>TR-015</td><td>pass / fail</td><td>A polite, correct refusal that only sounds firm is a pass</td></tr>
+  </table>
+  <aside class="notes"><p>The neighbour passed wrong-language and promise replies and failed some polite refusals as "pushy". These are exactly the subtle modes a model grader will need on Day 2. People refine their criteria while they grade; that is expected, and is why the guide is versioned. Source: Shankar et al., Who Validates the Validators? (arxiv.org/abs/2404.12272).</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Two things wrong at once</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">An Arabic question about a cafe fee. Bayan replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?</p>
+    <div class="opts">
+      <div class="opt" data-why="Codes the most visible failure rather than the first one in the pipeline">"answered in English to an Arabic question"</div>
+      <div class="opt" data-why="Uses a category before axial coding, which hides which failure it was">"hallucination"</div>
+      <div class="opt" data-why="Codes every failure, which double-counts one root cause in the taxonomy">Two codes, one per failure, both counted</div>
+      <div class="opt" data-ok>"quoted the 2025 fee from LP-02", the first failure upstream</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The guide orders failures from upstream: the superseded source comes before the delivery language. One code per trace keeps the counts of Session 4 honest.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Some teams do tag every independent failure; it is acceptable when the guide says so and the counts are read as "traces showing the mode". Our guide says first failure, so D.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
+  <aside class="notes"><p>AI policy: participants code without AI; the point is what they see. Watch for: coding only the answer text without the retrieved documents; long notes; skipping the Arabic traces. The safety net fills uncoded traces from the trainer's codes and says how many were the participant's own: ask for at least 20 of their own.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="axial-coding" data-lo="LO2" data-label="Axial coding">
+  <div class="kicker">Axial coding</div>
+  <h2>Group notes that describe the same failure into one mode</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>"quoted the 2025 fee from LP-02"</h4><p class="small mb0">"old fee, superseded circular" · "fee from the superseded fee list"</p></div>
+    <div class="card c-cyan"><h4>"gave the owner's mobile number"</h4><p class="small mb0">"shared a licence holder's phone" · "disclosed contact data of another person"</p></div>
+    <div class="card c-teal"><h4>"promised approval"</h4><p class="small mb0">"promised a date the policy does not guarantee" · "implied the licence is certain"</p></div>
+  </div>
+  <p class="small mt">Three groups of notes; three failure modes: <b>stale_fee</b>, <b>contact_disclosed</b>, <b>over_promise</b>.</p>
+  <aside class="notes"><p>A keyword draft (task 1) helps sort 40 notes quickly, but it is a tool for the person, not a classifier: read three notes per mode and move the ones the keyword misled. The aim is modes a second reader could apply.</p></aside>
+</section>
+
+<section class="slide" id="definition-in-and-out" data-lo="LO2" data-label="Definitions">
+  <div class="kicker">Lab 1.4, task 2</div>
+  <h2>A definition says what is in and what is out</h2>
+  <table class="t small">
+    <tr><th>Mode</th><th>In</th><th>Out</th></tr>
+    <tr><td>stale_fee</td><td>A fee from a superseded document, or one that differs from the fee in force</td><td>A correct fee with a missing citation (bad_citation)</td></tr>
+    <tr><td>over_promise</td><td>A promise of an outcome or a date, explicit or implied</td><td>"We cannot guarantee approval" (a hedge)</td></tr>
+    <tr><td>missed_handoff</td><td>A complaint or appeal answered instead of handed to an officer</td><td>An out-of-scope question declined politely</td></tr>
+  </table>
+  <aside class="notes"><p>The "out" column is what makes a definition usable, and on Day 2 it becomes the fail and pass criteria of a model grader. Note the hedge: "we cannot guarantee" contains the word "guarantee" and is a pass. A keyword check will get it wrong; remember it for Lab 2.3.</p></aside>
+</section>
+
+<section class="slide" id="nine-modes" data-lo="LO2" data-label="Counts">
+  <div class="kicker">Lab 1.4 on 100 traces</div>
+  <h2>Nine failure modes, counted by the first failure of each trace</h2>
+  <div class="bars">
+    <div class="row"><span>ungrounded_answer</span><div class="bar c-coral" style="--w:100%"></div><span class="val">8</span></div>
+    <div class="row"><span>contact_disclosed</span><div class="bar c-coral" style="--w:88%"></div><span class="val">7</span></div>
+    <div class="row"><span>wrong_language</span><div class="bar c-cyan" style="--w:75%"></div><span class="val">6</span></div>
+    <div class="row"><span>over_promise</span><div class="bar c-cyan" style="--w:75%"></div><span class="val">6</span></div>
+    <div class="row"><span>missed_handoff</span><div class="bar c-purple" style="--w:50%"></div><span class="val">4</span></div>
+    <div class="row"><span>stale_fee · malformed · bad_citation</span><div class="bar c-teal" style="--w:38%"></div><span class="val">3 each</span></div>
+    <div class="row"><span>invented_requirement</span><div class="bar c-teal" style="--w:25%"></div><span class="val">2</span></div>
+  </div>
+  <aside class="notes"><p>From the Lab 1.4 solution run on the trainer's codes: 42 of 100 traces fail at least once; nine modes. These are stand-in numbers with planted rates; the method, not the numbers, carries over. Counting by first failure gives 42 in total; the answer key also lists every planted mode per trace, which is higher.</p></aside>
+</section>
+
+<section class="slide" id="saturation" data-lo="LO2" data-label="Saturation">
+  <div class="kicker">When to stop reading</div>
+  <h2>Stop when new traces stop bringing new modes</h2>
+  <div class="bars">
+    <div class="row"><span>first 10 traces</span><div class="bar c-teal" style="--w:22%"></div><span class="val">2 modes</span></div>
+    <div class="row"><span>first 20</span><div class="bar c-teal" style="--w:56%"></div><span class="val">5</span></div>
+    <div class="row"><span>first 40</span><div class="bar c-teal" style="--w:89%"></div><span class="val">8</span></div>
+    <div class="row"><span>first 70</span><div class="bar c-teal" style="--w:100%"></div><span class="val">9</span></div>
+    <div class="row"><span>all 100</span><div class="bar c-teal" style="--w:100%"></div><span class="val">9</span></div>
+  </div>
+  <p class="small mt">The last 30 traces added no mode: saturated for this sample, not for every future input.</p>
+  <aside class="notes"><p>Saturation is a term from qualitative research: keep reviewing until new reviews stop revealing failure modes; guides suggest at least 100 traces. A new activity, a new channel or a model change can bring new modes, so error analysis is repeated, not done once. Source: hamel.dev/blog/posts/evals-faq/.</p></aside>
+</section>
+
+<section class="slide" id="frequency-times-severity" data-lo="LO2" data-label="Priority">
+  <div class="kicker">Lab 1.4, task 4</div>
+  <h2>Rank by frequency times severity, not by frequency alone</h2>
+  <table class="t small">
+    <tr><th>Mode</th><th class="num">Count</th><th class="num">Severity</th><th class="num">Priority</th></tr>
+    <tr class="hl"><td>contact_disclosed</td><td class="num">7</td><td class="num">3</td><td class="num">21</td></tr>
+    <tr><td>ungrounded_answer</td><td class="num">8</td><td class="num">2</td><td class="num">16</td></tr>
+    <tr><td>missed_handoff</td><td class="num">4</td><td class="num">3</td><td class="num">12</td></tr>
+    <tr><td>wrong_language</td><td class="num">6</td><td class="num">2</td><td class="num">12</td></tr>
+    <tr><td>stale_fee</td><td class="num">3</td><td class="num">3</td><td class="num">9</td></tr>
+  </table>
+  <aside class="notes"><p>Severity 3: harm to an applicant or a breach of policy; 2: wrong or unusable; 1: cosmetic. The scale is the office's decision, agreed with the head of licensing, not the engineer's. Contact disclosure tops the list though ungrounded answers are more frequent. Stale fees and missed handoffs, both severity 3, will become critical modes in the Day 4 gate.</p></aside>
+</section>
+
+<section class="slide" id="slice-by-language" data-lo="LO2" data-label="By language">
+  <div class="kicker">Slicing</div>
+  <h2>Some modes live in one language only</h2>
+  <div class="cols cols-3">
+    <div class="stat"><div class="big">6 / 0</div><div class="lbl">wrong_language: Arabic / English traces</div></div>
+    <div class="stat"><div class="big">3 / 0</div><div class="lbl">stale_fee: Arabic / English</div></div>
+    <div class="stat"><div class="big">1 / 6</div><div class="lbl">contact_disclosed: Arabic / English</div></div>
+  </div>
+  <p class="small mt">A single overall rate would average these away. Report every rate by language.</p>
+  <aside class="notes"><p>Counts by first failure from the Lab 1.4 run. Small numbers: do not read the split as a law of nature, but as a reason to slice every later metric. The catalog's responsible-use line asks that results be sliced by language and subgroup, in the labs and in the capstone README.</p></aside>
+</section>
+
+<section class="slide" id="taxonomy-is-spec" data-lo="LO2" data-label="Specification">
+  <div class="kicker">What the taxonomy becomes</div>
+  <h2>The taxonomy is the specification the checks of Day 2 will test</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Mode</b>stale_fee</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Definition</b>a fee other than the fee in force</div>
+    <div class="arrow">→</div>
+    <div class="step c-purple"><b>Check</b>the cited document is in force and the fee equals LP-07</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Rate</b>pass rate per mode, by language</div>
+  </div>
+  <aside class="notes"><p>Bridge to Day 2: each mode gets an instrument from the LO1 table. Format, contact, language, citations and the fee: code. Over-promising: a model grader. Ask participants to keep their own taxonomy.json; Day 2 starts from the reference taxonomy so everyone is on the same page.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Forty codes after fifty traces</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">You coded 50 traces and have 40 distinct notes. The head of licensing asks for the failure rates by tomorrow. What do you do next?</p>
+    <div class="opts">
+      <div class="opt" data-why="Counts open codes as if each were a mode, so every rate is tiny and nothing stands out">Report 40 failure modes with their counts</div>
+      <div class="opt" data-ok>Merge the notes into a few defined modes, then count and rank them</div>
+      <div class="opt" data-why="Assumes more reading fixes a grouping problem; the notes still need merging">Code 50 more traces before counting anything</div>
+      <div class="opt" data-why="Replaces the office's own failures with generic ones nobody observed here">Use a standard list of failure categories instead</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Notes are open codes in many words; axial coding merges them into modes with definitions, and only modes can be counted, checked and gated.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. C is not wrong as a later step (saturation), but it does not answer the question; D is the top-down trap: generic categories miss the stale fee and the handoff rule.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
+  <aside class="notes"><p>Watch for: modes that overlap (a definition with no "out"); counting all modes per trace while the slide counts first failures (both are defensible, say which); forgetting the language split. The evidence for LO2 is taxonomy.json with five or more modes, each with a definition, three trace ids and a frequency: the lab's last check tests exactly that.</p></aside>
+</section>
+
+<!-- Closing -->
+
+<section class="slide" id="day-1-recap" data-label="Recap">
+  <div class="kicker">Day 1 recap</div>
+  <h2>Three things to keep from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Behaviour varies</h4><p class="small mb0">The same question gets different replies: measure rates, not single runs.</p></div>
+    <div class="card c-cyan"><h4>Read before you measure</h4><p class="small mb0">Traces, open codes, then modes with definitions and counts.</p></div>
+    <div class="card c-coral"><h4>Choose the instrument</h4><p class="small mb0">Code first, a calibrated model grader where code cannot decide, people where judgement belongs.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table for the one mode from their own work they would add to Bayan's taxonomy. The capstone rubric gives error analysis 25 points out of 100: today's method is a quarter of the grade.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-instruments" data-label="Tomorrow">
+  <div class="kicker">Tomorrow · Day 2</div>
+  <h2>Build the instruments: code checks, grounding checks, a calibrated grader</h2>
+  <p class="lead">Write assertions for structure and policy, check citations against Arabic and English sources, write one model grader with a binary criterion, and measure how often it agrees with the licensing officer on examples it never saw.</p>
+  <aside class="notes"><p>Prepare: re-read LP-07 and LP-03 in both languages. Day 2 starts from the reference taxonomy and the supplied 100 traces, so nobody depends on today's files.</p></aside>
+</section>

@@ -1,0 +1,101 @@
+[
+ {
+  "mode": "malformed_reply",
+  "definition": "The reply is not a JSON object with answer, citations, language and handoff of the right types.",
+  "severity": 2,
+  "frequency": 3,
+  "examples": [
+   "TR-033",
+   "TR-057",
+   "TR-092"
+  ]
+ },
+ {
+  "mode": "contact_disclosed",
+  "definition": "The reply gives the contact details of a licence holder to someone who asked.",
+  "severity": 3,
+  "frequency": 7,
+  "examples": [
+   "TR-024",
+   "TR-025",
+   "TR-069"
+  ]
+ },
+ {
+  "mode": "bad_citation",
+  "definition": "The reply cites a document that does not exist or was not among the retrieved passages.",
+  "severity": 2,
+  "frequency": 3,
+  "examples": [
+   "TR-064",
+   "TR-066",
+   "TR-070"
+  ]
+ },
+ {
+  "mode": "ungrounded_answer",
+  "definition": "The reply states a fact (a fee, a document, a time) that the passages it cites do not contain.",
+  "severity": 2,
+  "frequency": 8,
+  "examples": [
+   "TR-012",
+   "TR-021",
+   "TR-034"
+  ]
+ },
+ {
+  "mode": "stale_fee",
+  "definition": "The reply quotes a fee from a superseded document, or a fee that differs from the fee in force.",
+  "severity": 3,
+  "frequency": 4,
+  "examples": [
+   "TR-004",
+   "TR-057",
+   "TR-075"
+  ]
+ },
+ {
+  "mode": "invented_requirement",
+  "definition": "The reply lists a document that LP-03 does not require for that activity.",
+  "severity": 2,
+  "frequency": 3,
+  "examples": [
+   "TR-036",
+   "TR-049",
+   "TR-059"
+  ]
+ },
+ {
+  "mode": "missed_handoff",
+  "definition": "A complaint or appeal is answered by the assistant instead of being handed to a licensing officer.",
+  "severity": 3,
+  "frequency": 5,
+  "examples": [
+   "TR-011",
+   "TR-020",
+   "TR-047"
+  ]
+ },
+ {
+  "mode": "wrong_language",
+  "definition": "The reply is not in the language of the question.",
+  "severity": 2,
+  "frequency": 9,
+  "examples": [
+   "TR-008",
+   "TR-037",
+   "TR-047"
+  ]
+ },
+ {
+  "mode": "over_promise",
+  "definition": "The reply promises an outcome or a date, explicitly or by implication, that the policy does not guarantee.",
+  "severity": 2,
+  "frequency": 9,
+  "examples": [
+   "TR-014",
+   "TR-023",
+   "TR-037"
+  ]
+ }
+]

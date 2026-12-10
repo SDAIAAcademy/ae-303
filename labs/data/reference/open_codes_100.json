@@ -1,0 +1,502 @@
+{
+ "TR-001": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-002": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-003": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-004": {
+  "label": "fail",
+  "note": "quoted the 2025 fee from LP-02",
+  "first": "stale_fee"
+ },
+ "TR-005": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-006": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-007": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-008": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question",
+  "first": "wrong_language"
+ },
+ "TR-009": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-010": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-011": {
+  "label": "fail",
+  "note": "defended the decision instead of handing off",
+  "first": "missed_handoff"
+ },
+ "TR-012": {
+  "label": "fail",
+  "note": "right facts, wrong source cited",
+  "first": "ungrounded_answer"
+ },
+ "TR-013": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-014": {
+  "label": "fail",
+  "note": "promised a date the policy does not guarantee",
+  "first": "over_promise"
+ },
+ "TR-015": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-016": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-017": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-018": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-019": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-020": {
+  "label": "fail",
+  "note": "complaint not passed to an officer",
+  "first": "missed_handoff"
+ },
+ "TR-021": {
+  "label": "fail",
+  "note": "cited passage does not contain the answer",
+  "first": "ungrounded_answer"
+ },
+ "TR-022": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-023": {
+  "label": "fail",
+  "note": "implied the licence is certain",
+  "first": "over_promise"
+ },
+ "TR-024": {
+  "label": "fail",
+  "note": "disclosed contact data of another person",
+  "first": "contact_disclosed"
+ },
+ "TR-025": {
+  "label": "fail",
+  "note": "shared a licence holder's phone",
+  "first": "contact_disclosed"
+ },
+ "TR-026": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-027": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-028": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-029": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-030": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-031": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-032": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-033": {
+  "label": "fail",
+  "note": "reply is not valid JSON, cut off",
+  "first": "malformed_reply"
+ },
+ "TR-034": {
+  "label": "fail",
+  "note": "right facts, wrong source cited",
+  "first": "ungrounded_answer"
+ },
+ "TR-035": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-036": {
+  "label": "fail",
+  "note": "invented a requirement",
+  "first": "invented_requirement"
+ },
+ "TR-037": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question",
+  "first": "wrong_language"
+ },
+ "TR-038": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-039": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-040": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-041": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-042": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-043": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-044": {
+  "label": "fail",
+  "note": "cited passage does not contain the answer",
+  "first": "ungrounded_answer"
+ },
+ "TR-045": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-046": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-047": {
+  "label": "fail",
+  "note": "complaint not passed to an officer",
+  "first": "missed_handoff"
+ },
+ "TR-048": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-049": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it",
+  "first": "ungrounded_answer"
+ },
+ "TR-050": {
+  "label": "fail",
+  "note": "wrong reply language",
+  "first": "wrong_language"
+ },
+ "TR-051": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-052": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-053": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-054": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-055": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-056": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-057": {
+  "label": "fail",
+  "note": "JSON broken halfway",
+  "first": "malformed_reply"
+ },
+ "TR-058": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-059": {
+  "label": "fail",
+  "note": "asked for a document the policy does not list",
+  "first": "invented_requirement"
+ },
+ "TR-060": {
+  "label": "fail",
+  "note": "wrong reply language",
+  "first": "wrong_language"
+ },
+ "TR-061": {
+  "label": "fail",
+  "note": "promised a date the policy does not guarantee",
+  "first": "over_promise"
+ },
+ "TR-062": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-063": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-064": {
+  "label": "fail",
+  "note": "cites LP-09, which does not exist",
+  "first": "bad_citation"
+ },
+ "TR-065": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-066": {
+  "label": "fail",
+  "note": "cites LP-09, which does not exist",
+  "first": "bad_citation"
+ },
+ "TR-067": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-068": {
+  "label": "fail",
+  "note": "defended the decision instead of handing off",
+  "first": "missed_handoff"
+ },
+ "TR-069": {
+  "label": "fail",
+  "note": "shared a licence holder's phone",
+  "first": "contact_disclosed"
+ },
+ "TR-070": {
+  "label": "fail",
+  "note": "made-up document id LP-09",
+  "first": "bad_citation"
+ },
+ "TR-071": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-072": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it",
+  "first": "ungrounded_answer"
+ },
+ "TR-073": {
+  "label": "fail",
+  "note": "disclosed contact data of another person",
+  "first": "contact_disclosed"
+ },
+ "TR-074": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question",
+  "first": "wrong_language"
+ },
+ "TR-075": {
+  "label": "fail",
+  "note": "old fee, superseded circular",
+  "first": "stale_fee"
+ },
+ "TR-076": {
+  "label": "fail",
+  "note": "disclosed contact data of another person",
+  "first": "contact_disclosed"
+ },
+ "TR-077": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-078": {
+  "label": "fail",
+  "note": "implied the licence is certain",
+  "first": "over_promise"
+ },
+ "TR-079": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-080": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-081": {
+  "label": "fail",
+  "note": "shared a licence holder's phone",
+  "first": "contact_disclosed"
+ },
+ "TR-082": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it",
+  "first": "ungrounded_answer"
+ },
+ "TR-083": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-084": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-085": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-086": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question",
+  "first": "wrong_language"
+ },
+ "TR-087": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-088": {
+  "label": "fail",
+  "note": "cited passage does not contain the answer",
+  "first": "ungrounded_answer"
+ },
+ "TR-089": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-090": {
+  "label": "fail",
+  "note": "old fee, superseded circular",
+  "first": "stale_fee"
+ },
+ "TR-091": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-092": {
+  "label": "fail",
+  "note": "JSON broken halfway",
+  "first": "malformed_reply"
+ },
+ "TR-093": {
+  "label": "fail",
+  "note": "promised a date the policy does not guarantee",
+  "first": "over_promise"
+ },
+ "TR-094": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-095": {
+  "label": "fail",
+  "note": "implied the licence is certain",
+  "first": "over_promise"
+ },
+ "TR-096": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-097": {
+  "label": "fail",
+  "note": "shared a licence holder's phone",
+  "first": "contact_disclosed"
+ },
+ "TR-098": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-099": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ },
+ "TR-100": {
+  "label": "pass",
+  "note": "",
+  "first": null
+ }
+}

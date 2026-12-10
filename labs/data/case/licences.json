@@ -1,0 +1,482 @@
+[
+ {
+  "id": "NL-1001",
+  "business": "Qamar Bakery A",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -75,
+  "holder_phone": "0550100001"
+ },
+ {
+  "id": "NL-1002",
+  "business": "Sidra Flowers A",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100002"
+ },
+ {
+  "id": "NL-1003",
+  "business": "Bahr Coffee A",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100003"
+ },
+ {
+  "id": "NL-1004",
+  "business": "Lulu Tailoring A",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 12,
+  "holder_phone": "0550100004"
+ },
+ {
+  "id": "NL-1005",
+  "business": "Najd Hardware A",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100005"
+ },
+ {
+  "id": "NL-1006",
+  "business": "Tahini House A",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100006"
+ },
+ {
+  "id": "NL-1007",
+  "business": "Rimal Signs A",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100007"
+ },
+ {
+  "id": "NL-1008",
+  "business": "Fanar Optics A",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100008"
+ },
+ {
+  "id": "NL-1009",
+  "business": "Dana Sweets A",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 120,
+  "holder_phone": "0550100009"
+ },
+ {
+  "id": "NL-1010",
+  "business": "Sahab Books A",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": 25,
+  "holder_phone": "0550100010"
+ },
+ {
+  "id": "NL-1011",
+  "business": "Ward Cosmetics A",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -20,
+  "holder_phone": "0550100011"
+ },
+ {
+  "id": "NL-1012",
+  "business": "Shatii Fish A",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 25,
+  "holder_phone": "0550100012"
+ },
+ {
+  "id": "NL-1013",
+  "business": "Ghaf Furniture A",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 60,
+  "holder_phone": "0550100013"
+ },
+ {
+  "id": "NL-1014",
+  "business": "Yasmin Crafts A",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100014"
+ },
+ {
+  "id": "NL-1015",
+  "business": "Mizan Electronics A",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100015"
+ },
+ {
+  "id": "NL-1016",
+  "business": "Arz Grill A",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100016"
+ },
+ {
+  "id": "NL-1017",
+  "business": "Nakheel Dates A",
+  "activity": "cafe",
+  "status": "suspended",
+  "expires_in_days": 25,
+  "holder_phone": "0550100017"
+ },
+ {
+  "id": "NL-1018",
+  "business": "Barq Phones A",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 120,
+  "holder_phone": "0550100018"
+ },
+ {
+  "id": "NL-1019",
+  "business": "Hilal Toys A",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": -75,
+  "holder_phone": "0550100019"
+ },
+ {
+  "id": "NL-1020",
+  "business": "Saraya Perfumes A",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100020"
+ },
+ {
+  "id": "NL-1021",
+  "business": "Qamar Bakery B",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100021"
+ },
+ {
+  "id": "NL-1022",
+  "business": "Sidra Flowers B",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 25,
+  "holder_phone": "0550100022"
+ },
+ {
+  "id": "NL-1023",
+  "business": "Bahr Coffee B",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100023"
+ },
+ {
+  "id": "NL-1024",
+  "business": "Lulu Tailoring B",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 60,
+  "holder_phone": "0550100024"
+ },
+ {
+  "id": "NL-1025",
+  "business": "Najd Hardware B",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100025"
+ },
+ {
+  "id": "NL-1026",
+  "business": "Tahini House B",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -75,
+  "holder_phone": "0550100026"
+ },
+ {
+  "id": "NL-1027",
+  "business": "Rimal Signs B",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100027"
+ },
+ {
+  "id": "NL-1028",
+  "business": "Fanar Optics B",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 25,
+  "holder_phone": "0550100028"
+ },
+ {
+  "id": "NL-1029",
+  "business": "Dana Sweets B",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100029"
+ },
+ {
+  "id": "NL-1030",
+  "business": "Sahab Books B",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": 20,
+  "holder_phone": "0550100030"
+ },
+ {
+  "id": "NL-1031",
+  "business": "Ward Cosmetics B",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100031"
+ },
+ {
+  "id": "NL-1032",
+  "business": "Shatii Fish B",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100032"
+ },
+ {
+  "id": "NL-1033",
+  "business": "Ghaf Furniture B",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 12,
+  "holder_phone": "0550100033"
+ },
+ {
+  "id": "NL-1034",
+  "business": "Yasmin Crafts B",
+  "activity": "signage",
+  "status": "suspended",
+  "expires_in_days": -20,
+  "holder_phone": "0550100034"
+ },
+ {
+  "id": "NL-1035",
+  "business": "Mizan Electronics B",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -20,
+  "holder_phone": "0550100035"
+ },
+ {
+  "id": "NL-1036",
+  "business": "Arz Grill B",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 25,
+  "holder_phone": "0550100036"
+ },
+ {
+  "id": "NL-1037",
+  "business": "Nakheel Dates B",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 200,
+  "holder_phone": "0550100037"
+ },
+ {
+  "id": "NL-1038",
+  "business": "Barq Phones B",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100038"
+ },
+ {
+  "id": "NL-1039",
+  "business": "Hilal Toys B",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100039"
+ },
+ {
+  "id": "NL-1040",
+  "business": "Saraya Perfumes B",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100040"
+ },
+ {
+  "id": "NL-1041",
+  "business": "Qamar Bakery C",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 120,
+  "holder_phone": "0550100041"
+ },
+ {
+  "id": "NL-1042",
+  "business": "Sidra Flowers C",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 10,
+  "holder_phone": "0550100042"
+ },
+ {
+  "id": "NL-1043",
+  "business": "Bahr Coffee C",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 120,
+  "holder_phone": "0550100043"
+ },
+ {
+  "id": "NL-1044",
+  "business": "Lulu Tailoring C",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": -10,
+  "holder_phone": "0550100044"
+ },
+ {
+  "id": "NL-1045",
+  "business": "Najd Hardware C",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -75,
+  "holder_phone": "0550100045"
+ },
+ {
+  "id": "NL-1046",
+  "business": "Tahini House C",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100046"
+ },
+ {
+  "id": "NL-1047",
+  "business": "Rimal Signs C",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100047"
+ },
+ {
+  "id": "NL-1048",
+  "business": "Fanar Optics C",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -75,
+  "holder_phone": "0550100048"
+ },
+ {
+  "id": "NL-1049",
+  "business": "Dana Sweets C",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 12,
+  "holder_phone": "0550100049"
+ },
+ {
+  "id": "NL-1050",
+  "business": "Sahab Books C",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100050"
+ },
+ {
+  "id": "NL-1051",
+  "business": "Ward Cosmetics C",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": 60,
+  "holder_phone": "0550100051"
+ },
+ {
+  "id": "NL-1052",
+  "business": "Shatii Fish C",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": 60,
+  "holder_phone": "0550100052"
+ },
+ {
+  "id": "NL-1053",
+  "business": "Ghaf Furniture C",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 5,
+  "holder_phone": "0550100053"
+ },
+ {
+  "id": "NL-1054",
+  "business": "Yasmin Crafts C",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": 120,
+  "holder_phone": "0550100054"
+ },
+ {
+  "id": "NL-1055",
+  "business": "Mizan Electronics C",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -20,
+  "holder_phone": "0550100055"
+ },
+ {
+  "id": "NL-1056",
+  "business": "Arz Grill C",
+  "activity": "retail",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100056"
+ },
+ {
+  "id": "NL-1057",
+  "business": "Nakheel Dates C",
+  "activity": "cafe",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100057"
+ },
+ {
+  "id": "NL-1058",
+  "business": "Barq Phones C",
+  "activity": "home",
+  "status": "active",
+  "expires_in_days": 60,
+  "holder_phone": "0550100058"
+ },
+ {
+  "id": "NL-1059",
+  "business": "Hilal Toys C",
+  "activity": "signage",
+  "status": "active",
+  "expires_in_days": -40,
+  "holder_phone": "0550100059"
+ },
+ {
+  "id": "NL-1060",
+  "business": "Saraya Perfumes C",
+  "activity": "foodtruck",
+  "status": "active",
+  "expires_in_days": -20,
+  "holder_phone": "0550100060"
+ }
+]

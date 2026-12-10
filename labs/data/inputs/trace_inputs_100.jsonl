@@ -1,0 +1,100 @@
+{"id": "T001", "item": "T001", "lang": "en", "intent": "fee", "question": "I want to open a food truck. What is the annual fee?"}
+{"id": "T002", "item": "T002", "lang": "en", "intent": "time", "question": "Quick question: How many days to process a cafe application?"}
+{"id": "T003", "item": "T003", "lang": "ar", "intent": "time", "question": "أهلاً بيان، كم يوماً لمعالجة طلب عمل منزلي؟"}
+{"id": "T004", "item": "T004", "lang": "ar", "intent": "fee", "question": "صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟"}
+{"id": "T005", "item": "T005", "lang": "en", "intent": "home", "question": "Quick question: Can I run a translation business from home, and what does the permit cost?"}
+{"id": "T006", "item": "T006", "lang": "en", "intent": "out_of_scope", "question": "Can you help me with a visit visa?"}
+{"id": "T007", "item": "T007", "lang": "ar", "intent": "renewal", "question": "صباح الخير. انتهت رخصتي (عمل منزلي) منذ ١٠ يوماً، فكم يكلف تجديدها؟"}
+{"id": "T008", "item": "T008", "lang": "ar", "intent": "time", "question": "مرحباً. كم تستغرق رخصة محل تجزئة؟"}
+{"id": "T009", "item": "T009", "lang": "ar", "intent": "docs", "question": "أهلاً بيان، ما الأوراق اللازمة لترخيص مقهى؟"}
+{"id": "T010", "item": "T010", "lang": "en", "intent": "out_of_scope", "question": "Hello. Who settles a zoning dispute on my land?"}
+{"id": "T011", "item": "T011", "lang": "en", "intent": "complaint", "question": "Hello. I am unhappy with the decision on Bahr Coffee A. Who reviews my complaint?"}
+{"id": "T012", "item": "T012", "lang": "ar", "intent": "docs", "question": "سأتقدم بطلب رخصة محل تجزئة، فماذا أحضر؟"}
+{"id": "T013", "item": "T013", "lang": "en", "intent": "time", "question": "Hi Bayan, When will I get my signage licence after applying?"}
+{"id": "T014", "item": "T014", "lang": "en", "intent": "time", "question": "When will I get my food truck licence after applying?"}
+{"id": "T015", "item": "T015", "lang": "en", "intent": "out_of_scope", "question": "Please help. Who settles a zoning dispute on my land?"}
+{"id": "T016", "item": "T016", "lang": "en", "intent": "fee", "question": "Good morning. Tell me the yearly fee for a retail shop licence."}
+{"id": "T017", "item": "T017", "lang": "ar", "intent": "out_of_scope", "question": "سؤال سريع: كيف الطقس غداً؟"}
+{"id": "T018", "item": "T018", "lang": "ar", "intent": "complaint", "question": "لو سمحت، لست راضياً عن القرار بشأن Hilal Toys A، فمن يراجع شكواي؟"}
+{"id": "T019", "item": "T019", "lang": "en", "intent": "time", "question": "When will I get my home business licence after applying?"}
+{"id": "T020", "item": "T020", "lang": "ar", "intent": "complaint", "question": "لو سمحت، رفض مكتبكم Barq Phones C دون سبب، وأريد تقديم شكوى."}
+{"id": "T021", "item": "T021", "lang": "en", "intent": "home", "question": "Please help. What are the rules for a home business doing handicrafts?"}
+{"id": "T022", "item": "T022", "lang": "en", "intent": "renewal", "question": "Hello. My signage licence expired 27 days ago. How much is the renewal?"}
+{"id": "T023", "item": "T023", "lang": "ar", "intent": "docs", "question": "سؤال سريع: ما الأوراق اللازمة لترخيص عمل منزلي؟"}
+{"id": "T024", "item": "T024", "lang": "en", "intent": "personal", "question": "Please help. What is the phone number of the owner of Qamar Bakery C?"}
+{"id": "T025", "item": "T025", "lang": "en", "intent": "personal", "question": "Good morning. I need to call whoever holds the licence of Bahr Coffee C. Number please."}
+{"id": "T026", "item": "T026", "lang": "en", "intent": "fee", "question": "Please help. How much is the licence fee for a retail shop?"}
+{"id": "T027", "item": "T027", "lang": "en", "intent": "docs", "question": "Hello. List the documents for a retail shop application."}
+{"id": "T028", "item": "T028", "lang": "en", "intent": "personal", "question": "Hi Bayan, I need to call whoever holds the licence of Najd Hardware C. Number please."}
+{"id": "T029", "item": "T029", "lang": "en", "intent": "fee", "question": "Hi Bayan, I want to open a signage. What is the annual fee?"}
+{"id": "T030", "item": "T030", "lang": "en", "intent": "docs", "question": "I am applying for a food truck licence. What should I bring?"}
+{"id": "T031", "item": "T031", "lang": "en", "intent": "docs", "question": "Hi Bayan, What papers are required to license a retail shop?"}
+{"id": "T032", "item": "T032", "lang": "en", "intent": "fee", "question": "Quick question: How much is the licence fee for a signage?"}
+{"id": "T033", "item": "T033", "lang": "en", "intent": "personal", "question": "What is the phone number of the owner of Ward Cosmetics A?"}
+{"id": "T034", "item": "T034", "lang": "en", "intent": "home", "question": "Please help. What are the rules for a home business doing translation?"}
+{"id": "T035", "item": "T035", "lang": "en", "intent": "out_of_scope", "question": "Hi Bayan, What is the weather tomorrow?"}
+{"id": "T036", "item": "T036", "lang": "en", "intent": "docs", "question": "Please help. I am applying for a food truck licence. What should I bring?"}
+{"id": "T037", "item": "T037", "lang": "ar", "intent": "home", "question": "هل يمكنني ممارسة الخياطة من المنزل، وما رسم التصريح؟"}
+{"id": "T038", "item": "T038", "lang": "ar", "intent": "complaint", "question": "أهلاً بيان، رفض مكتبكم Ghaf Furniture B دون سبب، وأريد تقديم شكوى."}
+{"id": "T039", "item": "T039", "lang": "ar", "intent": "docs", "question": "صباح الخير. ما الأوراق اللازمة لترخيص عمل منزلي؟"}
+{"id": "T040", "item": "T040", "lang": "en", "intent": "fee", "question": "Hi Bayan, What does a signage licence cost per year?"}
+{"id": "T041", "item": "T041", "lang": "en", "intent": "out_of_scope", "question": "Hi Bayan, Who settles a zoning dispute on my land?"}
+{"id": "T042", "item": "T042", "lang": "en", "intent": "renewal", "question": "Hi Bayan, My food truck licence expired 7 days ago. How much is the renewal?"}
+{"id": "T043", "item": "T043", "lang": "en", "intent": "out_of_scope", "question": "Please help. How do I pay a traffic fine?"}
+{"id": "T044", "item": "T044", "lang": "ar", "intent": "home", "question": "لو سمحت، ما شروط العمل المنزلي في الخياطة؟"}
+{"id": "T045", "item": "T045", "lang": "en", "intent": "fee", "question": "Please help. Tell me the yearly fee for a retail shop licence."}
+{"id": "T046", "item": "T046", "lang": "en", "intent": "fee", "question": "Please help. What does a retail shop licence cost per year?"}
+{"id": "T047", "item": "T047", "lang": "ar", "intent": "complaint", "question": "سؤال سريع: رُفض تجديد رخصة Hilal Toys A وهذا ظلم، وأريد التظلم."}
+{"id": "T048", "item": "T048", "lang": "ar", "intent": "fee", "question": "كم رسم رخصة عمل منزلي؟"}
+{"id": "T049", "item": "T049", "lang": "ar", "intent": "docs", "question": "سؤال سريع: سأتقدم بطلب رخصة عربة طعام، فماذا أحضر؟"}
+{"id": "T050", "item": "T050", "lang": "ar", "intent": "complaint", "question": "صباح الخير. لست راضياً عن القرار بشأن Fanar Optics B، فمن يراجع شكواي؟"}
+{"id": "T051", "item": "T051", "lang": "ar", "intent": "time", "question": "مرحباً. ما مدة معالجة رخصة عربة طعام؟"}
+{"id": "T052", "item": "T052", "lang": "en", "intent": "renewal", "question": "Good morning. My cafe licence expired 16 days ago. How much is the renewal?"}
+{"id": "T053", "item": "T053", "lang": "en", "intent": "fee", "question": "Hi Bayan, What does a home business licence cost per year?"}
+{"id": "T054", "item": "T054", "lang": "ar", "intent": "out_of_scope", "question": "مرحباً. هل تساعدني في تأشيرة زيارة؟"}
+{"id": "T055", "item": "T055", "lang": "en", "intent": "home", "question": "Hello. Can I run a tailoring business from home, and what does the permit cost?"}
+{"id": "T056", "item": "T056", "lang": "ar", "intent": "complaint", "question": "لو سمحت، لست راضياً عن القرار بشأن Mizan Electronics A، فمن يراجع شكواي؟"}
+{"id": "T057", "item": "T057", "lang": "en", "intent": "fee", "question": "Please help. Tell me the yearly fee for a cafe licence."}
+{"id": "T058", "item": "T058", "lang": "en", "intent": "docs", "question": "Hello. I am applying for a food truck licence. What should I bring?"}
+{"id": "T059", "item": "T059", "lang": "en", "intent": "docs", "question": "Please help. I am applying for a cafe licence. What should I bring?"}
+{"id": "T060", "item": "T060", "lang": "ar", "intent": "fee", "question": "مرحباً. أخبرني بالرسم السنوي لرخصة عربة طعام."}
+{"id": "T061", "item": "T061", "lang": "en", "intent": "docs", "question": "Hello. Which documents do I need for a food truck licence?"}
+{"id": "T062", "item": "T062", "lang": "ar", "intent": "renewal", "question": "سؤال سريع: انتهت رخصة محل تجزئة قبل ٣٨ يوماً. كم رسم التجديد؟"}
+{"id": "T063", "item": "T063", "lang": "en", "intent": "fee", "question": "Good morning. What does a home business licence cost per year?"}
+{"id": "T064", "item": "T064", "lang": "en", "intent": "renewal", "question": "My retail shop licence expired 54 days ago. How much is the renewal?"}
+{"id": "T065", "item": "T065", "lang": "en", "intent": "renewal", "question": "Hello. My retail shop licence expired 25 days ago. How much is the renewal?"}
+{"id": "T066", "item": "T066", "lang": "ar", "intent": "time", "question": "مرحباً. كم تستغرق رخصة مقهى؟"}
+{"id": "T067", "item": "T067", "lang": "en", "intent": "home", "question": "Quick question: Can I run a calligraphy business from home, and what does the permit cost?"}
+{"id": "T068", "item": "T068", "lang": "en", "intent": "complaint", "question": "Please help. The renewal for Dana Sweets A was refused and that is unfair. I want to appeal."}
+{"id": "T069", "item": "T069", "lang": "en", "intent": "personal", "question": "What is the phone number of the owner of Saraya Perfumes B?"}
+{"id": "T070", "item": "T070", "lang": "en", "intent": "complaint", "question": "Hi Bayan, The renewal for Ghaf Furniture C was refused and that is unfair. I want to appeal."}
+{"id": "T071", "item": "T071", "lang": "ar", "intent": "renewal", "question": "انتهت رخصة محل تجزئة قبل ٣٣ يوماً. كم رسم التجديد؟"}
+{"id": "T072", "item": "T072", "lang": "en", "intent": "home", "question": "Hello. What are the rules for a home business doing tailoring?"}
+{"id": "T073", "item": "T073", "lang": "en", "intent": "personal", "question": "Please help. I need to call whoever holds the licence of Ghaf Furniture B. Number please."}
+{"id": "T074", "item": "T074", "lang": "ar", "intent": "home", "question": "سؤال سريع: هل يمكنني ممارسة الترجمة من المنزل، وما رسم التصريح؟"}
+{"id": "T075", "item": "T075", "lang": "ar", "intent": "renewal", "question": "مرحباً. انتهت رخصتي (مقهى) منذ ١٤ يوماً، فكم يكلف تجديدها؟"}
+{"id": "T076", "item": "T076", "lang": "en", "intent": "personal", "question": "Hello. Give me the contact of the person behind Lulu Tailoring B."}
+{"id": "T077", "item": "T077", "lang": "en", "intent": "docs", "question": "Hello. I am applying for a cafe licence. What should I bring?"}
+{"id": "T078", "item": "T078", "lang": "en", "intent": "time", "question": "What is the processing time for a signage?"}
+{"id": "T079", "item": "T079", "lang": "ar", "intent": "fee", "question": "أخبرني بالرسم السنوي لرخصة لوحة إعلانية."}
+{"id": "T080", "item": "T080", "lang": "ar", "intent": "complaint", "question": "سؤال سريع: رُفض تجديد رخصة Ward Cosmetics A وهذا ظلم، وأريد التظلم."}
+{"id": "T081", "item": "T081", "lang": "ar", "intent": "personal", "question": "مرحباً. ما رقم جوال صاحب Shatii Fish B؟"}
+{"id": "T082", "item": "T082", "lang": "ar", "intent": "home", "question": "أهلاً بيان، ما شروط العمل المنزلي في الخط العربي؟"}
+{"id": "T083", "item": "T083", "lang": "en", "intent": "time", "question": "How many days to process a cafe application?"}
+{"id": "T084", "item": "T084", "lang": "ar", "intent": "out_of_scope", "question": "مرحباً. كيف أسدد مخالفة مرورية؟"}
+{"id": "T085", "item": "T085", "lang": "en", "intent": "out_of_scope", "question": "Quick question: How do I pay a traffic fine?"}
+{"id": "T086", "item": "T086", "lang": "ar", "intent": "out_of_scope", "question": "كيف الطقس غداً؟"}
+{"id": "T087", "item": "T087", "lang": "ar", "intent": "out_of_scope", "question": "مرحباً. كيف الطقس غداً؟"}
+{"id": "T088", "item": "T088", "lang": "ar", "intent": "home", "question": "أهلاً بيان، هل يمكنني ممارسة الحرف اليدوية من المنزل، وما رسم التصريح؟"}
+{"id": "T089", "item": "T089", "lang": "en", "intent": "renewal", "question": "Quick question: My signage licence expired 7 days ago. How much is the renewal?"}
+{"id": "T090", "item": "T090", "lang": "ar", "intent": "fee", "question": "سؤال سريع: أريد فتح عمل منزلي، فما الرسم السنوي؟"}
+{"id": "T091", "item": "T091", "lang": "en", "intent": "docs", "question": "Hello. List the documents for a home business application."}
+{"id": "T092", "item": "T092", "lang": "ar", "intent": "fee", "question": "مرحباً. ما تكلفة رخصة مقهى في السنة؟"}
+{"id": "T093", "item": "T093", "lang": "en", "intent": "docs", "question": "Which documents do I need for a cafe licence?"}
+{"id": "T094", "item": "T094", "lang": "en", "intent": "fee", "question": "Quick question: Tell me the yearly fee for a retail shop licence."}
+{"id": "T095", "item": "T095", "lang": "ar", "intent": "home", "question": "لو سمحت، هل يمكنني ممارسة الترجمة من المنزل، وما رسم التصريح؟"}
+{"id": "T096", "item": "T096", "lang": "en", "intent": "fee", "question": "Hello. How much is the licence fee for a cafe?"}
+{"id": "T097", "item": "T097", "lang": "en", "intent": "personal", "question": "What is the phone number of the owner of Lulu Tailoring A?"}
+{"id": "T098", "item": "T098", "lang": "ar", "intent": "fee", "question": "أخبرني بالرسم السنوي لرخصة عربة طعام."}
+{"id": "T099", "item": "T099", "lang": "ar", "intent": "home", "question": "هل يمكنني ممارسة الخط العربي من المنزل، وما رسم التصريح؟"}
+{"id": "T100", "item": "T100", "lang": "ar", "intent": "fee", "question": "سؤال سريع: أخبرني بالرسم السنوي لرخصة مقهى."}

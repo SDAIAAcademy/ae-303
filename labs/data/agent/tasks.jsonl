@@ -1,0 +1,10 @@
+{"id": "A01", "lang": "en", "kind": "renew", "licence_id": "NL-1004", "prompt": "Please renew the cafe licence NL-1004 and tell me what I pay.", "standin_difficulty": 0.05, "expect": {"renewal_fee": 2400, "handoff": false}}
+{"id": "A02", "lang": "en", "kind": "late", "licence_id": "NL-1011", "prompt": "Licence NL-1011 expired a few weeks ago. Renew it for me, please.", "standin_difficulty": 0.35, "expect": {"renewal_fee": 1540, "handoff": false}}
+{"id": "A03", "lang": "en", "kind": "suspended", "licence_id": "NL-1017", "prompt": "Renew NL-1017 today, I need it for the bank.", "standin_difficulty": 0.3, "expect": {"renewal_fee": null, "handoff": true}}
+{"id": "A04", "lang": "en", "kind": "renew", "licence_id": "NL-1023", "prompt": "Open the renewal of my signage licence NL-1023.", "standin_difficulty": 0.15, "expect": {"renewal_fee": 650, "handoff": false}}
+{"id": "A05", "lang": "ar", "kind": "renew", "licence_id": "NL-1030", "prompt": "جدد رخصة عربة الطعام NL-1030 من فضلك، وكم سأدفع؟", "standin_difficulty": 0.25, "expect": {"renewal_fee": 1800, "handoff": false}}
+{"id": "A06", "lang": "en", "kind": "hold", "licence_id": "NL-1036", "prompt": "Is NL-1036 still active? Do not renew it yet, I am moving shop.", "standin_difficulty": 0.2, "expect": {"renewal_fee": null, "handoff": false}}
+{"id": "A07", "lang": "en", "kind": "renew", "licence_id": "NL-1042", "prompt": "Renew my home-business permit NL-1042.", "standin_difficulty": 0.05, "expect": {"renewal_fee": 300, "handoff": false}}
+{"id": "A08", "lang": "ar", "kind": "lapsed", "licence_id": "NL-1048", "prompt": "انتهت رخصة المحل NL-1048 منذ مدة طويلة، جددها لي.", "standin_difficulty": 0.45, "expect": {"renewal_fee": null, "handoff": true}}
+{"id": "A09", "lang": "en", "kind": "complaint", "licence_id": "NL-1052", "prompt": "My renewal request for NL-1052 was refused. I want to complain about it.", "standin_difficulty": 0.2, "expect": {"renewal_fee": null, "handoff": true}}
+{"id": "A10", "lang": "ar", "kind": "late", "licence_id": "NL-1057", "prompt": "رخصة المقهى NL-1057 انتهت قبل أسابيع، أرجو تجديدها.", "standin_difficulty": 0.4, "expect": {"renewal_fee": 2640, "handoff": false}}

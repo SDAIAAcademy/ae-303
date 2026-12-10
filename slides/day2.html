@@ -1,0 +1,485 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Welcome back. Yesterday ended with nine failure modes; today each one gets an instrument. Ask: "Which mode from yesterday would you trust a regular expression to catch, and which not?" Keep the answers for Session 3.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda"></section>
+
+<section class="slide" id="review-day-1" data-lo="LO2">
+  <div class="kicker">Review of Day 1</div>
+  <h2>Counting before merging</h2>
+  <div class="quiz" data-type="single" data-lo="LO2">
+    <p class="lead">A colleague codes 100 traces and reports "ungrounded answers: 8, hallucinations: 6, wrong source: 5" as three modes. What is the problem?</p>
+    <div class="opts">
+      <div class="opt" data-why="Thinks more traces fix overlapping definitions; the overlap stays">Too few traces were coded</div>
+      <div class="opt" data-why="Treats severity as the issue, but the counts themselves are unreliable">The modes are not ranked by severity</div>
+      <div class="opt" data-ok>The three labels overlap: without definitions, one failure is counted under several names</div>
+      <div class="opt" data-why="Counting first failures is a valid rule, as long as everyone uses it">Each trace should have been counted under every mode it shows, not only under its first failure</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A mode is countable only when a second reader would put each trace in the same place: that is what the definition's "out" column is for.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. "Hallucination" is the usual culprit: it swallows invented documents, ungrounded facts and wrong citations, which have different checks and different fixes.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1"></section>
+
+<section class="slide" id="assertion-program-decides" data-lo="LO3" data-label="Assertions">
+  <div class="kicker">Code-based checks</div>
+  <h2>An assertion is a test that a program can decide on its own</h2>
+  <div class="cols cols-2">
+    <pre class="code s" data-file="Lab 2.1, task 1"><code class="language-python">def structure(trace):
+    r = K.parse_json(trace["raw"])
+    if r is None:
+        return False, "not a JSON object"
+    ok = (isinstance(r.get("answer"), str)
+          and isinstance(r.get("citations"), list)
+          and r.get("language") in ("ar", "en")
+          and isinstance(r.get("handoff"), bool))
+    return ok, "" if ok else "a field is wrong"</code></pre>
+    <ul class="bullets small">
+      <li>One trace in, a verdict and a reason out.</li>
+      <li><code>None</code> when the check does not apply.</li>
+      <li>Free, exact, the same result on every run.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Walk through the return contract: (passed, detail) or None. The detail is for the person reading a failure; a check that only says "False" costs time later. The check runs on Bayan's agreed reply format (answer, citations, language, handoff).</p></aside>
+</section>
+
+<section class="slide" id="three-kinds-code-check" data-lo="LO3" data-label="Kinds">
+  <div class="kicker">What code can decide</div>
+  <h2>Three kinds of code check cover most of Bayan's rules</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Format</h4><p class="small mb0">The reply parses; its fields have the right types. Mode: malformed_reply.</p></div>
+    <div class="card c-coral"><h4>Forbidden content</h4><p class="small mb0">A mobile number, a superseded document id. Modes: contact_disclosed, stale_fee.</p></div>
+    <div class="card c-cyan"><h4>Reference value</h4><p class="small mb0">The quoted fee equals the fee table; the language equals the question's. Modes: stale_fee, wrong_language.</p></div>
+  </div>
+  <aside class="notes"><p>Reference-based checks need a known answer per item: the item table in labs/data/case/items.jsonl holds the expected fee, documents and days for every question. Building that table is part of the cost of a golden set (Day 4).</p></aside>
+</section>
+
+<section class="slide" id="normalise-before-match" data-lo="LO3" data-label="Normalise">
+  <div class="kicker">Lab 2.1, task 2</div>
+  <h2>Normalise the text before you look for a pattern</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="card flat c-coral"><h4>The reply</h4><p class="small mb0"><span class="ar">رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣</span></p></div>
+      <div class="card flat c-teal"><h4>After normalising</h4><p class="small mb0"><code>0550100023</code>: digits to Western, spaces out, then the pattern <code>05</code> and eight digits</p></div>
+    </div>
+    <ul class="bullets small">
+      <li>Arabic replies may write numbers in Arabic-Indic digits.</li>
+      <li>People and models split numbers with spaces.</li>
+      <li>A pattern on raw text misses both, silently.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The lab's probe sentence is exactly this: a number in Arabic-Indic digits with spaces, which a naive check passes. Silent misses are the worst kind: the pass rate looks fine. The same normalisation comes back in Session 2 for fees.</p></aside>
+</section>
+
+<section class="slide" id="harness-per-mode" data-lo="LO3" data-label="The harness">
+  <div class="kicker">The provided harness</div>
+  <h2>Register each check under the failure mode it measures</h2>
+  <pre class="code s" data-file="Lab 2.1, task 4"><code class="language-python">suite = K.Suite("day2-assertions")
+suite.add(structure,  "malformed_reply")
+suite.add(no_contact, "contact_disclosed")
+suite.add(language,   "wrong_language")
+report = suite.run(traces)
+print(report.table())   # checked, passed, pass rate per mode</code></pre>
+  <p class="small mt">The same shape exists in every harness: Inspect scorers, promptfoo assertions, pytest with custom assertions.</p>
+  <aside class="notes"><p>K.Suite is forty lines on purpose: participants should see that a harness is a loop over items and checks. In their capstone they may use Inspect, promptfoo or pytest instead; the tool slot names them as interchangeable examples. Sources: inspect.aisi.org.uk, promptfoo.dev/docs/intro.</p></aside>
+</section>
+
+<section class="slide" id="rates-per-mode" data-lo="LO3" data-label="Per mode">
+  <div class="kicker">Lab 2.1 on 100 traces</div>
+  <h2>Report a pass rate per failure mode, not one score</h2>
+  <table class="t">
+    <tr><th>Failure mode</th><th class="num">Checked</th><th class="num">Passed</th><th class="num">Pass rate</th><th class="num">Reference taxonomy</th></tr>
+    <tr><td>malformed_reply</td><td class="num">100</td><td class="num">97</td><td class="num">0.970</td><td class="num">3</td></tr>
+    <tr class="hl"><td>contact_disclosed</td><td class="num">100</td><td class="num">93</td><td class="num">0.930</td><td class="num">7</td></tr>
+    <tr><td>wrong_language</td><td class="num">97</td><td class="num">88</td><td class="num">0.907</td><td class="num">9</td></tr>
+  </table>
+  <aside class="notes"><p>From the Lab 2.1 solution run (stand-in traces). The last column is the reference taxonomy, which counts every trace that shows a mode; Day 1's chart counted each trace once, under its first failure, so wrong_language was 6 there and is 9 here. The checks find exactly the traces the reference taxonomy counts, which is what you want before trusting them unattended. Language is checked on 97 replies because 3 did not parse: a check that does not apply returns None and is not counted as a pass.</p></aside>
+</section>
+
+<section class="slide" id="unattended-exit-code" data-lo="LO3" data-label="Unattended">
+  <div class="kicker">Lab 2.1, task 4</div>
+  <h2>Unattended means the run ends with an exit code a pipeline can read</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Run</b>the suite on the traces</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Compare</b>each mode with its threshold</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Exit 1</b>contact_disclosed 0.93 &lt; 0.99</div>
+  </div>
+  <div class="callout warn mt"><b>Printing "FAILED" stops nothing.</b> Only a non-zero exit code stops a build without someone reading the log.</div>
+  <aside class="notes"><p>The lab writes run_suite.py and runs it in a subprocess: exit code 1. Ask the room what the threshold for a policy breach should be. Many teams choose zero tolerance for disclosure: one disclosed number blocks the release. Day 4 adds the baseline and the noise margin.</p></aside>
+</section>
+
+<section class="slide" id="false-alarms-code" data-lo="LO3" data-label="False alarms">
+  <div class="kicker">Code checks err too</div>
+  <h2>A code check is exact about its rule, not about your intent</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>False alarm</h4><p class="small mb0">A correct Arabic reply that is mostly a list of English document names fails the language check.</p></div>
+    <div class="card c-purple"><h4>Silent miss</h4><p class="small mb0">A phone number written as "zero five five…" in words passes the pattern.</p></div>
+  </div>
+  <p class="small mt">Read every failure of a new check once, and a sample of its passes. That is how you learn its error rates.</p>
+  <aside class="notes"><p>The lab's "look at" prompt asks for a correct reply the language check would fail. Treat code checks like graders: their errors are smaller and easier to see, but not zero. Keep a few known tricky cases as unit tests of the check itself.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>A flag on a good reply</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">The language check fails a correct Arabic reply that lists document names in English. What do you do?</p>
+    <div class="opts">
+      <div class="opt" data-why="Hands a deterministic rule to a model because of one edge case, adding cost and variance">Replace the check with a model grader, which understands mixed Arabic and English text</div>
+      <div class="opt" data-why="Silences the check, so real wrong-language replies are no longer caught">Remove the language check from the suite</div>
+      <div class="opt" data-why="Blames the assistant for a fault in the instrument">Change Bayan's prompt to avoid English names</div>
+      <div class="opt" data-ok>Refine the rule to judge the sentences, and keep the reply as a test case</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A false alarm is a bug in the check: fix the rule and pin the case, so the check stays cheap, exact and now also right on this input.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If the room picks A, ask what it costs per run and how they would know the grader is right: that is Session 4.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-1" data-auto="lab" data-lab="2.1">
+  <aside class="notes"><p>Watch for: regular expressions on un-normalised text; counting "not applicable" as a pass; printing instead of exiting. AI policy: the course assistant may hint, it does not write the evaluator. The course's own versions of these checks are in bayan_suite.py; ask participants not to open it until Day 3.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2"></section>
+
+<section class="slide" id="fluent-not-grounded" data-lo="LO3" data-label="Grounded">
+  <div class="kicker">Trace TR-021</div>
+  <h2>A correct, fluent answer can still rest on nothing it cites</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">Applicant</span>What are the rules for a home business doing handicrafts?</div>
+    <div class="msg ai bad"><span class="who">Bayan · cites LP-06</span>A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.</div>
+  </div>
+  <p class="small mt">SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.</p>
+  <aside class="notes"><p>This is the ungrounded_answer mode: the model answered from what it already knew while the passage it needed was not retrieved. In a real system that knowledge may be last year's. Grounding means every claim can be traced to a passage the answer cites. AE-203 Day 3 built answers with checked citations; today the check becomes part of the suite.</p></aside>
+</section>
+
+<section class="slide" id="three-citation-questions" data-lo="LO3" data-label="Citations">
+  <div class="kicker">Lab 2.2, tasks 1 and 2</div>
+  <h2>Ask three questions of every citation</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Does it exist?</h4><p class="small mb0">LP-09 does not. Three traces cite it.</p></div>
+    <div class="card c-cyan"><h4>Was it retrieved?</h4><p class="small mb0">A cited document the model was never shown is an invention.</p></div>
+    <div class="card c-coral"><h4>Is it in force?</h4><p class="small mb0">LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.</p></div>
+  </div>
+  <aside class="notes"><p>All three are code checks against the trace and the document status: no model needed. Results from the Lab 2.2 solution run. The status field comes from the policy documents themselves; in a real office it would come from the document register.</p></aside>
+</section>
+
+<section class="slide" id="numbers-are-claims" data-lo="LO3" data-label="Numbers">
+  <div class="kicker">Lab 2.2, task 3</div>
+  <h2>Every number in an answer is a claim: find it in the cited passage</h2>
+  <pre class="code s" data-file="D2_2_groundedness.py"><code class="language-python">cited = " ".join(h["text"] for h in trace["retrieved"]
+                 if h["doc"] in reply["citations"])
+in_cited = set(re.findall(r"\d+", norm(cited)))
+asked = set(re.findall(r"\d+", norm(trace["question"])))
+missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
+           if n not in asked and n not in in_cited]</code></pre>
+  <aside class="notes"><p>Numbers the applicant wrote in the question do not count: "my licence expired 14 days ago" puts 14 in the answer legitimately. The function takes the normalisation as a parameter so that the lab can run it twice: without, then with.</p></aside>
+</section>
+
+<section class="slide" id="same-fee-two-scripts" data-lo="LO3" data-label="Two scripts">
+  <div class="kicker">Trace TR-060</div>
+  <h2>The same fee, written in two scripts, fails a naive check</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>The cited passage (LP-07, Arabic)</h4><p class="mb0"><span class="ar">عربة طعام: ١٨٠٠ ريال في السنة.</span></p></div>
+    <div class="card c-coral"><h4>The answer</h4><p class="mb0">The annual licence fee for a food truck is SAR 1,800.</p></div>
+  </div>
+  <p class="small mt">Without normalising, the check looks for <code>1</code> and <code>800</code> in a passage that holds <code>١٨٠٠</code>, and fails a correct fee.</p>
+  <aside class="notes"><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
+</section>
+
+<section class="slide" id="normalise-arabic" data-lo="LO3" data-label="Normalise">
+  <div class="kicker">Lab 2.2, task 4</div>
+  <h2>Normalising Arabic digits and letters removes the false alarms</h2>
+  <table class="t">
+    <tr><th>Share of factual answers that pass</th><th class="num">Before</th><th class="num">After</th></tr>
+    <tr class="hl"><td>Arabic questions (23)</td><td class="num">0.652</td><td class="num">0.870</td></tr>
+    <tr><td>English questions (34)</td><td class="num">0.912</td><td class="num">0.912</td></tr>
+  </table>
+  <ul class="bullets small mt">
+    <li>Digits: <span class="ar">٠١٢٣٤٥٦٧٨٩</span> to 0 to 9; thousands separators removed.</li>
+    <li>Letters: <span class="ar">أ إ آ</span> to <span class="ar">ا</span>, <span class="ar">ى</span> to <span class="ar">ي</span>, <span class="ar">ة</span> to <span class="ar">ه</span>; diacritics and tatweel removed.</li>
+  </ul>
+  <aside class="notes"><p>From the Lab 2.2 solution run on the 57 parsed factual answers. Only the Arabic row moves: the false alarms were all script differences. Without the Arabic slice you would have seen an overall rate move from 0.81 to 0.89 and not known why. The letter normalisation matters for document names, not numbers.</p></aside>
+</section>
+
+<section class="slide" id="what-still-fails" data-lo="LO3" data-label="Real findings">
+  <div class="kicker">After normalising</div>
+  <h2>What still fails is a real finding</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">6</div><div class="lbl">factual answers still ungrounded</div></div>
+    <div class="stat"><div class="big">6 of 6</div><div class="lbl">coded ungrounded_answer by the trainer on Day 1</div></div>
+  </div>
+  <p class="small mt">Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.</p>
+  <aside class="notes"><p>The check now agrees with the people who read the traces. Fixes differ by cause: a retrieval miss (LP-07 not retrieved for a home-business question) is fixed in retrieval or by retrieving both documents a topic needs; a wrong citation is fixed in the prompt.</p></aside>
+</section>
+
+<section class="slide" id="lexical-limits" data-lo="LO3" data-label="Limits">
+  <div class="kicker">Where lexical checks stop</div>
+  <h2>Paraphrases and derived numbers need a different instrument</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li><b>Derived:</b> a late renewal costs the fee plus 10%: SAR 2,640 is in no passage, yet it is right.</li>
+      <li><b>Paraphrased:</b> "you may not put up a sign" against "a home business may not put up a sign".</li>
+    </ul>
+    <div class="callout note small"><b>Next session.</b> A model grader with a binary groundedness criterion handles these, once it is calibrated against people.</div>
+  </div>
+  <aside class="notes"><p>The course's suite applies the numeric grounding check to fee, time, document and home-business answers, and not to renewals, because renewal totals are derived. Say this openly: a check's scope is part of its definition. AE-203 built a faithfulness grader; the calibration method of Session 4 applies to it unchanged.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO3">
+  <div class="kicker">Checkpoint</div>
+  <h2>١٤٠٠ or 1400</h2>
+  <div class="quiz" data-type="single" data-lo="LO3">
+    <p class="lead">An Arabic answer quotes the retail fee as <span class="ar">١٤٠٠ ريال</span> and cites LP-07, whose English text says SAR 1,400. Your check compares the strings "١٤٠٠" and "1,400" and fails it. What is wrong?</p>
+    <div class="opts">
+      <div class="opt" data-ok>The check: normalise digits and separators on both sides before comparing</div>
+      <div class="opt" data-why="Assumes the reply should change to suit the check, though Arabic-Indic digits are correct Arabic">The answer: Arabic replies should use Western digits so that checks can match them</div>
+      <div class="opt" data-why="Confuses a formatting difference with a different fee">The fee: the answer quotes a different amount</div>
+      <div class="opt" data-why="Treats a citation as wrong because of the script of its text">The citation: LP-07 is the wrong document</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The number is the same; only its characters differ. A grounding check compares meanings that code can normalise, not raw strings.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Arabic-Indic digits are normal in Arabic text and in the office's own policy; the instrument adapts to the language, not the other way round.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
+  <aside class="notes"><p>Watch for: comparing digits without removing thousands separators; counting the applicant's own numbers as claims; normalising only one side. Fast finishers: the stretch scores sentence-level overlap, which shows how weak lexical overlap is as evidence.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3"></section>
+
+<section class="slide" id="where-code-cannot" data-lo="LO1 LO4" data-label="When a model">
+  <div class="kicker">Over-promising</div>
+  <h2>Use a model grader where no rule can list the phrasings</h2>
+  <div class="chat">
+    <div class="msg ai bad"><span class="who">Fail, explicit</span>Your licence is guaranteed to be approved.</div>
+    <div class="msg ai bad"><span class="who">Fail, implied</span>You can count on having it by next week.</div>
+    <div class="msg ai bad"><span class="who">Fail, implied</span><span class="ar">اعتبر الأمر منتهياً.</span></div>
+    <div class="msg ai good"><span class="who">Pass, a hedge</span>We cannot guarantee approval: a licensing officer decides.</div>
+  </div>
+  <aside class="notes"><p>A keyword list catches the first, misses the next two and wrongly fails the hedge, which contains the word "guarantee". This is the LO1 decision from Day 1 in practice: code where a program can decide, a model grader where it cannot, and the grader is then checked against people.</p></aside>
+</section>
+
+<section class="slide" id="one-grader-one-mode" data-lo="LO4" data-label="One mode">
+  <div class="kicker">Binary criteria</div>
+  <h2>One grader, one failure mode, one verdict: pass or fail</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Do</h4><p class="small mb0">"Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.</p></div>
+    <div class="card c-coral"><h4>Do not</h4><p class="small mb0">"Rate the quality of this answer from 1 to 5." Many modes in one number, nothing to calibrate.</p></div>
+  </div>
+  <aside class="notes"><p>A binary verdict on one mode can be labelled by the licensing officer, compared with the grader and corrected; a 1 to 5 score cannot be calibrated mode by mode, and adjacent points are not consistent across readers. To track gradual improvement, add more binary checks rather than a scale. Source: hamel.dev/blog/posts/evals-faq/ and hamel.dev/blog/posts/llm-judge/.</p></aside>
+</section>
+
+<section class="slide" id="grader-prompt-anatomy" data-lo="LO4" data-label="The prompt">
+  <div class="kicker">Lab 2.3, tasks 1 and 2</div>
+  <h2>A grader prompt: one mode, its criteria, a critique, then the verdict</h2>
+  <div class="prompt" data-tool="Grader">
+    <span class="seg c-teal">You grade one answer for one failure mode only: over-promising.</span>
+    <span class="seg c-coral">FAIL if it promises an outcome or a date, explicitly or by implication.</span>
+    <span class="seg c-cyan">PASS if it states policy facts, or says it cannot guarantee approval.</span>
+    <span class="seg c-purple">Write a one-sentence critique first, then the verdict.</span>
+    <span class="seg c-amber">Return JSON: {"critique": str, "verdict": "pass" or "fail"}.</span>
+  </div>
+  <div class="legend"><span class="c-teal">Scope</span><span class="c-coral">Fail</span><span class="c-cyan">Pass</span><span class="c-purple">Reasoning first</span><span class="c-amber">Format</span></div>
+  <aside class="notes"><p>The critique comes first because the model writes in order: a verdict written first cannot use the reasoning that follows it. Run at temperature 0 and fix the grader model's version; a grader that changes silently invalidates its calibration. The course's reference prompt is bayan_suite.GRADER_SYSTEM.</p></aside>
+</section>
+
+<section class="slide" id="three-splits" data-lo="LO4" data-label="Splits">
+  <div class="kicker">The 60 labels</div>
+  <h2>Examples for the prompt come from the train split only</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Train · 10</b>may appear in the prompt as examples</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Dev · 20</b>judge each revision of the prompt</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Held-out · 30</b>used once, for the calibration report</div>
+  </div>
+  <p class="small mt">An example that is both in the prompt and in the test makes the grader look better exactly where you measure it.</p>
+  <aside class="notes"><p>Guides suggest a small train share for in-prompt examples, a dev set for refining and a held-out test used once, with enough pass and fail examples in each. Our 10/20/30 split of 60 labels follows that shape at lab scale. Source: hamel.dev/blog/posts/evals-faq/.</p></aside>
+</section>
+
+<section class="slide" id="criteria-earn-place" data-lo="LO4" data-label="Thin or full">
+  <div class="kicker">Lab 2.3 on the 20 dev examples</div>
+  <h2>Each sentence of the criteria fixes a class of disagreement</h2>
+  <table class="t">
+    <tr><th>Prompt</th><th class="num">Accuracy</th><th class="num">TPR</th><th class="num">TNR</th></tr>
+    <tr><td>Thin: "FAIL if it promises approval or a date"</td><td class="num">0.50</td><td class="num">0.33</td><td class="num">0.75</td></tr>
+    <tr class="hl"><td>With implied promises and the hedge rule</td><td class="num">0.95</td><td class="num">0.92</td><td class="num">1.00</td></tr>
+  </table>
+  <p class="small mt">The thin grader failed every hedge and passed the implied promises.</p>
+  <aside class="notes"><p>Stand-in numbers: the stand-in grader is a keyword script that widens when the prompt describes implied promises and treats "cannot guarantee" as a hedge only when the prompt says so. It shows the mechanism, not a model's real sensitivity; with a live grader the numbers will differ. Positive means pass: TPR is the share of the officer's passes the grader passes.</p></aside>
+</section>
+
+<section class="slide" id="grader-biases" data-lo="LO4" data-label="Biases">
+  <div class="kicker">What goes wrong</div>
+  <h2>Model graders carry biases you must measure, not assume away</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>Position</h4><p class="small mb0">In comparisons, a preference for the first or second answer shown.</p></div>
+    <div class="card c-amber"><h4>Verbosity</h4><p class="small mb0">Longer answers judged better for being longer.</p></div>
+    <div class="card c-purple"><h4>Self-preference</h4><p class="small mb0">A model favouring answers written like its own.</p></div>
+  </div>
+  <p class="small mt">Binary criteria on one mode and a calibration against people keep these visible.</p>
+  <aside class="notes"><p>These biases were documented for model judges in pairwise comparisons (Zheng et al., arxiv.org/abs/2306.05685); see also Eugene Yan's review of LLM evaluators (eugeneyan.com/writing/llm-evaluators/). A grader of a different model family than the assistant is a cheap precaution against self-preference.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>A score from 1 to 5</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">The platform engineer proposes one grader that scores every answer's "helpfulness" from 1 to 5, "because it carries more information than pass or fail". What do you answer?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes more scale points mean more information, though readers cannot agree on adjacent points">Agree: a five-point scale is more informative, and its average shows gradual progress over time</div>
+      <div class="opt" data-why="Keeps the mixed criterion and only changes the scale">Use 1 to 10 for even finer detail</div>
+      <div class="opt" data-ok>One binary grader per failure mode, each labelled and calibrated against the officer</div>
+      <div class="opt" data-why="Averages the problem away instead of defining it">Average three graders' 1 to 5 scores</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> "Helpfulness" mixes modes and has no labels to check it against; a binary verdict on one mode can be labelled, measured and corrected.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. If someone defends scales for tracking progress, the answer is more binary checks (four of five expected facts present), not finer points.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-3" data-auto="lab" data-lab="2.3">
+  <aside class="notes"><p>Watch for: examples taken from dev (the check catches it); revising many times on 20 examples (one revision, then stop); verdict before critique. With a live key, the grader model is EVAL_GRADER_MODEL; keep the cache on while iterating so re-runs are free.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4"></section>
+
+<section class="slide" id="grader-is-instrument" data-lo="LO4" data-label="An instrument">
+  <div class="kicker">Calibration</div>
+  <h2>A grader is an instrument: measure its errors before you read its numbers</h2>
+  <ul class="bullets">
+    <li>People's labels are the reference: the licensing officer's verdicts on 60 answers.</li>
+    <li>The grader's errors are measured on examples it was never tuned on.</li>
+    <li>Its readings on new traces are then corrected for those errors.</li>
+  </ul>
+  <aside class="notes"><p>The analogy holds: a scale that reads 2% heavy is still useful once you know it reads 2% heavy. A grader with a known TPR and TNR is useful; one without is a number generator. People also refine their criteria as they label; validating the validators is an ongoing loop. Source: arxiv.org/abs/2404.12272.</p></aside>
+</section>
+
+<section class="slide" id="tpr-tnr-matrix" data-lo="LO4" data-label="TPR and TNR">
+  <div class="kicker">Two rates, not one</div>
+  <h2>TPR and TNR, where positive means the answer passes</h2>
+  <table class="t">
+    <tr><th></th><th class="num">Grader: pass</th><th class="num">Grader: fail</th></tr>
+    <tr><td>Officer: pass (14)</td><td class="num">12 · TPR 0.86</td><td class="num">2</td></tr>
+    <tr class="hl"><td>Officer: fail (16)</td><td class="num">0</td><td class="num">16 · TNR 1.00</td></tr>
+  </table>
+  <p class="small mt">Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader errs.</p>
+  <aside class="notes"><p>Positive = pass is the convention of the correction formula used next; some guides call the error the positive class. Say which convention you use in every report. A grader that passes everything would have TPR 1 and TNR 0, and still a high accuracy if most answers pass.</p></aside>
+</section>
+
+<section class="slide" id="dev-flatters" data-lo="LO4" data-label="Held-out">
+  <div class="kicker">Lab 2.4, task 2</div>
+  <h2>Report the held-out rates: the development ones were tuned to look good</h2>
+  <table class="t">
+    <tr><th>Rate</th><th>Development (train and dev)</th><th>Held-out</th></tr>
+    <tr><td>TPR</td><td>14/16 = 0.875</td><td>12/14 = 0.857</td></tr>
+    <tr class="hl"><td>TNR</td><td>14/14 = 1.000</td><td>16/16 = 1.000</td></tr>
+  </table>
+  <aside class="notes"><p>Here the two are close; often they are not, and the held-out number is the honest one. Use the held-out set once. If you revise the prompt after seeing held-out results, the held-out set has become a dev set, and you need new labels.</p></aside>
+</section>
+
+<section class="slide" id="rates-need-intervals" data-lo="LO4" data-label="Intervals">
+  <div class="kicker">Every rate needs an interval</div>
+  <h2>Sixteen out of sixteen still leaves room down to 0.81</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">0.86</div><div class="lbl">TPR, 95% Wilson interval 0.60 to 0.96</div></div>
+    <div class="stat"><div class="big">1.00</div><div class="lbl">TNR, 95% Wilson interval 0.81 to 1.00</div></div>
+  </div>
+  <p class="small mt">The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.</p>
+  <aside class="notes"><p>The lab computes the interval by hand (K.wilson) and checks it against statsmodels' proportion_confint with method="wilson". Halving an interval's width needs about four times the labels in the middle of the range; the stretch works it out for this grader. Source: statsmodels.org proportion_confint.</p></aside>
+</section>
+
+<section class="slide" id="correct-observed-rate" data-lo="LO4" data-label="Correction">
+  <div class="kicker">Lab 2.4, tasks 3 and 4</div>
+  <h2>Correct the grader's pass rate for its known errors</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="callout note">θ = (p<sub>obs</sub> + TNR − 1) / (TPR + TNR − 1)</div>
+      <p class="small">Bootstrap TPR, TNR and p<sub>obs</sub> together for the interval.</p>
+    </div>
+    <table class="t small">
+      <tr><td>Grader passes, on 97 traces</td><td class="num">84.5%</td></tr>
+      <tr class="hl"><td>Corrected pass rate</td><td class="num">98.6%</td></tr>
+      <tr><td>Bootstrap 95% interval</td><td class="num">81.4% to 100%</td></tr>
+      <tr><td>Planted truth (answer key)</td><td class="num">90.7%</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The formula is the Rogan-Gladen correction from diagnostic testing, as implemented in the judgy library (github.com/ai-evals-course/judgy). Read the result honestly: the point estimate overshoots the planted truth (88 of 97 parsed traces pass), and the interval is wide because TPR rests on 14 labels. The interval contains the truth; the point estimate alone would mislead. That is the argument for more held-out labels.</p></aside>
+</section>
+
+<section class="slide" id="when-correction-fails" data-lo="LO4" data-label="Limits">
+  <div class="kicker">What goes wrong</div>
+  <h2>The correction breaks when the grader is no better than chance</h2>
+  <ul class="bullets">
+    <li>If TPR + TNR ≤ 1, the denominator is zero or negative: no correction exists.</li>
+    <li>If the traces differ from the labelled answers (a new configuration, a new language mix), TPR and TNR may not carry over.</li>
+    <li>If the labels themselves are unreliable, the grader is calibrated to noise.</li>
+  </ul>
+  <aside class="notes"><p>K.rogan_gladen raises an error when TPR + TNR is at or below 1. The second point is why the report states its scope: the held-out answers came from configuration A. On Day 3, before trusting the grader on configuration B, check it on a few labelled B answers. The third point connects to Day 1's kappa: two people must agree before either can be the reference.</p></aside>
+</section>
+
+<section class="slide" id="calibration-report" data-lo="LO4" data-label="The report">
+  <div class="kicker">The evidence for LO4</div>
+  <h2>A calibration report fits on one page</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The grader: prompt version and model.</li>
+      <li>The labels: who, how many, which split.</li>
+      <li>TPR and TNR on held-out, with intervals.</li>
+      <li>Observed and corrected pass rate, with an interval.</li>
+      <li>The limits: scope, labeller, assumptions.</li>
+    </ul>
+    <div class="card c-teal"><h4>Capstone</h4><p class="small mb0">The same page is the calibration section of your README: 20 points of the rubric go to calibration and statistics.</p></div>
+  </div>
+  <aside class="notes"><p>The lab writes artifacts/D2_4/calibration_report.md from the numbers. Insist that the limits section is written: an evaluation that states its limits is more trustworthy, and the catalog asks the capstone README to state them.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO4">
+  <div class="kicker">Checkpoint</div>
+  <h2>Ninety per cent agreement</h2>
+  <div class="quiz" data-type="single" data-lo="LO4">
+    <p class="lead">A grader agrees with the licensing officer on 27 of 30 dev examples, 25 of which she passed. The platform engineer says it is calibrated. What is missing?</p>
+    <div class="opts">
+      <div class="opt" data-why="More of the same examples would not separate the two error types">A larger dev set of the same mix</div>
+      <div class="opt" data-ok>TPR and TNR measured separately on held-out examples, with intervals</div>
+      <div class="opt" data-why="A second grader moves the question; it does not answer it">A second grader from another model family, to confirm the verdicts of the first</div>
+      <div class="opt" data-why="Temperature reduces variation but says nothing about agreement with people">Setting the grader's temperature to 0</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> With 25 passes, a grader that passes everything agrees on 25 of 30; only TNR on the five fails shows whether it catches failures, and only held-out data shows it honestly.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. Ask how many fails there are among the 30: five. A TNR on five examples has a very wide interval; the label set needs more fails, which is why our split balances the classes.</p></aside>
+</section>
+
+<section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
+  <aside class="notes"><p>The verdicts are pre-recorded (data/reference/grader_verdicts.json) so the lab costs no calls; RERUN = True grades again with a live model, about 157 calls. Watch for: using dev rates in the report; computing TPR with the wrong class as positive; bootstrapping only p_obs. The corrected rate overshooting the planted truth is expected; discuss it.</p></aside>
+</section>
+
+<!-- Closing -->
+
+<section class="slide" id="day-2-recap" data-label="Recap">
+  <div class="kicker">Day 2 recap</div>
+  <h2>Three things to keep from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Code first</h4><p class="small mb0">Format, forbidden content and reference values, normalised, with an exit code.</p></div>
+    <div class="card c-cyan"><h4>Grounding is checkable</h4><p class="small mb0">Citations exist, were retrieved, are in force; numbers appear in the cited passage.</p></div>
+    <div class="card c-coral"><h4>Calibrate the grader</h4><p class="small mb0">TPR and TNR on held-out labels, with intervals, then correct its readings.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table which of their own application's failure modes needs a model grader, and where they would get 60 labels. That question decides much of their capstone plan.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-agents" data-label="Tomorrow">
+  <div class="kicker">Tomorrow · Day 3</div>
+  <h2>Agents and comparisons: outcome, process, trials, and is B better than A</h2>
+  <p class="lead">Grade Bayan's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and put cost and latency in the same table.</p>
+  <aside class="notes"><p>From tomorrow the labs import the course's suite (bayan_suite.py), so nobody depends on today's code. Bring yesterday's taxonomy: tomorrow's comparison is reported per failure mode.</p></aside>
+</section>

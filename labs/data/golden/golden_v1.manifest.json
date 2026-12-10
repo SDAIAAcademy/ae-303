@@ -1,0 +1,16 @@
+{
+ "name": "bayan-golden",
+ "version": "1.0.0",
+ "items": 113,
+ "sha256": "3716beea130176b74415cb89628f12dc67a0b7de6691a42470bc3375a1c22b00",
+ "removed": [
+  "G005",
+  "G008",
+  "G015",
+  "G042",
+  "G070",
+  "G071",
+  "G089"
+ ],
+ "reason": "overlap with prompt examples"
+}

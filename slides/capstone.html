@@ -1,0 +1,103 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes">Today is theirs: keep your own talking to the opening and the closing. Confirm the running order and the demo setup (screen sharing, accounts, a recorded backup) first.</aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda">
+  <div class="kicker">Capstone</div>
+  <h2>How the presentations run</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Expectations and final prep</b><small>the rubric, a last rehearsal, then the first presentations</small></div></div>
+    <div class="item"><div><b>Presentations</b><small>each one timed, with questions after it</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, what next</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric">
+  <div class="kicker">How presentations are scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Working suite</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Error analysis</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Calibration and statistics</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Release gate</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-amber" style="--w:40%"></div><span class="val">10%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Show results from at least two measured runs.</b> A claim without a number is a plan, not a result.</div>
+  <aside class="notes"><p>One example of full marks per criterion. Working suite: the checks run unattended and exit non-zero on a failure. Error analysis: a taxonomy from read traces, with in and out definitions and counts. Calibration and statistics: grader TPR and TNR on held-out labels with intervals, and a paired comparison against a stated minimum effect. Release gate: per-critical-mode floors with a noise margin, one passing and one failing run in the logs. Reproducibility: one command reproduces the README, and the golden set has a hash.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format">
+  <div class="kicker">Format</div>
+  <h2>8 minutes to present, 4 to answer</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · The application</h4><p class="small mb0">What it does, what a failure costs, your taxonomy. One slide.</p></div>
+    <div class="card c-cyan"><h4>2 · The instruments</h4><p class="small mb0">Your checks and grader, its calibration. Then re-run one evaluator live.</p></div>
+    <div class="card c-coral"><h4>3 · The evidence</h4><p class="small mb0">Two measured runs with intervals, the gate passing and failing, the limits.</p></div>
+  </div>
+  <div class="callout note mt"><b>In the questions.</b> The assessor picks a failure from your logs: say what it is, which check caught it and what you would change.</div>
+  <aside class="notes"><p>The live re-run is the authenticity check: if the hosted model is unavailable or rate-limited, the stand-in or the cache is acceptable, as long as the participant says which backend ran. Peer feedback: after each talk, everyone writes one strength, one question and one suggestion.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order">
+  <div class="kicker">Running order</div>
+  <h2>Who presents when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Presenter</th><th>Project</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+  </table>
+  <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first presentation">
+  <div class="kicker">Before the first presentation</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rehearse once, record a backup, try the demo on this screen.</p>
+  <aside class="notes">Press T to start the timer. Breaks are not slides: press B when the room needs one.</aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting">
+  <div class="kicker center">Now presenting</div>
+  <div class="center"><input placeholder="Presenter · project"></div>
+  <div class="timers mt">
+    <div><h3>Talk and demo</h3><div class="timer" data-minutes="8"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="4"></div></div>
+  </div>
+  <aside class="notes">Type the presenter's name and press T to start the talk timer; start the second timer for the questions. Reuse this slide for every presenter.</aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review">
+  <div class="kicker">Trainer review</div>
+  <h2>What the presentations showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.</aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Follow-up, within four weeks:</b> run your gate on your own application and send one passing and one failing run with their logs</li>
+    <li><b>Your suite stays yours:</b> keep the re-run command working and add golden items for every new failure you find</li>
+    <li><b>Next Academy course:</b> AE-404, Harness Engineering for Long-Running and Multi-Agent Systems, which assumes this course's paired comparisons and trials</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is tracked: collect the links within four weeks. AE-404 lists AE-303 as a prerequisite; DS-302 suits those who will run online experiments on live traffic.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Evaluation-Driven Development for Language Model Applications</p>
+  <aside class="notes"><p>Thank the room and Nafitha's cast one last time: the head of licensing, the licensing officer, the platform engineer and the data protection officer were fictional; the failures were planted; the method is real.</p></aside>
+</section>
