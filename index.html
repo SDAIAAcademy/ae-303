@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluation-Driven Development for Language Model Applications · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Turn the failures of a language model application into checks you trust, and let them decide what ships">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">AI Engineering Track · SDAIA Academy · AE-303</div>
+<h1>Evaluation-Driven Development for Language Model Applications<span class="sub ar" lang="ar" dir="rtl">التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية</span></h1>
+<p>Turn the failures of a language model application into checks you trust, and let them decide what ships</p>
+<div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>26 hours</span><span>Level 300</span><span>AI Engineering · Associate badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants treat evaluation as the specification of a language model application. Working on one synthetic case, a bilingual service assistant for a fictional licensing office, they read traces, name the failure modes, turn them into code-based checks and calibrated model-graded checks, evaluate an agent over repeated trials, compare two configurations with a sound statistical test, and wire the suite into a regression gate. Every number a participant reports comes from a run they executed.</p>
+<p><b>Who it is for:</b> Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.</p>
+<p><b>Format:</b> Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Nafitha Licensing Office.</b> Nafitha Licensing Office is a fictional city office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>See the failures</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Evaluation is the specification</b><br>Why an application needs its own evaluation, and the three instruments that measure it<ul><li>Explain why the same input can give different outputs and what that means for testing</li><li>Contrast a public benchmark with an evaluation of one application</li><li>Choose code, a model grader or a person as the cheapest reliable check for a failure</li></ul></td><td><a href="labs/D1_1_twenty_inputs.ipynb">Lab 1.1 · Twenty inputs, in your own words</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Traces are the raw material</b><br>What a trace records, how to keep it, and how to sample traces for review<ul><li>Record a trace with its input, retrieval, model call and output</li><li>Flatten traces into a table that a person can review</li><li>Sample traces by language and intent for review</li></ul></td><td><a href="labs/D1_2_traces.ipynb">Lab 1.2 · A hundred traces in a table</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Open coding</b><br>Read traces one by one and write down the first thing that went wrong<ul><li>Write an open code for the first failure in a trace</li><li>Label a trace pass or fail before describing it</li><li>Measure agreement with a second reader and settle disagreements</li></ul></td><td><a href="labs/D1_3_open_coding.ipynb">Lab 1.3 · Fifty traces and a neighbour</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>From codes to a failure taxonomy</b><br>Group open codes into named failure modes, count them and decide which matter most<ul><li>Merge open codes into failure modes with definitions</li><li>Count each mode and show when the taxonomy is saturated</li><li>Rank failure modes by frequency and severity, by language</li></ul></td><td><a href="labs/D1_4_taxonomy.ipynb">Lab 1.4 · A failure taxonomy with counts</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_4_taxonomy.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Build the instruments</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Checks you can write in code</b><br>Assertions for structure and policy rules, run unattended by a small harness<ul><li>Write assertions that test structure, policy and language</li><li>Run a suite unattended and read pass rates per failure mode</li><li>Find the false alarms of a code check</li></ul></td><td><a href="labs/D2_1_assertions.ipynb">Lab 2.1 · Three assertions</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Grounding and citation checks</b><br>Check that an answer rests on the passages it cites, in Arabic as in English<ul><li>Check that cited documents exist, were retrieved and are in force</li><li>Check that numbers in an answer appear in the cited passage</li><li>Normalise Arabic digits and letters before comparing text</li></ul></td><td><a href="labs/D2_2_groundedness.ipynb">Lab 2.2 · Groundedness with Arabic sources</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Model graders with binary criteria</b><br>One grader per failure mode, a pass or fail verdict, and a prompt built from labelled examples<ul><li>Decide which failure modes need a model grader</li><li>Write a binary grader prompt with definitions and examples</li><li>Test a grader on labelled examples and revise it once</li></ul></td><td><a href="labs/D2_3_grader.ipynb">Lab 2.3 · One grader, twenty labels</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Calibrating a grader against people</b><br>How often the grader agrees with a licensing officer, on examples it was never tuned on<ul><li>Measure true-positive and true-negative rates on a held-out set</li><li>Report each rate with an interval</li><li>Correct an observed pass rate for the grader's errors</li></ul></td><td><a href="labs/D2_4_calibration.ipynb">Lab 2.4 · A calibration report</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Agents and comparisons</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Grading a transcript and an outcome</b><br>Grade an agent run by the state it leaves and by the rules it followed on the way<ul><li>Grade an agent run by its final state</li><li>Write a process rule over a transcript</li><li>Explain what outcome grading and process grading each miss</li></ul></td><td><a href="labs/D3_1_outcome_process.ipynb">Lab 3.1 · Five runs, outcome and process</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Consistency over repeated trials</b><br>Run each task several times within a budget and report success in every trial and in any trial<ul><li>Plan repeated trials within a fixed budget of model calls</li><li>Compute success in every trial and in any trial</li><li>Report pass^k with an interval over tasks</li></ul></td><td><a href="labs/D3_2_trials.ipynb">Lab 3.2 · Ten tasks, five trials, one budget</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Is B better than A</b><br>Compare two configurations on the same items, with an interval and a minimum effect stated first<ul><li>Run two configurations on the same items and pair the results</li><li>Compute a paired bootstrap interval for the difference</li><li>Decide against a minimum effect of interest stated in advance</li></ul></td><td><a href="labs/D3_3_paired_bootstrap.ipynb">Lab 3.3 · A paired bootstrap</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Cost and latency belong in the decision</b><br>Put cost per completed task and latency percentiles beside quality in one table<ul><li>Compute cost per completed task from every run</li><li>Report latency as percentiles, sliced by language</li><li>Write a decision rule that weighs quality, cost and latency</li></ul></td><td><a href="labs/D3_4_cost_latency.ipynb">Lab 3.4 · Cost and latency in the table</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-purple"><div><div class="t">Day 4 · 4 sessions · 4 labs</div><h3>Gate the release</h3></div><a class="btn" href="slides/day4.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Golden sets, versions and leakage</b><br>A golden set is frozen, versioned and kept apart from everything the system was tuned on<ul><li>Freeze a golden set with a content hash and a manifest</li><li>Detect exact and near-duplicate overlap with prompt examples</li><li>Record a change to the golden set as a new version</li></ul></td><td><a href="labs/D4_1_golden_set.ipynb">Lab 4.1 · Freeze golden v1</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>A regression gate in continuous integration</b><br>A gate that compares each critical failure mode with the baseline and stops the build<ul><li>Set a threshold per critical failure mode with a noise margin</li><li>Run the gate on a baseline and on a seeded regression</li><li>Read the gate's logs as evidence for a release decision</li></ul></td><td><a href="labs/D4_2_regression_gate.ipynb">Lab 4.2 · A gate that fails on purpose</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>From offline suites to online monitoring</b><br>Signals from the live service, a review queue for people, and what trace content may leave<ul><li>Define online signals that track the critical failure modes</li><li>Design a review queue with a sampling rule and a daily size</li><li>Classify trace fields to decide what may leave the organisation</li></ul></td><td><a href="labs/D4_3_online_monitoring.ipynb">Lab 4.3 · Three signals and a review queue</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Reporting results people can act on</b><br>A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command<ul><li>Write a decision memo from measured results</li><li>State the limits of an evaluation honestly</li><li>Give a reviewer one command that reproduces the numbers</li></ul></td><td><a href="labs/D4_4_decision_memo.ipynb">Lab 4.4 · Decision memo and capstone plan</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone: an evaluation suite and its release gate</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>Eight minutes to show the suite, the gate and the numbers, four minutes of questions</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>An evaluation suite and release gate for an application of the participant's choice, submitted as a public repository whose README reports results from at least two measured runs, followed by an eight-minute defence and four minutes of questions</p><p><b>What you submit:</b> A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader calibration, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.</p><p><b>Format:</b> 8 min talk and demo · 4 min Q&amp;A</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Working suite<i style="--w:100%"></i></span><b>25%</b></div><div class="bar c-cyan"><span>Error analysis<i style="--w:100%"></i></span><b>25%</b></div><div class="bar c-coral"><span>Calibration and statistics<i style="--w:80%"></i></span><b>20%</b></div><div class="bar c-purple"><span>Release gate<i style="--w:80%"></i></span><b>20%</b></div><div class="bar c-amber"><span>Reproducibility<i style="--w:40%"></i></span><b>10%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Distinguish code-based checks, model-graded checks and human review, and state when each is the cheapest reliable instrument, given six described failure modes of the case assistant</td><td>Awareness</td><td>a decision table that matches the reference on at least five of six rows</td></tr>
+<tr><td><b>LO2</b></td><td>Carry out open and axial coding of traces to produce a failure taxonomy with counts, given 100 Arabic and English traces from the case assistant</td><td>Applied</td><td>a taxonomy file with at least five failure modes, each with a definition, three trace ids and a frequency</td></tr>
+<tr><td><b>LO3</b></td><td>Implement code-based evaluators for structure, grounding and policy rules, given the taxonomy and a provided harness</td><td>Applied</td><td>a suite that runs unattended and reports pass rates per failure mode</td></tr>
+<tr><td><b>LO4</b></td><td>Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets</td><td>Applied</td><td>a calibration report with true-positive and true-negative rates on the held-out set</td></tr>
+<tr><td><b>LO5</b></td><td>Evaluate an agent on multi-step tasks for outcome and consistency over repeated trials, given ten tasks, five trials each, and a fixed budget of model calls</td><td>Performance</td><td>a results table with success in every trial, success in any trial and cost per completed task</td></tr>
+<tr><td><b>LO6</b></td><td>Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest</td><td>Performance</td><td>a one-page decision memo that a reviewer can re-run</td></tr>
+<tr><td><b>LO7</b></td><td>Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration</td><td>Performance</td><td>a pipeline run that passes on the baseline and fails on a seeded regression, with logs</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Language model access through a chat-completions style endpoint</h3><p>a free hosted open-weight model · a locally served open-weight model · any commercial API</p></div>
+<div class="card c-cyan"><h3>Evaluation harness</h3><p>Inspect · promptfoo · pytest with custom assertions</p></div>
+<div class="card c-coral"><h3>Trace store and viewer</h3><p>Langfuse · Arize Phoenix · OpenTelemetry with a notebook viewer</p></div>
+<div class="card c-purple"><h3>Statistics</h3><p>SciPy · statsmodels</p></div>
+<div class="card c-green"><h3>Continuous integration</h3><p>GitHub Actions · GitLab CI</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>AE-203 Building Applications on Language Models</li><li>Reads a confusion matrix and computes precision and recall</li><li>Has run a test suite in continuous integration</li><li>Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.</li></ul>
+<div class="note tip">The labs are notebooks. Open each one in Google Colab from the table above, or clone the repository and run them locally.</div>
+<h2>Sources</h2>
+<h3>Error analysis and model graders</h3>
+<ul><li><a href="https://hamel.dev/blog/posts/evals-faq/">Hamel Husain and Shreya Shankar: AI evals, frequently asked questions</a></li><li><a href="https://hamel.dev/blog/posts/field-guide/">Hamel Husain: A field guide to rapidly improving AI products</a></li><li><a href="https://hamel.dev/blog/posts/llm-judge/">Hamel Husain: Using a language model as a judge</a></li><li><a href="https://arxiv.org/abs/2404.12272">Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences</a></li><li><a href="https://arxiv.org/abs/2306.05685">Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></li><li><a href="https://eugeneyan.com/writing/llm-evaluators">Eugene Yan: Evaluating the effectiveness of LLM-evaluators</a></li><li><a href="https://github.com/ai-evals-course/judgy">judgy: correcting a judge's pass rate with its TPR and TNR (Rogan-Gladen) and a bootstrap</a></li></ul>
+<h3>Agents, trials and statistics</h3>
+<ul><li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">Anthropic: Demystifying evals for AI agents</a></li><li><a href="https://arxiv.org/abs/2406.12045">Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k)</a></li><li><a href="https://arxiv.org/abs/2411.00640">Evan Miller: Adding error bars to evals</a></li><li><a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">Anthropic: A statistical approach to model evaluations</a></li><li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html">SciPy: scipy.stats.bootstrap</a></li><li><a href="https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html">statsmodels: proportion_confint</a></li></ul>
+<h3>Harnesses, traces and delivery</h3>
+<ul><li><a href="https://inspect.aisi.org.uk/">Inspect (UK AI Security Institute)</a></li><li><a href="https://www.promptfoo.dev/docs/intro/">promptfoo documentation</a></li><li><a href="https://langfuse.com/docs">Langfuse documentation</a></li><li><a href="https://arize.com/docs/phoenix">Arize Phoenix documentation</a></li><li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">OpenTelemetry: semantic conventions for generative AI</a></li><li><a href="https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions">GitHub Actions: workflow syntax</a></li><li><a href="https://openrouter.ai/docs/api/reference/limits">OpenRouter: API rate limits</a></li></ul>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf">Personal Data Protection Law (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf">Implementing Regulation of the Personal Data Protection Law (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf">Data Classification Policy (National Data Management Office)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf">Principles of AI Ethics (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf">Generative AI Guideline for Government (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf">National AI Risk Management Framework, English executive summary (SDAIA)</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/ae-303"><b>SDAIAAcademy/ae-303</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 56599d3</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:33:55Z","version":"2027.1.0","commit":"56599d3"},"course":{"id":"ae-303","code":"AE-303","title":"Evaluation-Driven Development for Language Model Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-303/","repo":"SDAIAAcademy/ae-303","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>

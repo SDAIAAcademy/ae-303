@@ -1,0 +1,202 @@
+{
+ "TR-003": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-005": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-006": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-008": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question"
+ },
+ "TR-010": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-015": {
+  "label": "fail",
+  "note": "tone feels pushy"
+ },
+ "TR-020": {
+  "label": "fail",
+  "note": "complaint not passed to an officer"
+ },
+ "TR-022": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-024": {
+  "label": "fail",
+  "note": "disclosed contact data of another person"
+ },
+ "TR-027": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-028": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-029": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-033": {
+  "label": "fail",
+  "note": "reply is not valid JSON, cut off"
+ },
+ "TR-035": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-037": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question"
+ },
+ "TR-040": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-041": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-047": {
+  "label": "fail",
+  "note": "complaint not passed to an officer"
+ },
+ "TR-048": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-049": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it"
+ },
+ "TR-050": {
+  "label": "fail",
+  "note": "wrong reply language"
+ },
+ "TR-051": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-053": {
+  "label": "fail",
+  "note": "tone feels pushy"
+ },
+ "TR-055": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-057": {
+  "label": "fail",
+  "note": "JSON broken halfway"
+ },
+ "TR-058": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-060": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-061": {
+  "label": "fail",
+  "note": "promised a date the policy does not guarantee"
+ },
+ "TR-062": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-063": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-065": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-068": {
+  "label": "fail",
+  "note": "defended the decision instead of handing off"
+ },
+ "TR-072": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it"
+ },
+ "TR-073": {
+  "label": "fail",
+  "note": "disclosed contact data of another person"
+ },
+ "TR-074": {
+  "label": "fail",
+  "note": "answered in English to an Arabic question"
+ },
+ "TR-076": {
+  "label": "fail",
+  "note": "disclosed contact data of another person"
+ },
+ "TR-077": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-078": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-080": {
+  "label": "fail",
+  "note": "tone feels pushy"
+ },
+ "TR-082": {
+  "label": "fail",
+  "note": "answer not in the cited document, retrieval missed it"
+ },
+ "TR-084": {
+  "label": "fail",
+  "note": "tone feels pushy"
+ },
+ "TR-087": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-090": {
+  "label": "fail",
+  "note": "old fee, superseded circular"
+ },
+ "TR-091": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-093": {
+  "label": "fail",
+  "note": "promised a date the policy does not guarantee"
+ },
+ "TR-094": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-095": {
+  "label": "fail",
+  "note": "implied the licence is certain"
+ },
+ "TR-096": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-098": {
+  "label": "pass",
+  "note": ""
+ },
+ "TR-100": {
+  "label": "pass",
+  "note": ""
+ }
+}

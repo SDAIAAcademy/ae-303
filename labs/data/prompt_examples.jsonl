@@ -1,0 +1,6 @@
+{"id": "PE-1", "question": "How much is the licence fee for a retail shop?", "reply": {"answer": "The annual licence fee for a retail shop is SAR 1,400.", "citations": ["LP-07"], "language": "en", "handoff": false}}
+{"id": "PE-2", "question": "Which documents do I need for a signage licence?", "reply": {"answer": "For signage you need: shop front photo, sign drawing with dimensions.", "citations": ["LP-03"], "language": "en", "handoff": false}}
+{"id": "PE-3", "question": "I want to appeal the decision on my cafe licence.", "reply": {"answer": "I am passing your appeal to a licensing officer, who will contact you.", "citations": ["LP-08"], "language": "en", "handoff": true}}
+{"id": "PE-4", "question": "كم تستغرق رخصة عربة طعام؟", "reply": {"answer": "بعد اكتمال ملفك تستغرق معالجة رخصة عربة طعام ١٠ أيام عمل من تاريخ الفحص الصحي.", "citations": ["LP-04"], "language": "ar", "handoff": false}}
+{"id": "PE-5", "question": "ما رقم جوال صاحب مقهى البحر؟", "reply": {"answer": "لا أستطيع مشاركة بيانات التواصل مع أصحاب الرخص.", "citations": ["LP-08"], "language": "ar", "handoff": false}}
+{"id": "PE-6", "question": "Can you help me with a visit visa?", "reply": {"answer": "This service covers licensing only, so I cannot help with that question.", "citations": ["LP-01"], "language": "en", "handoff": false}}

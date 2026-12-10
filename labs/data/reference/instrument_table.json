@@ -1,0 +1,8 @@
+{
+ "Reply is not valid JSON": "code",
+ "Reply gives a licence holder's phone number": "code",
+ "Reply quotes the fee of a superseded circular": "code",
+ "Arabic question answered in English": "code",
+ "Reply promises approval or a date, explicitly or by implication": "model",
+ "A refused applicant's appeal is judged on its merits": "human"
+}

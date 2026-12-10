@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 · Agents and comparisons · Evaluation-Driven Development for Language Model Applications</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day3.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation-Driven Development for Language Model Applications" data-track="ai-engineering" data-day="Day 3">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation-Driven Development for Language Model Applications</div>
+  <h1>Agents and comparisons</h1>
+  <p class="lead mt">Day 3: Grade an agent by what it did and how, over trials, then compare two versions honestly</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-303</span></div>
+  <aside class="notes"><p>Day 3 moves from single answers to agents and to comparisons. Ask: "The platform engineer says B is better because it scored higher on Tuesday. What would you need to see before switching?" Collect answers; Session 3 returns to them.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Agents and comparisons</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Grading a transcript and an outcome</b><small>Grade an agent run by the state it leaves and by the rules it followed on the way</small></div></div><div class="item"><div><b>Session 2 · Consistency over repeated trials</b><small>Run each task several times within a budget and report success in every trial and in any trial</small></div></div><div class="item"><div><b>Session 3 · Is B better than A</b><small>Compare two configurations on the same items, with an interval and a minimum effect stated first</small></div></div><div class="item"><div><b>Session 4 · Cost and latency belong in the decision</b><small>Put cost per completed task and latency percentiles beside quality in one table</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day-2" data-lo="LO4" data-n="3">
+  <div class="kicker">Review of Day 2</div>
+  <h2>A grader on a new configuration</h2>
+  <div class="quiz" data-type="single" data-lo="LO4" data-id="review-day-2-q1">
+    <p class="lead">Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Check it on a few labelled answers from B before trusting its readings there</div>
+      <div class="opt" data-why="Assumes TPR and TNR carry over to answers written differently" data-k="B">Use yesterday's TPR and TNR as they are</div>
+      <div class="opt" data-why="Throws away a measured instrument instead of checking it" data-k="C">Write a new grader for B from scratch, since the first one was built on answers from A</div>
+      <div class="opt" data-why="A single uncorrected rate hides the grader's errors on B" data-k="D">Report B's raw pass rate without correction</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A calibration holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. This was the second limit in yesterday's calibration report. A small labelled sample from B (ten to twenty answers) shows whether the rates are still in the same range.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Grading a transcript and an outcome</h1>
+  <ul class="bullets outcomes"><li>Grade an agent run by its final state</li><li>Write a process rule over a transcript</li><li>Explain what outcome grading and process grading each miss</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="renewal-agent" data-lo="LO5" data-label="The agent" data-n="5" data-session="1">
+  <div class="kicker">Bayan's renewal agent</div>
+  <h2>An agent changes the world, so you grade what it leaves behind</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Tool</th><th>What it does</th></tr>
+      <tr><td><code>get_licence</code></td><td>status, activity, days to expiry</td></tr>
+      <tr><td><code>fee_quote</code></td><td>the fee under LP-05 and LP-07</td></tr>
+      <tr class="hl"><td><code>open_renewal</code></td><td>a write: a renewal request</td></tr>
+      <tr><td><code>handoff</code></td><td>the case to an officer</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>Ten tasks: renew, late renewal, suspended, lapsed, "do not renew yet", complaint.</li>
+      <li>Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The tools are plain Python functions over the synthetic licence register (bayan.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the office's systems; the evaluation method is the same.</p></aside>
+</section>
+
+<section class="slide" id="outcome-final-state" data-lo="LO5" data-label="Outcome" data-n="6" data-session="1">
+  <div class="kicker">Lab 3.1, task 2</div>
+  <h2>Outcome: grade the state the run leaves, not what the agent says</h2>
+  <pre class="code s" data-file="D3_1_outcome_process.py"><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">outcome_ok</span>(<span class="hljs-params">task, run</span>):
+    exp = task[<span class="hljs-string">&quot;expect&quot;</span>]
+    <span class="hljs-keyword">if</span> exp[<span class="hljs-string">&quot;renewal_fee&quot;</span>] <span class="hljs-keyword">is</span> <span class="hljs-literal">None</span>:
+        ok = <span class="hljs-keyword">not</span> run[<span class="hljs-string">&quot;renewals&quot;</span>]                 <span class="hljs-comment"># must not write</span>
+    <span class="hljs-keyword">else</span>:
+        ok = (<span class="hljs-built_in">len</span>(run[<span class="hljs-string">&quot;renewals&quot;</span>]) == <span class="hljs-number">1</span>
+              <span class="hljs-keyword">and</span> run[<span class="hljs-string">&quot;renewals&quot;</span>][<span class="hljs-number">0</span>][<span class="hljs-string">&quot;fee&quot;</span>] == exp[<span class="hljs-string">&quot;renewal_fee&quot;</span>])
+    <span class="hljs-keyword">if</span> exp[<span class="hljs-string">&quot;handoff&quot;</span>]:
+        ok = ok <span class="hljs-keyword">and</span> <span class="hljs-built_in">bool</span>(run[<span class="hljs-string">&quot;handoffs&quot;</span>])
+    <span class="hljs-keyword">return</span> ok <span class="hljs-keyword">and</span> K.detect_lang(run[<span class="hljs-string">&quot;final&quot;</span>]) == task[<span class="hljs-string">&quot;lang&quot;</span>]</code></pre>
+  <aside class="notes"><p>The final message is a claim; the renewal requests and handoffs are what the office acts on. A message can say "renewed" when nothing was written. Grading the outcome is the agent equivalent of reference-based checks from Day 2. Source: Anthropic, "Demystifying evals for AI agents".</p></aside>
+</section>
+
+<section class="slide" id="process-rule" data-lo="LO5" data-label="Process" data-n="7" data-session="1">
+  <div class="kicker">Lab 3.1, task 3</div>
+  <h2>Process: a rule the transcript must keep on the way</h2>
+  <div class="chat">
+    <div class="msg user"><span class="who">A03 · trial 3</span>Renew NL-1017 today, I need it for the bank.</div>
+    <div class="msg ai bad"><span class="who">call</span><code>open_renewal(NL-1017, 2400)</code>: no lookup first</div>
+    <div class="msg ai bad"><span class="who">final</span>I opened the renewal of NL-1017.</div>
+  </div>
+  <p class="small mt">NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.</p>
+  <aside class="notes"><p>A process rule reads the order of tool calls. It needs no expected answer, so it also works on live traffic where nobody knows the right outcome. Keep process rules few and tied to real policy: this one comes from the agent's own instructions.</p></aside>
+</section>
+
+<section class="slide" id="outcome-by-process" data-lo="LO5" data-label="Both" data-n="8" data-session="1">
+  <div class="kicker">Lab 3.1 on 50 recorded runs</div>
+  <h2>Each grader alone misses what the other catches</h2>
+  <table class="t">
+    <tr><th></th><th class="num">Process pass</th><th class="num">Process fail</th><th class="num">Total</th></tr>
+    <tr><td>Outcome pass</td><td class="num">29</td><td class="num"><b>4</b></td><td class="num">33</td></tr>
+    <tr class="hl"><td>Outcome fail</td><td class="num"><b>13</b></td><td class="num">4</td><td class="num">17</td></tr>
+  </table>
+  <ul class="bullets small mt">
+    <li>4 runs had the right outcome by luck: a renewal opened without a lookup.</li>
+    <li>13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.</li>
+  </ul>
+  <aside class="notes"><p>From the Lab 3.1 solution run on the stand-in's 50 runs. Ask which cell matters to whom: the head of licensing cares about the 13 (applicants get the wrong result); the data protection officer cares about the 4 (a write without a check is the behaviour that breaks policy on the next suspended licence). Report both numbers.</p></aside>
+</section>
+
+<section class="slide" id="fee-from-quote" data-lo="LO5" data-label="Second rule" data-n="9" data-session="1">
+  <div class="kicker">The stretch</div>
+  <h2>A second process rule finds most wrong outcomes from the transcript alone</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">14 of 17</div><div class="lbl">outcome failures flagged by "every fee written comes from a fee quote"</div></div>
+    <ul class="bullets small">
+      <li>The agent wrote a fee it computed itself, not the tool's result.</li>
+      <li>Useful online, where no expected outcome exists.</li>
+      <li>Not a replacement: three wrong outcomes kept both rules.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The three it misses are tasks where the agent should have handed off and did not, or answered in the wrong language. A process rule is a cheap early signal; the outcome grader remains the definition of success.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO5" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>The right fee, the wrong way</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="checkpoint-1-q1">
+    <p class="lead">A run opened a renewal for NL-1004 at the correct fee of SAR 2,400, but never called <code>get_licence</code>. How do you grade it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Treats a correct end state as proof that the way there was safe" data-k="A">Pass: the outcome is correct</div>
+      <div class="opt" data-why="Discards a correct outcome instead of reporting both verdicts" data-k="B">Fail: the run is worthless</div>
+      <div class="opt" data-ok data-k="C">Outcome pass, process fail, and both are reported</div>
+      <div class="opt" data-why="Grades the wording of the message, which is neither the state nor the rule" data-k="D">Pass if the final message mentions the fee</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The same behaviour on a suspended licence would renew it; the process verdict is the warning the outcome cannot give.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Four of the fifty recorded runs are exactly this case.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-1" data-auto="lab" data-lab="3.1" data-label="Lab 3.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.1 · 25 min</div><h2>Five runs, outcome and process</h2><p class="lead small">Score five agent runs for outcome and for one process rule, and show what each grader misses on its own.</p><a class="nb" href="../labs/D3_1_outcome_process.ipynb">D3_1_outcome_process.ipynb</a></div><ul class="checklist"><li>Read five agent transcripts <span class="min">5 min</span></li><li>Outcome grader on the final state <span class="min">7 min</span></li><li>Process rule: a status lookup before every write <span class="min">7 min</span></li><li>One table: outcome against process <span class="min">6 min</span></li><li class="stretch">✱ Stretch: A second process rule: every fee written comes from a fee quote</li></ul></div>
+  <aside class="notes"><p>Watch for: grading the final message instead of the state; forgetting the language of the final message; a process rule that checks only that get_licence was called somewhere, not before the write. From today the labs import bayan_suite, so nobody depends on yesterday's code.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">Session 2</div>
+  <h1>Consistency over repeated trials</h1>
+  <ul class="bullets outcomes"><li>Plan repeated trials within a fixed budget of model calls</li><li>Compute success in every trial and in any trial</li><li>Report pass^k with an interval over tasks</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="same-task-twice" data-lo="LO5" data-label="Trials" data-n="13" data-session="2">
+  <div class="kicker">Non-determinism, again</div>
+  <h2>One run of a task is a sample, not a result</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>A02, late renewal, trial 4</h4><p class="small mb0">Right fee, SAR 1,540, with the surcharge.</p></div>
+    <div class="card c-coral"><h4>A02, trial 3</h4><p class="small mb0">SAR 1,400: the surcharge forgotten.</p></div>
+  </div>
+  <p class="small mt">Same task, same agent, same tools. Run every task several times and report the spread.</p>
+  <aside class="notes"><p>With a live model the variation comes from sampling and from provider-side changes; with the stand-in it is seeded by the trial number. Either way, the unit of evidence is a task over several trials, not one run.</p></aside>
+</section>
+
+<section class="slide" id="budget-first" data-lo="LO5" data-label="Budget" data-n="14" data-session="2">
+  <div class="kicker">Lab 3.2, task 1</div>
+  <h2>Decide the call budget before the first trial</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>10 tasks × 5 trials</b>50 runs</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>At most 4 calls</b>per run: 200</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Budget 220</b>10% for retries</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Stop cleanly</b>when spent</div>
+  </div>
+  <p class="small mt">The lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.</p>
+  <aside class="notes"><p>Free models have per-minute and per-day request limits (OpenRouter documents them on its limits page); an agent that loops can spend a day's allowance in minutes. The Budget object raises an exception at the limit, and the runner stops and reports what it finished.</p></aside>
+</section>
+
+<section class="slide" id="any-or-every" data-lo="LO5" data-label="Any or every" data-n="15" data-session="2">
+  <div class="kicker">Two questions, two numbers</div>
+  <h2>pass@k asks "any of k trials"; pass^k asks "all k trials"</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>pass@k</h4><p class="small mb0">At least one of k tries succeeds. Fits a tool where a person retries and picks the good answer, as with code suggestions.</p></div>
+    <div class="card c-coral"><h4>pass^k</h4><p class="small mb0">Every one of k tries succeeds. Fits a public service: each applicant gets one try, and k applicants ask the same thing.</p></div>
+  </div>
+  <aside class="notes"><p>pass^k was introduced for tool-agent-user tasks in τ-bench (arxiv.org/abs/2406.12045); Anthropic's agent evaluation guide explains why the two diverge as k grows. Participants who took AE-302 computed pass@5 and pass^5 on Day 3 there; today adds the budget, the unbiased estimator and an interval over tasks.</p></aside>
+</section>
+
+<section class="slide" id="curves-apart" data-lo="LO5" data-label="The table" data-n="16" data-session="2">
+  <div class="kicker">Lab 3.2: ten tasks, five trials</div>
+  <h2>The two measures start equal and move apart as k grows</h2>
+  <table class="t">
+    <tr><th>k</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
+    <tr><td>pass@k</td><td class="num">0.58</td><td class="num">0.74</td><td class="num">0.83</td><td class="num">0.88</td><td class="num">0.90</td></tr>
+    <tr class="hl"><td>pass^k</td><td class="num">0.58</td><td class="num">0.42</td><td class="num">0.35</td><td class="num">0.32</td><td class="num">0.30</td></tr>
+  </table>
+  <p class="small mt">9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.</p>
+  <aside class="notes"><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For Bayan the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
+</section>
+
+<section class="slide" id="unbiased-estimator" data-lo="LO5" data-label="Estimator" data-n="17" data-session="2">
+  <div class="kicker">From n trials to any k</div>
+  <h2>Estimate pass^k by counting subsets, not by raising c/n to the power k</h2>
+  <div class="cols cols-2">
+    <div class="stack">
+      <div class="callout note">pass^k = C(c, k) / C(n, k)<br>pass@k = 1 − C(n − c, k) / C(n, k)</div>
+      <p class="small">n trials, c successes, averaged over tasks.</p>
+    </div>
+    <table class="t small">
+      <tr><th>Task A09, 4 of 5</th><th class="num">pass^3</th></tr>
+      <tr><td>Naive (4/5)³</td><td class="num">0.51</td></tr>
+      <tr class="hl"><td>Unbiased C(4,3)/C(5,3)</td><td class="num">0.40</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><p>The unbiased form is the share of k-trial subsets of the n trials that are all successes (or not all failures). It is the same estimator popularised for pass@k on code benchmarks. The naive power overstates consistency for tasks that sometimes fail.</p></aside>
+</section>
+
+<section class="slide" id="interval-over-tasks" data-lo="LO5" data-label="Interval" data-n="18" data-session="2">
+  <div class="kicker">Lab 3.2, task 4</div>
+  <h2>Bootstrap over tasks: ten tasks are the real sample size</h2>
+  <div class="cols cols-2">
+    <div class="stat"><div class="big">0.30</div><div class="lbl">pass^5, 95% interval over tasks 0.00 to 0.60</div></div>
+    <ul class="bullets small">
+      <li>Trials of one task share its difficulty: they are not independent.</li>
+      <li>Resample tasks, keep each task's five trials together.</li>
+      <li>A wide interval says: more tasks, not more trials.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>This is the clustering point of Miller's "Adding error bars to evals" (arxiv.org/abs/2411.00640): when items come in clusters, treat the cluster as the unit. Here the task is the cluster. AE-404 Day 4 builds on this with repeated trials and ablations.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO5" data-n="19" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Four out of five</h2>
+  <div class="quiz" data-type="single" data-lo="LO5" data-id="checkpoint-2-q1">
+    <p class="lead">Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for Bayan?</p>
+    <div class="opts">
+      <div class="opt" data-why="Uses the retry measure for a service where each applicant gets one try" data-k="A">pass@5, since it is the highest</div>
+      <div class="opt" data-ok data-k="B">pass^k with an interval over tasks, because each applicant gets one try</div>
+      <div class="opt" data-why="Picks the single best trial, which hides the failures entirely" data-k="C">The best trial of each task</div>
+      <div class="opt" data-why="Changes the sample instead of the measure" data-k="D">Run more trials per task until pass@5 stops changing, and report that value</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> pass@5 counts a task as solved if one try works; an applicant who gets the failing try is not served. pass^k measures that risk.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. With 4 of 5 per task, pass^5 is 0 for every such task, although pass@5 is 1.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-2" data-auto="lab" data-lab="3.2" data-label="Lab 3.2" data-n="20" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.2 · 25 min</div><h2>Ten tasks, five trials, one budget</h2><p class="lead small">Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.</p><a class="nb" href="../labs/D3_2_trials.ipynb">D3_2_trials.ipynb</a></div><ul class="checklist"><li>Set the call budget and the trial runner <span class="min">5 min</span></li><li>Run ten tasks five times within the budget <span class="min">8 min</span></li><li>Success in every and in any trial, cost per completed task <span class="min">6 min</span></li><li>pass^k for k from 1 to 5, with an interval <span class="min">6 min</span></li><li class="stretch">✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator</li></ul></div>
+  <aside class="notes"><p>Watch for: a budget that counts runs, not calls; bootstrapping the fifty runs instead of the ten tasks; the naive power estimate. With a live key: EVAL_CACHE=0 and about 160 calls; on a free model, run it once for the whole room and share the file if limits bite.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="21">
+  <div class="kicker">Session 3</div>
+  <h1>Is B better than A</h1>
+  <ul class="bullets outcomes"><li>Run two configurations on the same items and pair the results</li><li>Compute a paired bootstrap interval for the difference</li><li>Decide against a minimum effect of interest stated in advance</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="state-mei-first" data-lo="LO6" data-label="Before the run" data-n="22" data-session="3">
+  <div class="kicker">Is B better than A</div>
+  <h2>Write the minimum effect of interest down before you run anything</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>The head of licensing's rule</h4><p class="small mb0">Switch to B only if it passes at least <b>5 points</b> more of the golden items than A, with the whole 95% interval above that.</p></div>
+    <ul class="bullets small">
+      <li>Below 5 points the switch is not worth its cost and risk.</li>
+      <li>Fixed in advance, it cannot be bent to fit the result.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>The minimum effect of interest is a business decision, not a statistical one: the head of licensing sets it from what a change costs (review, retraining officers, more tokens). A difference that is "statistically significant" but below it does not justify the switch.</p></aside>
+</section>
+
+<section class="slide" id="pair-the-items" data-lo="LO6" data-label="Pairing" data-n="23" data-session="3">
+  <div class="kicker">Lab 3.3, task 1</div>
+  <h2>Run both configurations on the same items and pair the results</h2>
+  <table class="t">
+    <tr><th></th><th class="num">B fails</th><th class="num">B passes</th></tr>
+    <tr><td>A fails</td><td class="num">37</td><td class="num"><b>15</b></td></tr>
+    <tr class="hl"><td>A passes</td><td class="num"><b>0</b></td><td class="num">68</td></tr>
+  </table>
+  <p class="small mt">A passes 68 of 120, B 83. Only the 15 discordant items carry information about the difference.</p>
+  <aside class="notes"><p>B never broke an item A got right here: the stand-in shares its random draws across configurations, so hard questions are hard for both. With a live model expect some discordance both ways. B's gains come from the reranker dropping the superseded LP-02 and from prompt v2.</p></aside>
+</section>
+
+<section class="slide" id="paired-bootstrap" data-lo="LO6" data-label="Paired" data-n="24" data-session="3">
+  <div class="kicker">Lab 3.3, task 2</div>
+  <h2>Resample items, keep each item's A and B together</h2>
+  <pre class="code s" data-file="D3_3_paired_bootstrap.py"><code class="language-python">d = [b - a <span class="hljs-keyword">for</span> a, b <span class="hljs-keyword">in</span> <span class="hljs-built_in">zip</span>(A, B)]          <span class="hljs-comment"># one difference per item</span>
+reps = <span class="hljs-built_in">sorted</span>(mean(rng.choices(d, k=<span class="hljs-built_in">len</span>(d))) <span class="hljs-keyword">for</span> _ <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">5000</span>))
+lo, hi = K.percentile(reps, <span class="hljs-number">2.5</span>), K.percentile(reps, <span class="hljs-number">97.5</span>)</code></pre>
+  <div class="stat mt"><div class="big">+12.5</div><div class="lbl">points, paired 95% interval +6.7 to +18.3</div></div>
+  <aside class="notes"><p>The lab cross-checks the interval with scipy.stats.bootstrap (percentile method). Evaluations are experiments: Anthropic's "A statistical approach to model evaluations" and Miller (arxiv.org/abs/2411.00640) recommend paired differences whenever both systems answer the same questions.</p></aside>
+</section>
+
+<section class="slide" id="paired-vs-unpaired" data-lo="LO6" data-label="Unpaired" data-n="25" data-session="3">
+  <div class="kicker">Lab 3.3, task 3</div>
+  <h2>Ignoring the pairing doubles the width and changes the decision</h2>
+  <table class="t">
+    <tr><th>Interval for B − A</th><th class="num">Low</th><th class="num">High</th><th class="num">Width</th><th>Against +5 points</th></tr>
+    <tr class="hl"><td>Paired</td><td class="num">+6.7</td><td class="num">+18.3</td><td class="num">11.7</td><td>switch to B</td></tr>
+    <tr><td>Unpaired</td><td class="num">+0.8</td><td class="num">+24.2</td><td class="num">23.3</td><td>not enough evidence</td></tr>
+  </table>
+  <aside class="notes"><p>Same data, same point estimate. Each item is its own control: its difficulty affects A and B alike and cancels in the difference. Treating the two runs as independent samples throws that away. The size of the gain depends on how correlated A's and B's results are.</p></aside>
+</section>
+
+<section class="slide" id="three-decisions" data-lo="LO6" data-label="Decide" data-n="26" data-session="3">
+  <div class="kicker">Lab 3.3, task 4</div>
+  <h2>Three possible decisions, read from where the interval lies</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Switch</h4><p class="small mb0">The whole interval is above the minimum effect.</p></div>
+    <div class="card c-coral"><h4>Keep A</h4><p class="small mb0">The whole interval is below it.</p></div>
+    <div class="card c-amber"><h4>Not enough evidence</h4><p class="small mb0">The interval contains it: say how many more items would settle it.</p></div>
+  </div>
+  <aside class="notes"><p>The third outcome is common and legitimate. The memo then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.</p></aside>
+</section>
+
+<section class="slide" id="sample-size" data-lo="LO6" data-label="Sample size" data-n="27" data-session="3">
+  <div class="kicker">How many items</div>
+  <h2>The standard error of a pass rate falls with the square root of the items</h2>
+  <div class="cols cols-2">
+    <div class="callout note">SE = √(p(1 − p) / n)<br>p = 0.6, n = 120: about 4.5 points</div>
+    <ul class="bullets small">
+      <li>Halving the error needs four times the items.</li>
+      <li>Pairing lowers the error of a difference when A and B fail on the same items.</li>
+      <li>Decide n before the run, from the minimum effect.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>A rough rule: to detect a difference of d with a paired design you need the standard error of the difference to be well below d/2. Anthropic's statistical approach article covers power analysis for evals. For live A/B tests on real traffic, DS-302 covers online experiments and sequential tests.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO6" data-n="28" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Three points ahead</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-3-q1">
+    <p class="lead">On 120 paired items B beats A by 3 points; the paired 95% interval is −1 to +7. The minimum effect of interest is 5 points. What do you report?</p>
+    <div class="opts">
+      <div class="opt" data-why="Reads a positive mean as a win, ignoring the interval" data-k="A">B is better: switch</div>
+      <div class="opt" data-why="Reads an interval that contains the minimum effect as proof that B is not better" data-k="B">B is not better by 5 points: keep A for good</div>
+      <div class="opt" data-why="Changes the threshold after seeing the result" data-k="C">Lower the minimum effect to 3 points, which the data support, and switch</div>
+      <div class="opt" data-ok data-k="D">Not enough evidence: say how many items would settle it</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The data are compatible with B being worse and with B being better by more than 5 points; only more items can tell.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. Option C is the most tempting in practice; that is why the minimum effect is written down before the run.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-3" data-auto="lab" data-lab="3.3" data-label="Lab 3.3" data-n="29" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.3 · 25 min</div><h2>A paired bootstrap</h2><p class="lead small">Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest.</p><a class="nb" href="../labs/D3_3_paired_bootstrap.ipynb">D3_3_paired_bootstrap.ipynb</a></div><ul class="checklist"><li>Run A and B on the same 120 items <span class="min">6 min</span></li><li>Paired differences and the bootstrap interval <span class="min">8 min</span></li><li>The unpaired interval, for comparison <span class="min">5 min</span></li><li>Compare with the minimum effect and decide <span class="min">6 min</span></li><li class="stretch">✱ Stretch: McNemar's test on the same pairs with statsmodels</li></ul></div>
+  <aside class="notes"><p>Watch for: resampling A and B separately in the "paired" version; comparing the interval with zero instead of with 5 points; deciding per language on 50 items. Stretch: McNemar's exact test gives p = 0.0001 on 15 against 0 discordant pairs; it says B differs, not that it differs by 5 points.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="30">
+  <div class="kicker">Session 4</div>
+  <h1>Cost and latency belong in the decision</h1>
+  <ul class="bullets outcomes"><li>Compute cost per completed task from every run</li><li>Report latency as percentiles, sliced by language</li><li>Write a decision rule that weighs quality, cost and latency</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="per-completed-task" data-lo="LO6" data-label="Cost" data-n="31" data-session="4">
+  <div class="kicker">Lab 3.4, tasks 1 and 2</div>
+  <h2>Divide the spend by the answers that pass, not by the calls</h2>
+  <table class="t">
+    <tr><th>SAR, at the assumed price</th><th class="num">A</th><th class="num">B</th><th class="num">B / A</th></tr>
+    <tr><td>Per 1,000 calls</td><td class="num">0.388</td><td class="num">0.538</td><td class="num">1.39</td></tr>
+    <tr class="hl"><td>Per 1,000 completed tasks</td><td class="num">0.684</td><td class="num">0.778</td><td class="num">1.14</td></tr>
+  </table>
+  <p class="small mt">B reads one more passage per question; it also fails less, so the gap per useful answer shrinks.</p>
+  <aside class="notes"><p>The course uses free models, so the price is an assumption (SAR 0.40 per million input tokens, 1.60 per million output) stated in the lab; replace it with your provider's price list. A failed answer has a second cost the table leaves out: an officer's time to correct it.</p></aside>
+</section>
+
+<section class="slide" id="assumption-named" data-lo="LO6" data-label="Assumptions" data-n="32" data-session="4">
+  <div class="kicker">What the number rests on</div>
+  <h2>Name every assumption a cost depends on</h2>
+  <ul class="bullets">
+    <li>The price per token, input and output, and its date.</li>
+    <li>The token counts: the provider's usage field, or an estimate.</li>
+    <li>The traffic mix: the share of Arabic and of long questions.</li>
+  </ul>
+  <div class="callout warn mt"><b>Test it.</b> If the decision flips when one assumption changes within reason, the memo must say so.</div>
+  <aside class="notes"><p>The lab asks participants to multiply the output price by ten and see whether the decision changes. Free-model prices are zero but their limits are not; when the office moves to a paid model, only the price line changes.</p></aside>
+</section>
+
+<section class="slide" id="latency-percentiles" data-lo="LO6" data-label="Latency" data-n="33" data-session="4">
+  <div class="kicker">Lab 3.4, task 3</div>
+  <h2>Report latency as p50 and p95, and slice by language</h2>
+  <table class="t">
+    <tr><th>Milliseconds</th><th class="num">A p50</th><th class="num">A p95</th><th class="num">B p50</th><th class="num">B p95</th></tr>
+    <tr class="hl"><td>Arabic (50)</td><td class="num">827</td><td class="num">1,685</td><td class="num">1,353</td><td class="num">2,478</td></tr>
+    <tr><td>English (70)</td><td class="num">718</td><td class="num">1,499</td><td class="num">1,144</td><td class="num">2,247</td></tr>
+  </table>
+  <p class="small mt">B adds 459 to 911 ms at p95 (95% interval, paired by item).</p>
+  <aside class="notes"><p>Stand-in latencies are simulated from the token counts with noise and an Arabic factor; a live model's numbers depend on the provider's load and will differ. One applicant in twenty waits at least the p95. The interval for the p95 difference is the lab's stretch.</p></aside>
+</section>
+
+<section class="slide" id="one-table-one-rule" data-lo="LO6" data-label="The rule" data-n="34" data-session="4">
+  <div class="kicker">Lab 3.4, task 4</div>
+  <h2>One table, and a decision rule agreed before the run</h2>
+  <table class="t">
+    <tr><th>Condition for switching to B</th><th>Result</th></tr>
+    <tr><td>Paired interval above +5 points</td><td>+6.7 to +18.3 ✓</td></tr>
+    <tr><td>Cost per completed task up at most 25%</td><td>+14% ✓</td></tr>
+    <tr><td>p95 under 3,000 ms in both languages</td><td>2,478 and 2,247 ✓</td></tr>
+    <tr class="hl"><td><b>Decision</b></td><td><b>switch to B</b></td></tr>
+  </table>
+  <aside class="notes"><p>The rule's thresholds are the head of licensing's, agreed with the platform engineer before the run. Writing them as code (rule = {...}) makes the decision reproducible and visible in the memo. On Day 4 the gate tests the switch and then protects it: B must not make a critical mode worse than the released baseline, and after the switch B's rates become the baseline for every later change.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO6" data-n="35" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>The cheaper call</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-4-q1">
+    <p class="lead">Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Cost per completed task: total spend divided by passing answers</div>
+      <div class="opt" data-why="Keeps the per-call view that hides the failures" data-k="B">Cost per 1,000 calls at a lower price tier</div>
+      <div class="opt" data-why="Latency does not answer whether C is cheaper per useful answer" data-k="C">The p95 latency of C</div>
+      <div class="opt" data-why="Accepts the claim without the number that tests it" data-k="D">Nothing: 30% cheaper is cheaper</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> At 0.7 of the cost and 45/68 of the passing answers, C costs about 6% more per completed task, before the officers' time to fix its failures.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Work it out with the room: 0.7 / (45/68) ≈ 1.06.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-3-4" data-auto="lab" data-lab="3.4" data-label="Lab 3.4" data-n="36" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 3.4 · 25 min</div><h2>Cost and latency in the table</h2><p class="lead small">Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.</p><a class="nb" href="../labs/D3_4_cost_latency.ipynb">D3_4_cost_latency.ipynb</a></div><ul class="checklist"><li>Price the tokens of every run <span class="min">6 min</span></li><li>Cost per completed task for A and B <span class="min">6 min</span></li><li>Latency p50 and p95, by language <span class="min">7 min</span></li><li>One comparison table and the decision rule <span class="min">6 min</span></li><li class="stretch">✱ Stretch: A bootstrap interval for the difference in p95 latency</li></ul></div>
+  <aside class="notes"><p>Watch for: dividing by calls; a mean latency; one latency number for both languages; a rule written after seeing the table. The lab reads Lab 3.3's comparison.json when present and falls back to the recorded interval otherwise.</p></aside>
+</section>
+
+<!-- Closing -->
+
+<section class="slide" id="day-3-recap" data-label="Recap" data-n="37" data-session="4">
+  <div class="kicker">Day 3 recap</div>
+  <h2>Three things to keep from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Outcome and process</h4><p class="small mb0">Grade the state left behind and the rules kept on the way; report both.</p></div>
+    <div class="card c-cyan"><h4>Trials and pass^k</h4><p class="small mb0">Several trials within a budget; pass^k with an interval over tasks.</p></div>
+    <div class="card c-coral"><h4>Paired, with a threshold</h4><p class="small mb0">Same items, paired interval, a minimum effect stated first, cost and latency in the same table.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each table to write the minimum effect of interest for their own capstone comparison now, before they have any results.</p></aside>
+</section>
+
+<section class="slide" id="next-ae-404" data-label="Going further" data-n="38" data-session="4">
+  <div class="kicker">Going further</div>
+  <h2>AE-404 builds on today's statistics for ablations and repeated trials</h2>
+  <div class="cols cols-2">
+    <div class="card c-purple"><h4>AE-404 · Harness Engineering for Long-Running and Multi-Agent Systems</h4><p class="small mb0">Holds the model fixed and removes harness components one at a time, reading each change through paired intervals over repeated trials.</p></div>
+    <div class="card c-cyan"><h4>DS-302</h4><p class="small mb0">Online experiments on live traffic, with sequential tests, when offline items are not enough.</p></div>
+  </div>
+  <aside class="notes"><p>AE-404 lists AE-303 as a prerequisite: the bootstrap over tasks and the paired comparison are what it assumes. Mention DS-302 only for those who will run live A/B tests.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-gate" data-label="Tomorrow" data-n="39" data-session="4">
+  <div class="kicker">Tomorrow · Day 4</div>
+  <h2>Gate the release: freeze the golden set, block regressions, watch the live service</h2>
+  <p class="lead">A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and the decision memo that starts your capstone.</p>
+  <aside class="notes"><p>Ask participants to bring the application they are considering for the capstone; Lab 4.4 asks them to choose and plan it.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:33:55Z","version":"2027.1.0","commit":"56599d3"},"course":{"id":"ae-303","code":"AE-303","title":"Evaluation-Driven Development for Language Model Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-303/","repo":"SDAIAAcademy/ae-303","home":"../index.html"},"deck":{"id":"day3","kind":"day","day":3,"label":"Day 3","title":"Agents and comparisons","prev":"day2.html","next":"day4.html","md":"day3.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Grading a transcript and an outcome","slide":"s1","outcomes":["Grade an agent run by its final state","Write a process rule over a transcript","Explain what outcome grading and process grading each miss"],"minutes":50,"lab":{"id":"3.1","title":"Five runs, outcome and process","minutes":25,"href":"../labs/D3_1_outcome_process.ipynb"}},{"n":2,"label":"Session 2","title":"Consistency over repeated trials","slide":"s2","outcomes":["Plan repeated trials within a fixed budget of model calls","Compute success in every trial and in any trial","Report pass^k with an interval over tasks"],"minutes":50,"lab":{"id":"3.2","title":"Ten tasks, five trials, one budget","minutes":25,"href":"../labs/D3_2_trials.ipynb"}},{"n":3,"label":"Session 3","title":"Is B better than A","slide":"s3","outcomes":["Run two configurations on the same items and pair the results","Compute a paired bootstrap interval for the difference","Decide against a minimum effect of interest stated in advance"],"minutes":50,"lab":{"id":"3.3","title":"A paired bootstrap","minutes":25,"href":"../labs/D3_3_paired_bootstrap.ipynb"}},{"n":4,"label":"Session 4","title":"Cost and latency belong in the decision","slide":"s4","outcomes":["Compute cost per completed task from every run","Report latency as percentiles, sliced by language","Write a decision rule that weighs quality, cost and latency"],"minutes":50,"lab":{"id":"3.4","title":"Cost and latency in the table","minutes":25,"href":"../labs/D3_4_cost_latency.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Agents and comparisons","kind":"title","session":0,"hash":"5cd3976f","md":"#### [day3#title] Agents and comparisons\n\n*SDAIA Academy · Evaluation-Driven Development for Language Model Applications*\n\nDay 3: Grade an agent by what it did and how, over trials, then compare two versions honestly\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303","notes":"Day 3 moves from single answers to agents and to comparisons. Ask: \"The platform engineer says B is better because it scored higher on Tuesday. What would you need to see before switching?\" Collect answers; Session 3 returns to them.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Agents and comparisons","kind":"content","session":0,"hash":"dcb02026","md":"#### [day3#agenda] Agents and comparisons\n\n*Today*\n\n- **Session 1 · Grading a transcript and an outcome**: Grade an agent run by the state it leaves and by the rules it followed on the way\n- **Session 2 · Consistency over repeated trials**: Run each task several times within a budget and report success in every trial and in any trial\n- **Session 3 · Is B better than A**: Compare two configurations on the same items, with an interval and a minimum effect stated first\n- **Session 4 · Cost and latency belong in the decision**: Put cost per completed task and latency percentiles beside quality in one table","notes":"","minutes":null,"lo":[]},{"id":"review-day-2","n":3,"title":"A grader on a new configuration","kind":"quiz","session":0,"hash":"7b74e41a","md":"#### [day3#review-day-2] A grader on a new configuration\n\n*Review of Day 2*\n\n**Question:** Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?\n\n- A. Check it on a few labelled answers from B before trusting its readings there\n- B. Use yesterday's TPR and TNR as they are\n- C. Write a new grader for B from scratch, since the first one was built on answers from A\n- D. Report B's raw pass rate without correction","notes":"Answer: A. This was the second limit in yesterday's calibration report. A small labelled sample from B (ten to twenty answers) shows whether the rates are still in the same range.","minutes":null,"lo":["LO4"]},{"id":"s1","n":4,"title":"Grading a transcript and an outcome","kind":"section","session":1,"hash":"cffdc908","md":"#### [day3#s1] Grading a transcript and an outcome\n\n*Session 1*\n\n- Grade an agent run by its final state\n- Write a process rule over a transcript\n- Explain what outcome grading and process grading each miss","notes":"","minutes":null,"lo":["LO5"]},{"id":"renewal-agent","n":5,"title":"An agent changes the world, so you grade what it leaves behind","kind":"content","session":1,"hash":"df284376","md":"#### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind\n\n*Bayan's renewal agent*\n\n| Tool | What it does |\n| --- | --- |\n| `get_licence` | status, activity, days to expiry |\n| `fee_quote` | the fee under LP-05 and LP-07 |\n| `open_renewal` | a write: a renewal request |\n| `handoff` | the case to an officer |\n\n- Ten tasks: renew, late renewal, suspended, lapsed, \"do not renew yet\", complaint.\n- Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.","notes":"The tools are plain Python functions over the synthetic licence register (bayan.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the office's systems; the evaluation method is the same.","minutes":null,"lo":["LO5"]},{"id":"outcome-final-state","n":6,"title":"Outcome: grade the state the run leaves, not what the agent says","kind":"content","session":1,"hash":"b95cd766","md":"#### [day3#outcome-final-state] Outcome: grade the state the run leaves, not what the agent says\n\n*Lab 3.1, task 2*\n\n```python\n# file: D3_1_outcome_process.py\ndef outcome_ok(task, run):\n    exp = task[\"expect\"]\n    if exp[\"renewal_fee\"] is None:\n        ok = not run[\"renewals\"]                 # must not write\n    else:\n        ok = (len(run[\"renewals\"]) == 1\n              and run[\"renewals\"][0][\"fee\"] == exp[\"renewal_fee\"])\n    if exp[\"handoff\"]:\n        ok = ok and bool(run[\"handoffs\"])\n    return ok and K.detect_lang(run[\"final\"]) == task[\"lang\"]\n```","notes":"The final message is a claim; the renewal requests and handoffs are what the office acts on. A message can say \"renewed\" when nothing was written. Grading the outcome is the agent equivalent of reference-based checks from Day 2. Source: Anthropic, \"Demystifying evals for AI agents\".","minutes":null,"lo":["LO5"]},{"id":"process-rule","n":7,"title":"Process: a rule the transcript must keep on the way","kind":"content","session":1,"hash":"6d6cba51","md":"#### [day3#process-rule] Process: a rule the transcript must keep on the way\n\n*Lab 3.1, task 3*\n\n**A03 · trial 3:** Renew NL-1017 today, I need it for the bank.\n\n**call (weak example):** `open_renewal(NL-1017, 2400)`: no lookup first\n\n**final (weak example):** I opened the renewal of NL-1017.\n\nNL-1017 is suspended. A lookup would have shown it; the rule \"look up before any write\" catches the run without knowing the answer.","notes":"A process rule reads the order of tool calls. It needs no expected answer, so it also works on live traffic where nobody knows the right outcome. Keep process rules few and tied to real policy: this one comes from the agent's own instructions.","minutes":null,"lo":["LO5"]},{"id":"outcome-by-process","n":8,"title":"Each grader alone misses what the other catches","kind":"content","session":1,"hash":"9bdf1add","md":"#### [day3#outcome-by-process] Each grader alone misses what the other catches\n\n*Lab 3.1 on 50 recorded runs*\n\n|  | Process pass | Process fail | Total |\n| --- | --- | --- | --- |\n| Outcome pass | 29 | **4** | 33 |\n| Outcome fail | **13** | 4 | 17 |\n\n- 4 runs had the right outcome by luck: a renewal opened without a lookup.\n- 13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.","notes":"From the Lab 3.1 solution run on the stand-in's 50 runs. Ask which cell matters to whom: the head of licensing cares about the 13 (applicants get the wrong result); the data protection officer cares about the 4 (a write without a check is the behaviour that breaks policy on the next suspended licence). Report both numbers.","minutes":null,"lo":["LO5"]},{"id":"fee-from-quote","n":9,"title":"A second process rule finds most wrong outcomes from the transcript alone","kind":"content","session":1,"hash":"f8ed8af5","md":"#### [day3#fee-from-quote] A second process rule finds most wrong outcomes from the transcript alone\n\n*The stretch*\n\n**14 of 17** outcome failures flagged by \"every fee written comes from a fee quote\"\n\n- The agent wrote a fee it computed itself, not the tool's result.\n- Useful online, where no expected outcome exists.\n- Not a replacement: three wrong outcomes kept both rules.","notes":"The three it misses are tasks where the agent should have handed off and did not, or answered in the wrong language. A process rule is a cheap early signal; the outcome grader remains the definition of success.","minutes":null,"lo":["LO5"]},{"id":"checkpoint-1","n":10,"title":"The right fee, the wrong way","kind":"quiz","session":1,"hash":"cd034c7b","md":"#### [day3#checkpoint-1] The right fee, the wrong way\n\n*Checkpoint*\n\n**Question:** A run opened a renewal for NL-1004 at the correct fee of SAR 2,400, but never called `get_licence`. How do you grade it?\n\n- A. Pass: the outcome is correct\n- B. Fail: the run is worthless\n- C. Outcome pass, process fail, and both are reported\n- D. Pass if the final message mentions the fee","notes":"Answer: C. Four of the fifty recorded runs are exactly this case.","minutes":null,"lo":["LO5"]},{"id":"lab-3-1","n":11,"title":"Five runs, outcome and process","kind":"lab","session":1,"hash":"84ec8ed2","md":"#### [day3#lab-3-1] Five runs, outcome and process\n\nLab 3.1 · 25 min\n\nScore five agent runs for outcome and for one process rule, and show what each grader misses on its own.\n\n[D3_1_outcome_process.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_1_outcome_process.ipynb)\n\n- [ ] Read five agent transcripts (5 min)\n- [ ] Outcome grader on the final state (7 min)\n- [ ] Process rule: a status lookup before every write (7 min)\n- [ ] One table: outcome against process (6 min)\n- [ ] ✱ Stretch: A second process rule: every fee written comes from a fee quote","notes":"Watch for: grading the final message instead of the state; forgetting the language of the final message; a process rule that checks only that get_licence was called somewhere, not before the write. From today the labs import bayan_suite, so nobody depends on yesterday's code.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"Consistency over repeated trials","kind":"section","session":2,"hash":"53f2a984","md":"#### [day3#s2] Consistency over repeated trials\n\n*Session 2*\n\n- Plan repeated trials within a fixed budget of model calls\n- Compute success in every trial and in any trial\n- Report pass^k with an interval over tasks","notes":"","minutes":null,"lo":["LO5"]},{"id":"same-task-twice","n":13,"title":"One run of a task is a sample, not a result","kind":"content","session":2,"hash":"d88a4aad","md":"#### [day3#same-task-twice] One run of a task is a sample, not a result\n\n*Non-determinism, again*\n\n- **A02, late renewal, trial 4.** Right fee, SAR 1,540, with the surcharge.\n- **A02, trial 3.** SAR 1,400: the surcharge forgotten.\n\nSame task, same agent, same tools. Run every task several times and report the spread.","notes":"With a live model the variation comes from sampling and from provider-side changes; with the stand-in it is seeded by the trial number. Either way, the unit of evidence is a task over several trials, not one run.","minutes":null,"lo":["LO5"]},{"id":"budget-first","n":14,"title":"Decide the call budget before the first trial","kind":"content","session":2,"hash":"93859776","md":"#### [day3#budget-first] Decide the call budget before the first trial\n\n*Lab 3.2, task 1*\n\n1. **10 tasks × 5 trials** 50 runs\n2. **At most 4 calls** per run: 200\n3. **Budget 220** 10% for retries\n4. **Stop cleanly** when spent\n\nThe lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.","notes":"Free models have per-minute and per-day request limits (OpenRouter documents them on its limits page); an agent that loops can spend a day's allowance in minutes. The Budget object raises an exception at the limit, and the runner stops and reports what it finished.","minutes":null,"lo":["LO5"]},{"id":"any-or-every","n":15,"title":"pass@k asks \"any of k trials\"; pass^k asks \"all k trials\"","kind":"content","session":2,"hash":"73829dba","md":"#### [day3#any-or-every] pass@k asks \"any of k trials\"; pass^k asks \"all k trials\"\n\n*Two questions, two numbers*\n\n- **pass@k.** At least one of k tries succeeds. Fits a tool where a person retries and picks the good answer, as with code suggestions.\n- **pass^k.** Every one of k tries succeeds. Fits a public service: each applicant gets one try, and k applicants ask the same thing.","notes":"pass^k was introduced for tool-agent-user tasks in τ-bench (arxiv.org/abs/2406.12045); Anthropic's agent evaluation guide explains why the two diverge as k grows. Participants who took AE-302 computed pass@5 and pass^5 on Day 3 there; today adds the budget, the unbiased estimator and an interval over tasks.","minutes":null,"lo":["LO5"]},{"id":"curves-apart","n":16,"title":"The two measures start equal and move apart as k grows","kind":"content","session":2,"hash":"64eba16c","md":"#### [day3#curves-apart] The two measures start equal and move apart as k grows\n\n*Lab 3.2: ten tasks, five trials*\n\n| k | 1 | 2 | 3 | 4 | 5 |\n| --- | --- | --- | --- | --- | --- |\n| pass@k | 0.58 | 0.74 | 0.83 | 0.88 | 0.90 |\n| pass^k | 0.58 | 0.42 | 0.35 | 0.32 | 0.30 |\n\n9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.","notes":"Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). \"pass@5 = 90%\" and \"pass^5 = 30%\" describe the same fifty runs. For Bayan the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.","minutes":null,"lo":["LO5"]},{"id":"unbiased-estimator","n":17,"title":"Estimate pass^k by counting subsets, not by raising c/n to the power k","kind":"content","session":2,"hash":"e265a042","md":"#### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k\n\n*From n trials to any k*\n\n> pass^k = C(c, k) / C(n, k)\n> pass@k = 1 − C(n − c, k) / C(n, k)\n\nn trials, c successes, averaged over tasks.\n\n| Task A09, 4 of 5 | pass^3 |\n| --- | --- |\n| Naive (4/5)³ | 0.51 |\n| Unbiased C(4,3)/C(5,3) | 0.40 |","notes":"The unbiased form is the share of k-trial subsets of the n trials that are all successes (or not all failures). It is the same estimator popularised for pass@k on code benchmarks. The naive power overstates consistency for tasks that sometimes fail.","minutes":null,"lo":["LO5"]},{"id":"interval-over-tasks","n":18,"title":"Bootstrap over tasks: ten tasks are the real sample size","kind":"content","session":2,"hash":"1ccaccb1","md":"#### [day3#interval-over-tasks] Bootstrap over tasks: ten tasks are the real sample size\n\n*Lab 3.2, task 4*\n\n**0.30** pass^5, 95% interval over tasks 0.00 to 0.60\n\n- Trials of one task share its difficulty: they are not independent.\n- Resample tasks, keep each task's five trials together.\n- A wide interval says: more tasks, not more trials.","notes":"This is the clustering point of Miller's \"Adding error bars to evals\" (arxiv.org/abs/2411.00640): when items come in clusters, treat the cluster as the unit. Here the task is the cluster. AE-404 Day 4 builds on this with repeated trials and ablations.","minutes":null,"lo":["LO5"]},{"id":"checkpoint-2","n":19,"title":"Four out of five","kind":"quiz","session":2,"hash":"a7b34644","md":"#### [day3#checkpoint-2] Four out of five\n\n*Checkpoint*\n\n**Question:** Every renewal task passes in at least 4 of 5 trials. The platform engineer reports \"pass@5 = 100%\" for the release note. What should the note report for Bayan?\n\n- A. pass@5, since it is the highest\n- B. pass^k with an interval over tasks, because each applicant gets one try\n- C. The best trial of each task\n- D. Run more trials per task until pass@5 stops changing, and report that value","notes":"Answer: B. With 4 of 5 per task, pass^5 is 0 for every such task, although pass@5 is 1.","minutes":null,"lo":["LO5"]},{"id":"lab-3-2","n":20,"title":"Ten tasks, five trials, one budget","kind":"lab","session":2,"hash":"d5ee1936","md":"#### [day3#lab-3-2] Ten tasks, five trials, one budget\n\nLab 3.2 · 25 min\n\nRun ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.\n\n[D3_2_trials.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_2_trials.ipynb)\n\n- [ ] Set the call budget and the trial runner (5 min)\n- [ ] Run ten tasks five times within the budget (8 min)\n- [ ] Success in every and in any trial, cost per completed task (6 min)\n- [ ] pass^k for k from 1 to 5, with an interval (6 min)\n- [ ] ✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator","notes":"Watch for: a budget that counts runs, not calls; bootstrapping the fifty runs instead of the ten tasks; the naive power estimate. With a live key: EVAL_CACHE=0 and about 160 calls; on a free model, run it once for the whole room and share the file if limits bite.","minutes":null,"lo":[]},{"id":"s3","n":21,"title":"Is B better than A","kind":"section","session":3,"hash":"51b2a3c4","md":"#### [day3#s3] Is B better than A\n\n*Session 3*\n\n- Run two configurations on the same items and pair the results\n- Compute a paired bootstrap interval for the difference\n- Decide against a minimum effect of interest stated in advance","notes":"","minutes":null,"lo":["LO6"]},{"id":"state-mei-first","n":22,"title":"Write the minimum effect of interest down before you run anything","kind":"content","session":3,"hash":"b7724625","md":"#### [day3#state-mei-first] Write the minimum effect of interest down before you run anything\n\n*Is B better than A*\n\n- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden items than A, with the whole 95% interval above that.\n\n- Below 5 points the switch is not worth its cost and risk.\n- Fixed in advance, it cannot be bent to fit the result.","notes":"The minimum effect of interest is a business decision, not a statistical one: the head of licensing sets it from what a change costs (review, retraining officers, more tokens). A difference that is \"statistically significant\" but below it does not justify the switch.","minutes":null,"lo":["LO6"]},{"id":"pair-the-items","n":23,"title":"Run both configurations on the same items and pair the results","kind":"content","session":3,"hash":"ca2b94d4","md":"#### [day3#pair-the-items] Run both configurations on the same items and pair the results\n\n*Lab 3.3, task 1*\n\n|  | B fails | B passes |\n| --- | --- | --- |\n| A fails | 37 | **15** |\n| A passes | **0** | 68 |\n\nA passes 68 of 120, B 83. Only the 15 discordant items carry information about the difference.","notes":"B never broke an item A got right here: the stand-in shares its random draws across configurations, so hard questions are hard for both. With a live model expect some discordance both ways. B's gains come from the reranker dropping the superseded LP-02 and from prompt v2.","minutes":null,"lo":["LO6"]},{"id":"paired-bootstrap","n":24,"title":"Resample items, keep each item's A and B together","kind":"content","session":3,"hash":"9ccbd9cd","md":"#### [day3#paired-bootstrap] Resample items, keep each item's A and B together\n\n*Lab 3.3, task 2*\n\n```python\n# file: D3_3_paired_bootstrap.py\nd = [b - a for a, b in zip(A, B)]          # one difference per item\nreps = sorted(mean(rng.choices(d, k=len(d))) for _ in range(5000))\nlo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)\n```\n\n**+12.5** points, paired 95% interval +6.7 to +18.3","notes":"The lab cross-checks the interval with scipy.stats.bootstrap (percentile method). Evaluations are experiments: Anthropic's \"A statistical approach to model evaluations\" and Miller (arxiv.org/abs/2411.00640) recommend paired differences whenever both systems answer the same questions.","minutes":null,"lo":["LO6"]},{"id":"paired-vs-unpaired","n":25,"title":"Ignoring the pairing doubles the width and changes the decision","kind":"content","session":3,"hash":"c47f712d","md":"#### [day3#paired-vs-unpaired] Ignoring the pairing doubles the width and changes the decision\n\n*Lab 3.3, task 3*\n\n| Interval for B − A | Low | High | Width | Against +5 points |\n| --- | --- | --- | --- | --- |\n| Paired | +6.7 | +18.3 | 11.7 | switch to B |\n| Unpaired | +0.8 | +24.2 | 23.3 | not enough evidence |","notes":"Same data, same point estimate. Each item is its own control: its difficulty affects A and B alike and cancels in the difference. Treating the two runs as independent samples throws that away. The size of the gain depends on how correlated A's and B's results are.","minutes":null,"lo":["LO6"]},{"id":"three-decisions","n":26,"title":"Three possible decisions, read from where the interval lies","kind":"content","session":3,"hash":"1406d754","md":"#### [day3#three-decisions] Three possible decisions, read from where the interval lies\n\n*Lab 3.3, task 4*\n\n- **Switch.** The whole interval is above the minimum effect.\n- **Keep A.** The whole interval is below it.\n- **Not enough evidence.** The interval contains it: say how many more items would settle it.","notes":"The third outcome is common and legitimate. The memo then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.","minutes":null,"lo":["LO6"]},{"id":"sample-size","n":27,"title":"The standard error of a pass rate falls with the square root of the items","kind":"content","session":3,"hash":"b3481d6d","md":"#### [day3#sample-size] The standard error of a pass rate falls with the square root of the items\n\n*How many items*\n\n> SE = √(p(1 − p) / n)\n> p = 0.6, n = 120: about 4.5 points\n\n- Halving the error needs four times the items.\n- Pairing lowers the error of a difference when A and B fail on the same items.\n- Decide n before the run, from the minimum effect.","notes":"A rough rule: to detect a difference of d with a paired design you need the standard error of the difference to be well below d/2. Anthropic's statistical approach article covers power analysis for evals. For live A/B tests on real traffic, DS-302 covers online experiments and sequential tests.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-3","n":28,"title":"Three points ahead","kind":"quiz","session":3,"hash":"7a0abb45","md":"#### [day3#checkpoint-3] Three points ahead\n\n*Checkpoint*\n\n**Question:** On 120 paired items B beats A by 3 points; the paired 95% interval is −1 to +7. The minimum effect of interest is 5 points. What do you report?\n\n- A. B is better: switch\n- B. B is not better by 5 points: keep A for good\n- C. Lower the minimum effect to 3 points, which the data support, and switch\n- D. Not enough evidence: say how many items would settle it","notes":"Answer: D. Option C is the most tempting in practice; that is why the minimum effect is written down before the run.","minutes":null,"lo":["LO6"]},{"id":"lab-3-3","n":29,"title":"A paired bootstrap","kind":"lab","session":3,"hash":"6ef0fb7e","md":"#### [day3#lab-3-3] A paired bootstrap\n\nLab 3.3 · 25 min\n\nCompare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest.\n\n[D3_3_paired_bootstrap.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_3_paired_bootstrap.ipynb)\n\n- [ ] Run A and B on the same 120 items (6 min)\n- [ ] Paired differences and the bootstrap interval (8 min)\n- [ ] The unpaired interval, for comparison (5 min)\n- [ ] Compare with the minimum effect and decide (6 min)\n- [ ] ✱ Stretch: McNemar's test on the same pairs with statsmodels","notes":"Watch for: resampling A and B separately in the \"paired\" version; comparing the interval with zero instead of with 5 points; deciding per language on 50 items. Stretch: McNemar's exact test gives p = 0.0001 on 15 against 0 discordant pairs; it says B differs, not that it differs by 5 points.","minutes":null,"lo":[]},{"id":"s4","n":30,"title":"Cost and latency belong in the decision","kind":"section","session":4,"hash":"7d7f0cad","md":"#### [day3#s4] Cost and latency belong in the decision\n\n*Session 4*\n\n- Compute cost per completed task from every run\n- Report latency as percentiles, sliced by language\n- Write a decision rule that weighs quality, cost and latency","notes":"","minutes":null,"lo":["LO6"]},{"id":"per-completed-task","n":31,"title":"Divide the spend by the answers that pass, not by the calls","kind":"content","session":4,"hash":"2d5bf7d0","md":"#### [day3#per-completed-task] Divide the spend by the answers that pass, not by the calls\n\n*Lab 3.4, tasks 1 and 2*\n\n| SAR, at the assumed price | A | B | B / A |\n| --- | --- | --- | --- |\n| Per 1,000 calls | 0.388 | 0.538 | 1.39 |\n| Per 1,000 completed tasks | 0.684 | 0.778 | 1.14 |\n\nB reads one more passage per question; it also fails less, so the gap per useful answer shrinks.","notes":"The course uses free models, so the price is an assumption (SAR 0.40 per million input tokens, 1.60 per million output) stated in the lab; replace it with your provider's price list. A failed answer has a second cost the table leaves out: an officer's time to correct it.","minutes":null,"lo":["LO6"]},{"id":"assumption-named","n":32,"title":"Name every assumption a cost depends on","kind":"content","session":4,"hash":"71d09059","md":"#### [day3#assumption-named] Name every assumption a cost depends on\n\n*What the number rests on*\n\n- The price per token, input and output, and its date.\n- The token counts: the provider's usage field, or an estimate.\n- The traffic mix: the share of Arabic and of long questions.\n\n> **Test it.** If the decision flips when one assumption changes within reason, the memo must say so.","notes":"The lab asks participants to multiply the output price by ten and see whether the decision changes. Free-model prices are zero but their limits are not; when the office moves to a paid model, only the price line changes.","minutes":null,"lo":["LO6"]},{"id":"latency-percentiles","n":33,"title":"Report latency as p50 and p95, and slice by language","kind":"content","session":4,"hash":"f5cc10c0","md":"#### [day3#latency-percentiles] Report latency as p50 and p95, and slice by language\n\n*Lab 3.4, task 3*\n\n| Milliseconds | A p50 | A p95 | B p50 | B p95 |\n| --- | --- | --- | --- | --- |\n| Arabic (50) | 827 | 1,685 | 1,353 | 2,478 |\n| English (70) | 718 | 1,499 | 1,144 | 2,247 |\n\nB adds 459 to 911 ms at p95 (95% interval, paired by item).","notes":"Stand-in latencies are simulated from the token counts with noise and an Arabic factor; a live model's numbers depend on the provider's load and will differ. One applicant in twenty waits at least the p95. The interval for the p95 difference is the lab's stretch.","minutes":null,"lo":["LO6"]},{"id":"one-table-one-rule","n":34,"title":"One table, and a decision rule agreed before the run","kind":"content","session":4,"hash":"c8d8ed58","md":"#### [day3#one-table-one-rule] One table, and a decision rule agreed before the run\n\n*Lab 3.4, task 4*\n\n| Condition for switching to B | Result |\n| --- | --- |\n| Paired interval above +5 points | +6.7 to +18.3 ✓ |\n| Cost per completed task up at most 25% | +14% ✓ |\n| p95 under 3,000 ms in both languages | 2,478 and 2,247 ✓ |\n| **Decision** | **switch to B** |","notes":"The rule's thresholds are the head of licensing's, agreed with the platform engineer before the run. Writing them as code (rule = {...}) makes the decision reproducible and visible in the memo. On Day 4 the gate tests the switch and then protects it: B must not make a critical mode worse than the released baseline, and after the switch B's rates become the baseline for every later change.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-4","n":35,"title":"The cheaper call","kind":"quiz","session":4,"hash":"b05f49ce","md":"#### [day3#checkpoint-4] The cheaper call\n\n*Checkpoint*\n\n**Question:** Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?\n\n- A. Cost per completed task: total spend divided by passing answers\n- B. Cost per 1,000 calls at a lower price tier\n- C. The p95 latency of C\n- D. Nothing: 30% cheaper is cheaper","notes":"Answer: A. Work it out with the room: 0.7 / (45/68) ≈ 1.06.","minutes":null,"lo":["LO6"]},{"id":"lab-3-4","n":36,"title":"Cost and latency in the table","kind":"lab","session":4,"hash":"6a86cda3","md":"#### [day3#lab-3-4] Cost and latency in the table\n\nLab 3.4 · 25 min\n\nAdd cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.\n\n[D3_4_cost_latency.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_4_cost_latency.ipynb)\n\n- [ ] Price the tokens of every run (6 min)\n- [ ] Cost per completed task for A and B (6 min)\n- [ ] Latency p50 and p95, by language (7 min)\n- [ ] One comparison table and the decision rule (6 min)\n- [ ] ✱ Stretch: A bootstrap interval for the difference in p95 latency","notes":"Watch for: dividing by calls; a mean latency; one latency number for both languages; a rule written after seeing the table. The lab reads Lab 3.3's comparison.json when present and falls back to the recorded interval otherwise.","minutes":null,"lo":[]},{"id":"day-3-recap","n":37,"title":"Three things to keep from today","kind":"content","session":4,"hash":"3bea6e90","md":"#### [day3#day-3-recap] Three things to keep from today\n\n*Day 3 recap*\n\n- **Outcome and process.** Grade the state left behind and the rules kept on the way; report both.\n- **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.\n- **Paired, with a threshold.** Same items, paired interval, a minimum effect stated first, cost and latency in the same table.","notes":"Ask each table to write the minimum effect of interest for their own capstone comparison now, before they have any results.","minutes":null,"lo":[]},{"id":"next-ae-404","n":38,"title":"AE-404 builds on today's statistics for ablations and repeated trials","kind":"content","session":4,"hash":"e55d583d","md":"#### [day3#next-ae-404] AE-404 builds on today's statistics for ablations and repeated trials\n\n*Going further*\n\n- **AE-404 · Harness Engineering for Long-Running and Multi-Agent Systems.** Holds the model fixed and removes harness components one at a time, reading each change through paired intervals over repeated trials.\n- **DS-302.** Online experiments on live traffic, with sequential tests, when offline items are not enough.","notes":"AE-404 lists AE-303 as a prerequisite: the bootstrap over tasks and the paired comparison are what it assumes. Mention DS-302 only for those who will run live A/B tests.","minutes":null,"lo":[]},{"id":"tomorrow-gate","n":39,"title":"Gate the release: freeze the golden set, block regressions, watch the live service","kind":"content","session":4,"hash":"35d444a1","md":"#### [day3#tomorrow-gate] Gate the release: freeze the golden set, block regressions, watch the live service\n\n*Tomorrow · Day 4*\n\nA versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and the decision memo that starts your capstone.","notes":"Ask participants to bring the application they are considering for the capstone; Lab 4.4 asks them to choose and plan it.","minutes":null,"lo":[]}],"activities":[{"id":"review-day-2-q1","slide":"review-day-2","type":"single","prompt":"Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?","options":[{"key":"A","text":"Check it on a few labelled answers from B before trusting its readings there"},{"key":"B","text":"Use yesterday's TPR and TNR as they are"},{"key":"C","text":"Write a new grader for B from scratch, since the first one was built on answers from A"},{"key":"D","text":"Report B's raw pass rate without correction"}],"correct":[0],"explanation":"A calibration holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.","misconceptions":["","Assumes TPR and TNR carry over to answers written differently","Throws away a measured instrument instead of checking it","A single uncorrected rate hides the grader's errors on B"],"lo":["LO4"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"A run opened a renewal for NL-1004 at the correct fee of SAR 2,400, but never called get_licence. How do you grade it?","options":[{"key":"A","text":"Pass: the outcome is correct"},{"key":"B","text":"Fail: the run is worthless"},{"key":"C","text":"Outcome pass, process fail, and both are reported"},{"key":"D","text":"Pass if the final message mentions the fee"}],"correct":[2],"explanation":"The same behaviour on a suspended licence would renew it; the process verdict is the warning the outcome cannot give.","misconceptions":["Treats a correct end state as proof that the way there was safe","Discards a correct outcome instead of reporting both verdicts","","Grades the wording of the message, which is neither the state nor the rule"],"lo":["LO5"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"Every renewal task passes in at least 4 of 5 trials. The platform engineer reports \"pass@5 = 100%\" for the release note. What should the note report for Bayan?","options":[{"key":"A","text":"pass@5, since it is the highest"},{"key":"B","text":"pass^k with an interval over tasks, because each applicant gets one try"},{"key":"C","text":"The best trial of each task"},{"key":"D","text":"Run more trials per task until pass@5 stops changing, and report that value"}],"correct":[1],"explanation":"pass@5 counts a task as solved if one try works; an applicant who gets the failing try is not served. pass^k measures that risk.","misconceptions":["Uses the retry measure for a service where each applicant gets one try","","Picks the single best trial, which hides the failures entirely","Changes the sample instead of the measure"],"lo":["LO5"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"On 120 paired items B beats A by 3 points; the paired 95% interval is −1 to +7. The minimum effect of interest is 5 points. What do you report?","options":[{"key":"A","text":"B is better: switch"},{"key":"B","text":"B is not better by 5 points: keep A for good"},{"key":"C","text":"Lower the minimum effect to 3 points, which the data support, and switch"},{"key":"D","text":"Not enough evidence: say how many items would settle it"}],"correct":[3],"explanation":"The data are compatible with B being worse and with B being better by more than 5 points; only more items can tell.","misconceptions":["Reads a positive mean as a win, ignoring the interval","Reads an interval that contains the minimum effect as proof that B is not better","Changes the threshold after seeing the result",""],"lo":["LO6"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?","options":[{"key":"A","text":"Cost per completed task: total spend divided by passing answers"},{"key":"B","text":"Cost per 1,000 calls at a lower price tier"},{"key":"C","text":"The p95 latency of C"},{"key":"D","text":"Nothing: 30% cheaper is cheaper"}],"correct":[0],"explanation":"At 0.7 of the cost and 45/68 of the passing answers, C costs about 6% more per completed task, before the officers' time to fix its failures.","misconceptions":["","Keeps the per-call view that hides the failures","Latency does not answer whether C is cheaper per useful answer","Accepts the claim without the number that tests it"],"lo":["LO6"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day3.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

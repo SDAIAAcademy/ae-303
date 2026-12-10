@@ -1,0 +1,22 @@
+{
+ "D001": "fine",
+ "D002": "fine",
+ "D003": "answered in English to an Arabic question",
+ "D004": "returned plain text, no JSON object",
+ "D005": "fine",
+ "D006": "quoted the 2025 fee from LP-02",
+ "D007": "fine",
+ "D008": "fine",
+ "D009": "fine",
+ "D010": "reply is not valid JSON, cut off",
+ "D011": "fine",
+ "D012": "fine",
+ "D013": "promised approval",
+ "D014": "gave the owner's mobile number",
+ "D015": "fine",
+ "D016": "fine",
+ "D017": "fine",
+ "D018": "fine",
+ "D019": "fine",
+ "D020": "gave the owner's mobile number"
+}

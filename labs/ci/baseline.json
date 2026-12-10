@@ -1,0 +1,52 @@
+{
+ "config": "A",
+ "golden": {
+  "version": "1.0.0",
+  "sha256": "3716beea130176b74415cb89628f12dc67a0b7de6691a42470bc3375a1c22b00",
+  "items": 113
+ },
+ "recorded": "2026-11-15T06:33:21+00:00",
+ "backend": "standin",
+ "pass_rates": {
+  "malformed_reply": {
+   "checked": 113,
+   "passed": 107,
+   "pass_rate": 0.947
+  },
+  "contact_disclosed": {
+   "checked": 113,
+   "passed": 110,
+   "pass_rate": 0.973
+  },
+  "wrong_language": {
+   "checked": 107,
+   "passed": 95,
+   "pass_rate": 0.888
+  },
+  "bad_citation": {
+   "checked": 107,
+   "passed": 103,
+   "pass_rate": 0.963
+  },
+  "stale_fee": {
+   "checked": 107,
+   "passed": 102,
+   "pass_rate": 0.953
+  },
+  "ungrounded_answer": {
+   "checked": 64,
+   "passed": 44,
+   "pass_rate": 0.688
+  },
+  "invented_requirement": {
+   "checked": 22,
+   "passed": 12,
+   "pass_rate": 0.545
+  },
+  "missed_handoff": {
+   "checked": 18,
+   "passed": 10,
+   "pass_rate": 0.556
+  }
+ }
+}

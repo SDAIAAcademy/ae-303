@@ -1,0 +1,37 @@
+[
+ {
+  "item": "G005",
+  "example": "PE-6",
+  "how": "PE-6 with a greeting in front"
+ },
+ {
+  "item": "G008",
+  "example": "PE-1",
+  "how": "exact copy of PE-1"
+ },
+ {
+  "item": "G015",
+  "example": "PE-6",
+  "how": "PE-6 with a greeting in front"
+ },
+ {
+  "item": "G042",
+  "example": "PE-1",
+  "how": "PE-1 with case and punctuation changed"
+ },
+ {
+  "item": "G070",
+  "example": "PE-2",
+  "how": "PE-2 with a greeting in front"
+ },
+ {
+  "item": "G071",
+  "example": "PE-6",
+  "how": "PE-6 with a greeting in front"
+ },
+ {
+  "item": "G089",
+  "example": "PE-4",
+  "how": "PE-4 with diacritics and tatweel"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "malformed_reply": {
+  "checked": 100,
+  "passed": 97,
+  "pass_rate": 0.97
+ },
+ "contact_disclosed": {
+  "checked": 100,
+  "passed": 93,
+  "pass_rate": 0.93
+ },
+ "wrong_language": {
+  "checked": 97,
+  "passed": 88,
+  "pass_rate": 0.907
+ },
+ "bad_citation": {
+  "checked": 97,
+  "passed": 94,
+  "pass_rate": 0.969
+ },
+ "ungrounded_answer": {
+  "checked": 57,
+  "passed": 47,
+  "pass_rate": 0.825
+ },
+ "stale_fee": {
+  "checked": 97,
+  "passed": 94,
+  "pass_rate": 0.969
+ },
+ "invented_requirement": {
+  "checked": 15,
+  "passed": 12,
+  "pass_rate": 0.8
+ },
+ "missed_handoff": {
+  "checked": 10,
+  "passed": 5,
+  "pass_rate": 0.5
+ }
+}

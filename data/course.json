@@ -1,0 +1,1031 @@
+{
+  "v": 1,
+  "engine": "1.0.0",
+  "build": {
+    "at": "2026-12-09T16:33:55Z",
+    "version": "2027.1.0",
+    "commit": "56599d3"
+  },
+  "lang": "en",
+  "dir": "ltr",
+  "langs": [
+    "en"
+  ],
+  "alt": {},
+  "course": {
+    "id": "ae-303",
+    "code": "AE-303",
+    "version": "2027.1.0",
+    "title": "Evaluation-Driven Development for Language Model Applications",
+    "tagline": "Turn the failures of a language model application into checks you trust, and let them decide what ships",
+    "description": "Participants treat evaluation as the specification of a language model application. Working on one synthetic case, a bilingual service assistant for a fictional licensing office, they read traces, name the failure modes, turn them into code-based checks and calibrated model-graded checks, evaluate an agent over repeated trials, compare two configurations with a sound statistical test, and wire the suite into a regression gate. Every number a participant reports comes from a run they executed.",
+    "track": "ai-engineering",
+    "track_name": "AI Engineering Track",
+    "level": 300,
+    "badge": {
+      "name": "AI Engineering",
+      "level": "Associate"
+    },
+    "audience": "Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.",
+    "prerequisites": [
+      "AE-203 Building Applications on Language Models",
+      "Reads a confusion matrix and computes precision and recall",
+      "Has run a test suite in continuous integration",
+      "Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
+    ],
+    "url": "https://sdaiaacademy.github.io/ae-303/",
+    "repo": "SDAIAAcademy/ae-303",
+    "home": "../index.html",
+    "format": "intensive",
+    "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+    "shape": "4 teaching days + capstone day",
+    "hours": {
+      "instruction": 6,
+      "lab": 7,
+      "guided_self_study": 6,
+      "assessment": 1,
+      "capstone": 6,
+      "total": 26
+    },
+    "unit": "day",
+    "outcomes": [
+      {
+        "id": "LO1",
+        "text": "Distinguish code-based checks, model-graded checks and human review, and state when each is the cheapest reliable instrument, given six described failure modes of the case assistant",
+        "level": "Awareness",
+        "evidence": "a decision table that matches the reference on at least five of six rows"
+      },
+      {
+        "id": "LO2",
+        "text": "Carry out open and axial coding of traces to produce a failure taxonomy with counts, given 100 Arabic and English traces from the case assistant",
+        "level": "Applied",
+        "evidence": "a taxonomy file with at least five failure modes, each with a definition, three trace ids and a frequency"
+      },
+      {
+        "id": "LO3",
+        "text": "Implement code-based evaluators for structure, grounding and policy rules, given the taxonomy and a provided harness",
+        "level": "Applied",
+        "evidence": "a suite that runs unattended and reports pass rates per failure mode"
+      },
+      {
+        "id": "LO4",
+        "text": "Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets",
+        "level": "Applied",
+        "evidence": "a calibration report with true-positive and true-negative rates on the held-out set"
+      },
+      {
+        "id": "LO5",
+        "text": "Evaluate an agent on multi-step tasks for outcome and consistency over repeated trials, given ten tasks, five trials each, and a fixed budget of model calls",
+        "level": "Performance",
+        "evidence": "a results table with success in every trial, success in any trial and cost per completed task"
+      },
+      {
+        "id": "LO6",
+        "text": "Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest",
+        "level": "Performance",
+        "evidence": "a one-page decision memo that a reviewer can re-run"
+      },
+      {
+        "id": "LO7",
+        "text": "Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration",
+        "level": "Performance",
+        "evidence": "a pipeline run that passes on the baseline and fails on a seeded regression, with logs"
+      }
+    ],
+    "case_study": {
+      "name": "Nafitha Licensing Office",
+      "summary": "Nafitha Licensing Office is a fictional city office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data."
+    },
+    "days": [
+      {
+        "id": "day1",
+        "kind": "day",
+        "n": 1,
+        "number": 1,
+        "label": "Day 1",
+        "title": "See the failures",
+        "subtitle": "Run the assistant, keep the traces, read them and name what goes wrong",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day1.html",
+        "md": "../slides/day1.md",
+        "url": "https://sdaiaacademy.github.io/ae-303/slides/day1.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Evaluation is the specification",
+            "summary": "Why an application needs its own evaluation, and the three instruments that measure it",
+            "outcomes": [
+              "Explain why the same input can give different outputs and what that means for testing",
+              "Contrast a public benchmark with an evaluation of one application",
+              "Choose code, a model grader or a person as the cheapest reliable check for a failure"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.1",
+              "title": "Twenty inputs, in your own words",
+              "summary": "Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes.",
+              "minutes": 25,
+              "href": "../labs/D1_1_twenty_inputs.ipynb",
+              "steps": [
+                {
+                  "text": "Run Bayan on 20 inputs and read the replies",
+                  "minutes": 6
+                },
+                {
+                  "text": "Write one note per reply in your own words",
+                  "minutes": 8
+                },
+                {
+                  "text": "Run one input three times and compare",
+                  "minutes": 4
+                },
+                {
+                  "text": "Six failure modes, one instrument each",
+                  "minutes": 7
+                }
+              ],
+              "stretch": "Find one claim on a public leaderboard that your 20 replies cannot confirm"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Traces are the raw material",
+            "summary": "What a trace records, how to keep it, and how to sample traces for review",
+            "outcomes": [
+              "Record a trace with its input, retrieval, model call and output",
+              "Flatten traces into a table that a person can review",
+              "Sample traces by language and intent for review"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.2",
+              "title": "A hundred traces in a table",
+              "summary": "Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language.",
+              "minutes": 25,
+              "href": "../labs/D1_2_traces.ipynb",
+              "steps": [
+                {
+                  "text": "Wrap Bayan with a tracer: one span per step",
+                  "minutes": 7
+                },
+                {
+                  "text": "Run the inputs and write the traces to a file",
+                  "minutes": 6
+                },
+                {
+                  "text": "Flatten the traces into a table",
+                  "minutes": 6
+                },
+                {
+                  "text": "Draw a review sample of 50, stratified by language",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Export the same spans in the OpenTelemetry format for a trace viewer"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Open coding",
+            "summary": "Read traces one by one and write down the first thing that went wrong",
+            "outcomes": [
+              "Write an open code for the first failure in a trace",
+              "Label a trace pass or fail before describing it",
+              "Measure agreement with a second reader and settle disagreements"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.3",
+              "title": "Fifty traces and a neighbour",
+              "summary": "Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.",
+              "minutes": 25,
+              "href": "../labs/D1_3_open_coding.ipynb",
+              "steps": [
+                {
+                  "text": "Read the coding guide and five worked examples",
+                  "minutes": 4
+                },
+                {
+                  "text": "Code traces: pass or fail and the first failure",
+                  "minutes": 10
+                },
+                {
+                  "text": "Agreement and kappa with a neighbour's labels",
+                  "minutes": 6
+                },
+                {
+                  "text": "Settle three disagreements and sharpen the guide",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Compute kappa separately for the Arabic and the English traces"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "From codes to a failure taxonomy",
+            "summary": "Group open codes into named failure modes, count them and decide which matter most",
+            "outcomes": [
+              "Merge open codes into failure modes with definitions",
+              "Count each mode and show when the taxonomy is saturated",
+              "Rank failure modes by frequency and severity, by language"
+            ],
+            "lo": [
+              "LO2"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "1.4",
+              "title": "A failure taxonomy with counts",
+              "summary": "Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity.",
+              "minutes": 25,
+              "href": "../labs/D1_4_taxonomy.ipynb",
+              "steps": [
+                {
+                  "text": "Draft a mapping from open codes to modes",
+                  "minutes": 6
+                },
+                {
+                  "text": "Name five or more modes, each with a definition",
+                  "minutes": 7
+                },
+                {
+                  "text": "Count, three trace ids each, and a saturation curve",
+                  "minutes": 6
+                },
+                {
+                  "text": "Rank by frequency and severity, by language",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Ask a model to propose its own grouping and compare it with yours"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day2",
+        "kind": "day",
+        "n": 2,
+        "number": 2,
+        "label": "Day 2",
+        "title": "Build the instruments",
+        "subtitle": "Turn each failure mode into a check: code where you can, a calibrated model where you must",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day2.html",
+        "md": "../slides/day2.md",
+        "url": "https://sdaiaacademy.github.io/ae-303/slides/day2.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Checks you can write in code",
+            "summary": "Assertions for structure and policy rules, run unattended by a small harness",
+            "outcomes": [
+              "Write assertions that test structure, policy and language",
+              "Run a suite unattended and read pass rates per failure mode",
+              "Find the false alarms of a code check"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.1",
+              "title": "Three assertions",
+              "summary": "Write three assertions for structure and policy rules, run them over the 100 traces with the provided harness and report pass rates per failure mode.",
+              "minutes": 25,
+              "href": "../labs/D2_1_assertions.ipynb",
+              "steps": [
+                {
+                  "text": "Structure: the reply parses and has its fields",
+                  "minutes": 6
+                },
+                {
+                  "text": "Policy: no other person's contact data",
+                  "minutes": 6
+                },
+                {
+                  "text": "Language: the reply is in the question's language",
+                  "minutes": 6
+                },
+                {
+                  "text": "Run the suite unattended, pass rate per mode",
+                  "minutes": 7
+                }
+              ],
+              "stretch": "A reference-based check: the quoted fee equals the fee table"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Grounding and citation checks",
+            "summary": "Check that an answer rests on the passages it cites, in Arabic as in English",
+            "outcomes": [
+              "Check that cited documents exist, were retrieved and are in force",
+              "Check that numbers in an answer appear in the cited passage",
+              "Normalise Arabic digits and letters before comparing text"
+            ],
+            "lo": [
+              "LO3"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.2",
+              "title": "Groundedness with Arabic sources",
+              "summary": "Add a groundedness check for retrieved answers, including Arabic sources: citations that exist, were retrieved and are in force, numbers found in the cited passage, Arabic normalisation.",
+              "minutes": 25,
+              "href": "../labs/D2_2_groundedness.ipynb",
+              "steps": [
+                {
+                  "text": "Citations exist and were retrieved",
+                  "minutes": 5
+                },
+                {
+                  "text": "Cited documents are in force, not superseded",
+                  "minutes": 5
+                },
+                {
+                  "text": "Numbers in the answer appear in the cited passage",
+                  "minutes": 7
+                },
+                {
+                  "text": "Normalise Arabic digits and letters, then run again",
+                  "minutes": 8
+                }
+              ],
+              "stretch": "Sentence-level support: an overlap score per sentence of the answer"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Model graders with binary criteria",
+            "summary": "One grader per failure mode, a pass or fail verdict, and a prompt built from labelled examples",
+            "outcomes": [
+              "Decide which failure modes need a model grader",
+              "Write a binary grader prompt with definitions and examples",
+              "Test a grader on labelled examples and revise it once"
+            ],
+            "lo": [
+              "LO4",
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.3",
+              "title": "One grader, twenty labels",
+              "summary": "Write one grader prompt for a single failure mode, over-promising, and test it on 20 labelled development examples.",
+              "minutes": 25,
+              "href": "../labs/D2_3_grader.ipynb",
+              "steps": [
+                {
+                  "text": "Write the pass and fail definition of the mode",
+                  "minutes": 6
+                },
+                {
+                  "text": "Write the grader prompt with two examples",
+                  "minutes": 7
+                },
+                {
+                  "text": "Run it on 20 labelled examples",
+                  "minutes": 6
+                },
+                {
+                  "text": "Read the disagreements and revise once",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Give the grader its instructions in Arabic and compare the agreement"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Calibrating a grader against people",
+            "summary": "How often the grader agrees with a licensing officer, on examples it was never tuned on",
+            "outcomes": [
+              "Measure true-positive and true-negative rates on a held-out set",
+              "Report each rate with an interval",
+              "Correct an observed pass rate for the grader's errors"
+            ],
+            "lo": [
+              "LO4"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "2.4",
+              "title": "A calibration report",
+              "summary": "Measure true-positive and true-negative rates on a held-out set and correct the observed pass rate on 100 traces, with intervals.",
+              "minutes": 25,
+              "href": "../labs/D2_4_calibration.ipynb",
+              "steps": [
+                {
+                  "text": "Split the 60 labels: development and held-out",
+                  "minutes": 4
+                },
+                {
+                  "text": "TPR and TNR on the held-out set, with intervals",
+                  "minutes": 8
+                },
+                {
+                  "text": "Correct the observed pass rate on 100 traces",
+                  "minutes": 7
+                },
+                {
+                  "text": "Bootstrap the corrected rate and write the report",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "How many more labels would halve the width of the TNR interval?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day3",
+        "kind": "day",
+        "n": 3,
+        "number": 3,
+        "label": "Day 3",
+        "title": "Agents and comparisons",
+        "subtitle": "Grade an agent by what it did and how, over trials, then compare two versions honestly",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day3.html",
+        "md": "../slides/day3.md",
+        "url": "https://sdaiaacademy.github.io/ae-303/slides/day3.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Grading a transcript and an outcome",
+            "summary": "Grade an agent run by the state it leaves and by the rules it followed on the way",
+            "outcomes": [
+              "Grade an agent run by its final state",
+              "Write a process rule over a transcript",
+              "Explain what outcome grading and process grading each miss"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.1",
+              "title": "Five runs, outcome and process",
+              "summary": "Score five agent runs for outcome and for one process rule, and show what each grader misses on its own.",
+              "minutes": 25,
+              "href": "../labs/D3_1_outcome_process.ipynb",
+              "steps": [
+                {
+                  "text": "Read five agent transcripts",
+                  "minutes": 5
+                },
+                {
+                  "text": "Outcome grader on the final state",
+                  "minutes": 7
+                },
+                {
+                  "text": "Process rule: a status lookup before every write",
+                  "minutes": 7
+                },
+                {
+                  "text": "One table: outcome against process",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "A second process rule: every fee written comes from a fee quote"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "Consistency over repeated trials",
+            "summary": "Run each task several times within a budget and report success in every trial and in any trial",
+            "outcomes": [
+              "Plan repeated trials within a fixed budget of model calls",
+              "Compute success in every trial and in any trial",
+              "Report pass^k with an interval over tasks"
+            ],
+            "lo": [
+              "LO5"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.2",
+              "title": "Ten tasks, five trials, one budget",
+              "summary": "Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.",
+              "minutes": 25,
+              "href": "../labs/D3_2_trials.ipynb",
+              "steps": [
+                {
+                  "text": "Set the call budget and the trial runner",
+                  "minutes": 5
+                },
+                {
+                  "text": "Run ten tasks five times within the budget",
+                  "minutes": 8
+                },
+                {
+                  "text": "Success in every and in any trial, cost per completed task",
+                  "minutes": 6
+                },
+                {
+                  "text": "pass^k for k from 1 to 5, with an interval",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Estimate pass^3 from five trials with the unbiased estimator"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "Is B better than A",
+            "summary": "Compare two configurations on the same items, with an interval and a minimum effect stated first",
+            "outcomes": [
+              "Run two configurations on the same items and pair the results",
+              "Compute a paired bootstrap interval for the difference",
+              "Decide against a minimum effect of interest stated in advance"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.3",
+              "title": "A paired bootstrap",
+              "summary": "Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest.",
+              "minutes": 25,
+              "href": "../labs/D3_3_paired_bootstrap.ipynb",
+              "steps": [
+                {
+                  "text": "Run A and B on the same 120 items",
+                  "minutes": 6
+                },
+                {
+                  "text": "Paired differences and the bootstrap interval",
+                  "minutes": 8
+                },
+                {
+                  "text": "The unpaired interval, for comparison",
+                  "minutes": 5
+                },
+                {
+                  "text": "Compare with the minimum effect and decide",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "McNemar's test on the same pairs with statsmodels"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Cost and latency belong in the decision",
+            "summary": "Put cost per completed task and latency percentiles beside quality in one table",
+            "outcomes": [
+              "Compute cost per completed task from every run",
+              "Report latency as percentiles, sliced by language",
+              "Write a decision rule that weighs quality, cost and latency"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "3.4",
+              "title": "Cost and latency in the table",
+              "summary": "Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.",
+              "minutes": 25,
+              "href": "../labs/D3_4_cost_latency.ipynb",
+              "steps": [
+                {
+                  "text": "Price the tokens of every run",
+                  "minutes": 6
+                },
+                {
+                  "text": "Cost per completed task for A and B",
+                  "minutes": 6
+                },
+                {
+                  "text": "Latency p50 and p95, by language",
+                  "minutes": 7
+                },
+                {
+                  "text": "One comparison table and the decision rule",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "A bootstrap interval for the difference in p95 latency"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day4",
+        "kind": "day",
+        "n": 4,
+        "number": 4,
+        "label": "Day 4",
+        "title": "Gate the release",
+        "subtitle": "Freeze the golden set, gate every change on it, watch the live service and report",
+        "shape": "4 sessions · 4 labs",
+        "deck": "../slides/day4.html",
+        "md": "../slides/day4.md",
+        "url": "https://sdaiaacademy.github.io/ae-303/slides/day4.html",
+        "sessions": [
+          {
+            "n": 1,
+            "label": "Session 1",
+            "title": "Golden sets, versions and leakage",
+            "summary": "A golden set is frozen, versioned and kept apart from everything the system was tuned on",
+            "outcomes": [
+              "Freeze a golden set with a content hash and a manifest",
+              "Detect exact and near-duplicate overlap with prompt examples",
+              "Record a change to the golden set as a new version"
+            ],
+            "lo": [
+              "LO7"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.1",
+              "title": "Freeze golden v1",
+              "summary": "Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.",
+              "minutes": 25,
+              "href": "../labs/D4_1_golden_set.ipynb",
+              "steps": [
+                {
+                  "text": "Assemble the golden set from labelled items",
+                  "minutes": 5
+                },
+                {
+                  "text": "Version it with a content hash and a manifest",
+                  "minutes": 6
+                },
+                {
+                  "text": "Exact and near-duplicate overlap with prompt examples",
+                  "minutes": 8
+                },
+                {
+                  "text": "Remove the leaks, freeze again, record the change",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Check the golden set against the grader's development examples too"
+            }
+          },
+          {
+            "n": 2,
+            "label": "Session 2",
+            "title": "A regression gate in continuous integration",
+            "summary": "A gate that compares each critical failure mode with the baseline and stops the build",
+            "outcomes": [
+              "Set a threshold per critical failure mode with a noise margin",
+              "Run the gate on a baseline and on a seeded regression",
+              "Read the gate's logs as evidence for a release decision"
+            ],
+            "lo": [
+              "LO7"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.2",
+              "title": "A gate that fails on purpose",
+              "summary": "Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs.",
+              "minutes": 25,
+              "href": "../labs/D4_2_regression_gate.ipynb",
+              "steps": [
+                {
+                  "text": "Run the gate on the baseline",
+                  "minutes": 6
+                },
+                {
+                  "text": "Set thresholds for the critical modes",
+                  "minutes": 6
+                },
+                {
+                  "text": "Seed a regression and watch the gate fail",
+                  "minutes": 7
+                },
+                {
+                  "text": "Read the logs and the workflow file",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Write the same gate as a GitLab CI job"
+            }
+          },
+          {
+            "n": 3,
+            "label": "Session 3",
+            "title": "From offline suites to online monitoring",
+            "summary": "Signals from the live service, a review queue for people, and what trace content may leave",
+            "outcomes": [
+              "Define online signals that track the critical failure modes",
+              "Design a review queue with a sampling rule and a daily size",
+              "Classify trace fields to decide what may leave the organisation"
+            ],
+            "lo": [
+              "LO1"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.3",
+              "title": "Three signals and a review queue",
+              "summary": "Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation.",
+              "minutes": 25,
+              "href": "../labs/D4_3_online_monitoring.ipynb",
+              "steps": [
+                {
+                  "text": "Three signals over a week of logs",
+                  "minutes": 7
+                },
+                {
+                  "text": "A review queue: the rule and its daily size",
+                  "minutes": 6
+                },
+                {
+                  "text": "Classify trace fields, decide what may leave",
+                  "minutes": 7
+                },
+                {
+                  "text": "Alert thresholds from the first days",
+                  "minutes": 5
+                }
+              ],
+              "stretch": "Split each signal by language and see what the total hides"
+            }
+          },
+          {
+            "n": 4,
+            "label": "Session 4",
+            "title": "Reporting results people can act on",
+            "summary": "A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command",
+            "outcomes": [
+              "Write a decision memo from measured results",
+              "State the limits of an evaluation honestly",
+              "Give a reviewer one command that reproduces the numbers"
+            ],
+            "lo": [
+              "LO6"
+            ],
+            "minutes": 50,
+            "lab": {
+              "id": "4.4",
+              "title": "Decision memo and capstone plan",
+              "summary": "Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.",
+              "minutes": 25,
+              "href": "../labs/D4_4_decision_memo.ipynb",
+              "steps": [
+                {
+                  "text": "Load the comparison results",
+                  "minutes": 4
+                },
+                {
+                  "text": "Write the memo from the numbers",
+                  "minutes": 9
+                },
+                {
+                  "text": "A re-run command, checked to reproduce",
+                  "minutes": 6
+                },
+                {
+                  "text": "Choose the capstone application and plan it",
+                  "minutes": 6
+                }
+              ],
+              "stretch": "Review a neighbour's memo with the reviewer's checklist"
+            }
+          }
+        ]
+      },
+      {
+        "id": "capstone",
+        "kind": "capstone",
+        "n": 5,
+        "number": null,
+        "label": "Capstone",
+        "title": "Capstone: an evaluation suite and its release gate",
+        "subtitle": "Eight minutes to show the suite, the gate and the numbers, four minutes of questions",
+        "shape": "",
+        "deck": "../slides/capstone.html",
+        "md": "../slides/capstone.md",
+        "url": "https://sdaiaacademy.github.io/ae-303/slides/capstone.html",
+        "sessions": []
+      }
+    ],
+    "capstone": {
+      "summary": "An evaluation suite and release gate for an application of the participant's choice, submitted as a public repository whose README reports results from at least two measured runs, followed by an eight-minute defence and four minutes of questions",
+      "submission": "A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader calibration, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.",
+      "talk_minutes": 8,
+      "qa_minutes": 4,
+      "rubric": [
+        {
+          "criterion": "Working suite",
+          "weight": 25
+        },
+        {
+          "criterion": "Error analysis",
+          "weight": 25
+        },
+        {
+          "criterion": "Calibration and statistics",
+          "weight": 20
+        },
+        {
+          "criterion": "Release gate",
+          "weight": 20
+        },
+        {
+          "criterion": "Reproducibility",
+          "weight": 10
+        }
+      ]
+    },
+    "labs": {
+      "kind": "notebooks",
+      "base": "labs/"
+    },
+    "tools": [
+      {
+        "slot": "Language model access through a chat-completions style endpoint",
+        "examples": [
+          "a free hosted open-weight model",
+          "a locally served open-weight model",
+          "any commercial API"
+        ]
+      },
+      {
+        "slot": "Evaluation harness",
+        "examples": [
+          "Inspect",
+          "promptfoo",
+          "pytest with custom assertions"
+        ]
+      },
+      {
+        "slot": "Trace store and viewer",
+        "examples": [
+          "Langfuse",
+          "Arize Phoenix",
+          "OpenTelemetry with a notebook viewer"
+        ]
+      },
+      {
+        "slot": "Statistics",
+        "examples": [
+          "SciPy",
+          "statsmodels"
+        ]
+      },
+      {
+        "slot": "Continuous integration",
+        "examples": [
+          "GitHub Actions",
+          "GitLab CI"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "group": "Error analysis and model graders",
+        "items": [
+          {
+            "title": "Hamel Husain and Shreya Shankar: AI evals, frequently asked questions",
+            "url": "https://hamel.dev/blog/posts/evals-faq/"
+          },
+          {
+            "title": "Hamel Husain: A field guide to rapidly improving AI products",
+            "url": "https://hamel.dev/blog/posts/field-guide/"
+          },
+          {
+            "title": "Hamel Husain: Using a language model as a judge",
+            "url": "https://hamel.dev/blog/posts/llm-judge/"
+          },
+          {
+            "title": "Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences",
+            "url": "https://arxiv.org/abs/2404.12272"
+          },
+          {
+            "title": "Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+            "url": "https://arxiv.org/abs/2306.05685"
+          },
+          {
+            "title": "Eugene Yan: Evaluating the effectiveness of LLM-evaluators",
+            "url": "https://eugeneyan.com/writing/llm-evaluators"
+          },
+          {
+            "title": "judgy: correcting a judge's pass rate with its TPR and TNR (Rogan-Gladen) and a bootstrap",
+            "url": "https://github.com/ai-evals-course/judgy"
+          }
+        ]
+      },
+      {
+        "group": "Agents, trials and statistics",
+        "items": [
+          {
+            "title": "Anthropic: Demystifying evals for AI agents",
+            "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+          },
+          {
+            "title": "Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k)",
+            "url": "https://arxiv.org/abs/2406.12045"
+          },
+          {
+            "title": "Evan Miller: Adding error bars to evals",
+            "url": "https://arxiv.org/abs/2411.00640"
+          },
+          {
+            "title": "Anthropic: A statistical approach to model evaluations",
+            "url": "https://www.anthropic.com/research/statistical-approach-to-model-evals"
+          },
+          {
+            "title": "SciPy: scipy.stats.bootstrap",
+            "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+          },
+          {
+            "title": "statsmodels: proportion_confint",
+            "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html"
+          }
+        ]
+      },
+      {
+        "group": "Harnesses, traces and delivery",
+        "items": [
+          {
+            "title": "Inspect (UK AI Security Institute)",
+            "url": "https://inspect.aisi.org.uk/"
+          },
+          {
+            "title": "promptfoo documentation",
+            "url": "https://www.promptfoo.dev/docs/intro/"
+          },
+          {
+            "title": "Langfuse documentation",
+            "url": "https://langfuse.com/docs"
+          },
+          {
+            "title": "Arize Phoenix documentation",
+            "url": "https://arize.com/docs/phoenix"
+          },
+          {
+            "title": "OpenTelemetry: semantic conventions for generative AI",
+            "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+          },
+          {
+            "title": "GitHub Actions: workflow syntax",
+            "url": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions"
+          },
+          {
+            "title": "OpenRouter: API rate limits",
+            "url": "https://openrouter.ai/docs/api/reference/limits"
+          }
+        ]
+      },
+      {
+        "group": "National references",
+        "items": [
+          {
+            "title": "Personal Data Protection Law (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "Implementing Regulation of the Personal Data Protection Law (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf"
+          },
+          {
+            "title": "Data Classification Policy (National Data Management Office)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+          },
+          {
+            "title": "Principles of AI Ethics (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+          },
+          {
+            "title": "Generative AI Guideline for Government (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf"
+          },
+          {
+            "title": "National AI Risk Management Framework, English executive summary (SDAIA)",
+            "url": "https://sdaia.gov.sa/en/MediaCenter/KnowledgeCenter/ResearchLibrary/ExecutiveSummaryEn.pdf"
+          }
+        ]
+      }
+    ]
+  }
+}

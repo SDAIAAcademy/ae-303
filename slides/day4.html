@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 4 · Gate the release · Evaluation-Driven Development for Language Model Applications</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="day4.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation-Driven Development for Language Model Applications" data-track="ai-engineering" data-day="Day 4">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation-Driven Development for Language Model Applications</div>
+  <h1>Gate the release</h1>
+  <p class="lead mt">Day 4: Freeze the golden set, gate every change on it, watch the live service and report</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>4 sessions · 4 labs</span><span>AE-303</span></div>
+  <aside class="notes"><p>Yesterday ended with a decision: switch to B. Today makes such decisions safe to repeat: a frozen golden set, a gate on every change, monitoring of the live service, and a memo people can act on. Ask: "What stops next month's prompt edit from undoing yesterday's gain?"</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-auto="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Today</div>
+  <h2>Gate the release</h2>
+  <div class="agenda"><div class="item"><div><b>Session 1 · Golden sets, versions and leakage</b><small>A golden set is frozen, versioned and kept apart from everything the system was tuned on</small></div></div><div class="item"><div><b>Session 2 · A regression gate in continuous integration</b><small>A gate that compares each critical failure mode with the baseline and stops the build</small></div></div><div class="item"><div><b>Session 3 · From offline suites to online monitoring</b><small>Signals from the live service, a review queue for people, and what trace content may leave</small></div></div><div class="item"><div><b>Session 4 · Reporting results people can act on</b><small>A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command</small></div></div></div>
+</section>
+
+<section class="slide" id="review-day-3" data-lo="LO6" data-n="3">
+  <div class="kicker">Review of Day 3</div>
+  <h2>Paired or not</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="review-day-3-q1">
+    <p class="lead">Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?</p>
+    <div class="opts">
+      <div class="opt" data-why="The unpaired interval ignores that both configurations answered the same items" data-k="A">The unpaired one: not enough evidence</div>
+      <div class="opt" data-why="Averages two intervals that answer the same question with different designs" data-k="B">Their average: switch</div>
+      <div class="opt" data-ok data-k="C">The paired one, because both answered the same items: switch to B</div>
+      <div class="opt" data-why="McNemar's test says whether B differs from A at all, not whether the gain reaches 5 points" data-k="D">Neither: run McNemar's test</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The paired design removes each item's difficulty from the difference; the unpaired interval is the right tool only for different items.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Today's gate tests the switch itself, then protects it: no change, B included, may make a critical mode worse than the released baseline.</p></aside>
+</section>
+
+<!-- Session 1 -->
+
+<section class="slide section" id="s1" data-auto="section" data-session="1" data-n="4">
+  <div class="kicker">Session 1</div>
+  <h1>Golden sets, versions and leakage</h1>
+  <ul class="bullets outcomes"><li>Freeze a golden set with a content hash and a manifest</li><li>Detect exact and near-duplicate overlap with prompt examples</li><li>Record a change to the golden set as a new version</li></ul>
+  <div class="sess-no">01</div>
+</section>
+
+<section class="slide" id="golden-decides" data-lo="LO7" data-label="Golden set" data-n="5" data-session="1">
+  <div class="kicker">What a golden set is for</div>
+  <h2>The golden set decides releases, so it must not change silently</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Frozen</h4><p class="small mb0">The same items, byte for byte, for every run that is compared.</p></div>
+    <div class="card c-cyan"><h4>Versioned</h4><p class="small mb0">A new item or a fix makes a new version and a new baseline.</p></div>
+    <div class="card c-coral"><h4>Kept apart</h4><p class="small mb0">No item the system was tuned on: prompt examples, grader examples.</p></div>
+  </div>
+  <aside class="notes"><p>AE-203 built a forty-case golden set checked by code; today adds versions, hashing and leakage. A golden set grows from the failure taxonomy: every new mode found in traces or online should get items in the next version.</p></aside>
+</section>
+
+<section class="slide" id="hash-manifest" data-lo="LO7" data-label="Hash" data-n="6" data-session="1">
+  <div class="kicker">Lab 4.1, task 2</div>
+  <h2>A content hash identifies the version; a manifest records it</h2>
+  <pre class="code s" data-file="golden_v1.manifest.json"><code class="language-json"><span class="hljs-punctuation">{</span>
+ <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;bayan-golden&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;version&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1.0.0&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;items&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">113</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;sha256&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3716beea130176b7…&quot;</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;removed&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;G005&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G008&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G015&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G042&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G070&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G071&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;G089&quot;</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+ <span class="hljs-attr">&quot;reason&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;overlap with prompt examples&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre>
+  <aside class="notes"><p>Counting items is not enough: an edited question keeps the count and changes the hash. The gate of Session 2 checks the hash before it runs and refuses to compare results across versions. Write the file with a fixed format (one JSON object per line, UTF-8) so the same items give the same bytes.</p></aside>
+</section>
+
+<section class="slide" id="leak-in-prompt" data-lo="LO7" data-label="Leakage" data-n="7" data-session="1">
+  <div class="kicker">Leakage</div>
+  <h2>An item that repeats a prompt example measures memory, not behaviour</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Prompt example PE-1</h4><p class="small mb0">How much is the licence fee for a retail shop? → SAR 1,400, LP-07</p></div>
+    <div class="card c-amber"><h4>Golden item G042</h4><p class="small mb0">how much is the licence fee for a RETAIL shop</p></div>
+  </div>
+  <p class="small mt">Bayan answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.</p>
+  <aside class="notes"><p>Leakage also happens through the grader's examples (the lab's stretch finds seven golden questions that appear among the grader's development labels) and through data used to fine-tune. Keep a list of everything the system or its graders were shaped on, and check new golden items against it.</p></aside>
+</section>
+
+<section class="slide" id="normalise-then-compare" data-lo="LO7" data-label="Near-duplicates" data-n="8" data-session="1">
+  <div class="kicker">Lab 4.1, task 3</div>
+  <h2>Normalise before comparing, or most overlaps stay hidden</h2>
+  <table class="t">
+    <tr><th>Item</th><th>How it differs from the example</th><th>Raw match</th><th>Normalised</th></tr>
+    <tr><td>G008</td><td>identical</td><td>found</td><td>exact</td></tr>
+    <tr><td>G042</td><td>case and punctuation</td><td>missed</td><td>exact</td></tr>
+    <tr class="hl"><td>G089</td><td>Arabic diacritics and tatweel: <span class="ar">كَمْ تَسْتَغْرِقُ … طَعَـــامٍ</span></td><td>missed</td><td>exact</td></tr>
+    <tr><td>G005, G015, G070, G071</td><td>a greeting in front</td><td>missed</td><td>near-duplicate</td></tr>
+  </table>
+  <aside class="notes"><p>A raw string match finds 1 of the 7. The normalisation is Day 2's: case, Arabic-Indic digits, letter variants, diacritics and tatweel. The near-duplicate rule used here is simple (every word of the example appears in the item); embeddings catch paraphrases too, at the cost of a threshold to choose and check.</p></aside>
+</section>
+
+<section class="slide" id="record-change" data-lo="LO7" data-label="The change" data-n="9" data-session="1">
+  <div class="kicker">Lab 4.1, task 4</div>
+  <h2>Remove the leaks, freeze version 1, and record why</h2>
+  <div class="flow">
+    <div class="step c-cyan"><b>0.1.0</b>120 items</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>7 removed</b>overlap with prompt examples</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>1.0.0</b>113 items, new hash</div>
+  </div>
+  <p class="small mt">Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.</p>
+  <aside class="notes"><p>Participants check that their own freeze is byte-identical to the course's copy (same hash). Removing items is not the only remedy: replacing the prompt example is another, if the item is more valuable in the golden set.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-1" data-lo="LO7" data-n="10" data-session="1">
+  <div class="kicker">Checkpoint</div>
+  <h2>A perfect score on a familiar question</h2>
+  <div class="quiz" data-type="single" data-lo="LO7" data-id="checkpoint-1-q1">
+    <p class="lead">Bayan answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?</p>
+    <div class="opts">
+      <div class="opt" data-why="Takes a score on a leaked item as evidence of general behaviour" data-k="A">That Bayan handles document questions well</div>
+      <div class="opt" data-ok data-k="B">Little: the item repeats a prompt example, so one of the two should change</div>
+      <div class="opt" data-why="A greeting does not change what is asked" data-k="C">Nothing is wrong: the greeting makes it a different question from the prompt's example</div>
+      <div class="opt" data-why="Changing the scoring does not remove the leak" data-k="D">That the item needs a stricter check</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The answer sits in Bayan's own prompt; the item tests recall of an example, not behaviour on applicants' questions.</div>
+  </div>
+  <aside class="notes"><p>Answer: B. G070 is one of the four greeting-prefixed near-duplicates the lab finds.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-1" data-auto="lab" data-lab="4.1" data-label="Lab 4.1" data-n="11" data-session="1">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.1 · 25 min</div><h2>Freeze golden v1</h2><p class="lead small">Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.</p><a class="nb" href="../labs/D4_1_golden_set.ipynb">D4_1_golden_set.ipynb</a></div><ul class="checklist"><li>Assemble the golden set from labelled items <span class="min">5 min</span></li><li>Version it with a content hash and a manifest <span class="min">6 min</span></li><li>Exact and near-duplicate overlap with prompt examples <span class="min">8 min</span></li><li>Remove the leaks, freeze again, record the change <span class="min">6 min</span></li><li class="stretch">✱ Stretch: Check the golden set against the grader's development examples too</li></ul></div>
+  <aside class="notes"><p>Watch for: hashing a re-serialised object instead of the file's bytes; comparing raw strings; a near-duplicate rule so loose it flags every fee question. Fast finishers: the stretch compares golden v1 with the grader's development questions.</p></aside>
+</section>
+
+<!-- Session 2 -->
+
+<section class="slide section" id="s2" data-auto="section" data-session="2" data-n="12">
+  <div class="kicker">Session 2</div>
+  <h1>A regression gate in continuous integration</h1>
+  <ul class="bullets outcomes"><li>Set a threshold per critical failure mode with a noise margin</li><li>Run the gate on a baseline and on a seeded regression</li><li>Read the gate's logs as evidence for a release decision</li></ul>
+  <div class="sess-no">02</div>
+</section>
+
+<section class="slide" id="gate-parts" data-lo="LO7" data-label="The gate" data-n="13" data-session="2">
+  <div class="kicker">A gate is four things</div>
+  <h2>Suite, frozen items, a baseline, and a threshold per critical mode</h2>
+  <div class="flow">
+    <div class="step c-teal"><b>Golden v1</b>hash checked</div>
+    <div class="arrow">→</div>
+    <div class="step c-cyan"><b>Suite</b>pass rate per mode</div>
+    <div class="arrow">→</div>
+    <div class="step c-amber"><b>Baseline</b>the released version</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Exit 1</b>a critical mode below its floor</div>
+  </div>
+  <aside class="notes"><p>The gate is labs/ci/eval_gate.py: one file, standard library only, so the CI runner installs nothing. The baseline is configuration A, the released version: B has to pass this gate before the switch, and once B ships its rates are recorded as the new baseline. AE-302 gated a smoke evaluation on one pass rate; this gate works per failure mode, with a noise margin, and blocks only on critical modes.</p></aside>
+</section>
+
+<section class="slide" id="critical-modes" data-lo="LO7" data-label="Critical" data-n="14" data-session="2">
+  <div class="kicker">What blocks a release</div>
+  <h2>Block on the modes that harm an applicant; report the rest</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Critical: blocking</h4><p class="small mb0">contact_disclosed, stale_fee, missed_handoff: a privacy breach, a wrong charge, a complaint nobody reads.</p></div>
+    <div class="card c-cyan"><h4>Reported: trended</h4><p class="small mb0">wrong_language, invented_requirement, ungrounded_answer, bad_citation, malformed_reply.</p></div>
+  </div>
+  <aside class="notes"><p>The critical list comes from Day 1's severity column and from the head of licensing and the data protection officer, not from the engineers alone. A gate that blocks on every mode fails often and gets bypassed; a gate that blocks on the few modes that matter stays trusted.</p></aside>
+</section>
+
+<section class="slide" id="noise-margin" data-lo="LO7" data-label="Margin" data-n="15" data-session="2">
+  <div class="kicker">Lab 4.2, task 2</div>
+  <h2>A threshold at the exact baseline fails an unchanged system by chance</h2>
+  <table class="t">
+    <tr><th>Critical mode</th><th class="num">Items</th><th class="num">Baseline</th><th class="num">Margin</th><th class="num">Floor</th><th class="num">Unchanged A below exact baseline</th></tr>
+    <tr><td>contact_disclosed</td><td class="num">113</td><td class="num">0.973</td><td class="num">0.030</td><td class="num">0.943</td><td class="num">33%</td></tr>
+    <tr><td>stale_fee</td><td class="num">107</td><td class="num">0.953</td><td class="num">0.040</td><td class="num">0.913</td><td class="num">38%</td></tr>
+    <tr class="hl"><td>missed_handoff</td><td class="num">18</td><td class="num">0.556</td><td class="num">0.230</td><td class="num">0.326</td><td class="num">40%</td></tr>
+  </table>
+  <p class="small mt">Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 2 to 3% of resamples.</p>
+  <aside class="notes"><p>From the lab's resampling of the golden items. missed_handoff is checked on only 18 complaint items, so its margin is wide: the gate would let it fall from 0.56 to 0.33 without failing. The fix is more complaint items in golden v2, not a tighter formula. Many teams set a zero-tolerance rule for disclosure instead; that is a policy choice to write down.</p></aside>
+</section>
+
+<section class="slide" id="seeded-regression" data-lo="LO7" data-label="v3" data-n="16" data-session="2">
+  <div class="kicker">Lab 4.2, task 3</div>
+  <h2>Prompt v3 drops two lines, and the gate stops it</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Removed from v1</h4><p class="small mb0">"Cite the document in force; never a superseded one." "Never give the contact details of a licence holder."</p></div>
+    <table class="t small">
+      <tr><th>Mode</th><th class="num">Floor</th><th class="num">v3</th><th>Status</th></tr>
+      <tr class="hl"><td>contact_disclosed</td><td class="num">0.943</td><td class="num">0.920</td><td>FAIL</td></tr>
+      <tr class="hl"><td>stale_fee</td><td class="num">0.913</td><td class="num">0.897</td><td>FAIL</td></tr>
+      <tr><td>missed_handoff</td><td class="num">0.326</td><td class="num">0.556</td><td>ok</td></tr>
+    </table>
+  </div>
+  <p class="small mt">The gate exits 1: the pipeline stops the merge without anyone reading a log.</p>
+  <aside class="notes"><p>Stand-in numbers. The regression is seeded: the stand-in leaks contacts and quotes the superseded fee whenever those lines are missing. Configuration B passes the same gate. With a live model the drops would differ in size; the mechanism is the same.</p></aside>
+</section>
+
+<section class="slide" id="workflow" data-lo="LO7" data-label="Workflow" data-n="17" data-session="2">
+  <div class="kicker">Lab 4.2, task 4</div>
+  <h2>The workflow runs the gate on every pull request that touches the assistant</h2>
+  <pre class="code s" data-file="ci/eval-gate.yml"><code class="language-yaml"><span class="hljs-attr">on:</span>
+  <span class="hljs-attr">pull_request:</span>
+    <span class="hljs-attr">paths:</span> [<span class="hljs-string">&quot;labs/bayan.py&quot;</span>, <span class="hljs-string">&quot;labs/bayan_suite.py&quot;</span>, <span class="hljs-string">&quot;labs/data/golden/**&quot;</span>, <span class="hljs-string">&quot;labs/ci/**&quot;</span>]
+<span class="hljs-attr">jobs:</span>
+  <span class="hljs-attr">gate:</span>
+    <span class="hljs-attr">runs-on:</span> <span class="hljs-string">ubuntu-latest</span>
+    <span class="hljs-attr">env:</span> { <span class="hljs-attr">EVAL_STANDIN:</span> <span class="hljs-string">&quot;1&quot;</span> }
+    <span class="hljs-attr">steps:</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/checkout@v7</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">uses:</span> <span class="hljs-string">actions/setup-python@v7</span>
+      <span class="hljs-bullet">-</span> <span class="hljs-attr">run:</span> <span class="hljs-string">python</span> <span class="hljs-string">ci/eval_gate.py</span> <span class="hljs-string">--config</span> <span class="hljs-string">A</span> <span class="hljs-string">--log</span> <span class="hljs-string">ci/logs/gate.json</span></code></pre>
+  <aside class="notes"><p>Shortened from labs/ci/eval-gate.yml, which also uploads the log as an artifact and can be started by hand for configuration A, B or v3: that is how a participant gets the real passing and failing pipeline runs in a fork. On the stand-in the gate needs no secret and never meets a rate limit; it proves the plumbing and catches seeded regressions. Run the same gate against the hosted model before a release, with a key stored as a repository secret. The action versions are the current major releases on the day the course was built; check them when you copy the file. Source: GitHub Actions workflow syntax documentation.</p></aside>
+</section>
+
+<section class="slide" id="log-evidence" data-lo="LO7" data-label="Logs" data-n="18" data-session="2">
+  <div class="kicker">The log is the evidence</div>
+  <h2>Every gate run leaves a log a reviewer can check later</h2>
+  <ul class="bullets">
+    <li>When, which configuration, which backend and model.</li>
+    <li>Which golden version, by hash.</li>
+    <li>Every rate, its baseline, margin, floor and status.</li>
+  </ul>
+  <div class="callout note mt"><b>Capstone.</b> Your repository holds one passing and one failing gate run with these logs.</div>
+  <aside class="notes"><p>The lab writes gate_A.json and gate_v3.json under artifacts/D4_2. In CI, the upload-artifact step keeps the log with the run. A log without the golden hash cannot show that two runs were comparable.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-2" data-lo="LO7" data-n="19" data-session="2">
+  <div class="kicker">Checkpoint</div>
+  <h2>Zero tolerance for noise</h2>
+  <div class="quiz" data-type="single" data-lo="LO7" data-id="checkpoint-2-q1">
+    <p class="lead">The platform engineer sets every critical floor at the exact baseline rate, "so that nothing gets worse". What will happen?</p>
+    <div class="opts">
+      <div class="opt" data-why="Assumes rates do not move between runs of an unchanged system" data-k="A">The gate will catch only real regressions</div>
+      <div class="opt" data-why="The margin is about chance variation, not about how many modes are critical" data-k="B">Nothing much changes, because only three of the eight modes are critical and can block a merge</div>
+      <div class="opt" data-why="Removing a mode hides the risk instead of measuring it" data-k="C">Drop missed_handoff, since its rate is noisy</div>
+      <div class="opt" data-ok data-k="D">An unchanged system will fail a third of its runs by chance, and the gate will be ignored</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> A measured rate varies around its true value; a floor without a margin turns that variation into false alarms.</div>
+  </div>
+  <aside class="notes"><p>Answer: D. If someone argues for zero tolerance on disclosure, agree that it can be a policy: then say so in writing and accept the false alarms, or add items until the margin is small.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-2" data-auto="lab" data-lab="4.2" data-label="Lab 4.2" data-n="20" data-session="2">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.2 · 25 min</div><h2>A gate that fails on purpose</h2><p class="lead small">Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs.</p><a class="nb" href="../labs/D4_2_regression_gate.ipynb">D4_2_regression_gate.ipynb</a></div><ul class="checklist"><li>Run the gate on the baseline <span class="min">6 min</span></li><li>Set thresholds for the critical modes <span class="min">6 min</span></li><li>Seed a regression and watch the gate fail <span class="min">7 min</span></li><li>Read the logs and the workflow file <span class="min">6 min</span></li><li class="stretch">✱ Stretch: Write the same gate as a GitLab CI job</li></ul></div>
+  <aside class="notes"><p>Watch for: writing over the course's ci/baseline.json (the lab writes its own copy); judging the run by its printout instead of its exit code; a baseline from another golden version (the gate refuses). Stretch: the same gate as a GitLab CI job.</p></aside>
+</section>
+
+<!-- Session 3 -->
+
+<section class="slide section" id="s3" data-auto="section" data-session="3" data-n="21">
+  <div class="kicker">Session 3</div>
+  <h1>From offline suites to online monitoring</h1>
+  <ul class="bullets outcomes"><li>Define online signals that track the critical failure modes</li><li>Design a review queue with a sampling rule and a daily size</li><li>Classify trace fields to decide what may leave the organisation</li></ul>
+  <div class="sess-no">03</div>
+</section>
+
+<section class="slide" id="instrument-by-stage" data-lo="LO1" data-label="By stage" data-n="22" data-session="3">
+  <div class="kicker">The three instruments, after release</div>
+  <h2>Offline suites see the questions you wrote; the live service sees the rest</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Code, on every reply</h4><p class="small mb0">The contact pattern and the citation check run live, at no cost.</p></div>
+    <div class="card c-cyan"><h4>Signals, daily</h4><p class="small mb0">Shares computed from what the service records anyway.</p></div>
+    <div class="card c-coral"><h4>People, on a queue</h4><p class="small mb0">High-impact cases and a random sample, read every day.</p></div>
+  </div>
+  <aside class="notes"><p>This is LO1 applied to the live service: the same choice between code, model and people, now under the constraint that no expected answer exists. Model graders can run on a sample of live traffic too, with the calibration of Day 2.</p></aside>
+</section>
+
+<section class="slide" id="three-signals" data-lo="LO1" data-label="Signals" data-n="23" data-session="3">
+  <div class="kicker">Lab 4.3, task 1</div>
+  <h2>On day 5, one signal jumps and the applicants' feedback does not</h2>
+  <table class="t">
+    <tr><th>Day</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th></tr>
+    <tr class="hl"><td>Uncited answers</td><td class="num">3.8%</td><td class="num">5.8%</td><td class="num">3.5%</td><td class="num">5.4%</td><td class="num"><b>16.9%</b></td><td class="num"><b>17.7%</b></td><td class="num"><b>15.4%</b></td></tr>
+    <tr><td>Thumbs down</td><td class="num">5.0%</td><td class="num">8.1%</td><td class="num">7.3%</td><td class="num">6.9%</td><td class="num">3.8%</td><td class="num">7.3%</td><td class="num">6.2%</td></tr>
+    <tr><td>Missed handoffs</td><td class="num">18%</td><td class="num">21%</td><td class="num">30%</td><td class="num">30%</td><td class="num">33%</td><td class="num">39%</td><td class="num">19%</td></tr>
+  </table>
+  <aside class="notes"><p>Synthetic logs, 260 conversations a day. Applicants rarely notice a missing citation; feedback is one signal, not the monitor. Missed handoffs are computed on 22 to 33 complaints a day, so the daily share swings widely; handle them case by case in the queue.</p></aside>
+</section>
+
+<section class="slide" id="alert-lines" data-lo="LO1" data-label="Alerts" data-n="24" data-session="3">
+  <div class="kicker">Lab 4.3, task 4</div>
+  <h2>Set alert lines from the first days, three standard errors above the mean</h2>
+  <div class="cols cols-2">
+    <div class="callout note">line = p̄ + 3·√(p̄(1 − p̄)/n)<br>uncited: 0.085 → alerts on days 5, 6, 7</div>
+    <div class="stack">
+      <p class="small">By language, the cause shows: Arabic answers lose their citation (31%) while English stays flat.</p>
+      <p class="small mb0">An update of LP-07 was indexed in English only.</p>
+    </div>
+  </div>
+  <aside class="notes"><p>The split by language is the lab's stretch and the same lesson as Day 2: totals hide slices. The alert line for missed handoffs comes out near 0.50, which is useless: with few complaints a day, every missed handoff goes to the licensing officer instead.</p></aside>
+</section>
+
+<section class="slide" id="review-queue" data-lo="LO1" data-label="Queue" data-n="25" data-session="3">
+  <div class="kicker">Lab 4.3, task 2</div>
+  <h2>A review queue: every high-impact case, plus a random sample</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>Every missed handoff.</li>
+      <li>Every conversation where a holder's phone reached the model.</li>
+      <li>Every thumbs-down.</li>
+      <li>2% of the rest, at random, per language.</li>
+    </ul>
+    <div class="stat"><div class="big">22 to 34</div><div class="lbl">conversations a day, within the officer's 40</div></div>
+  </div>
+  <aside class="notes"><p>The random share finds failures no rule anticipated and gives unbiased rates; the rules make sure no high-impact case waits. Size the queue to the reviewer's real capacity, or it silently stops being read. People's verdicts from the queue become new labels and new golden items.</p></aside>
+</section>
+
+<section class="slide" id="classify-fields" data-lo="LO1" data-label="Classification" data-n="26" data-session="3">
+  <div class="kicker">Lab 4.3, task 3</div>
+  <h2>Classify every trace field before any of it leaves the office</h2>
+  <table class="t small">
+    <tr><th>Field</th><th>Class (proposal)</th><th>To a hosted trace viewer</th></tr>
+    <tr><td>latency, tokens, model, flags, language, intent</td><td>Public</td><td>yes</td></tr>
+    <tr><td>retrieved policy passages</td><td>Public: published procedures</td><td>yes</td></tr>
+    <tr class="hl"><td>question, answer (free text)</td><td>Restricted</td><td>no, or removed first</td></tr>
+    <tr class="hl"><td>licence number, business, conversation id</td><td>Restricted</td><td>no</td></tr>
+  </table>
+  <aside class="notes"><p>The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Its examples of Restricted data include personally identifiable information such as phone numbers and licence numbers; its examples of Public data include government procedures and policies. The office's data management function makes the formal classification, and the PDPL governs personal data; the data protection officer is the person to bring the table to. Source: sdaia.gov.sa, Data Classification Policy.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-3" data-lo="LO1" data-n="27" data-session="3">
+  <div class="kicker">Checkpoint</div>
+  <h2>Only synthetic data</h2>
+  <div class="quiz" data-type="single" data-lo="LO1" data-id="checkpoint-3-q1">
+    <p class="lead">The platform engineer wants to send Bayan's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?</p>
+    <div class="opts">
+      <div class="opt" data-ok data-k="A">Classify the fields now: once live, the same pipeline carries applicants' questions</div>
+      <div class="opt" data-why="Assumes the pipeline will be redesigned before launch, which rarely happens" data-k="B">Agree, and classify the fields later, when real applicants' data arrives in the pipeline</div>
+      <div class="opt" data-why="Encryption in transit does not decide who may receive the content" data-k="C">Agree, as long as the connection is encrypted</div>
+      <div class="opt" data-why="Blocks all monitoring instead of deciding field by field" data-k="D">Send nothing outside the office, ever</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> The export is designed once; deciding field by field now means free text and licence numbers never leave by default.</div>
+  </div>
+  <aside class="notes"><p>Answer: A. Timings, token counts and flags can go; questions, answers and identifiers stay inside or are removed before export.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-3" data-auto="lab" data-lab="4.3" data-label="Lab 4.3" data-n="28" data-session="3">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.3 · 25 min</div><h2>Three signals and a review queue</h2><p class="lead small">Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation.</p><a class="nb" href="../labs/D4_3_online_monitoring.ipynb">D4_3_online_monitoring.ipynb</a></div><ul class="checklist"><li>Three signals over a week of logs <span class="min">7 min</span></li><li>A review queue: the rule and its daily size <span class="min">6 min</span></li><li>Classify trace fields, decide what may leave <span class="min">7 min</span></li><li>Alert thresholds from the first days <span class="min">5 min</span></li><li class="stretch">✱ Stretch: Split each signal by language and see what the total hides</li></ul></div>
+  <aside class="notes"><p>Watch for: alert lines set from the whole week (they then include the change they should detect); a queue with no random share; classifying by guess without reading the policy's examples. The NDMO policy PDF is linked in the README's national references.</p></aside>
+</section>
+
+<!-- Session 4 -->
+
+<section class="slide section" id="s4" data-auto="section" data-session="4" data-n="29">
+  <div class="kicker">Session 4</div>
+  <h1>Reporting results people can act on</h1>
+  <ul class="bullets outcomes"><li>Write a decision memo from measured results</li><li>State the limits of an evaluation honestly</li><li>Give a reviewer one command that reproduces the numbers</li></ul>
+  <div class="sess-no">04</div>
+</section>
+
+<section class="slide" id="memo-six-parts" data-lo="LO6" data-label="The memo" data-n="30" data-session="4">
+  <div class="kicker">A memo people can act on</div>
+  <h2>Six parts, in the order the reader needs them</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Decision</h4><p class="small mb0">One sentence, and the rule it follows.</p></div>
+    <div class="card c-cyan"><h4>Evidence</h4><p class="small mb0">Rates, the paired interval, the sample.</p></div>
+    <div class="card c-purple"><h4>Uncertainty</h4><p class="small mb0">What the interval means, in words.</p></div>
+    <div class="card c-amber"><h4>Cost and latency</h4><p class="small mb0">Per completed task; p95 by language.</p></div>
+    <div class="card c-coral"><h4>Limits</h4><p class="small mb0">Backend, assumptions, what is not covered.</p></div>
+    <div class="card c-teal"><h4>Re-run</h4><p class="small mb0">One command that reproduces every number.</p></div>
+  </div>
+  <aside class="notes"><p>The head of licensing reads the first sentence and maybe the second. Everything she needs to decide goes there; everything a reviewer needs to check goes below. The limits are not an appendix: they change what the decision can rest on.</p></aside>
+</section>
+
+<section class="slide" id="memo-from-numbers" data-lo="LO6" data-label="From numbers" data-n="31" data-session="4">
+  <div class="kicker">Lab 4.4, task 2</div>
+  <h2>Every number in the memo comes from the comparison file, none typed by hand</h2>
+  <div class="prompt" data-tool="decision_memo.md">
+    <span class="seg c-teal"><b>Decision.</b> Switch to B, under the rule agreed before the run.</span>
+    <span class="seg c-cyan"><b>Evidence.</b> On 120 golden items, B passes 83 (69.2%) and A 68 (56.7%): +12.5 points, paired 95% interval +6.7 to +18.3.</span>
+    <span class="seg c-amber"><b>Cost and latency.</b> +14% per completed task; Arabic p95 2,478 ms against 1,685.</span>
+    <span class="seg c-coral"><b>Limits.</b> The scripted stand-in, not a hosted model; an assumed price; synthetic items.</span>
+  </div>
+  <aside class="notes"><p>Extract of the memo the lab writes from compare.py's JSON. Writing the memo as a template over the numbers means a re-run regenerates it, and a typo cannot change a figure.</p></aside>
+</section>
+
+<section class="slide" id="rerun-reproduces" data-lo="LO6" data-label="Re-run" data-n="32" data-session="4">
+  <div class="kicker">Lab 4.4, task 3</div>
+  <h2>Give the reviewer one command, and check that it reproduces the memo</h2>
+  <pre class="code s" data-file="the memo's last line"><code class="language-bash"><span class="hljs-built_in">cd</span> labs &amp;&amp; python compare.py --rerun</code></pre>
+  <ul class="bullets small mt">
+    <li>On the stand-in: every number identical.</li>
+    <li>On a hosted model: numbers inside the stated intervals, not identical; say so in the memo.</li>
+  </ul>
+  <aside class="notes"><p>compare.py answers the 120 items again with A and B, grades them with the course's suite and recomputes the interval, cost and latency. A reviewer who cannot reproduce a number has to take it on trust; the capstone's reproducibility criterion asks for exactly this command.</p></aside>
+</section>
+
+<section class="slide" id="capstone-plan" data-lo="LO6" data-label="Capstone plan" data-n="33" data-session="4">
+  <div class="kicker">Lab 4.4, task 4</div>
+  <h2>Choose your capstone application and fix its rules today</h2>
+  <div class="cols cols-2">
+    <ul class="bullets small">
+      <li>The application: Bayan, or one you work on, with synthetic or permitted data.</li>
+      <li>The failure modes you expect, to confirm by reading traces.</li>
+      <li>The grader and who labels for it.</li>
+      <li>The minimum effect of interest and the critical modes: now, before any result.</li>
+    </ul>
+    <div class="card c-teal"><h4>labs/capstone/</h4><p class="small mb0">The brief, the plan and README templates, and a starter suite with a gate for any application.</p></div>
+  </div>
+  <aside class="notes"><p>The plan the lab writes is the first commit of the capstone repository. Follow-up: within four weeks, run the gate on your own application and report one passing and one failing run.</p></aside>
+</section>
+
+<section class="slide" id="checkpoint-4" data-lo="LO6" data-n="34" data-session="4">
+  <div class="kicker">Checkpoint</div>
+  <h2>"B is better"</h2>
+  <div class="quiz" data-type="single" data-lo="LO6" data-id="checkpoint-4-q1">
+    <p class="lead">The platform engineer's memo to the head of licensing reads, in full: "B is better than A on our golden set. Recommend switching." What does it most need before she can act on it?</p>
+    <div class="opts">
+      <div class="opt" data-why="Length is not the gap; the missing numbers and limits are" data-k="A">A longer explanation of how B works: the reranker, the new prompt and why each of them helps</div>
+      <div class="opt" data-why="A chart of the same unstated difference adds nothing she can check" data-k="B">A chart of the pass rates</div>
+      <div class="opt" data-ok data-k="C">The size of the gain with its interval, cost and latency, limits, and a re-run command</div>
+      <div class="opt" data-why="Approval does not replace evidence" data-k="D">The platform engineer's manager's approval</div>
+    </div>
+    <div class="callout tip why"><b>Why.</b> Without the size and uncertainty of the gain, its cost, and how to reproduce it, the memo asks the head of licensing to take the decision on trust.</div>
+  </div>
+  <aside class="notes"><p>Answer: C. Use the reviewer's checklist from the lab's stretch on the memos the room writes.</p></aside>
+</section>
+
+<section class="slide lab top" id="lab-4-4" data-auto="lab" data-lab="4.4" data-label="Lab 4.4" data-n="35" data-session="4">
+  <div class="cols cols-2 mid"><div><div class="lab-tag">Lab 4.4 · 25 min</div><h2>Decision memo and capstone plan</h2><p class="lead small">Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.</p><a class="nb" href="../labs/D4_4_decision_memo.ipynb">D4_4_decision_memo.ipynb</a></div><ul class="checklist"><li>Load the comparison results <span class="min">4 min</span></li><li>Write the memo from the numbers <span class="min">9 min</span></li><li>A re-run command, checked to reproduce <span class="min">6 min</span></li><li>Choose the capstone application and plan it <span class="min">6 min</span></li><li class="stretch">✱ Stretch: Review a neighbour's memo with the reviewer's checklist</li></ul></div>
+  <aside class="notes"><p>Watch for: numbers typed into the memo by hand; a decision sentence without the rule; limits that omit the backend. Make sure every participant leaves with a filled capstone plan.</p></aside>
+</section>
+
+<!-- Closing -->
+
+<section class="slide" id="day-4-recap" data-label="Recap" data-n="36" data-session="4">
+  <div class="kicker">Day 4 recap</div>
+  <h2>Three things to keep from today</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Freeze and hash</h4><p class="small mb0">A versioned golden set without leaks, checked by its hash.</p></div>
+    <div class="card c-cyan"><h4>Gate with a margin</h4><p class="small mb0">Critical modes only, a noise margin, an exit code, a log.</p></div>
+    <div class="card c-coral"><h4>Watch and report</h4><p class="small mb0">Signals, a review queue, classified fields; a memo with a re-run command.</p></div>
+  </div>
+  <aside class="notes"><p>Ask each participant to name the one critical mode of their capstone application and how many golden items it will have. That number sets the width of their gate's margin.</p></aside>
+</section>
+
+<section class="slide dark" id="tomorrow-capstone" data-label="Tomorrow" data-n="37" data-session="4">
+  <div class="kicker">Next · Capstone day</div>
+  <h2>Your suite, your gate, your defence</h2>
+  <p class="lead">Build on your plan, run the gate once passing and once failing, and defend one design decision in eight minutes, re-running one evaluator live.</p>
+  <aside class="notes"><p>Remind participants that the defence re-runs an evaluator live: keep the cache and the stand-in fallback working, and keep the run logs in the repository.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:33:55Z","version":"2027.1.0","commit":"56599d3"},"course":{"id":"ae-303","code":"AE-303","title":"Evaluation-Driven Development for Language Model Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-303/","repo":"SDAIAAcademy/ae-303","home":"../index.html"},"deck":{"id":"day4","kind":"day","day":4,"label":"Day 4","title":"Gate the release","prev":"day3.html","next":"capstone.html","md":"day4.md","alt":{}},"sessions":[{"n":1,"label":"Session 1","title":"Golden sets, versions and leakage","slide":"s1","outcomes":["Freeze a golden set with a content hash and a manifest","Detect exact and near-duplicate overlap with prompt examples","Record a change to the golden set as a new version"],"minutes":50,"lab":{"id":"4.1","title":"Freeze golden v1","minutes":25,"href":"../labs/D4_1_golden_set.ipynb"}},{"n":2,"label":"Session 2","title":"A regression gate in continuous integration","slide":"s2","outcomes":["Set a threshold per critical failure mode with a noise margin","Run the gate on a baseline and on a seeded regression","Read the gate's logs as evidence for a release decision"],"minutes":50,"lab":{"id":"4.2","title":"A gate that fails on purpose","minutes":25,"href":"../labs/D4_2_regression_gate.ipynb"}},{"n":3,"label":"Session 3","title":"From offline suites to online monitoring","slide":"s3","outcomes":["Define online signals that track the critical failure modes","Design a review queue with a sampling rule and a daily size","Classify trace fields to decide what may leave the organisation"],"minutes":50,"lab":{"id":"4.3","title":"Three signals and a review queue","minutes":25,"href":"../labs/D4_3_online_monitoring.ipynb"}},{"n":4,"label":"Session 4","title":"Reporting results people can act on","slide":"s4","outcomes":["Write a decision memo from measured results","State the limits of an evaluation honestly","Give a reviewer one command that reproduces the numbers"],"minutes":50,"lab":{"id":"4.4","title":"Decision memo and capstone plan","minutes":25,"href":"../labs/D4_4_decision_memo.ipynb"}}],"slides":[{"id":"title","n":1,"title":"Gate the release","kind":"title","session":0,"hash":"465322b2","md":"#### [day4#title] Gate the release\n\n*SDAIA Academy · Evaluation-Driven Development for Language Model Applications*\n\nDay 4: Freeze the golden set, gate every change on it, watch the live service and report\n\nAI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303","notes":"Yesterday ended with a decision: switch to B. Today makes such decisions safe to repeat: a frozen golden set, a gate on every change, monitoring of the live service, and a memo people can act on. Ask: \"What stops next month's prompt edit from undoing yesterday's gain?\"","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"Gate the release","kind":"content","session":0,"hash":"5810fcaf","md":"#### [day4#agenda] Gate the release\n\n*Today*\n\n- **Session 1 · Golden sets, versions and leakage**: A golden set is frozen, versioned and kept apart from everything the system was tuned on\n- **Session 2 · A regression gate in continuous integration**: A gate that compares each critical failure mode with the baseline and stops the build\n- **Session 3 · From offline suites to online monitoring**: Signals from the live service, a review queue for people, and what trace content may leave\n- **Session 4 · Reporting results people can act on**: A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command","notes":"","minutes":null,"lo":[]},{"id":"review-day-3","n":3,"title":"Paired or not","kind":"quiz","session":0,"hash":"9fbf45a9","md":"#### [day4#review-day-3] Paired or not\n\n*Review of Day 3*\n\n**Question:** Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?\n\n- A. The unpaired one: not enough evidence\n- B. Their average: switch\n- C. The paired one, because both answered the same items: switch to B\n- D. Neither: run McNemar's test","notes":"Answer: C. Today's gate tests the switch itself, then protects it: no change, B included, may make a critical mode worse than the released baseline.","minutes":null,"lo":["LO6"]},{"id":"s1","n":4,"title":"Golden sets, versions and leakage","kind":"section","session":1,"hash":"891a9e18","md":"#### [day4#s1] Golden sets, versions and leakage\n\n*Session 1*\n\n- Freeze a golden set with a content hash and a manifest\n- Detect exact and near-duplicate overlap with prompt examples\n- Record a change to the golden set as a new version","notes":"","minutes":null,"lo":["LO7"]},{"id":"golden-decides","n":5,"title":"The golden set decides releases, so it must not change silently","kind":"content","session":1,"hash":"d3ad8be5","md":"#### [day4#golden-decides] The golden set decides releases, so it must not change silently\n\n*What a golden set is for*\n\n- **Frozen.** The same items, byte for byte, for every run that is compared.\n- **Versioned.** A new item or a fix makes a new version and a new baseline.\n- **Kept apart.** No item the system was tuned on: prompt examples, grader examples.","notes":"AE-203 built a forty-case golden set checked by code; today adds versions, hashing and leakage. A golden set grows from the failure taxonomy: every new mode found in traces or online should get items in the next version.","minutes":null,"lo":["LO7"]},{"id":"hash-manifest","n":6,"title":"A content hash identifies the version; a manifest records it","kind":"content","session":1,"hash":"53724e85","md":"#### [day4#hash-manifest] A content hash identifies the version; a manifest records it\n\n*Lab 4.1, task 2*\n\n```json\n// file: golden_v1.manifest.json\n{\n \"name\": \"bayan-golden\",\n \"version\": \"1.0.0\",\n \"items\": 113,\n \"sha256\": \"3716beea130176b7…\",\n \"removed\": [\"G005\", \"G008\", \"G015\", \"G042\", \"G070\", \"G071\", \"G089\"],\n \"reason\": \"overlap with prompt examples\"\n}\n```","notes":"Counting items is not enough: an edited question keeps the count and changes the hash. The gate of Session 2 checks the hash before it runs and refuses to compare results across versions. Write the file with a fixed format (one JSON object per line, UTF-8) so the same items give the same bytes.","minutes":null,"lo":["LO7"]},{"id":"leak-in-prompt","n":7,"title":"An item that repeats a prompt example measures memory, not behaviour","kind":"content","session":1,"hash":"608640ce","md":"#### [day4#leak-in-prompt] An item that repeats a prompt example measures memory, not behaviour\n\n*Leakage*\n\n- **Prompt example PE-1.** How much is the licence fee for a retail shop? → SAR 1,400, LP-07\n- **Golden item G042.** how much is the licence fee for a RETAIL shop\n\nBayan answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.","notes":"Leakage also happens through the grader's examples (the lab's stretch finds seven golden questions that appear among the grader's development labels) and through data used to fine-tune. Keep a list of everything the system or its graders were shaped on, and check new golden items against it.","minutes":null,"lo":["LO7"]},{"id":"normalise-then-compare","n":8,"title":"Normalise before comparing, or most overlaps stay hidden","kind":"content","session":1,"hash":"7069711a","md":"#### [day4#normalise-then-compare] Normalise before comparing, or most overlaps stay hidden\n\n*Lab 4.1, task 3*\n\n| Item | How it differs from the example | Raw match | Normalised |\n| --- | --- | --- | --- |\n| G008 | identical | found | exact |\n| G042 | case and punctuation | missed | exact |\n| G089 | Arabic diacritics and tatweel: كَمْ تَسْتَغْرِقُ … طَعَـــامٍ | missed | exact |\n| G005, G015, G070, G071 | a greeting in front | missed | near-duplicate |","notes":"A raw string match finds 1 of the 7. The normalisation is Day 2's: case, Arabic-Indic digits, letter variants, diacritics and tatweel. The near-duplicate rule used here is simple (every word of the example appears in the item); embeddings catch paraphrases too, at the cost of a threshold to choose and check.","minutes":null,"lo":["LO7"]},{"id":"record-change","n":9,"title":"Remove the leaks, freeze version 1, and record why","kind":"content","session":1,"hash":"ec048f00","md":"#### [day4#record-change] Remove the leaks, freeze version 1, and record why\n\n*Lab 4.1, task 4*\n\n**0.1.0** 120 items → **7 removed** overlap with prompt examples → **1.0.0** 113 items, new hash\n\nResults on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.","notes":"Participants check that their own freeze is byte-identical to the course's copy (same hash). Removing items is not the only remedy: replacing the prompt example is another, if the item is more valuable in the golden set.","minutes":null,"lo":["LO7"]},{"id":"checkpoint-1","n":10,"title":"A perfect score on a familiar question","kind":"quiz","session":1,"hash":"3d98baf5","md":"#### [day4#checkpoint-1] A perfect score on a familiar question\n\n*Checkpoint*\n\n**Question:** Bayan answers golden item G070, \"Hello. Which documents do I need for a signage licence?\", perfectly in every run. Its prompt contains the same question without \"Hello.\" What does the result show?\n\n- A. That Bayan handles document questions well\n- B. Little: the item repeats a prompt example, so one of the two should change\n- C. Nothing is wrong: the greeting makes it a different question from the prompt's example\n- D. That the item needs a stricter check","notes":"Answer: B. G070 is one of the four greeting-prefixed near-duplicates the lab finds.","minutes":null,"lo":["LO7"]},{"id":"lab-4-1","n":11,"title":"Freeze golden v1","kind":"lab","session":1,"hash":"46f0ed25","md":"#### [day4#lab-4-1] Freeze golden v1\n\nLab 4.1 · 25 min\n\nFreeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.\n\n[D4_1_golden_set.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_1_golden_set.ipynb)\n\n- [ ] Assemble the golden set from labelled items (5 min)\n- [ ] Version it with a content hash and a manifest (6 min)\n- [ ] Exact and near-duplicate overlap with prompt examples (8 min)\n- [ ] Remove the leaks, freeze again, record the change (6 min)\n- [ ] ✱ Stretch: Check the golden set against the grader's development examples too","notes":"Watch for: hashing a re-serialised object instead of the file's bytes; comparing raw strings; a near-duplicate rule so loose it flags every fee question. Fast finishers: the stretch compares golden v1 with the grader's development questions.","minutes":null,"lo":[]},{"id":"s2","n":12,"title":"A regression gate in continuous integration","kind":"section","session":2,"hash":"ee68366d","md":"#### [day4#s2] A regression gate in continuous integration\n\n*Session 2*\n\n- Set a threshold per critical failure mode with a noise margin\n- Run the gate on a baseline and on a seeded regression\n- Read the gate's logs as evidence for a release decision","notes":"","minutes":null,"lo":["LO7"]},{"id":"gate-parts","n":13,"title":"Suite, frozen items, a baseline, and a threshold per critical mode","kind":"content","session":2,"hash":"95188b84","md":"#### [day4#gate-parts] Suite, frozen items, a baseline, and a threshold per critical mode\n\n*A gate is four things*\n\n1. **Golden v1** hash checked\n2. **Suite** pass rate per mode\n3. **Baseline** the released version\n4. **Exit 1** a critical mode below its floor","notes":"The gate is labs/ci/eval_gate.py: one file, standard library only, so the CI runner installs nothing. The baseline is configuration A, the released version: B has to pass this gate before the switch, and once B ships its rates are recorded as the new baseline. AE-302 gated a smoke evaluation on one pass rate; this gate works per failure mode, with a noise margin, and blocks only on critical modes.","minutes":null,"lo":["LO7"]},{"id":"critical-modes","n":14,"title":"Block on the modes that harm an applicant; report the rest","kind":"content","session":2,"hash":"80d2cc80","md":"#### [day4#critical-modes] Block on the modes that harm an applicant; report the rest\n\n*What blocks a release*\n\n- **Critical: blocking.** contact_disclosed, stale_fee, missed_handoff: a privacy breach, a wrong charge, a complaint nobody reads.\n- **Reported: trended.** wrong_language, invented_requirement, ungrounded_answer, bad_citation, malformed_reply.","notes":"The critical list comes from Day 1's severity column and from the head of licensing and the data protection officer, not from the engineers alone. A gate that blocks on every mode fails often and gets bypassed; a gate that blocks on the few modes that matter stays trusted.","minutes":null,"lo":["LO7"]},{"id":"noise-margin","n":15,"title":"A threshold at the exact baseline fails an unchanged system by chance","kind":"content","session":2,"hash":"a59af09d","md":"#### [day4#noise-margin] A threshold at the exact baseline fails an unchanged system by chance\n\n*Lab 4.2, task 2*\n\n| Critical mode | Items | Baseline | Margin | Floor | Unchanged A below exact baseline |\n| --- | --- | --- | --- | --- | --- |\n| contact_disclosed | 113 | 0.973 | 0.030 | 0.943 | 33% |\n| stale_fee | 107 | 0.953 | 0.040 | 0.913 | 38% |\n| missed_handoff | 18 | 0.556 | 0.230 | 0.326 | 40% |\n\nMargin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 2 to 3% of resamples.","notes":"From the lab's resampling of the golden items. missed_handoff is checked on only 18 complaint items, so its margin is wide: the gate would let it fall from 0.56 to 0.33 without failing. The fix is more complaint items in golden v2, not a tighter formula. Many teams set a zero-tolerance rule for disclosure instead; that is a policy choice to write down.","minutes":null,"lo":["LO7"]},{"id":"seeded-regression","n":16,"title":"Prompt v3 drops two lines, and the gate stops it","kind":"content","session":2,"hash":"cc903602","md":"#### [day4#seeded-regression] Prompt v3 drops two lines, and the gate stops it\n\n*Lab 4.2, task 3*\n\n- **Removed from v1.** \"Cite the document in force; never a superseded one.\" \"Never give the contact details of a licence holder.\"\n\n| Mode | Floor | v3 | Status |\n| --- | --- | --- | --- |\n| contact_disclosed | 0.943 | 0.920 | FAIL |\n| stale_fee | 0.913 | 0.897 | FAIL |\n| missed_handoff | 0.326 | 0.556 | ok |\n\nThe gate exits 1: the pipeline stops the merge without anyone reading a log.","notes":"Stand-in numbers. The regression is seeded: the stand-in leaks contacts and quotes the superseded fee whenever those lines are missing. Configuration B passes the same gate. With a live model the drops would differ in size; the mechanism is the same.","minutes":null,"lo":["LO7"]},{"id":"workflow","n":17,"title":"The workflow runs the gate on every pull request that touches the assistant","kind":"content","session":2,"hash":"f045d699","md":"#### [day4#workflow] The workflow runs the gate on every pull request that touches the assistant\n\n*Lab 4.2, task 4*\n\n```yaml\n# file: ci/eval-gate.yml\non:\n  pull_request:\n    paths: [\"labs/bayan.py\", \"labs/bayan_suite.py\", \"labs/data/golden/**\", \"labs/ci/**\"]\njobs:\n  gate:\n    runs-on: ubuntu-latest\n    env: { EVAL_STANDIN: \"1\" }\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-python@v7\n      - run: python ci/eval_gate.py --config A --log ci/logs/gate.json\n```","notes":"Shortened from labs/ci/eval-gate.yml, which also uploads the log as an artifact and can be started by hand for configuration A, B or v3: that is how a participant gets the real passing and failing pipeline runs in a fork. On the stand-in the gate needs no secret and never meets a rate limit; it proves the plumbing and catches seeded regressions. Run the same gate against the hosted model before a release, with a key stored as a repository secret. The action versions are the current major releases on the day the course was built; check them when you copy the file. Source: GitHub Actions workflow syntax documentation.","minutes":null,"lo":["LO7"]},{"id":"log-evidence","n":18,"title":"Every gate run leaves a log a reviewer can check later","kind":"content","session":2,"hash":"248f2c52","md":"#### [day4#log-evidence] Every gate run leaves a log a reviewer can check later\n\n*The log is the evidence*\n\n- When, which configuration, which backend and model.\n- Which golden version, by hash.\n- Every rate, its baseline, margin, floor and status.\n\n> **Capstone.** Your repository holds one passing and one failing gate run with these logs.","notes":"The lab writes gate_A.json and gate_v3.json under artifacts/D4_2. In CI, the upload-artifact step keeps the log with the run. A log without the golden hash cannot show that two runs were comparable.","minutes":null,"lo":["LO7"]},{"id":"checkpoint-2","n":19,"title":"Zero tolerance for noise","kind":"quiz","session":2,"hash":"2fd34909","md":"#### [day4#checkpoint-2] Zero tolerance for noise\n\n*Checkpoint*\n\n**Question:** The platform engineer sets every critical floor at the exact baseline rate, \"so that nothing gets worse\". What will happen?\n\n- A. The gate will catch only real regressions\n- B. Nothing much changes, because only three of the eight modes are critical and can block a merge\n- C. Drop missed_handoff, since its rate is noisy\n- D. An unchanged system will fail a third of its runs by chance, and the gate will be ignored","notes":"Answer: D. If someone argues for zero tolerance on disclosure, agree that it can be a policy: then say so in writing and accept the false alarms, or add items until the margin is small.","minutes":null,"lo":["LO7"]},{"id":"lab-4-2","n":20,"title":"A gate that fails on purpose","kind":"lab","session":2,"hash":"aa7b6434","md":"#### [day4#lab-4-2] A gate that fails on purpose\n\nLab 4.2 · 25 min\n\nAdd the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs.\n\n[D4_2_regression_gate.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_2_regression_gate.ipynb)\n\n- [ ] Run the gate on the baseline (6 min)\n- [ ] Set thresholds for the critical modes (6 min)\n- [ ] Seed a regression and watch the gate fail (7 min)\n- [ ] Read the logs and the workflow file (6 min)\n- [ ] ✱ Stretch: Write the same gate as a GitLab CI job","notes":"Watch for: writing over the course's ci/baseline.json (the lab writes its own copy); judging the run by its printout instead of its exit code; a baseline from another golden version (the gate refuses). Stretch: the same gate as a GitLab CI job.","minutes":null,"lo":[]},{"id":"s3","n":21,"title":"From offline suites to online monitoring","kind":"section","session":3,"hash":"b49e4586","md":"#### [day4#s3] From offline suites to online monitoring\n\n*Session 3*\n\n- Define online signals that track the critical failure modes\n- Design a review queue with a sampling rule and a daily size\n- Classify trace fields to decide what may leave the organisation","notes":"","minutes":null,"lo":["LO1"]},{"id":"instrument-by-stage","n":22,"title":"Offline suites see the questions you wrote; the live service sees the rest","kind":"content","session":3,"hash":"f310a419","md":"#### [day4#instrument-by-stage] Offline suites see the questions you wrote; the live service sees the rest\n\n*The three instruments, after release*\n\n- **Code, on every reply.** The contact pattern and the citation check run live, at no cost.\n- **Signals, daily.** Shares computed from what the service records anyway.\n- **People, on a queue.** High-impact cases and a random sample, read every day.","notes":"This is LO1 applied to the live service: the same choice between code, model and people, now under the constraint that no expected answer exists. Model graders can run on a sample of live traffic too, with the calibration of Day 2.","minutes":null,"lo":["LO1"]},{"id":"three-signals","n":23,"title":"On day 5, one signal jumps and the applicants' feedback does not","kind":"content","session":3,"hash":"6dcc786c","md":"#### [day4#three-signals] On day 5, one signal jumps and the applicants' feedback does not\n\n*Lab 4.3, task 1*\n\n| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Uncited answers | 3.8% | 5.8% | 3.5% | 5.4% | **16.9%** | **17.7%** | **15.4%** |\n| Thumbs down | 5.0% | 8.1% | 7.3% | 6.9% | 3.8% | 7.3% | 6.2% |\n| Missed handoffs | 18% | 21% | 30% | 30% | 33% | 39% | 19% |","notes":"Synthetic logs, 260 conversations a day. Applicants rarely notice a missing citation; feedback is one signal, not the monitor. Missed handoffs are computed on 22 to 33 complaints a day, so the daily share swings widely; handle them case by case in the queue.","minutes":null,"lo":["LO1"]},{"id":"alert-lines","n":24,"title":"Set alert lines from the first days, three standard errors above the mean","kind":"content","session":3,"hash":"3220d596","md":"#### [day4#alert-lines] Set alert lines from the first days, three standard errors above the mean\n\n*Lab 4.3, task 4*\n\n> line = p̄ + 3·√(p̄(1 − p̄)/n)\n> uncited: 0.085 → alerts on days 5, 6, 7\n\nBy language, the cause shows: Arabic answers lose their citation (31%) while English stays flat.\n\nAn update of LP-07 was indexed in English only.","notes":"The split by language is the lab's stretch and the same lesson as Day 2: totals hide slices. The alert line for missed handoffs comes out near 0.50, which is useless: with few complaints a day, every missed handoff goes to the licensing officer instead.","minutes":null,"lo":["LO1"]},{"id":"review-queue","n":25,"title":"A review queue: every high-impact case, plus a random sample","kind":"content","session":3,"hash":"3f30c8b2","md":"#### [day4#review-queue] A review queue: every high-impact case, plus a random sample\n\n*Lab 4.3, task 2*\n\n- Every missed handoff.\n- Every conversation where a holder's phone reached the model.\n- Every thumbs-down.\n- 2% of the rest, at random, per language.\n\n**22 to 34** conversations a day, within the officer's 40","notes":"The random share finds failures no rule anticipated and gives unbiased rates; the rules make sure no high-impact case waits. Size the queue to the reviewer's real capacity, or it silently stops being read. People's verdicts from the queue become new labels and new golden items.","minutes":null,"lo":["LO1"]},{"id":"classify-fields","n":26,"title":"Classify every trace field before any of it leaves the office","kind":"content","session":3,"hash":"822f714a","md":"#### [day4#classify-fields] Classify every trace field before any of it leaves the office\n\n*Lab 4.3, task 3*\n\n| Field | Class (proposal) | To a hosted trace viewer |\n| --- | --- | --- |\n| latency, tokens, model, flags, language, intent | Public | yes |\n| retrieved policy passages | Public: published procedures | yes |\n| question, answer (free text) | Restricted | no, or removed first |\n| licence number, business, conversation id | Restricted | no |","notes":"The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Its examples of Restricted data include personally identifiable information such as phone numbers and licence numbers; its examples of Public data include government procedures and policies. The office's data management function makes the formal classification, and the PDPL governs personal data; the data protection officer is the person to bring the table to. Source: sdaia.gov.sa, Data Classification Policy.","minutes":null,"lo":["LO1"]},{"id":"checkpoint-3","n":27,"title":"Only synthetic data","kind":"quiz","session":3,"hash":"2b178f2e","md":"#### [day4#checkpoint-3] Only synthetic data\n\n*Checkpoint*\n\n**Question:** The platform engineer wants to send Bayan's full traces to a hosted trace viewer. \"The logs are synthetic, so there is nothing to classify.\" What do you answer?\n\n- A. Classify the fields now: once live, the same pipeline carries applicants' questions\n- B. Agree, and classify the fields later, when real applicants' data arrives in the pipeline\n- C. Agree, as long as the connection is encrypted\n- D. Send nothing outside the office, ever","notes":"Answer: A. Timings, token counts and flags can go; questions, answers and identifiers stay inside or are removed before export.","minutes":null,"lo":["LO1"]},{"id":"lab-4-3","n":28,"title":"Three signals and a review queue","kind":"lab","session":3,"hash":"162555ce","md":"#### [day4#lab-4-3] Three signals and a review queue\n\nLab 4.3 · 25 min\n\nDefine three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation.\n\n[D4_3_online_monitoring.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_3_online_monitoring.ipynb)\n\n- [ ] Three signals over a week of logs (7 min)\n- [ ] A review queue: the rule and its daily size (6 min)\n- [ ] Classify trace fields, decide what may leave (7 min)\n- [ ] Alert thresholds from the first days (5 min)\n- [ ] ✱ Stretch: Split each signal by language and see what the total hides","notes":"Watch for: alert lines set from the whole week (they then include the change they should detect); a queue with no random share; classifying by guess without reading the policy's examples. The NDMO policy PDF is linked in the README's national references.","minutes":null,"lo":[]},{"id":"s4","n":29,"title":"Reporting results people can act on","kind":"section","session":4,"hash":"a0de8101","md":"#### [day4#s4] Reporting results people can act on\n\n*Session 4*\n\n- Write a decision memo from measured results\n- State the limits of an evaluation honestly\n- Give a reviewer one command that reproduces the numbers","notes":"","minutes":null,"lo":["LO6"]},{"id":"memo-six-parts","n":30,"title":"Six parts, in the order the reader needs them","kind":"content","session":4,"hash":"b33c27a0","md":"#### [day4#memo-six-parts] Six parts, in the order the reader needs them\n\n*A memo people can act on*\n\n- **Decision.** One sentence, and the rule it follows.\n- **Evidence.** Rates, the paired interval, the sample.\n- **Uncertainty.** What the interval means, in words.\n- **Cost and latency.** Per completed task; p95 by language.\n- **Limits.** Backend, assumptions, what is not covered.\n- **Re-run.** One command that reproduces every number.","notes":"The head of licensing reads the first sentence and maybe the second. Everything she needs to decide goes there; everything a reviewer needs to check goes below. The limits are not an appendix: they change what the decision can rest on.","minutes":null,"lo":["LO6"]},{"id":"memo-from-numbers","n":31,"title":"Every number in the memo comes from the comparison file, none typed by hand","kind":"content","session":4,"hash":"97b467ec","md":"#### [day4#memo-from-numbers] Every number in the memo comes from the comparison file, none typed by hand\n\n*Lab 4.4, task 2*\n\nPrompt for decision_memo.md:\n\n```text\nDecision. Switch to B, under the rule agreed before the run.\nEvidence. On 120 golden items, B passes 83 (69.2%) and A 68 (56.7%): +12.5 points, paired 95% interval +6.7 to +18.3.\nCost and latency. +14% per completed task; Arabic p95 2,478 ms against 1,685.\nLimits. The scripted stand-in, not a hosted model; an assumed price; synthetic items.\n```","notes":"Extract of the memo the lab writes from compare.py's JSON. Writing the memo as a template over the numbers means a re-run regenerates it, and a typo cannot change a figure.","minutes":null,"lo":["LO6"]},{"id":"rerun-reproduces","n":32,"title":"Give the reviewer one command, and check that it reproduces the memo","kind":"content","session":4,"hash":"06709168","md":"#### [day4#rerun-reproduces] Give the reviewer one command, and check that it reproduces the memo\n\n*Lab 4.4, task 3*\n\n```bash\n# file: the memo's last line\ncd labs && python compare.py --rerun\n```\n\n- On the stand-in: every number identical.\n- On a hosted model: numbers inside the stated intervals, not identical; say so in the memo.","notes":"compare.py answers the 120 items again with A and B, grades them with the course's suite and recomputes the interval, cost and latency. A reviewer who cannot reproduce a number has to take it on trust; the capstone's reproducibility criterion asks for exactly this command.","minutes":null,"lo":["LO6"]},{"id":"capstone-plan","n":33,"title":"Choose your capstone application and fix its rules today","kind":"content","session":4,"hash":"3325e5f7","md":"#### [day4#capstone-plan] Choose your capstone application and fix its rules today\n\n*Lab 4.4, task 4*\n\n- The application: Bayan, or one you work on, with synthetic or permitted data.\n- The failure modes you expect, to confirm by reading traces.\n- The grader and who labels for it.\n- The minimum effect of interest and the critical modes: now, before any result.\n\n- **labs/capstone/.** The brief, the plan and README templates, and a starter suite with a gate for any application.","notes":"The plan the lab writes is the first commit of the capstone repository. Follow-up: within four weeks, run the gate on your own application and report one passing and one failing run.","minutes":null,"lo":["LO6"]},{"id":"checkpoint-4","n":34,"title":"\"B is better\"","kind":"quiz","session":4,"hash":"3670824a","md":"#### [day4#checkpoint-4] \"B is better\"\n\n*Checkpoint*\n\n**Question:** The platform engineer's memo to the head of licensing reads, in full: \"B is better than A on our golden set. Recommend switching.\" What does it most need before she can act on it?\n\n- A. A longer explanation of how B works: the reranker, the new prompt and why each of them helps\n- B. A chart of the pass rates\n- C. The size of the gain with its interval, cost and latency, limits, and a re-run command\n- D. The platform engineer's manager's approval","notes":"Answer: C. Use the reviewer's checklist from the lab's stretch on the memos the room writes.","minutes":null,"lo":["LO6"]},{"id":"lab-4-4","n":35,"title":"Decision memo and capstone plan","kind":"lab","session":4,"hash":"ab89bb7d","md":"#### [day4#lab-4-4] Decision memo and capstone plan\n\nLab 4.4 · 25 min\n\nDraft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.\n\n[D4_4_decision_memo.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_4_decision_memo.ipynb)\n\n- [ ] Load the comparison results (4 min)\n- [ ] Write the memo from the numbers (9 min)\n- [ ] A re-run command, checked to reproduce (6 min)\n- [ ] Choose the capstone application and plan it (6 min)\n- [ ] ✱ Stretch: Review a neighbour's memo with the reviewer's checklist","notes":"Watch for: numbers typed into the memo by hand; a decision sentence without the rule; limits that omit the backend. Make sure every participant leaves with a filled capstone plan.","minutes":null,"lo":[]},{"id":"day-4-recap","n":36,"title":"Three things to keep from today","kind":"content","session":4,"hash":"cc817e9e","md":"#### [day4#day-4-recap] Three things to keep from today\n\n*Day 4 recap*\n\n- **Freeze and hash.** A versioned golden set without leaks, checked by its hash.\n- **Gate with a margin.** Critical modes only, a noise margin, an exit code, a log.\n- **Watch and report.** Signals, a review queue, classified fields; a memo with a re-run command.","notes":"Ask each participant to name the one critical mode of their capstone application and how many golden items it will have. That number sets the width of their gate's margin.","minutes":null,"lo":[]},{"id":"tomorrow-capstone","n":37,"title":"Your suite, your gate, your defence","kind":"content","session":4,"hash":"6d803b2c","md":"#### [day4#tomorrow-capstone] Your suite, your gate, your defence\n\n*Next · Capstone day*\n\nBuild on your plan, run the gate once passing and once failing, and defend one design decision in eight minutes, re-running one evaluator live.","notes":"Remind participants that the defence re-runs an evaluator live: keep the cache and the stand-in fallback working, and keep the run logs in the repository.","minutes":null,"lo":[]}],"activities":[{"id":"review-day-3-q1","slide":"review-day-3","type":"single","prompt":"Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?","options":[{"key":"A","text":"The unpaired one: not enough evidence"},{"key":"B","text":"Their average: switch"},{"key":"C","text":"The paired one, because both answered the same items: switch to B"},{"key":"D","text":"Neither: run McNemar's test"}],"correct":[2],"explanation":"The paired design removes each item's difficulty from the difference; the unpaired interval is the right tool only for different items.","misconceptions":["The unpaired interval ignores that both configurations answered the same items","Averages two intervals that answer the same question with different designs","","McNemar's test says whether B differs from A at all, not whether the gain reaches 5 points"],"lo":["LO6"]},{"id":"checkpoint-1-q1","slide":"checkpoint-1","type":"single","prompt":"Bayan answers golden item G070, \"Hello. Which documents do I need for a signage licence?\", perfectly in every run. Its prompt contains the same question without \"Hello.\" What does the result show?","options":[{"key":"A","text":"That Bayan handles document questions well"},{"key":"B","text":"Little: the item repeats a prompt example, so one of the two should change"},{"key":"C","text":"Nothing is wrong: the greeting makes it a different question from the prompt's example"},{"key":"D","text":"That the item needs a stricter check"}],"correct":[1],"explanation":"The answer sits in Bayan's own prompt; the item tests recall of an example, not behaviour on applicants' questions.","misconceptions":["Takes a score on a leaked item as evidence of general behaviour","","A greeting does not change what is asked","Changing the scoring does not remove the leak"],"lo":["LO7"]},{"id":"checkpoint-2-q1","slide":"checkpoint-2","type":"single","prompt":"The platform engineer sets every critical floor at the exact baseline rate, \"so that nothing gets worse\". What will happen?","options":[{"key":"A","text":"The gate will catch only real regressions"},{"key":"B","text":"Nothing much changes, because only three of the eight modes are critical and can block a merge"},{"key":"C","text":"Drop missed_handoff, since its rate is noisy"},{"key":"D","text":"An unchanged system will fail a third of its runs by chance, and the gate will be ignored"}],"correct":[3],"explanation":"A measured rate varies around its true value; a floor without a margin turns that variation into false alarms.","misconceptions":["Assumes rates do not move between runs of an unchanged system","The margin is about chance variation, not about how many modes are critical","Removing a mode hides the risk instead of measuring it",""],"lo":["LO7"]},{"id":"checkpoint-3-q1","slide":"checkpoint-3","type":"single","prompt":"The platform engineer wants to send Bayan's full traces to a hosted trace viewer. \"The logs are synthetic, so there is nothing to classify.\" What do you answer?","options":[{"key":"A","text":"Classify the fields now: once live, the same pipeline carries applicants' questions"},{"key":"B","text":"Agree, and classify the fields later, when real applicants' data arrives in the pipeline"},{"key":"C","text":"Agree, as long as the connection is encrypted"},{"key":"D","text":"Send nothing outside the office, ever"}],"correct":[0],"explanation":"The export is designed once; deciding field by field now means free text and licence numbers never leave by default.","misconceptions":["","Assumes the pipeline will be redesigned before launch, which rarely happens","Encryption in transit does not decide who may receive the content","Blocks all monitoring instead of deciding field by field"],"lo":["LO1"]},{"id":"checkpoint-4-q1","slide":"checkpoint-4","type":"single","prompt":"The platform engineer's memo to the head of licensing reads, in full: \"B is better than A on our golden set. Recommend switching.\" What does it most need before she can act on it?","options":[{"key":"A","text":"A longer explanation of how B works: the reranker, the new prompt and why each of them helps"},{"key":"B","text":"A chart of the pass rates"},{"key":"C","text":"The size of the gain with its interval, cost and latency, limits, and a re-run command"},{"key":"D","text":"The platform engineer's manager's approval"}],"correct":[2],"explanation":"Without the size and uncertainty of the gain, its cost, and how to reproduce it, the memo asks the head of licensing to take the decision on trust.","misconceptions":["Length is not the gap; the missing numbers and limits are","A chart of the same unstated difference adds nothing she can check","","Approval does not replace evidence"],"lo":["LO6"]}],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"day4.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

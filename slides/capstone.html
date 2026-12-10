@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="deck" data-track="ai-engineering">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone · Capstone: an evaluation suite and its release gate · Evaluation-Driven Development for Language Model Applications</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<link rel="icon" href="../_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="capstone.md">
+<link rel="describedby" href="../llms.txt">
+<link rel="stylesheet" href="../_engine/academy.css">
+</head>
+<body>
+<div class="deck" data-course="Evaluation-Driven Development for Language Model Applications" data-track="ai-engineering" data-day="Capstone">
+<section class="slide title" id="title" data-auto="title" data-label="Welcome" data-n="1">
+  <div class="kicker">SDAIA Academy · Evaluation-Driven Development for Language Model Applications</div>
+  <h1>Capstone: an evaluation suite and its release gate</h1>
+  <p class="lead mt">Capstone: Eight minutes to show the suite, the gate and the numbers, four minutes of questions</p>
+  <div class="meta"><span class="track">AI Engineering Track</span><span>4 teaching days + capstone day</span><span>8 min talk and demo · 4 min Q&amp;A</span><span>AE-303</span></div>
+  <aside class="notes">Today is theirs: keep your own talking to the opening and the closing. Confirm the running order and the demo setup (screen sharing, accounts, a recorded backup) first.</aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda" data-n="2">
+  <div class="kicker">Capstone</div>
+  <h2>How the presentations run</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>Expectations and final prep</b><small>the rubric, a last rehearsal, then the first presentations</small></div></div>
+    <div class="item"><div><b>Presentations</b><small>each one timed, with questions after it</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>peer feedback, the trainer's review, what next</small></div></div>
+  </div>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric" data-n="3">
+  <div class="kicker">How presentations are scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Working suite</span><div class="bar c-teal" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Error analysis</span><div class="bar c-cyan" style="--w:100%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Calibration and statistics</span><div class="bar c-coral" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Release gate</span><div class="bar c-purple" style="--w:80%"></div><span class="val">20%</span></div>
+    <div class="row"><span>Reproducibility</span><div class="bar c-amber" style="--w:40%"></div><span class="val">10%</span></div>
+  </div>
+  <div class="callout tip mt"><b>Show results from at least two measured runs.</b> A claim without a number is a plan, not a result.</div>
+  <aside class="notes"><p>One example of full marks per criterion. Working suite: the checks run unattended and exit non-zero on a failure. Error analysis: a taxonomy from read traces, with in and out definitions and counts. Calibration and statistics: grader TPR and TNR on held-out labels with intervals, and a paired comparison against a stated minimum effect. Release gate: per-critical-mode floors with a noise margin, one passing and one failing run in the logs. Reproducibility: one command reproduces the README, and the golden set has a hash.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format" data-n="4">
+  <div class="kicker">Format</div>
+  <h2>8 minutes to present, 4 to answer</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · The application</h4><p class="small mb0">What it does, what a failure costs, your taxonomy. One slide.</p></div>
+    <div class="card c-cyan"><h4>2 · The instruments</h4><p class="small mb0">Your checks and grader, its calibration. Then re-run one evaluator live.</p></div>
+    <div class="card c-coral"><h4>3 · The evidence</h4><p class="small mb0">Two measured runs with intervals, the gate passing and failing, the limits.</p></div>
+  </div>
+  <div class="callout note mt"><b>In the questions.</b> The assessor picks a failure from your logs: say what it is, which check caught it and what you would change.</div>
+  <aside class="notes"><p>The live re-run is the authenticity check: if the hosted model is unavailable or rate-limited, the stand-in or the cache is acceptable, as long as the participant says which backend ran. Peer feedback: after each talk, everyone writes one strength, one question and one suggestion.</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order" data-n="5">
+  <div class="kicker">Running order</div>
+  <h2>Who presents when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Presenter</th><th>Project</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="Project"></td></tr>
+  </table>
+  <aside class="notes">Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first presentation" data-n="6">
+  <div class="kicker">Before the first presentation</div>
+  <h1>Final prep · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Rehearse once, record a backup, try the demo on this screen.</p>
+  <aside class="notes">Press T to start the timer. Breaks are not slides: press B when the room needs one.</aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now presenting" data-n="7">
+  <div class="kicker center">Now presenting</div>
+  <div class="center"><input placeholder="Presenter · project"></div>
+  <div class="timers mt">
+    <div><h3>Talk and demo</h3><div class="timer" data-minutes="8"></div></div>
+    <div><h3>Questions</h3><div class="timer" data-minutes="4"></div></div>
+  </div>
+  <aside class="notes">Type the presenter's name and press T to start the talk timer; start the second timer for the questions. Reuse this slide for every presenter.</aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review" data-n="8">
+  <div class="kicker">Trainer review</div>
+  <h2>What the presentations showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several projects got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most projects would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes">Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.</aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course" data-n="9">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>Follow-up, within four weeks:</b> run your gate on your own application and send one passing and one failing run with their logs</li>
+    <li><b>Your suite stays yours:</b> keep the re-run command working and add golden items for every new failure you find</li>
+    <li><b>Next Academy course:</b> AE-404, Harness Engineering for Long-Running and Multi-Agent Systems, which assumes this course's paired comparisons and trials</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is tracked: collect the links within four weeks. AE-404 lists AE-303 as a prerequisite; DS-302 suits those who will run online experiments on live traffic.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you" data-n="10">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">Evaluation-Driven Development for Language Model Applications</p>
+  <aside class="notes"><p>Thank the room and Nafitha's cast one last time: the head of licensing, the licensing officer, the platform engineer and the data protection officer were fictional; the failures were planted; the method is real.</p></aside>
+</section>
+</div>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T16:33:55Z","version":"2027.1.0","commit":"56599d3"},"course":{"id":"ae-303","code":"AE-303","title":"Evaluation-Driven Development for Language Model Applications","track":"ai-engineering","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/ae-303/","repo":"SDAIAAcademy/ae-303","home":"../index.html"},"deck":{"id":"capstone","kind":"capstone","day":5,"label":"Capstone","title":"Capstone: an evaluation suite and its release gate","prev":"day4.html","next":null,"md":"capstone.md","alt":{}},"sessions":[],"slides":[{"id":"title","n":1,"title":"Capstone: an evaluation suite and its release gate","kind":"title","session":0,"hash":"098dca2b","md":"#### [capstone#title] Capstone: an evaluation suite and its release gate\n\n*SDAIA Academy · Evaluation-Driven Development for Language Model Applications*\n\nCapstone: Eight minutes to show the suite, the gate and the numbers, four minutes of questions\n\nAI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo · 4 min Q&A · AE-303","notes":"Today is theirs: keep your own talking to the opening and the closing. Confirm the running order and the demo setup (screen sharing, accounts, a recorded backup) first.","minutes":null,"lo":[]},{"id":"agenda","n":2,"title":"How the presentations run","kind":"content","session":0,"hash":"4b16b03e","md":"#### [capstone#agenda] How the presentations run\n\n*Capstone*\n\n- **Expectations and final prep**: the rubric, a last rehearsal, then the first presentations\n- **Presentations**: each one timed, with questions after it\n- **Review and closing**: peer feedback, the trainer's review, what next","notes":"","minutes":null,"lo":[]},{"id":"rubric","n":3,"title":"The rubric","kind":"content","session":0,"hash":"30ad9d50","md":"#### [capstone#rubric] The rubric\n\n*How presentations are scored*\n\n| Item | Value |\n| --- | --- |\n| Working suite | 25% |\n| Error analysis | 25% |\n| Calibration and statistics | 20% |\n| Release gate | 20% |\n| Reproducibility | 10% |\n\n> **Show results from at least two measured runs.** A claim without a number is a plan, not a result.","notes":"One example of full marks per criterion. Working suite: the checks run unattended and exit non-zero on a failure. Error analysis: a taxonomy from read traces, with in and out definitions and counts. Calibration and statistics: grader TPR and TNR on held-out labels with intervals, and a paired comparison against a stated minimum effect. Release gate: per-critical-mode floors with a noise margin, one passing and one failing run in the logs. Reproducibility: one command reproduces the README, and the golden set has a hash.","minutes":null,"lo":[]},{"id":"format","n":4,"title":"8 minutes to present, 4 to answer","kind":"content","session":0,"hash":"830955dc","md":"#### [capstone#format] 8 minutes to present, 4 to answer\n\n*Format*\n\n- **1 · The application.** What it does, what a failure costs, your taxonomy. One slide.\n- **2 · The instruments.** Your checks and grader, its calibration. Then re-run one evaluator live.\n- **3 · The evidence.** Two measured runs with intervals, the gate passing and failing, the limits.\n\n> **In the questions.** The assessor picks a failure from your logs: say what it is, which check caught it and what you would change.","notes":"The live re-run is the authenticity check: if the hosted model is unavailable or rate-limited, the stand-in or the cache is acceptable, as long as the participant says which backend ran. Peer feedback: after each talk, everyone writes one strength, one question and one suggestion.","minutes":null,"lo":[]},{"id":"running-order","n":5,"title":"Who presents when","kind":"order","session":0,"hash":"20432938","md":"#### [capstone#running-order] Who presents when\n\n*Running order*\n\n| # | Presenter | Project |\n| --- | --- | --- |\n| 1 |  |  |\n| 2 |  |  |\n| 3 |  |  |\n| 4 |  |  |\n| 5 |  |  |\n| 6 |  |  |\n| 7 |  |  |\n| 8 |  |  |","notes":"Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.","minutes":null,"lo":[]},{"id":"final-prep","n":6,"title":"Final prep · 20 minutes","kind":"content","session":0,"hash":"cbb54b3e","md":"#### [capstone#final-prep] Final prep · 20 minutes\n\n*Before the first presentation*\n\nRehearse once, record a backup, try the demo on this screen.","notes":"Press T to start the timer. Breaks are not slides: press B when the room needs one.","minutes":null,"lo":[]},{"id":"now-presenting","n":7,"title":"Talk and demo","kind":"presenting","session":0,"hash":"d5c15e83","md":"#### [capstone#now-presenting] Talk and demo\n\n*Now presenting*\n\n##### Questions","notes":"Type the presenter's name and press T to start the talk timer; start the second timer for the questions. Reuse this slide for every presenter.","minutes":null,"lo":[]},{"id":"review","n":8,"title":"What the presentations showed","kind":"content","session":0,"hash":"c8c581b8","md":"#### [capstone#review] What the presentations showed\n\n*Trainer review*\n\n- **Strongest patterns.** What several projects got right.\n- **Common gaps.** What most projects would fix next.\n- **One surprise.** Something nobody expected.","notes":"Fill these in from your scoring notes during the last break. Name projects for strengths; keep gaps anonymous.","minutes":null,"lo":[]},{"id":"what-next","n":9,"title":"Keep going","kind":"content","session":0,"hash":"ee0f69bd","md":"#### [capstone#what-next] Keep going\n\n*After the course*\n\n- **Follow-up, within four weeks:** run your gate on your own application and send one passing and one failing run with their logs\n- **Your suite stays yours:** keep the re-run command working and add golden items for every new failure you find\n- **Next Academy course:** AE-404, Harness Engineering for Long-Running and Multi-Agent Systems, which assumes this course's paired comparisons and trials","notes":"The follow-up task is tracked: collect the links within four weeks. AE-404 lists AE-303 as a prerequisite; DS-302 suits those who will run online experiments on live traffic.","minutes":null,"lo":[]},{"id":"thanks","n":10,"title":"Thank you","kind":"content","session":0,"hash":"56dec139","md":"#### [capstone#thanks] Thank you\n\n*SDAIA Academy*\n\nEvaluation-Driven Development for Language Model Applications","notes":"Thank the room and Nafitha's cast one last time: the head of licensing, the licensing officer, the platform engineer and the data protection officer were fictional; the failures were planted; the method is real.","minutes":null,"lo":[]}],"activities":[],"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":"capstone.md","llms":"../llms.txt"},"tasks":[],"tools":[]},"bridge":{"allowedOrigins":[]},"features":{},"strings":{}}</script>
+<script src="../_engine/academy.js"></script>
+</body>
+</html>

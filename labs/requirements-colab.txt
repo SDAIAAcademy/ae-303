@@ -1,0 +1,1 @@
+# Colab already ships numpy, pandas, scipy and statsmodels; the course's own modules use the standard library only.
