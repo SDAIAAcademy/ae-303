@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day1.md
   - Explain why the same input can give different outputs and what that means for testing
   - Contrast a public benchmark with an evaluation of one application
   - Choose code, a model grader or a person as the cheapest reliable check for a failure
-  - [Lab 1.1: Twenty inputs, in your own words (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D1_1_twenty_inputs.ipynb)
+  - [Lab 1.1: Twenty inputs, in your own words (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb)
 - **Session 2: Traces are the raw material**
   - Record a trace with its input, retrieval, model call and output
   - Flatten traces into a table that a person can review
   - Sample traces by language and intent for review
-  - [Lab 1.2: A hundred traces in a table (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D1_2_traces.ipynb)
+  - [Lab 1.2: A hundred traces in a table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb)
 - **Session 3: Open coding**
   - Write an open code for the first failure in a trace
   - Label a trace pass or fail before describing it
   - Measure agreement with a second reader and settle disagreements
-  - [Lab 1.3: Fifty traces and a neighbour (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D1_3_open_coding.ipynb)
+  - [Lab 1.3: Fifty traces and a neighbour (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb)
 - **Session 4: From codes to a failure taxonomy**
   - Merge open codes into failure modes with definitions
   - Count each mode and show when the taxonomy is saturated
   - Rank failure modes by frequency and severity, by language
-  - [Lab 1.4: A failure taxonomy with counts (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D1_4_taxonomy.ipynb)
+  - [Lab 1.4: A failure taxonomy with counts (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_4_taxonomy.ipynb)
 
 ### Day 2: Build the instruments
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day2.md
   - Write assertions that test structure, policy and language
   - Run a suite unattended and read pass rates per failure mode
   - Find the false alarms of a code check
-  - [Lab 2.1: Three assertions (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D2_1_assertions.ipynb)
+  - [Lab 2.1: Three assertions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb)
 - **Session 2: Grounding and citation checks**
   - Check that cited documents exist, were retrieved and are in force
   - Check that numbers in an answer appear in the cited passage
   - Normalise Arabic digits and letters before comparing text
-  - [Lab 2.2: Groundedness with Arabic sources (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D2_2_groundedness.ipynb)
+  - [Lab 2.2: Groundedness with Arabic sources (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb)
 - **Session 3: Model graders with binary criteria**
   - Decide which failure modes need a model grader
   - Write a binary grader prompt with definitions and examples
   - Test a grader on labelled examples and revise it once
-  - [Lab 2.3: One grader, twenty labels (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D2_3_grader.ipynb)
+  - [Lab 2.3: One grader, twenty labels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb)
 - **Session 4: Calibrating a grader against people**
   - Measure true-positive and true-negative rates on a held-out set
   - Report each rate with an interval
   - Correct an observed pass rate for the grader's errors
-  - [Lab 2.4: A calibration report (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D2_4_calibration.ipynb)
+  - [Lab 2.4: A calibration report (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
 ### Day 3: Agents and comparisons
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day3.md
   - Grade an agent run by its final state
   - Write a process rule over a transcript
   - Explain what outcome grading and process grading each miss
-  - [Lab 3.1: Five runs, outcome and process (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D3_1_outcome_process.ipynb)
+  - [Lab 3.1: Five runs, outcome and process (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb)
 - **Session 2: Consistency over repeated trials**
   - Plan repeated trials within a fixed budget of model calls
   - Compute success in every trial and in any trial
   - Report pass^k with an interval over tasks
-  - [Lab 3.2: Ten tasks, five trials, one budget (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D3_2_trials.ipynb)
+  - [Lab 3.2: Ten tasks, five trials, one budget (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 - **Session 3: Is B better than A**
   - Run two configurations on the same items and pair the results
   - Compute a paired bootstrap interval for the difference
   - Decide against a minimum effect of interest stated in advance
-  - [Lab 3.3: A paired bootstrap (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D3_3_paired_bootstrap.ipynb)
+  - [Lab 3.3: A paired bootstrap (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb)
 - **Session 4: Cost and latency belong in the decision**
   - Compute cost per completed task from every run
   - Report latency as percentiles, sliced by language
   - Write a decision rule that weighs quality, cost and latency
-  - [Lab 3.4: Cost and latency in the table (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D3_4_cost_latency.ipynb)
+  - [Lab 3.4: Cost and latency in the table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
 
 ### Day 4: Gate the release
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day4.md
   - Freeze a golden set with a content hash and a manifest
   - Detect exact and near-duplicate overlap with prompt examples
   - Record a change to the golden set as a new version
-  - [Lab 4.1: Freeze golden v1 (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D4_1_golden_set.ipynb)
+  - [Lab 4.1: Freeze golden v1 (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 - **Session 2: A regression gate in continuous integration**
   - Set a threshold per critical failure mode with a noise margin
   - Run the gate on a baseline and on a seeded regression
   - Read the gate's logs as evidence for a release decision
-  - [Lab 4.2: A gate that fails on purpose (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D4_2_regression_gate.ipynb)
+  - [Lab 4.2: A gate that fails on purpose (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb)
 - **Session 3: From offline suites to online monitoring**
   - Define online signals that track the critical failure modes
   - Design a review queue with a sampling rule and a daily size
   - Classify trace fields to decide what may leave the organisation
-  - [Lab 4.3: Three signals and a review queue (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D4_3_online_monitoring.ipynb)
+  - [Lab 4.3: Three signals and a review queue (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb)
 - **Session 4: Reporting results people can act on**
   - Write a decision memo from measured results
   - State the limits of an evaluation honestly
   - Give a reviewer one command that reproduces the numbers
-  - [Lab 4.4: Decision memo and capstone plan (25 min)](https://sdaiaacademy.github.io/ae-303/labs/D4_4_decision_memo.ipynb)
+  - [Lab 4.4: Decision memo and capstone plan (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb)
 
 ### Capstone: Capstone: an evaluation suite and its release gate
 
@@ -214,4 +214,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 56599d3
+Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit eedabf6

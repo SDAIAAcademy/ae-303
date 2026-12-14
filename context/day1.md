@@ -183,7 +183,7 @@ Lab 1.1 · 25 min
 
 Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes.
 
-[D1_1_twenty_inputs.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_1_twenty_inputs.ipynb)
+[D1_1_twenty_inputs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb)
 
 - [ ] Run Bayan on 20 inputs and read the replies (6 min)
 - [ ] Write one note per reply in your own words (8 min)
@@ -294,7 +294,7 @@ Lab 1.2 · 25 min
 
 Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language.
 
-[D1_2_traces.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_2_traces.ipynb)
+[D1_2_traces.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb)
 
 - [ ] Wrap Bayan with a tracer: one span per step (7 min)
 - [ ] Run the inputs and write the traces to a file (6 min)
@@ -396,7 +396,7 @@ Lab 1.3 · 25 min
 
 Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.
 
-[D1_3_open_coding.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_3_open_coding.ipynb)
+[D1_3_open_coding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb)
 
 - [ ] Read the coding guide and five worked examples (4 min)
 - [ ] Code traces: pass or fail and the first failure (10 min)
@@ -510,7 +510,7 @@ Lab 1.4 · 25 min
 
 Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity.
 
-[D1_4_taxonomy.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_4_taxonomy.ipynb)
+[D1_4_taxonomy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_4_taxonomy.ipynb)
 
 - [ ] Draft a mapping from open codes to modes (6 min)
 - [ ] Name five or more modes, each with a definition (7 min)

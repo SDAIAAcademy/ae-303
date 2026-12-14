@@ -200,7 +200,7 @@ Lab 1.1 · 25 min
 
 Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes.
 
-[D1_1_twenty_inputs.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_1_twenty_inputs.ipynb)
+[D1_1_twenty_inputs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb)
 
 - [ ] Run Bayan on 20 inputs and read the replies (6 min)
 - [ ] Write one note per reply in your own words (8 min)
@@ -311,7 +311,7 @@ Lab 1.2 · 25 min
 
 Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language.
 
-[D1_2_traces.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_2_traces.ipynb)
+[D1_2_traces.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb)
 
 - [ ] Wrap Bayan with a tracer: one span per step (7 min)
 - [ ] Run the inputs and write the traces to a file (6 min)
@@ -413,7 +413,7 @@ Lab 1.3 · 25 min
 
 Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.
 
-[D1_3_open_coding.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_3_open_coding.ipynb)
+[D1_3_open_coding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb)
 
 - [ ] Read the coding guide and five worked examples (4 min)
 - [ ] Code traces: pass or fail and the first failure (10 min)
@@ -527,7 +527,7 @@ Lab 1.4 · 25 min
 
 Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity.
 
-[D1_4_taxonomy.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D1_4_taxonomy.ipynb)
+[D1_4_taxonomy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_4_taxonomy.ipynb)
 
 - [ ] Draft a mapping from open codes to modes (6 min)
 - [ ] Name five or more modes, each with a definition (7 min)
@@ -693,7 +693,7 @@ Lab 2.1 · 25 min
 
 Write three assertions for structure and policy rules, run them over the 100 traces with the provided harness and report pass rates per failure mode.
 
-[D2_1_assertions.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D2_1_assertions.ipynb)
+[D2_1_assertions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb)
 
 - [ ] Structure: the reply parses and has its fields (6 min)
 - [ ] Policy: no other person's contact data (6 min)
@@ -799,7 +799,7 @@ Lab 2.2 · 25 min
 
 Add a groundedness check for retrieved answers, including Arabic sources: citations that exist, were retrieved and are in force, numbers found in the cited passage, Arabic normalisation.
 
-[D2_2_groundedness.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D2_2_groundedness.ipynb)
+[D2_2_groundedness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb)
 
 - [ ] Citations exist and were retrieved (5 min)
 - [ ] Cited documents are in force, not superseded (5 min)
@@ -900,7 +900,7 @@ Lab 2.3 · 25 min
 
 Write one grader prompt for a single failure mode, over-promising, and test it on 20 labelled development examples.
 
-[D2_3_grader.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D2_3_grader.ipynb)
+[D2_3_grader.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb)
 
 - [ ] Write the pass and fail definition of the mode (6 min)
 - [ ] Write the grader prompt with two examples (7 min)
@@ -1006,7 +1006,7 @@ Lab 2.4 · 25 min
 
 Measure true-positive and true-negative rates on a held-out set and correct the observed pass rate on 100 traces, with intervals.
 
-[D2_4_calibration.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D2_4_calibration.ipynb)
+[D2_4_calibration.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
 - [ ] Split the 60 labels: development and held-out (4 min)
 - [ ] TPR and TNR on the held-out set, with intervals (8 min)
@@ -1153,7 +1153,7 @@ Lab 3.1 · 25 min
 
 Score five agent runs for outcome and for one process rule, and show what each grader misses on its own.
 
-[D3_1_outcome_process.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_1_outcome_process.ipynb)
+[D3_1_outcome_process.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb)
 
 - [ ] Read five agent transcripts (5 min)
 - [ ] Outcome grader on the final state (7 min)
@@ -1250,7 +1250,7 @@ Lab 3.2 · 25 min
 
 Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.
 
-[D3_2_trials.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_2_trials.ipynb)
+[D3_2_trials.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 
 - [ ] Set the call budget and the trial runner (5 min)
 - [ ] Run ten tasks five times within the budget (8 min)
@@ -1346,7 +1346,7 @@ Lab 3.3 · 25 min
 
 Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest.
 
-[D3_3_paired_bootstrap.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_3_paired_bootstrap.ipynb)
+[D3_3_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb)
 
 - [ ] Run A and B on the same 120 items (6 min)
 - [ ] Paired differences and the bootstrap interval (8 min)
@@ -1424,7 +1424,7 @@ Lab 3.4 · 25 min
 
 Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.
 
-[D3_4_cost_latency.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_4_cost_latency.ipynb)
+[D3_4_cost_latency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
 
 - [ ] Price the tokens of every run (6 min)
 - [ ] Cost per completed task for A and B (6 min)
@@ -1564,7 +1564,7 @@ Lab 4.1 · 25 min
 
 Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.
 
-[D4_1_golden_set.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_1_golden_set.ipynb)
+[D4_1_golden_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 
 - [ ] Assemble the golden set from labelled items (5 min)
 - [ ] Version it with a content hash and a manifest (6 min)
@@ -1670,7 +1670,7 @@ Lab 4.2 · 25 min
 
 Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs.
 
-[D4_2_regression_gate.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_2_regression_gate.ipynb)
+[D4_2_regression_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb)
 
 - [ ] Run the gate on the baseline (6 min)
 - [ ] Set thresholds for the critical modes (6 min)
@@ -1756,7 +1756,7 @@ Lab 4.3 · 25 min
 
 Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation.
 
-[D4_3_online_monitoring.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_3_online_monitoring.ipynb)
+[D4_3_online_monitoring.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb)
 
 - [ ] Three signals over a week of logs (7 min)
 - [ ] A review queue: the rule and its daily size (6 min)
@@ -1838,7 +1838,7 @@ Lab 4.4 · 25 min
 
 Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.
 
-[D4_4_decision_memo.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D4_4_decision_memo.ipynb)
+[D4_4_decision_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb)
 
 - [ ] Load the comparison results (4 min)
 - [ ] Write the memo from the numbers (9 min)

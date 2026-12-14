@@ -136,7 +136,7 @@ Lab 3.1 · 25 min
 
 Score five agent runs for outcome and for one process rule, and show what each grader misses on its own.
 
-[D3_1_outcome_process.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_1_outcome_process.ipynb)
+[D3_1_outcome_process.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb)
 
 - [ ] Read five agent transcripts (5 min)
 - [ ] Outcome grader on the final state (7 min)
@@ -233,7 +233,7 @@ Lab 3.2 · 25 min
 
 Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.
 
-[D3_2_trials.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_2_trials.ipynb)
+[D3_2_trials.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 
 - [ ] Set the call budget and the trial runner (5 min)
 - [ ] Run ten tasks five times within the budget (8 min)
@@ -329,7 +329,7 @@ Lab 3.3 · 25 min
 
 Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest.
 
-[D3_3_paired_bootstrap.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_3_paired_bootstrap.ipynb)
+[D3_3_paired_bootstrap.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb)
 
 - [ ] Run A and B on the same 120 items (6 min)
 - [ ] Paired differences and the bootstrap interval (8 min)
@@ -407,7 +407,7 @@ Lab 3.4 · 25 min
 
 Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.
 
-[D3_4_cost_latency.ipynb](https://sdaiaacademy.github.io/ae-303/labs/D3_4_cost_latency.ipynb)
+[D3_4_cost_latency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
 
 - [ ] Price the tokens of every run (6 min)
 - [ ] Cost per completed task for A and B (6 min)
