@@ -1,0 +1,23 @@
+{
+ "test": "AB-2611",
+ "start": "day 1 (a Sunday)",
+ "length_days": 14,
+ "unit": "applicant, assigned by a hash of the applicant code",
+ "split": {
+  "A": 0.5,
+  "B": 0.5
+ },
+ "A": "configuration A (current)",
+ "B": "configuration B (reranker, one more passage)",
+ "primary": "resolved: the applicant did not contact an officer about the same question within 7 days",
+ "minimum_effect": 0.03,
+ "guardrails": {
+  "complaint": "thumbs-down rate no worse by more than 1 point",
+  "p95_latency_ms": "under 3,000 ms in both languages",
+  "cost_per_1000_conversations_sar": "at most 25% higher"
+ },
+ "price_sar_per_million_tokens": {
+  "input": 0.4,
+  "output": 1.6
+ }
+}

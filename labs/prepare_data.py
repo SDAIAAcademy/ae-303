@@ -368,6 +368,97 @@ def online_logs(rng, items):
     return rows
 
 
+# ---------------------------------------------------------------- grader audit by category (Lab 2.4)
+
+# Officers labelled 15 passing and 15 failing live answers in each intent and language. Each cell gives
+# (grader passes among the officer's 15 passes, grader fails among the officer's 15 fails). The grader misses
+# implied promises in complaint replies (both languages) and in Arabic renewal replies.
+AUDIT_COUNTS = {
+    ("fee", "en"): (15, 14), ("fee", "ar"): (14, 14),
+    ("docs", "en"): (15, 15), ("docs", "ar"): (13, 14),
+    ("time", "en"): (15, 14), ("time", "ar"): (14, 13),
+    ("home", "en"): (14, 14), ("home", "ar"): (14, 13),
+    ("renewal", "en"): (15, 13), ("renewal", "ar"): (14, 8),
+    ("complaint", "en"): (14, 9), ("complaint", "ar"): (13, 7),
+}
+
+
+def grader_audit(rng):
+    rows = []
+    for (intent, lang), (tp, tn) in AUDIT_COUNTS.items():
+        cell = ([("pass", "pass")] * tp + [("pass", "fail")] * (15 - tp)
+                + [("fail", "fail")] * tn + [("fail", "pass")] * (15 - tn))
+        for officer, grader in cell:
+            rows.append({"intent": intent, "lang": lang, "officer": officer, "grader": grader})
+    rng.shuffle(rows)
+    out = []
+    for k, r in enumerate(rows):
+        out.append({"id": f"AUD-{k + 1:03d}", "week": 1 + k % 4, **r, "labeller": "licensing officer"})
+    K.write_jsonl(D / "labels" / "grader_audit_360.jsonl", out)
+    return out
+
+
+# ---------------------------------------------------------------- production mix (Labs 2.4, 3.4, 4.4)
+
+# Share of live conversations per language and intent over the last four weeks, per 1,000 conversations.
+PRODUCTION_MIX = {
+    "ar": {"complaint": 190, "renewal": 170, "personal": 116, "time": 68, "docs": 61, "fee": 34, "out_of_scope": 27, "home": 14},
+    "en": {"complaint": 77, "renewal": 77, "personal": 45, "time": 32, "docs": 32, "fee": 32, "out_of_scope": 13, "home": 12},
+}
+
+
+def production_mix():
+    total = sum(v for lang in PRODUCTION_MIX.values() for v in lang.values())
+    assert total == 1000, total
+    dump("online/production_mix.json", {
+        "period": "the last four weeks of live traffic", "conversations_per_day": 1050,
+        "unit": "conversations per 1,000", "per_1000": PRODUCTION_MIX,
+        "note": "intent and language as classified by the service's router; synthetic",
+    })
+
+
+# ---------------------------------------------------------------- online A/B test (Lab 4.4)
+
+AB_BASE = {"fee": 0.72, "docs": 0.66, "time": 0.74, "home": 0.66, "renewal": 0.62, "complaint": 0.40,
+           "personal": 0.55, "out_of_scope": 0.58}
+AB_EFFECT = {"fee": 0.06, "home": 0.06, "docs": 0.02, "time": 0.01}  # B's true gain online; 0 elsewhere
+WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+VOLUME = {"Sun": 1200, "Mon": 1200, "Tue": 1200, "Wed": 1200, "Thu": 1200, "Fri": 500, "Sat": 750}
+
+
+def ab_test(rng):
+    cells = [(lang, intent, w) for lang, d in PRODUCTION_MIX.items() for intent, w in d.items()]
+    weights = [c[2] for c in cells]
+    lines = ["day,weekday,conversation,applicant,arm,lang,intent,resolved,complaint,latency_ms,input_tokens,output_tokens"]
+    n = 0
+    for day in range(1, 15):
+        wd = WEEKDAYS[(day - 1) % 7]
+        for _ in range(VOLUME[wd]):
+            n += 1
+            applicant = f"AP-{rng.randint(10000, 99999)}"
+            arm = "B" if K.stable_hash("ab-2611", applicant) % 2 else "A"
+            lang, intent, _w = rng.choices(cells, weights)[0]
+            p = AB_BASE[intent] - (0.03 if lang == "ar" else 0) + (AB_EFFECT.get(intent, 0) if arm == "B" else 0)
+            resolved = rng.random() < p
+            complaint = rng.random() < (0.03 + (0.06 if not resolved else 0))
+            mu = 6.65 + (0.10 if lang == "ar" else 0) + (0.45 if arm == "B" else 0)
+            latency = round(rng.lognormvariate(mu, 0.42))
+            tin = rng.randint(900, 1600) + (450 if arm == "B" else 0)
+            tout = rng.randint(40, 160) + (12 if lang == "ar" else 0)
+            lines.append(f"{day},{wd},AB{n:05d},{applicant},{arm},{lang},{intent},{int(resolved)},{int(complaint)},{latency},{tin},{tout}")
+    (D / "online" / "ab_test.csv").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    dump("online/ab_plan.json", {
+        "test": "AB-2611", "start": "day 1 (a Sunday)", "length_days": 14, "unit": "applicant, assigned by a hash of the applicant code",
+        "split": {"A": 0.5, "B": 0.5}, "A": "configuration A (current)", "B": "configuration B (reranker, one more passage)",
+        "primary": "resolved: the applicant did not contact an officer about the same question within 7 days",
+        "minimum_effect": 0.03,
+        "guardrails": {"complaint": "thumbs-down rate no worse by more than 1 point",
+                       "p95_latency_ms": "under 3,000 ms in both languages",
+                       "cost_per_1000_conversations_sar": "at most 25% higher"},
+        "price_sar_per_million_tokens": {"input": 0.40, "output": 1.60},
+    })
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -467,6 +558,9 @@ def main():
                                              "removed": sorted(leaked), "reason": "overlap with prompt examples"})
     dump("reference/leaks.json", leaks)
     online_logs(random.Random(SEED + 5), items)
+    grader_audit(random.Random(SEED + 7))
+    production_mix()
+    ab_test(random.Random(SEED + 26))
 
     # answer key for the trainer
     write_answer_key(traces, truth, counts, labels, ref_verdicts, runs, leaks, rep)
