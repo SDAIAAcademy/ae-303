@@ -14,7 +14,7 @@ holds:
 | `README.md` | Start from [`README_TEMPLATE.md`](README_TEMPLATE.md): the application, the failure taxonomy, the results per failure mode with intervals (sliced by language where the application has more than one), the calibration, the gate, the limits, and one re-run command |
 | `taxonomy.json` | At least five failure modes, each with a definition (in and out), three example ids and a count |
 | `suite/` | The checks: code-based where a program can decide, one model grader with binary criteria where it cannot |
-| `calibration.md` | The grader's TPR and TNR on held-out labels, with intervals, and the corrected pass rate |
+| `calibration.md` | The grader's TPR and TNR on held-out labels and per category, with intervals, and the categories routed to people |
 | `ci/` | The gate script, its baseline, and the workflow file in `.github/workflows/` |
 | `logs/` | Run logs with timestamps: at least two measured runs, one passing and one failing gate run |
 
@@ -27,7 +27,7 @@ application you can call from Python. Copy it, replace `call_app`, and grow it.
 |---|---|---|
 | Working suite | 25 | Checks run unattended, return per-mode pass rates, and exit non-zero on failure |
 | Error analysis | 25 | A taxonomy built from read traces, with definitions a second reader can apply and counts |
-| Calibration and statistics | 20 | Grader TPR and TNR on held-out labels with intervals; comparisons with paired intervals and a stated minimum effect |
+| Calibration and statistics | 20 | Grader TPR and TNR on held-out labels and per category with intervals; comparisons with paired intervals and a stated minimum effect |
 | Release gate | 20 | Per-critical-mode thresholds with a noise margin; one passing and one failing run in the logs |
 | Reproducibility | 10 | One command reproduces the README's numbers; golden set versioned with a hash |
 

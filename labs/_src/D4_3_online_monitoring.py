@@ -221,4 +221,4 @@ print("Arabic answers lose their citations from day 5 while English stays flat: 
 #
 # ## Carry forward
 #
-# `artifacts/D4_3/monitoring.json`: the monitoring section of the decision memo and of your capstone plan.
+# `artifacts/D4_3/monitoring.json`: the monitoring section of your capstone plan.

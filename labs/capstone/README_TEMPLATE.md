@@ -22,7 +22,7 @@ Built from {n} traces read on {date}. Saturation: no new mode after {k} traces.
 
 Every rate with its 95% interval and the number of items it is computed on.
 
-## Grader calibration
+## Grader validity
 
 Grader: {prompt version}, model {model}. Labels: {who}, {n} (train / dev / held-out).
 
@@ -31,12 +31,14 @@ Grader: {prompt version}, model {model}. Labels: {who}, {n} (train / dev / held-
 | TPR (positive = pass) | | |
 | TNR | | |
 
-Observed pass rate {p_obs}; corrected {theta} with bootstrap interval {interval}.
+Per category (intent and language, where the application has them): TPR and TNR with intervals, the rule fixed before
+the audit, the categories routed to people and their daily review load: {table}.
 
 ## Comparison
 
 {config A} against {config B} on {n} paired items. Minimum effect of interest, fixed before the run: {mei}.
-Paired 95% interval of the difference: {interval}. Cost per completed task and p95 latency by language: {table}.
+Paired 95% interval of the difference: {interval}. Gain weighted to the production mix: {gain}. Cost per completed
+task and p95 latency by language: {table}.
 Decision: {decision}.
 
 ## Release gate
