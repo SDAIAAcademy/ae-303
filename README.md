@@ -77,22 +77,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Twenty inputs, in your own words | [`D1_1_twenty_inputs.ipynb`](labs/D1_1_twenty_inputs.ipynb) |
-| 1.2 | Day 1 · Session 2 | A hundred traces in a table | [`D1_2_traces.ipynb`](labs/D1_2_traces.ipynb) |
-| 1.3 | Day 1 · Session 3 | Fifty traces and a neighbour | [`D1_3_open_coding.ipynb`](labs/D1_3_open_coding.ipynb) |
-| 1.4 | Day 1 · Session 4 | A failure taxonomy with counts | [`D1_4_taxonomy.ipynb`](labs/D1_4_taxonomy.ipynb) |
-| 2.1 | Day 2 · Session 1 | Three assertions | [`D2_1_assertions.ipynb`](labs/D2_1_assertions.ipynb) |
-| 2.2 | Day 2 · Session 2 | Groundedness with Arabic sources | [`D2_2_groundedness.ipynb`](labs/D2_2_groundedness.ipynb) |
-| 2.3 | Day 2 · Session 3 | One grader, twenty labels | [`D2_3_grader.ipynb`](labs/D2_3_grader.ipynb) |
-| 2.4 | Day 2 · Session 4 | A calibration report | [`D2_4_calibration.ipynb`](labs/D2_4_calibration.ipynb) |
-| 3.1 | Day 3 · Session 1 | Five runs, outcome and process | [`D3_1_outcome_process.ipynb`](labs/D3_1_outcome_process.ipynb) |
-| 3.2 | Day 3 · Session 2 | Ten tasks, five trials, one budget | [`D3_2_trials.ipynb`](labs/D3_2_trials.ipynb) |
-| 3.3 | Day 3 · Session 3 | A paired bootstrap | [`D3_3_paired_bootstrap.ipynb`](labs/D3_3_paired_bootstrap.ipynb) |
-| 3.4 | Day 3 · Session 4 | Cost and latency in the table | [`D3_4_cost_latency.ipynb`](labs/D3_4_cost_latency.ipynb) |
-| 4.1 | Day 4 · Session 1 | Freeze golden v1 | [`D4_1_golden_set.ipynb`](labs/D4_1_golden_set.ipynb) |
-| 4.2 | Day 4 · Session 2 | A gate that fails on purpose | [`D4_2_regression_gate.ipynb`](labs/D4_2_regression_gate.ipynb) |
-| 4.3 | Day 4 · Session 3 | Three signals and a review queue | [`D4_3_online_monitoring.ipynb`](labs/D4_3_online_monitoring.ipynb) |
-| 4.4 | Day 4 · Session 4 | Decision memo and capstone plan | [`D4_4_decision_memo.ipynb`](labs/D4_4_decision_memo.ipynb) |
+| 1.1 | Day 1 · Session 1 | Twenty inputs, in your own words | [`D1_1_twenty_inputs.ipynb`](labs/D1_1_twenty_inputs.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb) |
+| 1.2 | Day 1 · Session 2 | A hundred traces in a table | [`D1_2_traces.ipynb`](labs/D1_2_traces.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb) |
+| 1.3 | Day 1 · Session 3 | Fifty traces and a neighbour | [`D1_3_open_coding.ipynb`](labs/D1_3_open_coding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb) |
+| 1.4 | Day 1 · Session 4 | A failure taxonomy with counts | [`D1_4_taxonomy.ipynb`](labs/D1_4_taxonomy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_4_taxonomy.ipynb) |
+| 2.1 | Day 2 · Session 1 | Three assertions | [`D2_1_assertions.ipynb`](labs/D2_1_assertions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb) |
+| 2.2 | Day 2 · Session 2 | Groundedness with Arabic sources | [`D2_2_groundedness.ipynb`](labs/D2_2_groundedness.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb) |
+| 2.3 | Day 2 · Session 3 | One grader, twenty labels | [`D2_3_grader.ipynb`](labs/D2_3_grader.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb) |
+| 2.4 | Day 2 · Session 4 | A calibration report | [`D2_4_calibration.ipynb`](labs/D2_4_calibration.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb) |
+| 3.1 | Day 3 · Session 1 | Five runs, outcome and process | [`D3_1_outcome_process.ipynb`](labs/D3_1_outcome_process.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb) |
+| 3.2 | Day 3 · Session 2 | Ten tasks, five trials, one budget | [`D3_2_trials.ipynb`](labs/D3_2_trials.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb) |
+| 3.3 | Day 3 · Session 3 | A paired bootstrap | [`D3_3_paired_bootstrap.ipynb`](labs/D3_3_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb) |
+| 3.4 | Day 3 · Session 4 | Cost and latency in the table | [`D3_4_cost_latency.ipynb`](labs/D3_4_cost_latency.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb) |
+| 4.1 | Day 4 · Session 1 | Freeze golden v1 | [`D4_1_golden_set.ipynb`](labs/D4_1_golden_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb) |
+| 4.2 | Day 4 · Session 2 | A gate that fails on purpose | [`D4_2_regression_gate.ipynb`](labs/D4_2_regression_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb) |
+| 4.3 | Day 4 · Session 3 | Three signals and a review queue | [`D4_3_online_monitoring.ipynb`](labs/D4_3_online_monitoring.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb) |
+| 4.4 | Day 4 · Session 4 | Decision memo and capstone plan | [`D4_4_decision_memo.ipynb`](labs/D4_4_decision_memo.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
