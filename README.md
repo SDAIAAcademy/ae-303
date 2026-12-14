@@ -32,9 +32,9 @@ Participants treat evaluation as the specification of a language model applicati
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | See the failures | Evaluation is the specification; Traces are the raw material; Open coding; From codes to a failure taxonomy | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Build the instruments | Checks you can write in code; Grounding and citation checks; Model graders with binary criteria; Calibrating a grader against people | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Agents and comparisons | Grading a transcript and an outcome; Consistency over repeated trials; Is B better than A; Cost and latency belong in the decision | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Gate the release | Golden sets, versions and leakage; A regression gate in continuous integration; From offline suites to online monitoring; Reporting results people can act on | [`slides/day4.html`](slides/day4.html) |
+| Day 2 | Build the instruments | Checks you can write in code; Grounding and citation checks; Model graders with binary criteria; Is the grader valid in every category? | [`slides/day2.html`](slides/day2.html) |
+| Day 3 | Agents and comparisons | Grading a transcript and an outcome; Consistency over repeated trials; Is B better than A; Slices and the production mix | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Gate the release | Golden sets, versions and leakage; A regression gate in continuous integration; From offline suites to online monitoring; A/B tests when offline gains do not transfer | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an evaluation suite and its release gate |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -84,15 +84,15 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 2.1 | Day 2 · Session 1 | Three assertions | [`D2_1_assertions.ipynb`](labs/D2_1_assertions.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb) |
 | 2.2 | Day 2 · Session 2 | Groundedness with Arabic sources | [`D2_2_groundedness.ipynb`](labs/D2_2_groundedness.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb) |
 | 2.3 | Day 2 · Session 3 | One grader, twenty labels | [`D2_3_grader.ipynb`](labs/D2_3_grader.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb) |
-| 2.4 | Day 2 · Session 4 | A calibration report | [`D2_4_calibration.ipynb`](labs/D2_4_calibration.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb) |
+| 2.4 | Day 2 · Session 4 | Grader validity by category | [`D2_4_calibration.ipynb`](labs/D2_4_calibration.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb) |
 | 3.1 | Day 3 · Session 1 | Five runs, outcome and process | [`D3_1_outcome_process.ipynb`](labs/D3_1_outcome_process.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb) |
 | 3.2 | Day 3 · Session 2 | Ten tasks, five trials, one budget | [`D3_2_trials.ipynb`](labs/D3_2_trials.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb) |
 | 3.3 | Day 3 · Session 3 | A paired bootstrap | [`D3_3_paired_bootstrap.ipynb`](labs/D3_3_paired_bootstrap.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb) |
-| 3.4 | Day 3 · Session 4 | Cost and latency in the table | [`D3_4_cost_latency.ipynb`](labs/D3_4_cost_latency.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb) |
+| 3.4 | Day 3 · Session 4 | Weighted to the traffic applicants send | [`D3_4_production_mix.ipynb`](labs/D3_4_production_mix.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_production_mix.ipynb) |
 | 4.1 | Day 4 · Session 1 | Freeze golden v1 | [`D4_1_golden_set.ipynb`](labs/D4_1_golden_set.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb) |
 | 4.2 | Day 4 · Session 2 | A gate that fails on purpose | [`D4_2_regression_gate.ipynb`](labs/D4_2_regression_gate.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb) |
 | 4.3 | Day 4 · Session 3 | Three signals and a review queue | [`D4_3_online_monitoring.ipynb`](labs/D4_3_online_monitoring.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb) |
-| 4.4 | Day 4 · Session 4 | Decision memo and capstone plan | [`D4_4_decision_memo.ipynb`](labs/D4_4_decision_memo.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb) |
+| 4.4 | Day 4 · Session 4 | An online A/B test and the capstone plan | [`D4_4_online_ab.ipynb`](labs/D4_4_online_ab.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
@@ -138,7 +138,6 @@ Each line is a capability; the examples are interchangeable.
 - [Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences](https://arxiv.org/abs/2404.12272)
 - [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Eugene Yan: Evaluating the effectiveness of LLM-evaluators](https://eugeneyan.com/writing/llm-evaluators)
-- [judgy: correcting a judge's pass rate with its TPR and TNR (Rogan-Gladen) and a bootstrap](https://github.com/ai-evals-course/judgy)
 
 ### Agents, trials and statistics
 
@@ -148,6 +147,7 @@ Each line is a capability; the examples are interchangeable.
 - [Anthropic: A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 - [SciPy: scipy.stats.bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
 - [statsmodels: proportion_confint](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html)
+- [Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments, companion site](https://experimentguide.com/)
 
 ### Harnesses, traces and delivery
 

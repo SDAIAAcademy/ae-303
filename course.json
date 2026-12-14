@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ae-303",
   "code": "AE-303",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Evaluation-Driven Development for Language Model Applications",
@@ -49,9 +49,9 @@
     },
     {
       "id": "LO4",
-      "text": "Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets",
+      "text": "Calibrate a model-graded evaluator against human labels on a held-out set and in every category it will judge, and route the categories where it is weak to human review, given 60 labelled examples and a 360-answer audit by intent and language",
       "level": "Applied",
-      "evidence": "a calibration report with true-positive and true-negative rates on the held-out set"
+      "evidence": "a validity report with true-positive and true-negative rates per category, with intervals, and a routing rule with its daily review load"
     },
     {
       "id": "LO5",
@@ -61,15 +61,21 @@
     },
     {
       "id": "LO6",
-      "text": "Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest",
+      "text": "Decide between two configurations using a paired comparison weighted by the production mix, with cost and latency, given the evaluation suite, live traffic shares and a stated minimum effect of interest",
       "level": "Performance",
-      "evidence": "a one-page decision memo that a reviewer can re-run"
+      "evidence": "a decision table with the gain on the golden and the production mix, cost per completed task and p95 latency, and the rule applied"
     },
     {
       "id": "LO7",
       "text": "Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration",
       "level": "Performance",
       "evidence": "a pipeline run that passes on the baseline and fails on a seeded regression, with logs"
+    },
+    {
+      "id": "LO8",
+      "text": "Read an online A/B test of two configurations: check the split, estimate the effect on the primary metric with its interval, apply the guardrails and explain an offline gain that did not transfer, given two weeks of randomised logs",
+      "level": "Performance",
+      "evidence": "a decision note with the sample-ratio check, the interval of the difference, the guardrails and the reasons"
     }
   ],
   "case_study": {
@@ -370,41 +376,41 @@
           }
         },
         {
-          "title": "Calibrating a grader against people",
-          "summary": "How often the grader agrees with a licensing officer, on examples it was never tuned on",
+          "title": "Is the grader valid in every category?",
+          "summary": "Agreement with people on held-out labels and in every intent and language the grader will judge, and weak categories routed to people",
           "outcomes": [
-            "Measure true-positive and true-negative rates on a held-out set",
-            "Report each rate with an interval",
-            "Correct an observed pass rate for the grader's errors"
+            "Measure true-positive and true-negative rates on a held-out set, with intervals",
+            "Measure the same rates per category and find where the grader is weak",
+            "Route weak categories to human review and size the daily load"
           ],
           "lo": [
             "LO4"
           ],
           "lab": {
             "id": "2.4",
-            "title": "A calibration report",
+            "title": "Grader validity by category",
             "minutes": 25,
-            "summary": "Measure true-positive and true-negative rates on a held-out set and correct the observed pass rate on 100 traces, with intervals.",
+            "summary": "Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review.",
             "href": "D2_4_calibration.ipynb",
             "steps": [
               {
-                "text": "Split the 60 labels: development and held-out",
-                "minutes": 4
+                "text": "Held-out TPR and TNR, with intervals",
+                "minutes": 6
               },
               {
-                "text": "TPR and TNR on the held-out set, with intervals",
-                "minutes": 8
-              },
-              {
-                "text": "Correct the observed pass rate on 100 traces",
+                "text": "The same two rates for every category of the audit",
                 "minutes": 7
               },
               {
-                "text": "Bootstrap the corrected rate and write the report",
-                "minutes": 6
+                "text": "Weak categories, by the rule fixed before the audit",
+                "minutes": 5
+              },
+              {
+                "text": "Route weak categories to people and size the daily review",
+                "minutes": 7
               }
             ],
-            "stretch": "How many more labels would halve the width of the TNR interval?"
+            "stretch": "How many more labels would settle a borderline category?"
           }
         }
       ],
@@ -531,41 +537,41 @@
           }
         },
         {
-          "title": "Cost and latency belong in the decision",
-          "summary": "Put cost per completed task and latency percentiles beside quality in one table",
+          "title": "Slices and the production mix",
+          "summary": "Pass rates per language and intent, weighted by the traffic applicants send, with cost and latency as columns of one decision table",
           "outcomes": [
-            "Compute cost per completed task from every run",
-            "Report latency as percentiles, sliced by language",
-            "Write a decision rule that weighs quality, cost and latency"
+            "Compute pass rates per language and intent for two configurations",
+            "Reweight an overall pass rate to the production mix",
+            "Apply a decision rule to quality on both mixes, cost and latency"
           ],
           "lo": [
             "LO6"
           ],
           "lab": {
             "id": "3.4",
-            "title": "Cost and latency in the table",
+            "title": "Weighted to the traffic applicants send",
             "minutes": 25,
-            "summary": "Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.",
-            "href": "D3_4_cost_latency.ipynb",
+            "summary": "Compute A's and B's pass rates per language and intent, weight them by four weeks of live traffic, and apply the decision rule to quality on both mixes, cost per completed task and p95 latency.",
+            "href": "D3_4_production_mix.ipynb",
             "steps": [
               {
-                "text": "Price the tokens of every run",
+                "text": "Pass rate per slice for A and B",
                 "minutes": 6
               },
               {
-                "text": "Cost per completed task for A and B",
-                "minutes": 6
+                "text": "Golden mix against production mix",
+                "minutes": 4
               },
               {
-                "text": "Latency p50 and p95, by language",
+                "text": "Reweight both configurations to the production mix",
                 "minutes": 7
               },
               {
-                "text": "One comparison table and the decision rule",
-                "minutes": 6
+                "text": "One decision table and the rule",
+                "minutes": 8
               }
             ],
-            "stretch": "A bootstrap interval for the difference in p95 latency"
+            "stretch": "An interval for the reweighted gain, resampling items within each slice"
           }
         }
       ],
@@ -692,45 +698,49 @@
           }
         },
         {
-          "title": "Reporting results people can act on",
-          "summary": "A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command",
+          "title": "A/B tests when offline gains do not transfer",
+          "summary": "Randomise applicants, one primary metric and guardrails, a sample-ratio check, full weeks, the decision, and why an offline gain shrank online",
           "outcomes": [
-            "Write a decision memo from measured results",
-            "State the limits of an evaluation honestly",
-            "Give a reviewer one command that reproduces the numbers"
+            "Plan an online A/B test with a unit, a primary metric, guardrails and a length",
+            "Check the split and estimate the effect with its interval",
+            "Explain why an offline gain did not transfer and decide"
           ],
           "lo": [
-            "LO6"
+            "LO8"
           ],
           "lab": {
             "id": "4.4",
-            "title": "Decision memo and capstone plan",
+            "title": "An online A/B test and the capstone plan",
             "minutes": 25,
-            "summary": "Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.",
-            "href": "D4_4_decision_memo.ipynb",
+            "summary": "Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone.",
+            "href": "D4_4_online_ab.ipynb",
             "steps": [
               {
-                "text": "Load the comparison results",
-                "minutes": 4
+                "text": "Check the split before any result",
+                "minutes": 5
               },
               {
-                "text": "Write the memo from the numbers",
-                "minutes": 9
+                "text": "The primary metric and the interval of the difference",
+                "minutes": 7
               },
               {
-                "text": "A re-run command, checked to reproduce",
-                "minutes": 6
+                "text": "The guardrails: complaints, p95 latency, cost",
+                "minutes": 5
+              },
+              {
+                "text": "Why the offline gain did not transfer",
+                "minutes": 5
               },
               {
                 "text": "Choose the capstone application and plan it",
-                "minutes": 6
+                "minutes": 3
               }
             ],
-            "stretch": "Review a neighbour's memo with the reviewer's checklist"
+            "stretch": "Was two weeks enough? The interval's half-width for one, two and four weeks"
           }
         }
       ],
-      "subtitle": "Freeze the golden set, gate every change on it, watch the live service and report"
+      "subtitle": "Freeze the golden set, gate every change on it, watch the live service and test online"
     },
     {
       "id": "capstone",
@@ -742,7 +752,7 @@
   ],
   "capstone": {
     "summary": "An evaluation suite and release gate for an application of the participant's choice, submitted as a public repository whose README reports results from at least two measured runs, followed by an eight-minute defence and four minutes of questions",
-    "submission": "A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader calibration, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.",
+    "submission": "A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader's validity by category, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.",
     "talk_minutes": 8,
     "qa_minutes": 4,
     "rubric": [
@@ -839,10 +849,6 @@
         {
           "title": "Eugene Yan: Evaluating the effectiveness of LLM-evaluators",
           "url": "https://eugeneyan.com/writing/llm-evaluators"
-        },
-        {
-          "title": "judgy: correcting a judge's pass rate with its TPR and TNR (Rogan-Gladen) and a bootstrap",
-          "url": "https://github.com/ai-evals-course/judgy"
         }
       ]
     },
@@ -872,6 +878,10 @@
         {
           "title": "statsmodels: proportion_confint",
           "url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html"
+        },
+        {
+          "title": "Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments, companion site",
+          "url": "https://experimentguide.com/"
         }
       ]
     },
