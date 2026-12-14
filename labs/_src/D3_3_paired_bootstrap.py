@@ -214,4 +214,4 @@ print(f"discordant: A only {t[1][0]}, B only {t[0][1]} | exact McNemar p = {res.
 #
 # ## Carry forward
 #
-# `artifacts/D3_3/comparison.json`: the quality half of the comparison table in Lab 3.4 and the memo of Lab 4.4.
+# `artifacts/D3_3/comparison.json`: the golden row of the decision table in Lab 3.4.

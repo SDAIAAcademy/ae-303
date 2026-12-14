@@ -8,16 +8,16 @@
   <div class="kicker">Review of Day 2</div>
   <h2>A grader on a new configuration</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?</p>
+    <p class="lead">Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-ok>Check it on a few labelled answers from B before trusting its readings there</div>
       <div class="opt" data-why="Assumes TPR and TNR carry over to answers written differently">Use yesterday's TPR and TNR as they are</div>
       <div class="opt" data-why="Throws away a measured instrument instead of checking it">Write a new grader for B from scratch, since the first one was built on answers from A</div>
-      <div class="opt" data-why="A single uncorrected rate hides the grader's errors on B">Report B's raw pass rate without correction</div>
+      <div class="opt" data-why="Yesterday's agreement was measured on A's answers, not on B's">Report B's pass rate with yesterday's agreement figure beside it</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A calibration holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.</div>
+    <div class="callout tip why"><b>Why.</b> A validity check holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.</div>
   </div>
-  <aside class="notes"><p>Answer: A. This was the second limit in yesterday's calibration report. A small labelled sample from B (ten to twenty answers) shows whether the rates are still in the same range.</p></aside>
+  <aside class="notes"><p>Answer: A. This was a limit in yesterday's validity report. A small labelled sample from B (ten to twenty answers) shows whether the rates are still in the same range.</p></aside>
 </section>
 
 <!-- Session 1 -->
@@ -201,7 +201,7 @@
       <li>A wide interval says: more tasks, not more trials.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the clustering point of Miller's "Adding error bars to evals" (arxiv.org/abs/2411.00640): when items come in clusters, treat the cluster as the unit. Here the task is the cluster. AE-404 Day 4 builds on this with repeated trials and ablations.</p></aside>
+  <aside class="notes"><p>This is the point of Miller's "Adding error bars to evals" (arxiv.org/abs/2411.00640): when items come in groups, resample the group. Here the task is the group. DS-403 goes further, with clustered standard errors and the split of variance between tasks and trials.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -282,7 +282,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
     <div class="card c-coral"><h4>Keep A</h4><p class="small mb0">The whole interval is below it.</p></div>
     <div class="card c-amber"><h4>Not enough evidence</h4><p class="small mb0">The interval contains it: say how many more items would settle it.</p></div>
   </div>
-  <aside class="notes"><p>The third outcome is common and legitimate. The memo then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.</p></aside>
+  <aside class="notes"><p>The third outcome is common and legitimate. The report then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.</p></aside>
 </section>
 
 <section class="slide" id="sample-size" data-lo="LO6" data-label="Sample size">
@@ -323,73 +323,122 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="per-completed-task" data-lo="LO6" data-label="Cost">
-  <div class="kicker">Lab 3.4, tasks 1 and 2</div>
-  <h2>Divide the spend by the answers that pass, not by the calls</h2>
-  <table class="t">
-    <tr><th>SAR, at the assumed price</th><th class="num">A</th><th class="num">B</th><th class="num">B / A</th></tr>
-    <tr><td>Per 1,000 calls</td><td class="num">0.388</td><td class="num">0.538</td><td class="num">1.39</td></tr>
-    <tr class="hl"><td>Per 1,000 completed tasks</td><td class="num">0.684</td><td class="num">0.778</td><td class="num">1.14</td></tr>
+<section class="slide" id="slice-gains" data-lo="LO6" data-label="Slices">
+  <div class="kicker">Lab 3.4, task 1</div>
+  <h2>B's gain sits in fee, home-business and document questions</h2>
+  <table class="t small">
+    <tr><th>Slice (golden items)</th><th class="num">A</th><th class="num">B</th><th class="num">B − A</th></tr>
+    <tr class="hl"><td>Fee, English (16)</td><td class="num">56%</td><td class="num">88%</td><td class="num">+31</td></tr>
+    <tr class="hl"><td>Fee, Arabic (9)</td><td class="num">33%</td><td class="num">67%</td><td class="num">+33</td></tr>
+    <tr class="hl"><td>Home business, Arabic (7)</td><td class="num">43%</td><td class="num">86%</td><td class="num">+43</td></tr>
+    <tr><td>Complaint, Arabic (7)</td><td class="num">43%</td><td class="num">43%</td><td class="num">0</td></tr>
+    <tr><td>Renewal, Arabic (2)</td><td class="num">50%</td><td class="num">50%</td><td class="num">0</td></tr>
   </table>
-  <p class="small mt">B reads one more passage per question; it also fails less, so the gap per useful answer shrinks.</p>
-  <aside class="notes"><p>The course uses free models, so the price is an assumption (SAR 0.40 per million input tokens, 1.60 per million output) stated in the lab; replace it with your provider's price list. A failed answer has a second cost the table leaves out: an officer's time to correct it.</p></aside>
+  <p class="small mt">16 slices: one language and one intent each. Pairing still holds inside a slice.</p>
+  <aside class="notes"><p>B's reranker drops the superseded fee circular, so B quotes the right fee; that is where its gain comes from. On complaints, renewals and personal-data questions B and A give the same answers. Points, not per cent, for the gains. Ask the room to guess which slices fill a live day before showing the next slide.</p></aside>
 </section>
 
-<section class="slide" id="assumption-named" data-lo="LO6" data-label="Assumptions">
-  <div class="kicker">What the number rests on</div>
-  <h2>Name every assumption a cost depends on</h2>
-  <ul class="bullets">
-    <li>The price per token, input and output, and its date.</li>
-    <li>The token counts: the provider's usage field, or an estimate.</li>
-    <li>The traffic mix: the share of Arabic and of long questions.</li>
-  </ul>
-  <div class="callout warn mt"><b>Test it.</b> If the decision flips when one assumption changes within reason, the memo must say so.</div>
-  <aside class="notes"><p>The lab asks participants to multiply the output price by ten and see whether the decision changes. Free-model prices are zero but their limits are not; when the office moves to a paid model, only the price line changes.</p></aside>
+<section class="slide" id="golden-vs-live-mix" data-lo="LO6" data-label="Two mixes">
+  <div class="kicker">Lab 3.4, task 2</div>
+  <h2>The golden set is 42% Arabic; live traffic is 68% Arabic</h2>
+  <div class="cols cols-2">
+    <div class="card c-navy tint"><h4>Golden mix</h4><p class="small mb0">Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.</p></div>
+    <div class="card c-coral"><h4>Production mix</h4><p class="small mb0">Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.</p></div>
+  </div>
+  <aside class="notes"><p>The production mix comes from the router's intent and language labels over four weeks (data/online/production_mix.json, per 1,000 conversations). Neither mix is wrong: the golden set is built for coverage, so that every intent has enough items to catch failures. The production mix says what applicants send. The decision needs both.</p></aside>
 </section>
 
-<section class="slide" id="latency-percentiles" data-lo="LO6" data-label="Latency">
+<section class="slide" id="reweight-formula" data-lo="LO6" data-label="Reweight">
   <div class="kicker">Lab 3.4, task 3</div>
-  <h2>Report latency as p50 and p95, and slice by language</h2>
+  <h2>Weight each slice's pass rate by its share of live traffic</h2>
+  <div class="callout note">rate on live traffic = Σ over slices of (live share × slice pass rate)</div>
+  <ul class="bullets small mt">
+    <li>With the golden shares, the same sum gives back the plain golden rate.</li>
+    <li>With the live shares, it estimates what applicants would see.</li>
+    <li>Do it for A and for B, then take the difference.</li>
+  </ul>
+  <aside class="notes"><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.43 for both A and B, so they add 0.08 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 56.7% and 69.2%.</p></aside>
+</section>
+
+<section class="slide" id="two-mixes-two-gains" data-lo="LO6" data-label="Two gains">
+  <div class="kicker">Lab 3.4, task 3</div>
+  <h2>+12.5 points on the golden mix, +4.1 on the traffic applicants send</h2>
   <table class="t">
-    <tr><th>Milliseconds</th><th class="num">A p50</th><th class="num">A p95</th><th class="num">B p50</th><th class="num">B p95</th></tr>
-    <tr class="hl"><td>Arabic (50)</td><td class="num">827</td><td class="num">1,685</td><td class="num">1,353</td><td class="num">2,478</td></tr>
-    <tr><td>English (70)</td><td class="num">718</td><td class="num">1,499</td><td class="num">1,144</td><td class="num">2,247</td></tr>
+    <tr><th>Mix</th><th class="num">A</th><th class="num">B</th><th class="num">B − A</th></tr>
+    <tr><td>Golden (120 items)</td><td class="num">56.7%</td><td class="num">69.2%</td><td class="num">+12.5</td></tr>
+    <tr class="hl"><td>Production (live shares)</td><td class="num">53.8%</td><td class="num">57.9%</td><td class="num">+4.1</td></tr>
   </table>
-  <p class="small mt">B adds 459 to 911 ms at p95 (95% interval, paired by item).</p>
-  <aside class="notes"><p>Stand-in latencies are simulated from the token counts with noise and an Arabic factor; a live model's numbers depend on the provider's load and will differ. One applicant in twenty waits at least the p95. The interval for the p95 difference is the lab's stretch.</p></aside>
+  <p class="small mt">Same items, same verdicts: only the weights changed.</p>
+  <aside class="notes"><p>Nothing was re-run. The gain shrinks because B's improvements sit in slices that are small in live traffic, and live traffic is heavy in slices where B changes nothing. The same arithmetic can reverse a ranking: a configuration that is better in English and worse in Arabic can win on a mostly English golden set and lose on mostly Arabic traffic.</p></aside>
+</section>
+
+<section class="slide" id="small-slice-big-weight" data-lo="LO6" data-label="Small slices">
+  <div class="kicker">Read the weights</div>
+  <h2>Two golden items carry 17% of live traffic</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat"><div class="big">2</div><div class="lbl">golden items for Arabic renewals, 17% of live conversations</div></div>
+    <ul class="bullets small">
+      <li>A heavy slice with few items makes the reweighted number fragile.</li>
+      <li>Add items where traffic is heavy and items are few.</li>
+      <li>Keep the coverage of small slices; weight the results, not the items.</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>Rebuilding the golden set to match the live mix would leave home-business questions with one or two items, too few to catch a failure there. The better practice: keep coverage, add items to heavy slices that are thin, and report the reweighted rate next to the golden rate. The lab's stretch resamples items within each slice for an interval; that interval treats the live shares as known.</p></aside>
 </section>
 
 <section class="slide" id="one-table-one-rule" data-lo="LO6" data-label="The rule">
   <div class="kicker">Lab 3.4, task 4</div>
-  <h2>One table, and a decision rule agreed before the run</h2>
-  <table class="t">
+  <h2>One table, and a rule agreed before the run</h2>
+  <table class="t small">
     <tr><th>Condition for switching to B</th><th>Result</th></tr>
-    <tr><td>Paired interval above +5 points</td><td>+6.7 to +18.3 ✓</td></tr>
-    <tr><td>Cost per completed task up at most 25%</td><td>+14% ✓</td></tr>
-    <tr><td>p95 under 3,000 ms in both languages</td><td>2,478 and 2,247 ✓</td></tr>
-    <tr class="hl"><td><b>Decision</b></td><td><b>switch to B</b></td></tr>
+    <tr><td>Golden: paired interval above +5 points</td><td>+6.7 to +18.3 ✓</td></tr>
+    <tr class="hl"><td>Production mix: gain of at least 5 points</td><td>+4.1 ✗</td></tr>
+    <tr><td>Cost per 1,000 completed tasks up at most 25%</td><td>SAR 0.684 to 0.778, +14% ✓</td></tr>
+    <tr><td>p95 latency under 3,000 ms, both languages</td><td>2,478 and 2,247 ms ✓</td></tr>
+    <tr class="hl"><td><b>Decision</b></td><td><b>keep A</b></td></tr>
   </table>
-  <aside class="notes"><p>The rule's thresholds are the head of licensing's, agreed with the platform engineer before the run. Writing them as code (rule = {...}) makes the decision reproducible and visible in the memo. On Day 4 the gate tests the switch and then protects it: B must not make a critical mode worse than the released baseline, and after the switch B's rates become the baseline for every later change.</p></aside>
+  <aside class="notes"><p>Cost per completed task is total spend divided by passing answers, at an assumed price of SAR 0.40 per million input tokens and 1.60 per million output tokens; p95 is the time within which 95% of answers arrive. Both stay in the table as columns; cost depth is a separate course on token economics. The thresholds are the head of licensing's, agreed before the run.</p></aside>
+</section>
+
+<section class="slide" id="mix-decides" data-lo="LO6" data-label="Decide">
+  <div class="kicker">What the rule says</div>
+  <h2>The golden set says switch; the traffic says the gain is too small to pay for</h2>
+  <div class="cols cols-2">
+    <div class="card c-coral"><h4>Keep A for now</h4><p class="small mb0">B's gain on live traffic is below the 5 points the head of licensing asked for.</p></div>
+    <div class="card c-teal"><h4>Then test it where it counts</h4><p class="small mb0">Add Arabic renewal and complaint items, or measure B on live traffic in an online test.</p></div>
+  </div>
+  <aside class="notes"><p>The decision is not "B is worse": B is better on what it changes. The question is whether the improvement reaches enough applicants to justify 14% more cost per completed task and slower answers. Day 4 ends with the online test that answers it on real behaviour. Ask the room: if the head of licensing cared only about fee questions, which condition would you rewrite?</p></aside>
+</section>
+
+<section class="slide" id="weights-from-logs" data-lo="LO6" data-label="Weights move">
+  <div class="kicker">Where the weights come from</div>
+  <h2>The live shares come from the router's logs, and they move</h2>
+  <ul class="bullets">
+    <li>Count conversations per language and intent over whole weeks.</li>
+    <li>Recompute the shares before each decision; a fee change month shifts them.</li>
+    <li>Report both rates: golden for coverage, production for the decision.</li>
+  </ul>
+  <aside class="notes"><p>The router's intent labels are themselves a classifier: spot-check them, or the weights inherit its errors. Whole weeks matter because Friday traffic is lighter and differs in mix. The same shares sized the officers' review load in Lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
   <div class="kicker">Checkpoint</div>
-  <h2>The cheaper call</h2>
+  <h2>Which mix decides?</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?</p>
+    <p class="lead">On a golden set that is 50% English, C beats A by 6 points: +12 in English, 0 in Arabic. Live traffic is 75% Arabic. The minimum effect is 5 points. What do you report?</p>
     <div class="opts">
-      <div class="opt" data-ok>Cost per completed task: total spend divided by passing answers</div>
-      <div class="opt" data-why="Keeps the per-call view that hides the failures">Cost per 1,000 calls at a lower price tier</div>
-      <div class="opt" data-why="Latency does not answer whether C is cheaper per useful answer">The p95 latency of C</div>
-      <div class="opt" data-why="Accepts the claim without the number that tests it">Nothing: 30% cheaper is cheaper</div>
+      <div class="opt" data-ok>A gain of about 3 points on live traffic, below the minimum effect: keep A</div>
+      <div class="opt" data-why="Reports the golden-mix gain as if applicants sent the golden mix">A gain of 6 points: switch to C</div>
+      <div class="opt" data-why="Averages the two slice gains without weights">A gain of 6 points on average across the two languages</div>
+      <div class="opt" data-why="Keeps only the slice that wins and ignores most of the traffic">A gain of 12 points for English users: switch everyone to C</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> At 0.7 of the cost and 45/68 of the passing answers, C costs about 6% more per completed task, before the officers' time to fix its failures.</div>
+    <div class="callout tip why"><b>Why.</b> 0.25 × 12 + 0.75 × 0 = 3 points on the traffic applicants send, which is below the 5 points required.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Work it out with the room: 0.7 / (45/68) ≈ 1.06.</p></aside>
+  <aside class="notes"><p>Answer: A. Work it on the board: 0.25 × 12 = 3. Option D is a real option for a product decision (switch English only), but it is a different decision, with its own rule.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-4" data-auto="lab" data-lab="3.4">
-  <aside class="notes"><p>Watch for: dividing by calls; a mean latency; one latency number for both languages; a rule written after seeing the table. The lab reads Lab 3.3's comparison.json when present and falls back to the recorded interval otherwise.</p></aside>
+  <aside class="notes"><p>Watch for: averaging slice rates without weights; weighting by the golden counts and calling it live; forgetting that cost per completed task divides by passing answers; a rule written after seeing the table. The lab reads Lab 3.3's comparison.json when present and falls back to the recorded interval otherwise.</p></aside>
 </section>
 
 <!-- Closing -->
@@ -400,24 +449,24 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Outcome and process</h4><p class="small mb0">Grade the state left behind and the rules kept on the way; report both.</p></div>
     <div class="card c-cyan"><h4>Trials and pass^k</h4><p class="small mb0">Several trials within a budget; pass^k with an interval over tasks.</p></div>
-    <div class="card c-coral"><h4>Paired, with a threshold</h4><p class="small mb0">Same items, paired interval, a minimum effect stated first, cost and latency in the same table.</p></div>
+    <div class="card c-coral"><h4>Paired, then weighted</h4><p class="small mb0">Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.</p></div>
   </div>
   <aside class="notes"><p>Ask each table to write the minimum effect of interest for their own capstone comparison now, before they have any results.</p></aside>
 </section>
 
-<section class="slide" id="next-ae-404" data-label="Going further">
+<section class="slide" id="next-ds-403" data-label="Going further">
   <div class="kicker">Going further</div>
-  <h2>AE-404 builds on today's statistics for ablations and repeated trials</h2>
+  <h2>DS-403 takes these statistics to release-decision depth</h2>
   <div class="cols cols-2">
-    <div class="card c-purple"><h4>AE-404 · Harness Engineering for Long-Running and Multi-Agent Systems</h4><p class="small mb0">Holds the model fixed and removes harness components one at a time, reading each change through paired intervals over repeated trials.</p></div>
-    <div class="card c-cyan"><h4>DS-302</h4><p class="small mb0">Online experiments on live traffic, with sequential tests, when offline items are not enough.</p></div>
+    <div class="card c-purple"><h4>DS-403 · the shared course on evaluating AI systems</h4><p class="small mb0">Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.</p></div>
+    <div class="card c-cyan"><h4>Here, tomorrow</h4><p class="small mb0">A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.</p></div>
   </div>
-  <aside class="notes"><p>AE-404 lists AE-303 as a prerequisite: the bootstrap over tasks and the paired comparison are what it assumes. Mention DS-302 only for those who will run live A/B tests.</p></aside>
+  <aside class="notes"><p>DS-403 lists AE-303 as its prerequisite on the AI Engineering path: the bootstrap over tasks, the paired comparison and the grader's validity are what it assumes. Do not go into clustering or power here; point to DS-403 for those.</p></aside>
 </section>
 
 <section class="slide dark" id="tomorrow-gate" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 4</div>
   <h2>Gate the release: freeze the golden set, block regressions, watch the live service</h2>
-  <p class="lead">A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and the decision memo that starts your capstone.</p>
-  <aside class="notes"><p>Ask participants to bring the application they are considering for the capstone; Lab 4.4 asks them to choose and plan it.</p></aside>
+  <p class="lead">A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.</p>
+  <aside class="notes"><p>Ask participants to bring the application they are considering for the capstone; Lab 4.4 ends with choosing and planning it.</p></aside>
 </section>
