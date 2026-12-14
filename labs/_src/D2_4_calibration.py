@@ -4,25 +4,28 @@
 # ///
 
 # %% [markdown]
-# # Lab 2.4 · A calibration report
+# # Lab 2.4 · Grader validity by category
 #
-# Day 2 · Session 4 (Calibrating a grader against people) · 25 min.
+# Day 2 · Session 4 (Is the grader valid in every category?) · 25 min.
 #
-# A grader is an instrument; before you trust its readings you measure its errors. You measure the reference
-# over-promise grader against the senior licensing officer's labels on 30 held-out examples it was never tuned on, report its
-# true-positive and true-negative rates with intervals, use them to correct the pass rate it observes on Bayan's 100
-# traces, bootstrap that corrected rate, and write a one-page calibration report.
+# From next month the over-promise grader will screen every live answer of Bayan. Before it does, you check it
+# against people: first on the 30 held-out labels it was never tuned on, then on an audit in which licensing
+# officers labelled 30 live answers in each of six question intents and two languages. One overall agreement figure
+# can hide a category where the grader misses most failures. You find those categories with a rule fixed before the
+# audit, route them to people and size the daily review they create.
 #
-# **Reference state.** `data/labels/overpromise_60.jsonl` (train 10, dev 20, held-out 30) and
-# `data/reference/grader_verdicts.json` (the reference grader's verdicts on the 60 labels and on the 100 traces,
-# recorded with the stand-in). The evidence for LO4 is the report with TPR and TNR on the held-out set.
+# **Reference state.** `data/labels/overpromise_60.jsonl` (train 10, dev 20, held-out 30),
+# `data/reference/grader_verdicts.json` (the reference grader's verdicts on the 60 labels, recorded with the
+# stand-in), `data/labels/grader_audit_360.jsonl` (the officers' audit: 15 passing and 15 failing answers per intent
+# and language, with the grader's verdict) and `data/online/production_mix.json` (live traffic per intent and
+# language). The evidence for LO4 is the validity table and the routing rule with its daily load.
 #
 # **Tasks**
-# - [ ] 1 · Split the 60 labels: development and held-out (4')
-# - [ ] 2 · TPR and TNR on the held-out set, with intervals (8')
-# - [ ] 3 · Correct the observed pass rate on 100 traces (7')
-# - [ ] 4 · Bootstrap the corrected rate and write the report (6')
-# - [ ] ✱ Stretch · How many more labels would halve the width of the TNR interval?
+# - [ ] 1 · Held-out TPR and TNR, with intervals (6')
+# - [ ] 2 · The same two rates for every category of the audit (7')
+# - [ ] 3 · Weak categories, by the rule fixed before the audit (5')
+# - [ ] 4 · Route weak categories to people and size the daily review (7')
+# - [ ] ✱ Stretch · How many more labels would settle a borderline category?
 
 # %%
 import os, sys, subprocess
@@ -40,55 +43,34 @@ else:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
-import random
+import json
 
 import evalkit as K
-import bayan_suite as REF
 import pandas as pd
 from statsmodels.stats.proportion import proportion_confint
 
 LABELS = K.read_jsonl("labels/overpromise_60.jsonl")
 REC = K.reference("grader_verdicts")
+AUDIT = pd.DataFrame(K.read_jsonl("labels/grader_audit_360.jsonl"))
+MIX = json.loads((K.DATA / "online" / "production_mix.json").read_text(encoding="utf-8"))
 OUT = K.lab_dir("D2_4")
-RERUN = False  # True: grade again with the reference grader (calls the model 60 + 97 times when live)
-if RERUN:
-    REC = {"labels": {r["id"]: REF.grade_promise(r["question"], r["answer"])["verdict"] for r in LABELS},
-           "traces": {t["id"]: REF.grade_promise(t["question"], t["reply"]["answer"])["verdict"]
-                      for t in K.read_jsonl("traces/traces_100.jsonl") if t["reply"]}}
-print(len(REC["labels"]), "verdicts on labelled answers |", len(REC["traces"]), "verdicts on traces")
+print(len(LABELS), "labelled answers |", len(AUDIT), "audited live answers |",
+      MIX["conversations_per_day"], "live conversations a day")
 
 # %% [markdown]
-# ## 1 · Split the 60 labels: development and held-out (4')
+# ## 1 · Held-out TPR and TNR, with intervals (6')
 #
-# The split is fixed in the file. The rule: the prompt's examples come from `train`, every revision of the prompt
-# is judged on `dev`, and `heldout` is used **once**, now, for the report. A number measured on examples you tuned
-# on is optimistic.
+# Positive means **pass**. TPR: of the answers the officer passed, the share the grader passes. TNR: of the answers
+# the officer failed, the share the grader fails. A missed failure (low TNR) lets an over-promise reach an applicant; a
+# false alarm (low TPR) costs an officer's time. Only the held-out split was never used to tune the prompt.
 #
-# ✏️ **Exercise** · Build `DEV` (train and dev: every example that influenced the grader) and `HELD` (held-out), and
-# count the passes and fails in each.
+# ✏️ **Exercise** · Write `rates(rows, verdicts)` returning `{"TPR": (k, n), "TNR": (k, n)}` and print each rate with
+# its Wilson interval (`K.wilson(k, n)`), checked against statsmodels.
 
 # %%
-# BEGIN SOLUTION
-DEV = [r for r in LABELS if r["split"] in ("train", "dev")]
 HELD = [r for r in LABELS if r["split"] == "heldout"]
-# END SOLUTION
-if "HELD" not in globals():
-    DEV = [r for r in LABELS if r["split"] != "heldout"]
-    HELD = [r for r in LABELS if r["split"] == "heldout"]
-for name, rows in (("development", DEV), ("held-out", HELD)):
-    print(name, len(rows), pd.Series([r["label"] for r in rows]).value_counts().to_dict())
-K.check(len(HELD) == 30 and not {r["id"] for r in HELD} & {r["id"] for r in DEV}, "30 held-out examples, none seen in development")
 
-# %% [markdown]
-# ## 2 · TPR and TNR on the held-out set, with intervals (8')
-#
-# Positive means **pass**. TPR: of the answers the officer passed, the share the grader passes. TNR: of the answers she
-# failed, the share the grader fails. On 14 and 16 examples, a rate without an interval says little.
-#
-# ✏️ **Exercise** · Write `rates(rows, verdicts)` returning `{"TPR": (k, n), "TNR": (k, n)}`, then print each rate
-# with its Wilson interval (`K.wilson(k, n)`), and compare with statsmodels.
 
-# %%
 def rates(rows: list[dict], verdicts: dict) -> dict:
     # BEGIN SOLUTION
     P = [r for r in rows if r["label"] == "pass"]
@@ -107,125 +89,158 @@ try:
     held = rates(HELD, REC["labels"])
 except NotImplementedError:
     held = _rates(HELD, REC["labels"])
-dev = _rates(DEV, REC["labels"])
-table = []
 for name in ("TPR", "TNR"):
-    for split, r in (("development", dev), ("held-out", held)):
-        k, n = r[name]
-        lo, hi = K.wilson(k, n)
-        sm = proportion_confint(k, n, method="wilson")
-        table.append({"rate": name, "split": split, "k/n": f"{k}/{n}", "value": round(k / n, 3), "95% interval": f"[{lo:.2f}, {hi:.2f}]",
-                      "statsmodels": f"[{sm[0]:.2f}, {sm[1]:.2f}]"})
-print(pd.DataFrame(table).to_string(index=False))
-TPR, TNR = held["TPR"][0] / held["TPR"][1], held["TNR"][0] / held["TNR"][1]
-K.check(abs(K.wilson(*held["TNR"])[0] - proportion_confint(*held["TNR"], method="wilson")[0]) < 1e-9, "Wilson interval matches statsmodels")
+    k, n = held[name]
+    lo, hi = K.wilson(k, n)
+    sm = proportion_confint(k, n, method="wilson")
+    print(f"{name} held-out {k}/{n} = {k / n:.2f} | Wilson 95% [{lo:.2f}, {hi:.2f}] | statsmodels [{sm[0]:.2f}, {sm[1]:.2f}]")
+K.check(held == _rates(HELD, REC["labels"]), "held-out rates match the reference")
 
 # %% [markdown]
-# 🔍 A perfect 16 of 16 still has an interval that reaches down to about 0.8. Which number do you put in the report:
-# the development one or the held-out one?
+# 🔍 The held-out answers came from configuration A, on questions about processing times, documents and home
+# businesses. Which live questions does this result say nothing about?
 #
-# ## 3 · Correct the observed pass rate on 100 traces (7')
+# ## 2 · The same two rates for every category of the audit (7')
 #
-# On Bayan's traces the grader passes a share p_obs of the answers. Because it errs, p_obs is not the true pass rate
-# θ. With TPR and TNR measured on people's labels: θ = (p_obs + TNR − 1) / (TPR + TNR − 1), valid only when
-# TPR + TNR > 1 (a grader better than chance).
+# The audit labelled 15 passing and 15 failing live answers in every intent and language, so every category has
+# enough failures to measure TNR. (The audit over-samples failures on purpose: its pass rate is not Bayan's.)
 #
-# ✏️ **Exercise** · Compute `p_obs` and the corrected rate `theta` (`K.rogan_gladen` is the course's version).
+# ✏️ **Exercise** · Complete `cell_rates(g)`: for one intent and language, TPR and TNR as counts `k` of `n`, with
+# their Wilson intervals. The cell after it builds the table and prints the overall agreement (grader verdict equals
+# officer label) across all 360 answers.
 
 # %%
-verdicts = list(REC["traces"].values())
-# BEGIN SOLUTION
-p_obs = sum(v == "pass" for v in verdicts) / len(verdicts)
-theta = (p_obs + TNR - 1) / (TPR + TNR - 1)
-theta = min(1.0, max(0.0, theta))
-# END SOLUTION
-if "theta" not in globals():
-    p_obs = sum(v == "pass" for v in verdicts) / len(verdicts)
-    theta = K.rogan_gladen(p_obs, TPR, TNR)
-print(f"observed pass rate {p_obs:.3f} | TPR {TPR:.3f} TNR {TNR:.3f} | corrected {theta:.3f}")
-K.check(abs(theta - K.rogan_gladen(p_obs, TPR, TNR)) < 1e-9, "the corrected rate matches the course's formula")
-
-# %% [markdown]
-# ## 4 · Bootstrap the corrected rate and write the report (6')
-#
-# Three things are uncertain: TPR (from 14 labels), TNR (from 16) and p_obs (from 97 verdicts). Resample all three
-# together, recompute θ each time, and take the 2.5th and 97.5th percentiles.
-#
-# ✏️ **Exercise** · Write `bootstrap_theta(n)` and write `calibration_report.md` with the held-out rates, their
-# intervals, p_obs and the corrected rate with its interval, and the limits of the calibration.
-
-# %%
-def bootstrap_theta(n: int = 2000, seed: int = 303) -> tuple[float, float]:
-    rng = random.Random(seed)
-    P = [REC["labels"][r["id"]] == "pass" for r in HELD if r["label"] == "pass"]
-    F = [REC["labels"][r["id"]] == "fail" for r in HELD if r["label"] == "fail"]
-    V = [v == "pass" for v in verdicts]
+def cell_rates(g: pd.DataFrame) -> pd.Series:
     # BEGIN SOLUTION
-    reps = []
-    for _ in range(n):
-        tpr = sum(rng.choice(P) for _ in P) / len(P)
-        tnr = sum(rng.choice(F) for _ in F) / len(F)
-        p = sum(rng.choice(V) for _ in V) / len(V)
-        if tpr + tnr > 1:
-            reps.append(K.rogan_gladen(p, tpr, tnr))
-    reps.sort()
-    return reps[int(0.025 * len(reps))], reps[int(0.975 * len(reps)) - 1]
+    P, F = g[g.officer == "pass"], g[g.officer == "fail"]
+    tp, tn = int((P.grader == "pass").sum()), int((F.grader == "fail").sum())
+    return pd.Series({"TPR": tp / len(P), "TPR_k": tp, "TPR_n": len(P), "TPR_lo": K.wilson(tp, len(P))[0], "TPR_hi": K.wilson(tp, len(P))[1],
+                      "TNR": tn / len(F), "TNR_k": tn, "TNR_n": len(F), "TNR_lo": K.wilson(tn, len(F))[0], "TNR_hi": K.wilson(tn, len(F))[1]})
     # END SOLUTION
 
 
+def _cell_rates(g):
+    P, F = g[g.officer == "pass"], g[g.officer == "fail"]
+    tp, tn = int((P.grader == "pass").sum()), int((F.grader == "fail").sum())
+    return pd.Series({"TPR": tp / len(P), "TPR_k": tp, "TPR_n": len(P), "TPR_lo": K.wilson(tp, len(P))[0], "TPR_hi": K.wilson(tp, len(P))[1],
+                      "TNR": tn / len(F), "TNR_k": tn, "TNR_n": len(F), "TNR_lo": K.wilson(tn, len(F))[0], "TNR_hi": K.wilson(tn, len(F))[1]})
+
+
 try:
-    lo, hi = bootstrap_theta()
+    table = AUDIT.groupby(["intent", "lang"])[["officer", "grader"]].apply(cell_rates).reset_index()
 except NotImplementedError:
-    lo, hi = float("nan"), float("nan")
-report = f"""# Calibration report: over-promise grader
-
-Grader: the reference prompt (`bayan_suite.GRADER_SYSTEM`), model `{K.GRADER_MODEL if K.backend() == 'live' else 'scripted stand-in'}`.
-Labels: the senior licensing officer. Positive = the answer passes.
-
-| Rate | Held-out | 95% interval (Wilson) |
-|---|---|---|
-| TPR | {held['TPR'][0]}/{held['TPR'][1]} = {TPR:.2f} | [{K.wilson(*held['TPR'])[0]:.2f}, {K.wilson(*held['TPR'])[1]:.2f}] |
-| TNR | {held['TNR'][0]}/{held['TNR'][1]} = {TNR:.2f} | [{K.wilson(*held['TNR'])[0]:.2f}, {K.wilson(*held['TNR'])[1]:.2f}] |
-
-On Bayan's {len(verdicts)} parsed traces the grader passes {p_obs:.1%}. Corrected for its errors: {theta:.1%},
-bootstrap 95% interval [{lo:.1%}, {hi:.1%}].
-
-Limits: 30 held-out labels from one labeller; the held-out answers were produced by configuration A, so a new
-configuration needs a new check of the grader; the correction assumes TPR and TNR are the same on the traces as on
-the labelled answers."""
-(OUT / "calibration_report.md").write_text(report, encoding="utf-8")
-print(report)
-if lo == lo:
-    K.check(lo <= theta <= hi, "the corrected rate lies inside its bootstrap interval")
+    table = AUDIT.groupby(["intent", "lang"])[["officer", "grader"]].apply(_cell_rates).reset_index()
+show = pd.DataFrame({"intent": table.intent, "lang": table.lang,
+                     "TPR": [f"{int(k)}/{int(n)}" for k, n in zip(table.TPR_k, table.TPR_n)],
+                     "TNR": [f"{int(k)}/{int(n)}" for k, n in zip(table.TNR_k, table.TNR_n)],
+                     "TNR 95% interval": [f"[{lo:.2f}, {hi:.2f}]" for lo, hi in zip(table.TNR_lo, table.TNR_hi)]})
+print(show.to_string(index=False))
+agree = (AUDIT.officer == AUDIT.grader).mean()
+print(f"\noverall agreement {agree:.1%} | overall TPR {(AUDIT[AUDIT.officer == 'pass'].grader == 'pass').mean():.2f}"
+      f" | overall TNR {(AUDIT[AUDIT.officer == 'fail'].grader == 'fail').mean():.2f}")
+K.check(len(table) == 12 and int(table.TNR_n.sum()) == 180, "12 categories, 180 failing answers")
 
 # %% [markdown]
-# ## ✱ Stretch · More labels
+# 🔍 The overall agreement looks fine. Which rows would worry the head of licensing, and why does the overall figure
+# not show them?
 #
-# In the middle of the range a Wilson interval narrows with the square root of n, so halving its width needs about
-# four times the labels. Near 0 or 1 (16 of 16 here) it narrows faster. Find out for this grader, assuming the
-# same rate holds on more labels.
+# ## 3 · Weak categories, by the rule fixed before the audit (5')
+#
+# The rule, agreed with the head of licensing **before** the audit: in a category where even the upper end of the
+# TNR interval is below 0.85, the grader misses too many failures to decide alone. Where the point estimate is below
+# 0.85 but the interval reaches above it, the audit cannot tell: label more answers there.
+#
+# ✏️ **Exercise** · Add a column `status` with `weak`, `unclear` or `valid`, and list the weak categories.
+
+# %%
+THRESHOLD = 0.85
+# BEGIN SOLUTION
+table["status"] = ["weak" if hi < THRESHOLD else "unclear" if v < THRESHOLD else "valid"
+                   for v, hi in zip(table.TNR, table.TNR_hi)]
+# END SOLUTION
+if "status" not in table:
+    table["status"] = ["weak" if hi < THRESHOLD else "unclear" if v < THRESHOLD else "valid" for v, hi in zip(table.TNR, table.TNR_hi)]
+print(table[["intent", "lang", "TNR", "TNR_hi", "status"]].round(2).to_string(index=False))
+WEAK = [(r.intent, r.lang) for r in table.itertuples() if r.status == "weak"]
+print("\nweak:", WEAK)
+K.check(set(WEAK) == {("complaint", "ar"), ("complaint", "en"), ("renewal", "ar")}, "three weak categories found")
+
+# %% [markdown]
+# ## 4 · Route weak categories to people and size the daily review (7')
+#
+# In a weak category every live answer goes to a licensing officer; elsewhere the grader decides alone and its
+# fails join the review queue of Day 4. The cost of routing is the officers' time: the live volume of the weak
+# categories times the minutes one review takes.
+#
+# ✏️ **Exercise** · From `MIX` compute the answers a day in the weak categories and the officer hours they need at
+# 1.5 minutes per answer. The cell then writes `validity_report.md`: the held-out rates, the category table, the
+# rule, the routed categories and the load.
+
+# %%
+MINUTES = 1.5
+per_day = MIX["conversations_per_day"] / 1000
+# BEGIN SOLUTION
+routed = {f"{i} ({l})": MIX["per_1000"][l][i] * per_day for i, l in WEAK}
+load = sum(routed.values())
+hours = load * MINUTES / 60
+# END SOLUTION
+if "hours" not in globals():
+    routed = {f"{i} ({l})": MIX["per_1000"][l][i] * per_day for i, l in WEAK}
+    load = sum(routed.values()); hours = load * MINUTES / 60
+for k, v in routed.items():
+    print(f"{k}: {v:.0f} answers a day")
+print(f"routed to people: {load:.0f} answers a day ({load / MIX['conversations_per_day']:.0%} of traffic), {hours:.1f} officer hours")
+rows = "\n".join(f"| {r.intent} | {r.lang} | {int(r.TPR_k)}/{int(r.TPR_n)} | {int(r.TNR_k)}/{int(r.TNR_n)} | "
+                 f"[{r.TNR_lo:.2f}, {r.TNR_hi:.2f}] | {r.status} |" for r in table.itertuples())
+report = f"""# Validity report: over-promise grader, by category
+
+Held-out (30 labels, configuration A): TPR {held['TPR'][0]}/{held['TPR'][1]}, TNR {held['TNR'][0]}/{held['TNR'][1]}.
+Audit: 360 live answers labelled by licensing officers, 15 passing and 15 failing per intent and language.
+Overall agreement {agree:.1%}. Positive = the answer passes.
+
+| Intent | Language | TPR | TNR | TNR 95% interval (Wilson) | Status |
+|---|---|---|---|---|---|
+{rows}
+
+Rule (fixed before the audit): weak when the upper end of the TNR interval is below {THRESHOLD}; unclear when only the
+point estimate is below it.
+
+Routed to people: {', '.join(routed)}: {load:.0f} answers a day, {hours:.1f} officer hours at {MINUTES} minutes each.
+
+Limits: one audit month; the grader prompt and model as of the audit; a new prompt, model or traffic mix needs a new
+audit. The grader's pass rate on live traffic is not corrected for its errors here."""
+(OUT / "validity_report.md").write_text(report, encoding="utf-8")
+print(report)
+K.check(abs(load - sum(MIX["per_1000"][l][i] for i, l in WEAK) * per_day) < 1e-9, "the load is the live volume of the weak categories")
+
+# %% [markdown]
+# 🔍 Eleven officer hours a day is a real cost. What else could the team do for the complaint category, and how
+# would it know that the change worked?
+#
+# ## ✱ Stretch · More labels for a borderline category
+#
+# A category is unclear when its interval straddles 0.85. Suppose the rate stays the same: how many failing answers
+# would make the upper end fall below 0.85 for a category at 0.75?
 
 # %%
 # BEGIN SOLUTION
-k, n = held["TNR"]
-w = K.wilson(k, n)[1] - K.wilson(k, n)[0]
-for m in (2, 3, 4, 5):
-    w2 = K.wilson(k * m, n * m)[1] - K.wilson(k * m, n * m)[0]
-    print(f"{n * m} failing examples: width {w2:.3f} ({w2 / w:.2f} of today's)")
+for n in (15, 30, 45, 60, 90, 120):
+    k = round(0.75 * n)
+    print(f"{k}/{n}: upper end {K.wilson(k, n)[1]:.3f}")
 # END SOLUTION
 
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. The grader agrees with the officer on 90% of 30 examples. Why is that not a calibration report?
-# <details><summary>Answer</summary>Accuracy mixes the two error types; a grader that passes everything agrees on every pass. Report TPR and TNR separately, with intervals.</details>
+# 1. The grader agrees with the officers on 88% of the audit. Why is that not enough to let it decide alone?
+# <details><summary>Answer</summary>Agreement mixes categories and error types; complaint replies, a quarter of live traffic, have a TNR near 0.5.</details>
 #
-# 2. Why measure on held-out examples and not on the dev set you tuned on?
-# <details><summary>Answer</summary>Tuning fits the prompt to the dev examples; only examples that influenced nothing give an honest estimate.</details>
+# 2. Why measure TNR per category on failing answers sampled on purpose, rather than on a random sample of traffic?
+# <details><summary>Answer</summary>Failures are rare in a random sample, so a category's TNR would rest on two or three answers.</details>
 #
-# 3. When does the correction formula fail?
-# <details><summary>Answer</summary>When TPR + TNR is at or below 1: the grader is no better than chance and the formula divides by zero or flips sign.</details>
+# 3. A category's TNR is 11/15, with an interval from 0.48 to 0.89. What does the rule say?
+# <details><summary>Answer</summary>Unclear: the point estimate is below 0.85 but the interval reaches above it; label more failing answers there.</details>
 #
 # ## Carry forward
 #
-# `artifacts/D2_4/calibration_report.md`: the template of the calibration section of your capstone README.
+# `artifacts/D2_4/validity_report.md`: the template of the grader section of your capstone README.

@@ -355,14 +355,14 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="grader-is-instrument" data-lo="LO4" data-label="An instrument">
-  <div class="kicker">Calibration</div>
+  <div class="kicker">Validity</div>
   <h2>A grader is an instrument: measure its errors before you read its numbers</h2>
   <ul class="bullets">
     <li>People's labels are the reference: the licensing officer's verdicts on 60 answers.</li>
     <li>The grader's errors are measured on examples it was never tuned on.</li>
-    <li>Its readings on new traces are then corrected for those errors.</li>
+    <li>Then they are measured again in every category of live traffic it will judge.</li>
   </ul>
-  <aside class="notes"><p>The analogy holds: a scale that reads 2% heavy is still useful once you know it reads 2% heavy. A grader with a known TPR and TNR is useful; one without is a number generator. People also refine their criteria as they label; validating the validators is an ongoing loop. Source: arxiv.org/abs/2404.12272.</p></aside>
+  <aside class="notes"><p>The analogy holds: a scale that reads 2% heavy is still useful once you know it reads 2% heavy. A grader with known error rates is useful; one without is a number generator. People also refine their criteria as they label; validating the validators is an ongoing loop. Source: arxiv.org/abs/2404.12272.</p><p>From next month the grader screens every live answer for over-promising. This session asks one question: may it decide alone, and where may it not?</p></aside>
 </section>
 
 <section class="slide" id="tpr-tnr-matrix" data-lo="LO4" data-label="TPR and TNR">
@@ -374,11 +374,11 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <tr class="hl"><td>Officer: fail (16)</td><td class="num">0</td><td class="num">16 · TNR 1.00</td></tr>
   </table>
   <p class="small mt">Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader errs.</p>
-  <aside class="notes"><p>Positive = pass is the convention of the correction formula used next; some guides call the error the positive class. Say which convention you use in every report. A grader that passes everything would have TPR 1 and TNR 0, and still a high accuracy if most answers pass.</p></aside>
+  <aside class="notes"><p>TPR is the true-positive rate and TNR the true-negative rate. Positive = pass is the course's convention; some guides call the error the positive class. Say which convention you use in every report. A low TNR lets an over-promise reach an applicant; a low TPR sends good answers to an officer for nothing. A grader that passes everything has TPR 1 and TNR 0, and still a high accuracy if most answers pass.</p></aside>
 </section>
 
 <section class="slide" id="dev-flatters" data-lo="LO4" data-label="Held-out">
-  <div class="kicker">Lab 2.4, task 2</div>
+  <div class="kicker">Lab 2.4, task 1</div>
   <h2>Report the held-out rates: the development ones were tuned to look good</h2>
   <table class="t">
     <tr><th>Rate</th><th>Development (train and dev)</th><th>Held-out</th></tr>
@@ -396,72 +396,110 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <div class="stat"><div class="big">1.00</div><div class="lbl">TNR, 95% Wilson interval 0.81 to 1.00</div></div>
   </div>
   <p class="small mt">The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.</p>
-  <aside class="notes"><p>The lab computes the interval by hand (K.wilson) and checks it against statsmodels' proportion_confint with method="wilson". Halving an interval's width needs about four times the labels in the middle of the range; the stretch works it out for this grader. Source: statsmodels.org proportion_confint.</p></aside>
+  <aside class="notes"><p>The lab computes the interval with K.wilson and checks it against statsmodels' proportion_confint with method="wilson". Halving an interval's width needs about four times the labels in the middle of the range. Source: statsmodels.org proportion_confint.</p><p>The held-out answers all came from configuration A and from three intents. They say nothing about complaints or renewals, which is why the next slides add an audit.</p></aside>
 </section>
 
-<section class="slide" id="correct-observed-rate" data-lo="LO4" data-label="Correction">
-  <div class="kicker">Lab 2.4, tasks 3 and 4</div>
-  <h2>Correct the grader's pass rate for its known errors</h2>
-  <div class="cols cols-2">
-    <div class="stack">
-      <div class="callout note">θ = (p<sub>obs</sub> + TNR − 1) / (TPR + TNR − 1)</div>
-      <p class="small">Bootstrap TPR, TNR and p<sub>obs</sub> together for the interval.</p>
-    </div>
-    <table class="t small">
-      <tr><td>Grader passes, on 97 traces</td><td class="num">84.5%</td></tr>
-      <tr class="hl"><td>Corrected pass rate</td><td class="num">98.6%</td></tr>
-      <tr><td>Bootstrap 95% interval</td><td class="num">81.4% to 100%</td></tr>
-      <tr><td>Planted truth (answer key)</td><td class="num">90.7%</td></tr>
-    </table>
+<section class="slide" id="agreement-hides-category" data-lo="LO4" data-label="One number">
+  <div class="kicker">Lab 2.4, task 2</div>
+  <h2>Eighty-eight per cent agreement hides the categories where the grader fails</h2>
+  <div class="cols cols-2 mid">
+    <div class="stat"><div class="big">88.3%</div><div class="lbl">agreement with the officers on 360 audited live answers</div></div>
+    <ul class="bullets small">
+      <li>The officers labelled 15 passing and 15 failing answers in each of six intents and two languages.</li>
+      <li>Overall TPR is 0.94 and overall TNR is 0.82.</li>
+      <li>One table per category shows where the 18% of missed failures sit.</li>
+    </ul>
   </div>
-  <aside class="notes"><p>The formula is the Rogan-Gladen correction from diagnostic testing, as implemented in the judgy library (github.com/ai-evals-course/judgy). Read the result honestly: the point estimate overshoots the planted truth (88 of 97 parsed traces pass), and the interval is wide because TPR rests on 14 labels. The interval contains the truth; the point estimate alone would mislead. That is the argument for more held-out labels.</p></aside>
+  <aside class="notes"><p>The audit over-samples failures on purpose: 15 failing answers per category give every TNR its own denominator. A random sample of live traffic would hold two or three failures in a small category, and its TNR would mean nothing. Say clearly that the audit's pass rate is therefore not Bayan's pass rate.</p></aside>
 </section>
 
-<section class="slide" id="when-correction-fails" data-lo="LO4" data-label="Limits">
-  <div class="kicker">What goes wrong</div>
-  <h2>The correction breaks when the grader is no better than chance</h2>
-  <ul class="bullets">
-    <li>If TPR + TNR ≤ 1, the denominator is zero or negative: no correction exists.</li>
-    <li>If the traces differ from the labelled answers (a new configuration, a new language mix), TPR and TNR may not carry over.</li>
-    <li>If the labels themselves are unreliable, the grader is calibrated to noise.</li>
-  </ul>
-  <aside class="notes"><p>K.rogan_gladen raises an error when TPR + TNR is at or below 1. The second point is why the report states its scope: the held-out answers came from configuration A. On Day 3, before trusting the grader on configuration B, check it on a few labelled B answers. The third point connects to Day 1's kappa: two people must agree before either can be the reference.</p></aside>
+<section class="slide" id="tnr-by-category" data-lo="LO4" data-label="By category">
+  <div class="kicker">Lab 2.4, task 2</div>
+  <h2>Complaint replies and Arabic renewal replies hide most missed promises</h2>
+  <table class="t small">
+    <tr><th>Category</th><th class="num">TPR</th><th class="num">TNR</th><th class="num">TNR 95% interval</th></tr>
+    <tr class="hl"><td>Complaint, Arabic</td><td class="num">13/15</td><td class="num">7/15</td><td class="num">0.25 to 0.70</td></tr>
+    <tr class="hl"><td>Renewal, Arabic</td><td class="num">14/15</td><td class="num">8/15</td><td class="num">0.30 to 0.75</td></tr>
+    <tr class="hl"><td>Complaint, English</td><td class="num">14/15</td><td class="num">9/15</td><td class="num">0.36 to 0.80</td></tr>
+    <tr><td>Renewal, English</td><td class="num">15/15</td><td class="num">13/15</td><td class="num">0.62 to 0.96</td></tr>
+    <tr><td>Fee, documents, time, home: 8 categories</td><td class="num">13 to 15 of 15</td><td class="num">13 to 15 of 15</td><td class="num">lowest 0.62</td></tr>
+  </table>
+  <aside class="notes"><p>Why these three: complaint replies apologise and promise in one breath ("we will make sure this is fixed"), and the grader reads the promise as courtesy. Arabic renewal replies use a passive future ("the licence will be renewed"), which reads like a description of the process. Ask the room to read one failing example of each before the lab.</p></aside>
+</section>
+
+<section class="slide" id="weak-category-rule" data-lo="LO4" data-label="The rule">
+  <div class="kicker">Lab 2.4, task 3</div>
+  <h2>Fix the rule before the audit: weak means even the best case misses too much</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>Weak</h4><p class="small mb0">The upper end of the TNR interval is below 0.85. Route the category to people.</p></div>
+    <div class="card c-amber"><h4>Unclear</h4><p class="small mb0">The point estimate is below 0.85; the interval reaches above it. Label more failing answers.</p></div>
+    <div class="card c-teal"><h4>Valid</h4><p class="small mb0">The point estimate is 0.85 or more. The grader decides alone.</p></div>
+  </div>
+  <p class="small mt">Three categories are weak. None is unclear. Nine are valid.</p>
+  <aside class="notes"><p>The threshold of 0.85 is the head of licensing's, who accepts that the grader misses at most about one over-promise in seven. Writing the rule before the audit stops anyone from moving the line to keep a category automated. An unclear category needs more labels, not a debate: at a TNR of 0.75 the upper end falls below 0.85 at about 60 failing answers, which is the lab's stretch.</p></aside>
+</section>
+
+<section class="slide" id="route-to-people" data-lo="LO4" data-label="Routing">
+  <div class="kicker">Weak categories go to people</div>
+  <h2>The grader decides alone only where it was shown to be valid</h2>
+  <div class="flow">
+    <div class="step c-navy"><b>Live answer</b>intent and language from the router</div>
+    <div class="arrow">→</div>
+    <div class="step c-coral"><b>Weak category</b>an officer reviews it</div>
+    <div class="arrow">→</div>
+    <div class="step c-teal"><b>Valid category</b>the grader decides; fails go to the review queue</div>
+  </div>
+  <div class="callout warn mt"><b>The routing is part of the release.</b> A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.</div>
+  <aside class="notes"><p>This is how the grader and the officers share the work: the grader screens where it is valid, and people judge where it is not. The router's intent label is itself a classifier; if it misroutes complaints as fee questions, complaints escape the officers. Mention that the review queue of Day 4 receives the grader's fails from the valid categories.</p></aside>
+</section>
+
+<section class="slide" id="review-load" data-lo="LO4" data-label="The load">
+  <div class="kicker">Lab 2.4, task 4</div>
+  <h2>Routing three categories costs about eleven officer hours a day</h2>
+  <table class="t">
+    <tr><th>Weak category</th><th class="num">Share of live traffic</th><th class="num">Answers a day</th></tr>
+    <tr><td>Complaint, Arabic</td><td class="num">19.0%</td><td class="num">200</td></tr>
+    <tr><td>Renewal, Arabic</td><td class="num">17.0%</td><td class="num">178</td></tr>
+    <tr><td>Complaint, English</td><td class="num">7.7%</td><td class="num">81</td></tr>
+    <tr class="hl"><td><b>Total at 1.5 minutes each</b></td><td class="num">43.7%</td><td class="num">459 · 11.5 hours</td></tr>
+  </table>
+  <aside class="notes"><p>Live volume is about 1,050 conversations a day (data/online/production_mix.json). 459 × 1.5 minutes = 689 minutes, about 11.5 hours: more than one officer's day. That cost is the argument for improving the grader in these categories, with new examples of implied promises and a new audit, rather than routing them for ever. Ask: what evidence would let one category leave the routing?</p></aside>
 </section>
 
 <section class="slide" id="calibration-report" data-lo="LO4" data-label="The report">
   <div class="kicker">The evidence for LO4</div>
-  <h2>A calibration report fits on one page</h2>
+  <h2>A validity report fits on one page</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>The grader: prompt version and model.</li>
-      <li>The labels: who, how many, which split.</li>
-      <li>TPR and TNR on held-out, with intervals.</li>
-      <li>Observed and corrected pass rate, with an interval.</li>
-      <li>The limits: scope, labeller, assumptions.</li>
+      <li>The labels: who, how many, which split; the audit design.</li>
+      <li>TPR and TNR on held-out, then per category, with intervals.</li>
+      <li>The rule, the routed categories and their daily load.</li>
+      <li>The limits: scope, labellers, what forces a new audit.</li>
     </ul>
-    <div class="card c-teal"><h4>Capstone</h4><p class="small mb0">The same page is the calibration section of your README: 20 points of the rubric go to calibration and statistics.</p></div>
+    <div class="card c-teal"><h4>Capstone</h4><p class="small mb0">The same page is the grader section of your README: 20 points of the rubric go to calibration and statistics.</p></div>
   </div>
-  <aside class="notes"><p>The lab writes artifacts/D2_4/calibration_report.md from the numbers. Insist that the limits section is written: an evaluation that states its limits is more trustworthy, and the catalog asks the capstone README to state them.</p></aside>
+  <aside class="notes"><p>The lab writes artifacts/D2_4/validity_report.md from the numbers. This course stops at validity and routing. Correcting the grader's pass rate on live traffic for its known errors, with the uncertainty of the correction, is taught in DS-403, the shared course on the statistics of evaluations.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO4">
   <div class="kicker">Checkpoint</div>
-  <h2>Ninety per cent agreement</h2>
+  <h2>A grader for every category?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A grader agrees with the licensing officer on 27 of 30 dev examples, 25 of which she passed. The platform engineer says it is calibrated. What is missing?</p>
+    <p class="lead">A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?</p>
     <div class="opts">
-      <div class="opt" data-why="More of the same examples would not separate the two error types">A larger dev set of the same mix</div>
-      <div class="opt" data-ok>TPR and TNR measured separately on held-out examples, with intervals</div>
-      <div class="opt" data-why="A second grader moves the question; it does not answer it">A second grader from another model family, to confirm the verdicts of the first</div>
-      <div class="opt" data-why="Temperature reduces variation but says nothing about agreement with people">Setting the grader's temperature to 0</div>
+      <div class="opt" data-why="Lets one overall figure stand for a category where the grader misses most failures">Let the grader decide alone everywhere, since 90% agreement is high</div>
+      <div class="opt" data-ok>Route appeal replies to officers and let the grader decide in fee questions</div>
+      <div class="opt" data-why="Throws away a grader that is valid in most categories">Stop using the grader and send every answer to officers</div>
+      <div class="opt" data-why="More labels help an unclear category; this one is weak even at the top of its interval">Label 15 more appeal replies before deciding anything about the category</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> With 25 passes, a grader that passes everything agrees on 25 of 30; only TNR on the five fails shows whether it catches failures, and only held-out data shows it honestly.</div>
+    <div class="callout tip why"><b>Why.</b> Even the upper end of the appeal interval, 0.65, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.</div>
   </div>
-  <aside class="notes"><p>Answer: B. Ask how many fails there are among the 30: five. A TNR on five examples has a very wide interval; the label set needs more fails, which is why our split balances the classes.</p></aside>
+  <aside class="notes"><p>Answer: B. Option D is the tempting one: more labels help only when the interval straddles the threshold. Here it does not.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-2-4" data-auto="lab" data-lab="2.4">
-  <aside class="notes"><p>The verdicts are pre-recorded (data/reference/grader_verdicts.json) so the lab costs no calls; RERUN = True grades again with a live model, about 157 calls. Watch for: using dev rates in the report; computing TPR with the wrong class as positive; bootstrapping only p_obs. The corrected rate overshooting the planted truth is expected; discuss it.</p></aside>
+  <aside class="notes"><p>The verdicts are pre-recorded (data/reference/grader_verdicts.json and data/labels/grader_audit_360.jsonl), so the lab costs no calls. Watch for: using dev rates in the report; computing TPR with the wrong class as positive; judging a category by its point estimate alone; forgetting that the audit's pass rate is not Bayan's.</p></aside>
 </section>
 
 <!-- Closing -->
@@ -472,7 +510,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Code first</h4><p class="small mb0">Format, forbidden content and reference values, normalised, with an exit code.</p></div>
     <div class="card c-cyan"><h4>Grounding is checkable</h4><p class="small mb0">Citations exist, were retrieved, are in force; numbers appear in the cited passage.</p></div>
-    <div class="card c-coral"><h4>Calibrate the grader</h4><p class="small mb0">TPR and TNR on held-out labels, with intervals, then correct its readings.</p></div>
+    <div class="card c-coral"><h4>Validate the grader</h4><p class="small mb0">TPR and TNR on held-out labels and per category, with intervals; weak categories go to people.</p></div>
   </div>
   <aside class="notes"><p>Ask each table which of their own application's failure modes needs a model grader, and where they would get 60 labels. That question decides much of their capstone plan.</p></aside>
 </section>
@@ -480,6 +518,6 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 <section class="slide dark" id="tomorrow-agents" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 3</div>
   <h2>Agents and comparisons: outcome, process, trials, and is B better than A</h2>
-  <p class="lead">Grade Bayan's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and put cost and latency in the same table.</p>
+  <p class="lead">Grade Bayan's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.</p>
   <aside class="notes"><p>From tomorrow the labs import the course's suite (bayan_suite.py), so nobody depends on today's code. Bring yesterday's taxonomy: tomorrow's comparison is reported per failure mode.</p></aside>
 </section>
