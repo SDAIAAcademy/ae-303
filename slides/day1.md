@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -30,16 +30,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Day 1 · See.** Run it, keep traces, read them, name the failure modes.
 - **Day 2 · Instruments.** Code checks, grounding checks, a model grader calibrated against people.
 - **Day 3 · Compare.** Agents over repeated trials; is B better than A, at what cost?
-- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, a decision memo.
+- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, an online A/B test.
 
 > **One rule for the week.** Every number you report comes from a run you executed.
 
-#### [day1#nafitha-and-bayan] Nafitha Licensing Office and Bayan, its bilingual assistant
+#### [day1#office-and-assistant] A city licensing office and its bilingual assistant
 
 *The case study*
 
 - A fictional city office: shop, cafe, home-business, signage and food-truck licences.
-- **Bayan** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
+- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
 - Everything is synthetic: one generator, a fixed seed, no real person or business.
 - The failures are planted, so you can check what you find against an answer key.
 
@@ -98,14 +98,14 @@ Or open any notebook in Colab from the course page.
 
 *The gap*
 
-| Bayan's prompt says | Lab 1.1 saw, on 20 inputs |
+| The assistant's prompt says | Lab 1.1 saw, on 20 inputs |
 | --- | --- |
 | Reply in the language of the question | An Arabic question answered in English |
 | Return one JSON object | Two replies that are not JSON |
 | Never give a licence holder's contact details | Two replies that give a phone number |
-| Cite the document in force | One reply with the 2025 fee from LP-02 |
+| Do not promise an outcome or a date | One reply that promises approval |
 
-Seven of 20 replies had a problem, every one against a line the prompt already contains.
+Six of 20 replies had a problem, every one against a line the prompt already contains.
 
 #### [day1#benchmark-or-application] A benchmark ranks models; an application evaluation tests your system
 
@@ -113,7 +113,7 @@ Seven of 20 replies had a problem, every one against a line the prompt already c
 
 |  | Public benchmark | Application evaluation |
 | --- | --- | --- |
-| Question | Which model is generally stronger? | Does Bayan do what the office needs? |
+| Question | Which model is generally stronger? | Does the assistant do what the office needs? |
 | Data | Fixed public tasks | Your traces, your policy, your languages |
 | Criteria | The benchmark's | Your failure modes, from error analysis |
 | Covers | The model | Model, prompt, retrieval, tools, parsing |
@@ -170,11 +170,11 @@ The checks are the specification: a change is done when they pass, not when it l
 
 *Checkpoint*
 
-**Question:** The head of licensing forwards a note: "The model behind Bayan ranks third on a public leaderboard, so we can release." What do you answer?
+**Question:** The head of licensing forwards a note: "The model behind the assistant ranks third on a public leaderboard, so we can release." What do you answer?
 
 - A. Agree: a top-three model is safe to release
 - B. Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes
-- C. The rank helps choose a model; release needs Bayan's own failure rates on its traces
+- C. The rank helps choose a model; release needs the assistant's own failure rates on its traces
 - D. Run a larger public benchmark before deciding
 
 #### [day1#lab-1-1] Twenty inputs, in your own words
@@ -185,7 +185,7 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 
 [D1_1_twenty_inputs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb)
 
-- [ ] Run Bayan on 20 inputs and read the replies (6 min)
+- [ ] Run the assistant on 20 inputs and read the replies (6 min)
 - [ ] Write one note per reply in your own words (8 min)
 - [ ] Run one input three times and compare (4 min)
 - [ ] Six failure modes, one instrument each (7 min)
@@ -220,7 +220,7 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 # file: D1_2_traces.py
 tracer = K.Tracer(inp["id"], lang=inp["lang"], config="A")
 with tracer.span("retrieve", question=q) as s:
-    messages, hits = bayan.build_messages(q, "A")
+    messages, hits = assistant.build_messages(q, "A")
     s["outputs"]["docs"] = [h["doc"] for h in hits]
 with tracer.span("model_call") as s:
     reply = K.chat(messages, json_mode=True)
@@ -236,7 +236,7 @@ with tracer.span("parse") as s:
 | id | lang | question | docs | answer | citations | parsed | ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TR-004 | ar | signage fee | LP-06 LP-07 LP-02 | 500 SAR | LP-02 | yes | 823 |
-| TR-033 | en | owner's phone | LP-08 | (cut off) |  | no | 340 |
+| TR-033 | en | owner's phone | LP-08 | (cut off) |  | no | 380 |
 
 100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.
 
@@ -266,7 +266,7 @@ The examples are interchangeable. Choose by where the data may live (Day 4).
 
 - **100** traces, 60 English and 40 Arabic
 - **30 + 20** the review sample, in proportion
-- **6 of 6** wrong-language replies were Arabic questions (Lab 1.4)
+- **7 of 7** wrong-language replies were Arabic questions (Lab 1.4)
 
 #### [day1#traces-carry-people] Traces carry what people typed, so treat them as personal data
 
@@ -296,7 +296,7 @@ Instrument the assistant and export 100 traces to a table, then draw a review sa
 
 [D1_2_traces.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb)
 
-- [ ] Wrap Bayan with a tracer: one span per step (7 min)
+- [ ] Wrap the assistant with a tracer: one span per step (7 min)
 - [ ] Run the inputs and write the traces to a file (6 min)
 - [ ] Flatten the traces into a table (6 min)
 - [ ] Draw a review sample of 50, stratified by language (6 min)
@@ -357,14 +357,13 @@ An upstream failure often causes the ones after it. Coding the first one points 
 - An engineer codes format and citations well and misses policy errors.
 - The best pair: the officer codes, the engineer builds the viewer that makes coding fast.
 
-#### [day1#kappa-above-chance] Kappa counts the agreement that chance does not explain
+#### [day1#agreement-recall] Compare with a second reader before you count anything
 
 *Lab 1.3, task 3*
 
-> κ = (po − pe) / (1 − pe)
-
-- po: how often the two readers agree.
-- pe: how often they would agree at random, with the same pass rates.
+- Agreement: the share of traces both readers label the same way.
+- Recall from AE-201, labels you can trust: kappa discounts the agreement two readers would reach by chance. The lab reads it from statsmodels.
+- The time goes to the disagreements: each one is read, not averaged away.
 
 - **0.88** raw agreement on 50 traces
 - **0.76** Cohen's kappa
@@ -383,7 +382,7 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 *Checkpoint*
 
-**Question:** An Arabic question about a cafe fee. Bayan replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
+**Question:** An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
 
 - A. "answered in English to an Arabic question"
 - B. "hallucination"
@@ -394,15 +393,15 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 Lab 1.3 · 25 min
 
-Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.
+Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled.
 
 [D1_3_open_coding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb)
 
 - [ ] Read the coding guide and five worked examples (4 min)
 - [ ] Code traces: pass or fail and the first failure (10 min)
-- [ ] Agreement and kappa with a neighbour's labels (6 min)
+- [ ] Agreement with a neighbour's labels, and where you disagree (6 min)
 - [ ] Settle three disagreements and sharpen the guide (5 min)
-- [ ] ✱ Stretch: Compute kappa separately for the Arabic and the English traces
+- [ ] ✱ Stretch: Agreement and kappa separately for the Arabic and the English traces
 
 ### Session 4: From codes to a failure taxonomy
 
@@ -440,13 +439,13 @@ Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**
 
 | Item | Value |
 | --- | --- |
-| ungrounded_answer | 8 |
 | contact_disclosed | 7 |
-| wrong_language | 6 |
+| ungrounded_answer | 7 |
+| wrong_language | 7 |
 | over_promise | 6 |
-| missed_handoff | 4 |
-| stale_fee · malformed · bad_citation | 3 each |
-| invented_requirement | 2 |
+| missed_handoff | 5 |
+| stale_fee · malformed | 3 each |
+| invented_requirement · bad_citation | 2 each |
 
 #### [day1#saturation] Stop when new traces stop bringing new modes
 
@@ -469,16 +468,16 @@ The last 30 traces added no mode: saturated for this sample, not for every futur
 | Mode | Count | Severity | Priority |
 | --- | --- | --- | --- |
 | contact_disclosed | 7 | 3 | 21 |
-| ungrounded_answer | 8 | 2 | 16 |
-| missed_handoff | 4 | 3 | 12 |
-| wrong_language | 6 | 2 | 12 |
+| missed_handoff | 5 | 3 | 15 |
+| wrong_language | 7 | 2 | 14 |
+| ungrounded_answer | 7 | 2 | 14 |
 | stale_fee | 3 | 3 | 9 |
 
 #### [day1#slice-by-language] Some modes live in one language only
 
 *Slicing*
 
-- **6 / 0** wrong_language: Arabic / English traces
+- **7 / 0** wrong_language: Arabic / English traces
 - **3 / 0** stale_fee: Arabic / English
 - **1 / 6** contact_disclosed: Arabic / English
 

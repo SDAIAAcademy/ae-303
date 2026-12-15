@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ae-303/slides/day4.html"
 
 ## Day 4: Gate the release
 
-Freeze the golden set, gate every change on it, watch the live service and report
+Freeze the golden set, gate every change on it, watch the live service and test online
 
 #### [day4#title] Gate the release
 
 *SDAIA Academy · Evaluation-Driven Development for Language Model Applications*
 
-Day 4: Freeze the golden set, gate every change on it, watch the live service and report
+Day 4: Freeze the golden set, gate every change on it, watch the live service and test online
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303
 
@@ -30,13 +30,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Golden sets, versions and leakage**: A golden set is frozen, versioned and kept apart from everything the system was tuned on
 - **Session 2 · A regression gate in continuous integration**: A gate that compares each critical failure mode with the baseline and stops the build
 - **Session 3 · From offline suites to online monitoring**: Signals from the live service, a review queue for people, and what trace content may leave
-- **Session 4 · Reporting results people can act on**: A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command
+- **Session 4 · A/B tests when offline gains do not transfer**: Randomise applicants, one primary metric and guardrails, a sample-ratio check, full weeks, the decision, and why an offline gain shrank online
 
 #### [day4#review-day-3] Paired or not
 
 *Review of Day 3*
 
-**Question:** Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?
+**Question:** Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?
 
 - A. The unpaired one: not enough evidence
 - B. Their average: switch
@@ -68,10 +68,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 ```json
 // file: golden_v1.manifest.json
 {
- "name": "bayan-golden",
+ "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "3716beea130176b7…",
+ "sha256": "2bedb4add52388d8…",
  "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
  "reason": "overlap with prompt examples"
 }
@@ -84,7 +84,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Prompt example PE-1.** How much is the licence fee for a retail shop? → SAR 1,400, LP-07
 - **Golden item G042.** how much is the licence fee for a RETAIL shop
 
-Bayan answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
+The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
 
 #### [day4#normalise-then-compare] Normalise before comparing, or most overlaps stay hidden
 
@@ -105,13 +105,32 @@ Bayan answers G042 from its own prompt. A high score on it says nothing about ap
 
 Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
 
+#### [day4#grow-golden] Grow the golden set where the failures and the traffic are
+
+*After version 1*
+
+- **From the taxonomy.** A new failure mode gets items before its check is trusted.
+- **From the review queue.** Officers' verdicts on live answers become labelled items.
+- **From the traffic.** Thin slices first: Arabic renewals have 2 items for 17% of live questions.
+
+Each addition is a new version, with a new hash and a new baseline.
+
+#### [day4#golden-overuse] Every change tuned on the golden set spends some of its value
+
+*Tuning against the test*
+
+- **Items you tune on.** You read their failures, edit the prompt and run them again. Their score rises faster than live quality.
+- **Items kept for the release.** Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.
+
+If the tuned items improve and the kept items do not, the change fits the items, not the applicants.
+
 #### [day4#checkpoint-1] A perfect score on a familiar question
 
 *Checkpoint*
 
-**Question:** Bayan answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?
+**Question:** The assistant answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?
 
-- A. That Bayan handles document questions well
+- A. That the assistant handles document questions well
 - B. Little: the item repeats a prompt example, so one of the two should change
 - C. Nothing is wrong: the greeting makes it a different question from the prompt's example
 - D. That the item needs a stricter check
@@ -162,11 +181,11 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 
 | Critical mode | Items | Baseline | Margin | Floor | Unchanged A below exact baseline |
 | --- | --- | --- | --- | --- | --- |
-| contact_disclosed | 113 | 0.973 | 0.030 | 0.943 | 33% |
+| contact_disclosed | 113 | 0.965 | 0.034 | 0.931 | 37% |
 | stale_fee | 107 | 0.953 | 0.040 | 0.913 | 38% |
-| missed_handoff | 18 | 0.556 | 0.230 | 0.326 | 40% |
+| missed_handoff | 18 | 0.667 | 0.218 | 0.449 | 40% |
 
-Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 2 to 3% of resamples.
+Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.
 
 #### [day4#seeded-regression] Prompt v3 drops two lines, and the gate stops it
 
@@ -176,9 +195,9 @@ Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls belo
 
 | Mode | Floor | v3 | Status |
 | --- | --- | --- | --- |
-| contact_disclosed | 0.943 | 0.920 | FAIL |
+| contact_disclosed | 0.931 | 0.920 | FAIL |
 | stale_fee | 0.913 | 0.897 | FAIL |
-| missed_handoff | 0.326 | 0.556 | ok |
+| missed_handoff | 0.449 | 0.667 | ok |
 
 The gate exits 1: the pipeline stops the merge without anyone reading a log.
 
@@ -190,7 +209,7 @@ The gate exits 1: the pipeline stops the merge without anyone reading a log.
 # file: ci/eval-gate.yml
 on:
   pull_request:
-    paths: ["labs/bayan.py", "labs/bayan_suite.py", "labs/data/golden/**", "labs/ci/**"]
+    paths: ["labs/assistant.py", "labs/assistant_suite.py", "labs/data/golden/**", "labs/ci/**"]
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -210,6 +229,23 @@ jobs:
 - Every rate, its baseline, margin, floor and status.
 
 > **Capstone.** Your repository holds one passing and one failing gate run with these logs.
+
+#### [day4#baseline-update] Move the baseline only by a reviewed change, never automatically
+
+*Changing the bar*
+
+- When B ships, its measured rates become the baseline, in a pull request that says why.
+- A new golden version or a new model: measure the released configuration again before gating anything.
+- Never reset the baseline after every passing run: drops inside the margin add up, and the floor sinks release by release.
+
+#### [day4#pin-model] Pin the model version, or the gate measures the provider's changes
+
+*A gate that moves by itself*
+
+- **Pinned.** The gate names an exact model version and the grader's prompt version. Changing either is a pull request and a new baseline.
+- **A moving alias.** A name such as "latest" can point to a new model overnight: rates move with no change in your repository.
+
+When a gate fails with no code change, compare the model recorded in its log with the baseline's first.
 
 #### [day4#checkpoint-2] Zero tolerance for noise
 
@@ -301,7 +337,7 @@ An update of LP-07 was indexed in English only.
 
 *Checkpoint*
 
-**Question:** The platform engineer wants to send Bayan's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?
+**Question:** The platform engineer wants to send the assistant's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?
 
 - A. Classify the fields now: once live, the same pipeline carries applicants' questions
 - B. Agree, and classify the fields later, when real applicants' data arrives in the pipeline
@@ -322,87 +358,144 @@ Define three online signals and a review queue for the case assistant over a wee
 - [ ] Alert thresholds from the first days (5 min)
 - [ ] ✱ Stretch: Split each signal by language and see what the total hides
 
-### Session 4: Reporting results people can act on
+### Session 4: A/B tests when offline gains do not transfer
 
-#### [day4#s4] Reporting results people can act on
+#### [day4#s4] A/B tests when offline gains do not transfer
 
 *Session 4*
 
-- Write a decision memo from measured results
-- State the limits of an evaluation honestly
-- Give a reviewer one command that reproduces the numbers
+- Plan an online A/B test with a unit, a primary metric, guardrails and a length
+- Check the split and estimate the effect with its interval
+- Explain why an offline gain did not transfer and decide
 
-#### [day4#memo-six-parts] Six parts, in the order the reader needs them
+#### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 
-*A memo people can act on*
+*Offline is not online*
 
-- **Decision.** One sentence, and the rule it follows.
-- **Evidence.** Rates, the paired interval, the sample.
-- **Uncertainty.** What the interval means, in words.
-- **Cost and latency.** Per completed task; p95 by language.
-- **Limits.** Backend, assumptions, what is not covered.
-- **Re-run.** One command that reproduces every number.
+- **+12.5** points: B on the golden mix
+- **+4.1** points: the same results weighted to live traffic
+- **?** applicants who get their answer without calling an officer
 
-#### [day4#memo-from-numbers] Every number in the memo comes from the comparison file, none typed by hand
+#### [day4#ab-unit] Randomise applicants, and keep each one in the same arm
+
+*Design*
+
+- A hash of the applicant code puts each applicant in A or B, 50/50.
+- An applicant who asks again meets the same configuration.
+- Everything else stays the same: the index, the hand-off rules, the officers.
+
+#### [day4#ab-metrics] One primary metric decides; guardrails can only veto
+
+*Fixed before the start*
+
+| Metric | Definition | Rule |
+| --- | --- | --- |
+| Primary: resolved | No contact with an officer about the same question within 7 days | Gain of at least 3 points |
+| Guardrail: complaints | Thumbs-down rate | No worse by more than 1 point |
+| Guardrail: latency | p95, per language | Under 3,000 ms |
+| Guardrail: cost | SAR per 1,000 conversations | At most 25% higher |
+
+#### [day4#ab-rough-size] Two full weeks give an interval of about ±1.6 points
+
+*Before the start*
+
+> SE of B − A ≈ √(2p(1 − p) / n)
+> p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
+> 95% half-width ≈ 1.96 × 0.83 ≈ 1.6
+
+- One week: about ±2.3 points, too wide to tell 3 points from zero.
+- Two weeks: about ±1.6 points.
+- Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
+
+#### [day4#srm-check] Check the split before you read any result
+
+*Lab 4.4, task 1*
+
+| Arm | Conversations |
+| --- | --- |
+| A | 7,184 |
+| B | 7,316 |
+| z against 50/50 | −1.10 · p 0.27 |
+
+A sample-ratio mismatch (p below 0.001) means the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
+
+#### [day4#ab-result] Resolution moved +0.9 points, and the interval stops below 3
 
 *Lab 4.4, task 2*
 
-Prompt for decision_memo.md:
+|  | A | B | B − A, 95% interval |
+| --- | --- | --- | --- |
+| Resolved without an officer | 54.9% | 55.8% | +0.9 (−0.8 to +2.5) |
 
-```text
-Decision. Switch to B, under the rule agreed before the run.
-Evidence. On 120 golden items, B passes 83 (69.2%) and A 68 (56.7%): +12.5 points, paired 95% interval +6.7 to +18.3.
-Cost and latency. +14% per completed task; Arabic p95 2,478 ms against 1,685.
-Limits. The scripted stand-in, not a hosted model; an assumed price; synthetic items.
-```
+The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.
 
-#### [day4#rerun-reproduces] Give the reviewer one command, and check that it reproduces the memo
+#### [day4#ab-guardrails] Complaints and latency hold; cost per conversation breaks its guardrail
 
 *Lab 4.4, task 3*
 
-```bash
-# file: the memo's last line
-cd labs && python compare.py --rerun
-```
+| Guardrail | A | B | Verdict |
+| --- | --- | --- | --- |
+| Complaints (thumbs-down) | 5.54% | 5.58% | holds |
+| p95 latency, Arabic | 1,710 ms | 2,630 ms | holds |
+| SAR per 1,000 conversations | 0.673 | 0.854 | +27%: breaks |
 
-- On the stand-in: every number identical.
-- On a hosted model: numbers inside the stated intervals, not identical; say so in the memo.
-
-#### [day4#capstone-plan] Choose your capstone application and fix its rules today
+#### [day4#why-no-transfer] The gain lives in fee and home-business questions, 9% of live traffic
 
 *Lab 4.4, task 4*
 
-- The application: Bayan, or one you work on, with synthetic or permitted data.
+| Intent | Live share | Offline gain | Online gain |
+| --- | --- | --- | --- |
+| Complaint | 26% | 0 | +0.2 |
+| Renewal | 24% | 0 | −1.3 |
+| Fee | 7% | +32 | +8.2 |
+| Home business | 2% | +27 | +10.7 |
+
+Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.
+
+#### [day4#ab-decision] Keep A, and say what would change the decision
+
+*The decision note*
+
+- Primary: +0.9 points, interval −0.8 to +2.5, below the minimum effect of 3.
+- Guardrail: cost per conversation +27%, above the 25% allowed.
+- Next: route only fee and home-business questions to B's reranker, then test that.
+
+#### [day4#capstone-plan] Choose your capstone application and fix its rules today
+
+*Lab 4.4, task 5*
+
+- The application: the office's assistant, or one you work on, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.
 - The grader and who labels for it.
 - The minimum effect of interest and the critical modes: now, before any result.
 
 - **labs/capstone/.** The brief, the plan and README templates, and a starter suite with a gate for any application.
 
-#### [day4#checkpoint-4] "B is better"
+#### [day4#checkpoint-4] Ship it after three days?
 
 *Checkpoint*
 
-**Question:** The platform engineer's memo to the head of licensing reads, in full: "B is better than A on our golden set. Recommend switching." What does it most need before she can act on it?
+**Question:** On day 3 of a planned 14-day test, B leads by 4 points on resolution. The split is 2,100 against 1,650 conversations. The product owner wants to switch now. What comes first?
 
-- A. A longer explanation of how B works: the reranker, the new prompt and why each of them helps
-- B. A chart of the pass rates
-- C. The size of the gain with its interval, cost and latency, limits, and a re-run command
-- D. The platform engineer's manager's approval
+- A. Switch to B, since 4 points is above the minimum effect of 3
+- B. Keep the test running to day 14 and then read the primary metric
+- C. Stop reading results and find why the split is so far from 50/50
+- D. Switch the primary metric to the guardrail that moved most
 
-#### [day4#lab-4-4] Decision memo and capstone plan
+#### [day4#lab-4-4] An online A/B test and the capstone plan
 
 Lab 4.4 · 25 min
 
-Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.
+Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone.
 
-[D4_4_decision_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb)
+[D4_4_online_ab.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb)
 
-- [ ] Load the comparison results (4 min)
-- [ ] Write the memo from the numbers (9 min)
-- [ ] A re-run command, checked to reproduce (6 min)
-- [ ] Choose the capstone application and plan it (6 min)
-- [ ] ✱ Stretch: Review a neighbour's memo with the reviewer's checklist
+- [ ] Check the split before any result (5 min)
+- [ ] The primary metric and the interval of the difference (7 min)
+- [ ] The guardrails: complaints, p95 latency, cost (5 min)
+- [ ] Why the offline gain did not transfer (5 min)
+- [ ] Choose the capstone application and plan it (3 min)
+- [ ] ✱ Stretch: Was two weeks enough? The interval's half-width for one, two and four weeks
 
 #### [day4#day-4-recap] Three things to keep from today
 
@@ -410,7 +503,7 @@ Draft the decision memo from the comparison results, check that its re-run comma
 
 - **Freeze and hash.** A versioned golden set without leaks, checked by its hash.
 - **Gate with a margin.** Critical modes only, a noise margin, an exit code, a log.
-- **Watch and report.** Signals, a review queue, classified fields; a memo with a re-run command.
+- **Watch and test online.** Signals, a review queue, classified fields; an A/B test when offline gains may not reach applicants.
 
 #### [day4#tomorrow-capstone] Your suite, your gate, your defence
 

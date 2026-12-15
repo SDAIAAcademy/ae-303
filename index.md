@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-303/index.html"
@@ -23,7 +23,7 @@ Participants treat evaluation as the specification of a language model applicati
 
 ## The case study
 
-**Nafitha Licensing Office.** Nafitha Licensing Office is a fictional city office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data.
+**A city licensing office.** The case organisation is a fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences, and its bilingual assistant answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of the assistant's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data.
 
 ## The course
 
@@ -71,11 +71,11 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day2.md
   - Write a binary grader prompt with definitions and examples
   - Test a grader on labelled examples and revise it once
   - [Lab 2.3: One grader, twenty labels (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb)
-- **Session 4: Calibrating a grader against people**
-  - Measure true-positive and true-negative rates on a held-out set
-  - Report each rate with an interval
-  - Correct an observed pass rate for the grader's errors
-  - [Lab 2.4: A calibration report (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
+- **Session 4: Is the grader valid in every category?**
+  - Measure true-positive and true-negative rates on a held-out set, with intervals
+  - Measure the same rates per category and find where the grader is weak
+  - Route weak categories to human review and size the daily load
+  - [Lab 2.4: Grader validity by category (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
 ### Day 3: Agents and comparisons
 
@@ -96,11 +96,11 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day3.md
   - Compute a paired bootstrap interval for the difference
   - Decide against a minimum effect of interest stated in advance
   - [Lab 3.3: A paired bootstrap (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb)
-- **Session 4: Cost and latency belong in the decision**
-  - Compute cost per completed task from every run
-  - Report latency as percentiles, sliced by language
-  - Write a decision rule that weighs quality, cost and latency
-  - [Lab 3.4: Cost and latency in the table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
+- **Session 4: Slices and the production mix**
+  - Compute pass rates per language and intent for two configurations
+  - Reweight an overall pass rate to the production mix
+  - Apply a decision rule to quality on both mixes, cost and latency
+  - [Lab 3.4: Weighted to the traffic applicants send (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_production_mix.ipynb)
 
 ### Day 4: Gate the release
 
@@ -121,11 +121,11 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day4.md
   - Design a review queue with a sampling rule and a daily size
   - Classify trace fields to decide what may leave the organisation
   - [Lab 4.3: Three signals and a review queue (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb)
-- **Session 4: Reporting results people can act on**
-  - Write a decision memo from measured results
-  - State the limits of an evaluation honestly
-  - Give a reviewer one command that reproduces the numbers
-  - [Lab 4.4: Decision memo and capstone plan (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb)
+- **Session 4: A/B tests when offline gains do not transfer**
+  - Plan an online A/B test with a unit, a primary metric, guardrails and a length
+  - Check the split and estimate the effect with its interval
+  - Explain why an offline gain did not transfer and decide
+  - [Lab 4.4: An online A/B test and the capstone plan (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb)
 
 ### Capstone: Capstone: an evaluation suite and its release gate
 
@@ -135,7 +135,7 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/capstone.md
 
 An evaluation suite and release gate for an application of the participant's choice, submitted as a public repository whose README reports results from at least two measured runs, followed by an eight-minute defence and four minutes of questions
 
-**What you submit:** A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader calibration, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.
+**What you submit:** A public GitHub repository link. The README reports results from at least two measured runs (per failure mode, with intervals), and the repository holds the suite, the taxonomy, the grader's validity by category, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects.
 
 **Rubric:**
 
@@ -150,10 +150,11 @@ An evaluation suite and release gate for an application of the participant's cho
 - **LO1** Distinguish code-based checks, model-graded checks and human review, and state when each is the cheapest reliable instrument, given six described failure modes of the case assistant (Awareness) Evidence: a decision table that matches the reference on at least five of six rows
 - **LO2** Carry out open and axial coding of traces to produce a failure taxonomy with counts, given 100 Arabic and English traces from the case assistant (Applied) Evidence: a taxonomy file with at least five failure modes, each with a definition, three trace ids and a frequency
 - **LO3** Implement code-based evaluators for structure, grounding and policy rules, given the taxonomy and a provided harness (Applied) Evidence: a suite that runs unattended and reports pass rates per failure mode
-- **LO4** Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets (Applied) Evidence: a calibration report with true-positive and true-negative rates on the held-out set
+- **LO4** Calibrate a model-graded evaluator against human labels on a held-out set and in every category it will judge, and route the categories where it is weak to human review, given 60 labelled examples and a 360-answer audit by intent and language (Applied) Evidence: a validity report with true-positive and true-negative rates per category, with intervals, and a routing rule with its daily review load
 - **LO5** Evaluate an agent on multi-step tasks for outcome and consistency over repeated trials, given ten tasks, five trials each, and a fixed budget of model calls (Performance) Evidence: a results table with success in every trial, success in any trial and cost per completed task
-- **LO6** Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest (Performance) Evidence: a one-page decision memo that a reviewer can re-run
+- **LO6** Decide between two configurations using a paired comparison weighted by the production mix, with cost and latency, given the evaluation suite, live traffic shares and a stated minimum effect of interest (Performance) Evidence: a decision table with the gain on the golden and the production mix, cost per completed task and p95 latency, and the rule applied
 - **LO7** Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration (Performance) Evidence: a pipeline run that passes on the baseline and fails on a seeded regression, with logs
+- **LO8** Read an online A/B test of two configurations: check the split, estimate the effect on the primary metric with its interval, apply the guardrails and explain an offline gain that did not transfer, given two weeks of randomised logs (Performance) Evidence: a decision note with the sample-ratio check, the interval of the difference, the guardrails and the reasons
 
 ## Tools
 
@@ -166,6 +167,7 @@ An evaluation suite and release gate for an application of the participant's cho
 ## Prerequisites
 
 - AE-203 Building Applications on Language Models
+- AE-201 Machine Learning Foundations and Model Evaluation
 - Reads a confusion matrix and computes precision and recall
 - Has run a test suite in continuous integration
 - Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
@@ -180,7 +182,6 @@ An evaluation suite and release gate for an application of the participant's cho
 - [Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences](https://arxiv.org/abs/2404.12272)
 - [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Eugene Yan: Evaluating the effectiveness of LLM-evaluators](https://eugeneyan.com/writing/llm-evaluators)
-- [judgy: correcting a judge's pass rate with its TPR and TNR (Rogan-Gladen) and a bootstrap](https://github.com/ai-evals-course/judgy)
 
 ### Agents, trials and statistics
 
@@ -190,6 +191,7 @@ An evaluation suite and release gate for an application of the participant's cho
 - [Anthropic: A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 - [SciPy: scipy.stats.bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
 - [statsmodels: proportion_confint](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html)
+- [Kohavi, Tang and Xu: Trustworthy Online Controlled Experiments, companion site](https://experimentguide.com/)
 
 ### Harnesses, traces and delivery
 
@@ -214,4 +216,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit eedabf6
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit b40bd13

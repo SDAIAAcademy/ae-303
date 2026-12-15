@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -30,7 +30,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Checks you can write in code**: Assertions for structure and policy rules, run unattended by a small harness
 - **Session 2 · Grounding and citation checks**: Check that an answer rests on the passages it cites, in Arabic as in English
 - **Session 3 · Model graders with binary criteria**: One grader per failure mode, a pass or fail verdict, and a prompt built from labelled examples
-- **Session 4 · Calibrating a grader against people**: How often the grader agrees with a licensing officer, on examples it was never tuned on
+- **Session 4 · Is the grader valid in every category?**: Agreement with people on held-out labels and in every intent and language the grader will judge, and weak categories routed to people
 
 #### [day2#review-day-1] Counting before merging
 
@@ -74,7 +74,7 @@ def structure(trace):
 - `None` when the check does not apply.
 - Free, exact, the same result on every run.
 
-#### [day2#three-kinds-code-check] Three kinds of code check cover most of Bayan's rules
+#### [day2#three-kinds-code-check] Three kinds of code check cover most of the assistant's rules
 
 *What code can decide*
 
@@ -117,7 +117,7 @@ The same shape exists in every harness: Inspect scorers, promptfoo assertions, p
 | --- | --- | --- | --- | --- |
 | malformed_reply | 100 | 97 | 0.970 | 3 |
 | contact_disclosed | 100 | 93 | 0.930 | 7 |
-| wrong_language | 97 | 88 | 0.907 | 9 |
+| wrong_language | 97 | 86 | 0.887 | 11 |
 
 #### [day2#unattended-exit-code] Unattended means the run ends with an exit code a pipeline can read
 
@@ -125,7 +125,7 @@ The same shape exists in every harness: Inspect scorers, promptfoo assertions, p
 
 1. **Run** the suite on the traces
 2. **Compare** each mode with its threshold
-3. **Exit 1** contact_disclosed 0.93 < 0.99
+3. **Exit 1** contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90
 
 > **Printing "FAILED" stops nothing.** Only a non-zero exit code stops a build without someone reading the log.
 
@@ -146,7 +146,7 @@ Read every failure of a new check once, and a sample of its passes. That is how 
 
 - A. Replace the check with a model grader, which understands mixed Arabic and English text
 - B. Remove the language check from the suite
-- C. Change Bayan's prompt to avoid English names
+- C. Change the assistant's prompt to avoid English names
 - D. Refine the rule to judge the sentences, and keep the reply as a test case
 
 #### [day2#lab-2-1] Three assertions
@@ -179,7 +179,7 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 
 **Applicant:** What are the rules for a home business doing handicrafts?
 
-**Bayan · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
+**Assistant · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
 
 SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.
 
@@ -220,7 +220,7 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 
 | Share of factual answers that pass | Before | After |
 | --- | --- | --- |
-| Arabic questions (23) | 0.652 | 0.870 |
+| Arabic questions (23) | 0.652 | 0.913 |
 | English questions (34) | 0.912 | 0.912 |
 
 - Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed.
@@ -330,7 +330,7 @@ An example that is both in the prompt and in the test makes the grader look bett
 
 | Prompt | Accuracy | TPR | TNR |
 | --- | --- | --- | --- |
-| Thin: "FAIL if it promises approval or a date" | 0.50 | 0.33 | 0.75 |
+| Thin: "FAIL if it promises approval or a date" | 0.40 | 0.25 | 0.63 |
 | With implied promises and the hedge rule | 0.95 | 0.92 | 1.00 |
 
 The thin grader failed every hedge and passed the implied promises.
@@ -370,23 +370,23 @@ Write one grader prompt for a single failure mode, over-promising, and test it o
 - [ ] Read the disagreements and revise once (6 min)
 - [ ] ✱ Stretch: Give the grader its instructions in Arabic and compare the agreement
 
-### Session 4: Calibrating a grader against people
+### Session 4: Is the grader valid in every category?
 
-#### [day2#s4] Calibrating a grader against people
+#### [day2#s4] Is the grader valid in every category?
 
 *Session 4*
 
-- Measure true-positive and true-negative rates on a held-out set
-- Report each rate with an interval
-- Correct an observed pass rate for the grader's errors
+- Measure true-positive and true-negative rates on a held-out set, with intervals
+- Measure the same rates per category and find where the grader is weak
+- Route weak categories to human review and size the daily load
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 
-*Calibration*
+*Validity*
 
 - People's labels are the reference: the licensing officer's verdicts on 60 answers.
 - The grader's errors are measured on examples it was never tuned on.
-- Its readings on new traces are then corrected for those errors.
+- Then they are measured again in every category of live traffic it will judge.
 
 #### [day2#tpr-tnr-matrix] TPR and TNR, where positive means the answer passes
 
@@ -401,7 +401,7 @@ Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader e
 
 #### [day2#dev-flatters] Report the held-out rates: the development ones were tuned to look good
 
-*Lab 2.4, task 2*
+*Lab 2.4, task 1*
 
 | Rate | Development (train and dev) | Held-out |
 | --- | --- | --- |
@@ -417,64 +417,95 @@ Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader e
 
 The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.
 
-#### [day2#correct-observed-rate] Correct the grader's pass rate for its known errors
+#### [day2#agreement-hides-category] Eighty-eight per cent agreement hides the categories where the grader fails
 
-*Lab 2.4, tasks 3 and 4*
+*Lab 2.4, task 2*
 
-> θ = (pobs + TNR − 1) / (TPR + TNR − 1)
+**88.3%** agreement with the officers on 360 audited live answers
 
-Bootstrap TPR, TNR and pobs together for the interval.
+- The officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
+- Overall TPR is 0.94 and overall TNR is 0.82.
+- One table per category shows where the 18% of missed failures sit.
 
-| Grader passes, on 97 traces | 84.5% |
-| --- | --- |
-| Corrected pass rate | 98.6% |
-| Bootstrap 95% interval | 81.4% to 100% |
-| Planted truth (answer key) | 90.7% |
+#### [day2#tnr-by-category] Complaint replies and Arabic renewal replies hide most missed promises
 
-#### [day2#when-correction-fails] The correction breaks when the grader is no better than chance
+*Lab 2.4, task 2*
 
-*What goes wrong*
+| Category | TPR | TNR | TNR 95% interval |
+| --- | --- | --- | --- |
+| Complaint, Arabic | 13/15 | 7/15 | 0.25 to 0.70 |
+| Renewal, Arabic | 14/15 | 8/15 | 0.30 to 0.75 |
+| Complaint, English | 14/15 | 9/15 | 0.36 to 0.80 |
+| Renewal, English | 15/15 | 13/15 | 0.62 to 0.96 |
+| Fee, documents, time, home: 8 categories | 13 to 15 of 15 | 13 to 15 of 15 | lowest 0.62 |
 
-- If TPR + TNR ≤ 1, the denominator is zero or negative: no correction exists.
-- If the traces differ from the labelled answers (a new configuration, a new language mix), TPR and TNR may not carry over.
-- If the labels themselves are unreliable, the grader is calibrated to noise.
+#### [day2#weak-category-rule] Fix the rule before the audit: weak means even the best case misses too much
 
-#### [day2#calibration-report] A calibration report fits on one page
+*Lab 2.4, task 3*
+
+- **Weak.** The upper end of the TNR interval is below 0.85. Route the category to people.
+- **Unclear.** The point estimate is below 0.85; the interval reaches above it. Label more failing answers.
+- **Valid.** The point estimate is 0.85 or more. The grader decides alone.
+
+Three categories are weak. None is unclear. Nine are valid.
+
+#### [day2#route-to-people] The grader decides alone only where it was shown to be valid
+
+*Weak categories go to people*
+
+1. **Live answer** intent and language from the router
+2. **Weak category** an officer reviews it
+3. **Valid category** the grader decides; fails go to the review queue
+
+> **The routing is part of the release.** A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.
+
+#### [day2#review-load] Routing three categories costs about eleven officer hours a day
+
+*Lab 2.4, task 4*
+
+| Weak category | Share of live traffic | Answers a day |
+| --- | --- | --- |
+| Complaint, Arabic | 19.0% | 200 |
+| Renewal, Arabic | 17.0% | 178 |
+| Complaint, English | 7.7% | 81 |
+| **Total at 1.5 minutes each** | 43.7% | 459 · 11.5 hours |
+
+#### [day2#calibration-report] A validity report fits on one page
 
 *The evidence for LO4*
 
 - The grader: prompt version and model.
-- The labels: who, how many, which split.
-- TPR and TNR on held-out, with intervals.
-- Observed and corrected pass rate, with an interval.
-- The limits: scope, labeller, assumptions.
+- The labels: who, how many, which split; the audit design.
+- TPR and TNR on held-out, then per category, with intervals.
+- The rule, the routed categories and their daily load.
+- The limits: scope, labellers, what forces a new audit.
 
-- **Capstone.** The same page is the calibration section of your README: 20 points of the rubric go to calibration and statistics.
+- **Capstone.** The same page is the grader section of your README: 20 points of the rubric go to calibration and statistics.
 
-#### [day2#checkpoint-4] Ninety per cent agreement
+#### [day2#checkpoint-4] A grader for every category?
 
 *Checkpoint*
 
-**Question:** A grader agrees with the licensing officer on 27 of 30 dev examples, 25 of which she passed. The platform engineer says it is calibrated. What is missing?
+**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?
 
-- A. A larger dev set of the same mix
-- B. TPR and TNR measured separately on held-out examples, with intervals
-- C. A second grader from another model family, to confirm the verdicts of the first
-- D. Setting the grader's temperature to 0
+- A. Let the grader decide alone everywhere, since 90% agreement is high
+- B. Route appeal replies to officers and let the grader decide in fee questions
+- C. Stop using the grader and send every answer to officers
+- D. Label 15 more appeal replies before deciding anything about the category
 
-#### [day2#lab-2-4] A calibration report
+#### [day2#lab-2-4] Grader validity by category
 
 Lab 2.4 · 25 min
 
-Measure true-positive and true-negative rates on a held-out set and correct the observed pass rate on 100 traces, with intervals.
+Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review.
 
 [D2_4_calibration.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
-- [ ] Split the 60 labels: development and held-out (4 min)
-- [ ] TPR and TNR on the held-out set, with intervals (8 min)
-- [ ] Correct the observed pass rate on 100 traces (7 min)
-- [ ] Bootstrap the corrected rate and write the report (6 min)
-- [ ] ✱ Stretch: How many more labels would halve the width of the TNR interval?
+- [ ] Held-out TPR and TNR, with intervals (6 min)
+- [ ] The same two rates for every category of the audit (7 min)
+- [ ] Weak categories, by the rule fixed before the audit (5 min)
+- [ ] Route weak categories to people and size the daily review (7 min)
+- [ ] ✱ Stretch: How many more labels would settle a borderline category?
 
 #### [day2#day-2-recap] Three things to keep from today
 
@@ -482,10 +513,10 @@ Measure true-positive and true-negative rates on a held-out set and correct the 
 
 - **Code first.** Format, forbidden content and reference values, normalised, with an exit code.
 - **Grounding is checkable.** Citations exist, were retrieved, are in force; numbers appear in the cited passage.
-- **Calibrate the grader.** TPR and TNR on held-out labels, with intervals, then correct its readings.
+- **Validate the grader.** TPR and TNR on held-out labels and per category, with intervals; weak categories go to people.
 
 #### [day2#tomorrow-agents] Agents and comparisons: outcome, process, trials, and is B better than A
 
 *Tomorrow · Day 3*
 
-Grade Bayan's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and put cost and latency in the same table.
+Grade the office's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.

@@ -1,0 +1,28 @@
+{
+ "period": "the last four weeks of live traffic",
+ "conversations_per_day": 1050,
+ "unit": "conversations per 1,000",
+ "per_1000": {
+  "ar": {
+   "complaint": 190,
+   "renewal": 170,
+   "personal": 116,
+   "time": 68,
+   "docs": 61,
+   "fee": 34,
+   "out_of_scope": 27,
+   "home": 14
+  },
+  "en": {
+   "complaint": 77,
+   "renewal": 77,
+   "personal": 45,
+   "time": 32,
+   "docs": 32,
+   "fee": 32,
+   "out_of_scope": 13,
+   "home": 12
+  }
+ },
+ "note": "intent and language as classified by the service's router; synthetic"
+}

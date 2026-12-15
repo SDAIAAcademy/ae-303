@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -30,18 +30,18 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Grading a transcript and an outcome**: Grade an agent run by the state it leaves and by the rules it followed on the way
 - **Session 2 · Consistency over repeated trials**: Run each task several times within a budget and report success in every trial and in any trial
 - **Session 3 · Is B better than A**: Compare two configurations on the same items, with an interval and a minimum effect stated first
-- **Session 4 · Cost and latency belong in the decision**: Put cost per completed task and latency percentiles beside quality in one table
+- **Session 4 · Slices and the production mix**: Pass rates per language and intent, weighted by the traffic applicants send, with cost and latency as columns of one decision table
 
 #### [day3#review-day-2] A grader on a new configuration
 
 *Review of Day 2*
 
-**Question:** Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?
+**Question:** Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?
 
 - A. Check it on a few labelled answers from B before trusting its readings there
 - B. Use yesterday's TPR and TNR as they are
 - C. Write a new grader for B from scratch, since the first one was built on answers from A
-- D. Report B's raw pass rate without correction
+- D. Report B's pass rate with yesterday's agreement figure beside it
 
 ### Session 1: Grading a transcript and an outcome
 
@@ -55,7 +55,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 #### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
 
-*Bayan's renewal agent*
+*The office's renewal agent*
 
 | Tool | What it does |
 | --- | --- |
@@ -84,6 +84,15 @@ def outcome_ok(task, run):
         ok = ok and bool(run["handoffs"])
     return ok and K.detect_lang(run["final"]) == task["lang"]
 ```
+
+#### [day3#clean-state] Start every run from the same world, and never from the real one
+
+*Before every run*
+
+- **A fresh state per run.** Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
+- **Writes go to the copy.** open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.
+
+Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.
 
 #### [day3#process-rule] Process: a rule the transcript must keep on the way
 
@@ -192,6 +201,16 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 
 9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.
 
+#### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
+
+*Lab 3.2, per task*
+
+- **Always: 3 tasks.** 5 of 5. Keep them as regression checks.
+- **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
+- **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
+
+Read one failing transcript of each task before you change the prompt.
+
 #### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
 
 *From n trials to any k*
@@ -220,7 +239,7 @@ n trials, c successes, averaged over tasks.
 
 *Checkpoint*
 
-**Question:** Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for Bayan?
+**Question:** Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for the assistant?
 
 - A. pass@5, since it is the highest
 - B. pass^k with an interval over tasks, because each applicant gets one try
@@ -266,10 +285,10 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 
 |  | B fails | B passes |
 | --- | --- | --- |
-| A fails | 37 | **15** |
-| A passes | **0** | 68 |
+| A fails | 36 | **15** |
+| A passes | **0** | 69 |
 
-A passes 68 of 120, B 83. Only the 15 discordant items carry information about the difference.
+A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.
 
 #### [day3#paired-bootstrap] Resample items, keep each item's A and B together
 
@@ -291,7 +310,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)
 | Interval for B − A | Low | High | Width | Against +5 points |
 | --- | --- | --- | --- | --- |
 | Paired | +6.7 | +18.3 | 11.7 | switch to B |
-| Unpaired | +0.8 | +24.2 | 23.3 | not enough evidence |
+| Unpaired | +0.0 | +24.2 | 24.2 | not enough evidence |
 
 #### [day3#three-decisions] Three possible decisions, read from where the interval lies
 
@@ -337,83 +356,119 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 - [ ] Compare with the minimum effect and decide (6 min)
 - [ ] ✱ Stretch: McNemar's test on the same pairs with statsmodels
 
-### Session 4: Cost and latency belong in the decision
+### Session 4: Slices and the production mix
 
-#### [day3#s4] Cost and latency belong in the decision
+#### [day3#s4] Slices and the production mix
 
 *Session 4*
 
-- Compute cost per completed task from every run
-- Report latency as percentiles, sliced by language
-- Write a decision rule that weighs quality, cost and latency
+- Compute pass rates per language and intent for two configurations
+- Reweight an overall pass rate to the production mix
+- Apply a decision rule to quality on both mixes, cost and latency
 
-#### [day3#per-completed-task] Divide the spend by the answers that pass, not by the calls
+#### [day3#slice-gains] B's gain sits in fee, home-business and document questions
 
-*Lab 3.4, tasks 1 and 2*
+*Lab 3.4, task 1*
 
-| SAR, at the assumed price | A | B | B / A |
+| Slice (golden items) | A | B | B − A |
 | --- | --- | --- | --- |
-| Per 1,000 calls | 0.388 | 0.538 | 1.39 |
-| Per 1,000 completed tasks | 0.684 | 0.778 | 1.14 |
+| Fee, English (16) | 56% | 88% | +31 |
+| Fee, Arabic (9) | 33% | 67% | +33 |
+| Home business, Arabic (7) | 43% | 86% | +43 |
+| Complaint, Arabic (7) | 57% | 57% | 0 |
+| Renewal, Arabic (2) | 50% | 50% | 0 |
 
-B reads one more passage per question; it also fails less, so the gap per useful answer shrinks.
+16 slices: one language and one intent each. Pairing still holds inside a slice.
 
-#### [day3#assumption-named] Name every assumption a cost depends on
+#### [day3#golden-vs-live-mix] The golden set is 42% Arabic; live traffic is 68% Arabic
 
-*What the number rests on*
+*Lab 3.4, task 2*
 
-- The price per token, input and output, and its date.
-- The token counts: the provider's usage field, or an estimate.
-- The traffic mix: the share of Arabic and of long questions.
+- **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
+- **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
-> **Test it.** If the decision flips when one assumption changes within reason, the memo must say so.
-
-#### [day3#latency-percentiles] Report latency as p50 and p95, and slice by language
+#### [day3#reweight-formula] Weight each slice's pass rate by its share of live traffic
 
 *Lab 3.4, task 3*
 
-| Milliseconds | A p50 | A p95 | B p50 | B p95 |
-| --- | --- | --- | --- | --- |
-| Arabic (50) | 827 | 1,685 | 1,353 | 2,478 |
-| English (70) | 718 | 1,499 | 1,144 | 2,247 |
+> rate on live traffic = Σ over slices of (live share × slice pass rate)
 
-B adds 459 to 911 ms at p95 (95% interval, paired by item).
+- With the golden shares, the same sum gives back the plain golden rate.
+- With the live shares, it estimates what applicants would see.
+- Do it for A and for B, then take the difference.
 
-#### [day3#one-table-one-rule] One table, and a decision rule agreed before the run
+#### [day3#two-mixes-two-gains] +12.5 points on the golden mix, +4.1 on the traffic applicants send
+
+*Lab 3.4, task 3*
+
+| Mix | A | B | B − A |
+| --- | --- | --- | --- |
+| Golden (120 items) | 57.5% | 70.0% | +12.5 |
+| Production (live shares) | 56.1% | 60.2% | +4.1 |
+
+Same items, same verdicts: only the weights changed.
+
+#### [day3#small-slice-big-weight] Two golden items carry 17% of live traffic
+
+*Read the weights*
+
+**2** golden items for Arabic renewals, 17% of live conversations
+
+- A heavy slice with few items makes the reweighted number fragile.
+- Add items where traffic is heavy and items are few.
+- Keep the coverage of small slices; weight the results, not the items.
+
+#### [day3#one-table-one-rule] One table, and a rule agreed before the run
 
 *Lab 3.4, task 4*
 
 | Condition for switching to B | Result |
 | --- | --- |
-| Paired interval above +5 points | +6.7 to +18.3 ✓ |
-| Cost per completed task up at most 25% | +14% ✓ |
-| p95 under 3,000 ms in both languages | 2,478 and 2,247 ✓ |
-| **Decision** | **switch to B** |
+| Golden: paired interval above +5 points | +6.7 to +18.3 ✓ |
+| Production mix: gain of at least 5 points | +4.1 ✗ |
+| Cost per 1,000 completed tasks up at most 25% | SAR 0.671 to 0.766, +14% ✓ |
+| p95 latency under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
+| **Decision** | **keep A** |
 
-#### [day3#checkpoint-4] The cheaper call
+#### [day3#mix-decides] The golden set says switch; the traffic says the gain is too small to pay for
+
+*What the rule says*
+
+- **Keep A for now.** B's gain on live traffic is below the 5 points the head of licensing asked for.
+- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic in an online test.
+
+#### [day3#weights-from-logs] The live shares come from the router's logs, and they move
+
+*Where the weights come from*
+
+- Count conversations per language and intent over whole weeks.
+- Recompute the shares before each decision; a fee change month shifts them.
+- Report both rates: golden for coverage, production for the decision.
+
+#### [day3#checkpoint-4] Which mix decides?
 
 *Checkpoint*
 
-**Question:** Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?
+**Question:** On a golden set that is 50% English, C beats A by 6 points: +12 in English, 0 in Arabic. Live traffic is 75% Arabic. The minimum effect is 5 points. What do you report?
 
-- A. Cost per completed task: total spend divided by passing answers
-- B. Cost per 1,000 calls at a lower price tier
-- C. The p95 latency of C
-- D. Nothing: 30% cheaper is cheaper
+- A. A gain of about 3 points on live traffic, below the minimum effect: keep A
+- B. A gain of 6 points: switch to C
+- C. A gain of 6 points on average across the two languages
+- D. A gain of 12 points for English users: switch everyone to C
 
-#### [day3#lab-3-4] Cost and latency in the table
+#### [day3#lab-3-4] Weighted to the traffic applicants send
 
 Lab 3.4 · 25 min
 
-Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.
+Compute A's and B's pass rates per language and intent, weight them by four weeks of live traffic, and apply the decision rule to quality on both mixes, cost per completed task and p95 latency.
 
-[D3_4_cost_latency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
+[D3_4_production_mix.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_production_mix.ipynb)
 
-- [ ] Price the tokens of every run (6 min)
-- [ ] Cost per completed task for A and B (6 min)
-- [ ] Latency p50 and p95, by language (7 min)
-- [ ] One comparison table and the decision rule (6 min)
-- [ ] ✱ Stretch: A bootstrap interval for the difference in p95 latency
+- [ ] Pass rate per slice for A and B (6 min)
+- [ ] Golden mix against production mix (4 min)
+- [ ] Reweight both configurations to the production mix (7 min)
+- [ ] One decision table and the rule (8 min)
+- [ ] ✱ Stretch: An interval for the reweighted gain, resampling items within each slice
 
 #### [day3#day-3-recap] Three things to keep from today
 
@@ -421,17 +476,17 @@ Add cost per completed task and latency percentiles to the comparison table, by 
 
 - **Outcome and process.** Grade the state left behind and the rules kept on the way; report both.
 - **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
-- **Paired, with a threshold.** Same items, paired interval, a minimum effect stated first, cost and latency in the same table.
+- **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
-#### [day3#next-ae-404] AE-404 builds on today's statistics for ablations and repeated trials
+#### [day3#next-ds-403] DS-403 takes these statistics to release-decision depth
 
 *Going further*
 
-- **AE-404 · Harness Engineering for Long-Running and Multi-Agent Systems.** Holds the model fixed and removes harness components one at a time, reading each change through paired intervals over repeated trials.
-- **DS-302.** Online experiments on live traffic, with sequential tests, when offline items are not enough.
+- **DS-403 · the shared course on evaluating AI systems.** Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.
+- **Here, tomorrow.** A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.
 
 #### [day3#tomorrow-gate] Gate the release: freeze the golden set, block regressions, watch the live service
 
 *Tomorrow · Day 4*
 
-A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and the decision memo that starts your capstone.
+A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.

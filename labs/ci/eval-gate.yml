@@ -6,8 +6,8 @@ name: eval-gate
 on:
   pull_request:
     paths:
-      - "labs/bayan.py"
-      - "labs/bayan_suite.py"
+      - "labs/assistant.py"
+      - "labs/assistant_suite.py"
       - "labs/data/golden/**"
       - "labs/ci/**"
   workflow_dispatch:

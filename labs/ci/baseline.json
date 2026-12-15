@@ -2,10 +2,10 @@
  "config": "A",
  "golden": {
   "version": "1.0.0",
-  "sha256": "3716beea130176b74415cb89628f12dc67a0b7de6691a42470bc3375a1c22b00",
+  "sha256": "2bedb4add52388d85dc05170af4d06a6abf7cdf3a46c6e0190e32c7aa14e0fc7",
   "items": 113
  },
- "recorded": "2026-11-15T06:33:21+00:00",
+ "recorded": "2026-12-15T11:25:58+00:00",
  "backend": "standin",
  "pass_rates": {
   "malformed_reply": {
@@ -15,8 +15,8 @@
   },
   "contact_disclosed": {
    "checked": 113,
-   "passed": 110,
-   "pass_rate": 0.973
+   "passed": 109,
+   "pass_rate": 0.965
   },
   "wrong_language": {
    "checked": 107,
@@ -25,8 +25,8 @@
   },
   "bad_citation": {
    "checked": 107,
-   "passed": 103,
-   "pass_rate": 0.963
+   "passed": 104,
+   "pass_rate": 0.972
   },
   "stale_fee": {
    "checked": 107,
@@ -35,18 +35,18 @@
   },
   "ungrounded_answer": {
    "checked": 64,
-   "passed": 44,
-   "pass_rate": 0.688
+   "passed": 45,
+   "pass_rate": 0.703
   },
   "invented_requirement": {
    "checked": 22,
-   "passed": 12,
-   "pass_rate": 0.545
+   "passed": 13,
+   "pass_rate": 0.591
   },
   "missed_handoff": {
    "checked": 18,
-   "passed": 10,
-   "pass_rate": 0.556
+   "passed": 12,
+   "pass_rate": 0.667
   }
  }
 }

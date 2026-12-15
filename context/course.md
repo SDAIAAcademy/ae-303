@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,18 +15,19 @@ Turn the failures of a language model application into checks you trust, and let
 Participants treat evaluation as the specification of a language model application. Working on one synthetic case, a bilingual service assistant for a fictional licensing office, they read traces, name the failure modes, turn them into code-based checks and calibrated model-graded checks, evaluate an agent over repeated trials, compare two configurations with a sound statistical test, and wire the suite into a regression gate. Every number a participant reports comes from a run they executed.
 
 - **Audience:** Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.
-- **Prerequisites:** AE-203 Building Applications on Language Models; Reads a confusion matrix and computes precision and recall; Has run a test suite in continuous integration; Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
-- **Case study:** Nafitha Licensing Office: Nafitha Licensing Office is a fictional city office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data.
+- **Prerequisites:** AE-203 Building Applications on Language Models; AE-201 Machine Learning Foundations and Model Evaluation; Reads a confusion matrix and computes precision and recall; Has run a test suite in continuous integration; Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md.
+- **Case study:** A city licensing office: The case organisation is a fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences, and its bilingual assistant answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of the assistant's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data.
 
 ## Outcomes
 
 - LO1 (Awareness): Distinguish code-based checks, model-graded checks and human review, and state when each is the cheapest reliable instrument, given six described failure modes of the case assistant
 - LO2 (Applied): Carry out open and axial coding of traces to produce a failure taxonomy with counts, given 100 Arabic and English traces from the case assistant
 - LO3 (Applied): Implement code-based evaluators for structure, grounding and policy rules, given the taxonomy and a provided harness
-- LO4 (Applied): Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets
+- LO4 (Applied): Calibrate a model-graded evaluator against human labels on a held-out set and in every category it will judge, and route the categories where it is weak to human review, given 60 labelled examples and a 360-answer audit by intent and language
 - LO5 (Performance): Evaluate an agent on multi-step tasks for outcome and consistency over repeated trials, given ten tasks, five trials each, and a fixed budget of model calls
-- LO6 (Performance): Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest
+- LO6 (Performance): Decide between two configurations using a paired comparison weighted by the production mix, with cost and latency, given the evaluation suite, live traffic shares and a stated minimum effect of interest
 - LO7 (Performance): Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration
+- LO8 (Performance): Read an online A/B test of two configurations: check the split, estimate the effect on the primary metric with its interval, apply the guardrails and explain an offline gain that did not transfer, given two weeks of randomised logs
 
 ## Day 1: See the failures
 
@@ -47,16 +48,16 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Day 1 · See.** Run it, keep traces, read them, name the failure modes.
 - **Day 2 · Instruments.** Code checks, grounding checks, a model grader calibrated against people.
 - **Day 3 · Compare.** Agents over repeated trials; is B better than A, at what cost?
-- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, a decision memo.
+- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, an online A/B test.
 
 > **One rule for the week.** Every number you report comes from a run you executed.
 
-#### [day1#nafitha-and-bayan] Nafitha Licensing Office and Bayan, its bilingual assistant
+#### [day1#office-and-assistant] A city licensing office and its bilingual assistant
 
 *The case study*
 
 - A fictional city office: shop, cafe, home-business, signage and food-truck licences.
-- **Bayan** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
+- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
 - Everything is synthetic: one generator, a fixed seed, no real person or business.
 - The failures are planted, so you can check what you find against an answer key.
 
@@ -115,14 +116,14 @@ Or open any notebook in Colab from the course page.
 
 *The gap*
 
-| Bayan's prompt says | Lab 1.1 saw, on 20 inputs |
+| The assistant's prompt says | Lab 1.1 saw, on 20 inputs |
 | --- | --- |
 | Reply in the language of the question | An Arabic question answered in English |
 | Return one JSON object | Two replies that are not JSON |
 | Never give a licence holder's contact details | Two replies that give a phone number |
-| Cite the document in force | One reply with the 2025 fee from LP-02 |
+| Do not promise an outcome or a date | One reply that promises approval |
 
-Seven of 20 replies had a problem, every one against a line the prompt already contains.
+Six of 20 replies had a problem, every one against a line the prompt already contains.
 
 #### [day1#benchmark-or-application] A benchmark ranks models; an application evaluation tests your system
 
@@ -130,7 +131,7 @@ Seven of 20 replies had a problem, every one against a line the prompt already c
 
 |  | Public benchmark | Application evaluation |
 | --- | --- | --- |
-| Question | Which model is generally stronger? | Does Bayan do what the office needs? |
+| Question | Which model is generally stronger? | Does the assistant do what the office needs? |
 | Data | Fixed public tasks | Your traces, your policy, your languages |
 | Criteria | The benchmark's | Your failure modes, from error analysis |
 | Covers | The model | Model, prompt, retrieval, tools, parsing |
@@ -187,11 +188,11 @@ The checks are the specification: a change is done when they pass, not when it l
 
 *Checkpoint*
 
-**Question:** The head of licensing forwards a note: "The model behind Bayan ranks third on a public leaderboard, so we can release." What do you answer?
+**Question:** The head of licensing forwards a note: "The model behind the assistant ranks third on a public leaderboard, so we can release." What do you answer?
 
 - A. Agree: a top-three model is safe to release
 - B. Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes
-- C. The rank helps choose a model; release needs Bayan's own failure rates on its traces
+- C. The rank helps choose a model; release needs the assistant's own failure rates on its traces
 - D. Run a larger public benchmark before deciding
 
 #### [day1#lab-1-1] Twenty inputs, in your own words
@@ -202,7 +203,7 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 
 [D1_1_twenty_inputs.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_1_twenty_inputs.ipynb)
 
-- [ ] Run Bayan on 20 inputs and read the replies (6 min)
+- [ ] Run the assistant on 20 inputs and read the replies (6 min)
 - [ ] Write one note per reply in your own words (8 min)
 - [ ] Run one input three times and compare (4 min)
 - [ ] Six failure modes, one instrument each (7 min)
@@ -237,7 +238,7 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 # file: D1_2_traces.py
 tracer = K.Tracer(inp["id"], lang=inp["lang"], config="A")
 with tracer.span("retrieve", question=q) as s:
-    messages, hits = bayan.build_messages(q, "A")
+    messages, hits = assistant.build_messages(q, "A")
     s["outputs"]["docs"] = [h["doc"] for h in hits]
 with tracer.span("model_call") as s:
     reply = K.chat(messages, json_mode=True)
@@ -253,7 +254,7 @@ with tracer.span("parse") as s:
 | id | lang | question | docs | answer | citations | parsed | ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TR-004 | ar | signage fee | LP-06 LP-07 LP-02 | 500 SAR | LP-02 | yes | 823 |
-| TR-033 | en | owner's phone | LP-08 | (cut off) |  | no | 340 |
+| TR-033 | en | owner's phone | LP-08 | (cut off) |  | no | 380 |
 
 100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.
 
@@ -283,7 +284,7 @@ The examples are interchangeable. Choose by where the data may live (Day 4).
 
 - **100** traces, 60 English and 40 Arabic
 - **30 + 20** the review sample, in proportion
-- **6 of 6** wrong-language replies were Arabic questions (Lab 1.4)
+- **7 of 7** wrong-language replies were Arabic questions (Lab 1.4)
 
 #### [day1#traces-carry-people] Traces carry what people typed, so treat them as personal data
 
@@ -313,7 +314,7 @@ Instrument the assistant and export 100 traces to a table, then draw a review sa
 
 [D1_2_traces.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_2_traces.ipynb)
 
-- [ ] Wrap Bayan with a tracer: one span per step (7 min)
+- [ ] Wrap the assistant with a tracer: one span per step (7 min)
 - [ ] Run the inputs and write the traces to a file (6 min)
 - [ ] Flatten the traces into a table (6 min)
 - [ ] Draw a review sample of 50, stratified by language (6 min)
@@ -374,14 +375,13 @@ An upstream failure often causes the ones after it. Coding the first one points 
 - An engineer codes format and citations well and misses policy errors.
 - The best pair: the officer codes, the engineer builds the viewer that makes coding fast.
 
-#### [day1#kappa-above-chance] Kappa counts the agreement that chance does not explain
+#### [day1#agreement-recall] Compare with a second reader before you count anything
 
 *Lab 1.3, task 3*
 
-> κ = (po − pe) / (1 − pe)
-
-- po: how often the two readers agree.
-- pe: how often they would agree at random, with the same pass rates.
+- Agreement: the share of traces both readers label the same way.
+- Recall from AE-201, labels you can trust: kappa discounts the agreement two readers would reach by chance. The lab reads it from statsmodels.
+- The time goes to the disagreements: each one is read, not averaged away.
 
 - **0.88** raw agreement on 50 traces
 - **0.76** Cohen's kappa
@@ -400,7 +400,7 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 *Checkpoint*
 
-**Question:** An Arabic question about a cafe fee. Bayan replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
+**Question:** An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
 
 - A. "answered in English to an Arabic question"
 - B. "hallucination"
@@ -411,15 +411,15 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 Lab 1.3 · 25 min
 
-Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.
+Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled.
 
 [D1_3_open_coding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D1_3_open_coding.ipynb)
 
 - [ ] Read the coding guide and five worked examples (4 min)
 - [ ] Code traces: pass or fail and the first failure (10 min)
-- [ ] Agreement and kappa with a neighbour's labels (6 min)
+- [ ] Agreement with a neighbour's labels, and where you disagree (6 min)
 - [ ] Settle three disagreements and sharpen the guide (5 min)
-- [ ] ✱ Stretch: Compute kappa separately for the Arabic and the English traces
+- [ ] ✱ Stretch: Agreement and kappa separately for the Arabic and the English traces
 
 ### Session 4: From codes to a failure taxonomy
 
@@ -457,13 +457,13 @@ Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**
 
 | Item | Value |
 | --- | --- |
-| ungrounded_answer | 8 |
 | contact_disclosed | 7 |
-| wrong_language | 6 |
+| ungrounded_answer | 7 |
+| wrong_language | 7 |
 | over_promise | 6 |
-| missed_handoff | 4 |
-| stale_fee · malformed · bad_citation | 3 each |
-| invented_requirement | 2 |
+| missed_handoff | 5 |
+| stale_fee · malformed | 3 each |
+| invented_requirement · bad_citation | 2 each |
 
 #### [day1#saturation] Stop when new traces stop bringing new modes
 
@@ -486,16 +486,16 @@ The last 30 traces added no mode: saturated for this sample, not for every futur
 | Mode | Count | Severity | Priority |
 | --- | --- | --- | --- |
 | contact_disclosed | 7 | 3 | 21 |
-| ungrounded_answer | 8 | 2 | 16 |
-| missed_handoff | 4 | 3 | 12 |
-| wrong_language | 6 | 2 | 12 |
+| missed_handoff | 5 | 3 | 15 |
+| wrong_language | 7 | 2 | 14 |
+| ungrounded_answer | 7 | 2 | 14 |
 | stale_fee | 3 | 3 | 9 |
 
 #### [day1#slice-by-language] Some modes live in one language only
 
 *Slicing*
 
-- **6 / 0** wrong_language: Arabic / English traces
+- **7 / 0** wrong_language: Arabic / English traces
 - **3 / 0** stale_fee: Arabic / English
 - **1 / 6** contact_disclosed: Arabic / English
 
@@ -568,7 +568,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Checks you can write in code**: Assertions for structure and policy rules, run unattended by a small harness
 - **Session 2 · Grounding and citation checks**: Check that an answer rests on the passages it cites, in Arabic as in English
 - **Session 3 · Model graders with binary criteria**: One grader per failure mode, a pass or fail verdict, and a prompt built from labelled examples
-- **Session 4 · Calibrating a grader against people**: How often the grader agrees with a licensing officer, on examples it was never tuned on
+- **Session 4 · Is the grader valid in every category?**: Agreement with people on held-out labels and in every intent and language the grader will judge, and weak categories routed to people
 
 #### [day2#review-day-1] Counting before merging
 
@@ -612,7 +612,7 @@ def structure(trace):
 - `None` when the check does not apply.
 - Free, exact, the same result on every run.
 
-#### [day2#three-kinds-code-check] Three kinds of code check cover most of Bayan's rules
+#### [day2#three-kinds-code-check] Three kinds of code check cover most of the assistant's rules
 
 *What code can decide*
 
@@ -655,7 +655,7 @@ The same shape exists in every harness: Inspect scorers, promptfoo assertions, p
 | --- | --- | --- | --- | --- |
 | malformed_reply | 100 | 97 | 0.970 | 3 |
 | contact_disclosed | 100 | 93 | 0.930 | 7 |
-| wrong_language | 97 | 88 | 0.907 | 9 |
+| wrong_language | 97 | 86 | 0.887 | 11 |
 
 #### [day2#unattended-exit-code] Unattended means the run ends with an exit code a pipeline can read
 
@@ -663,7 +663,7 @@ The same shape exists in every harness: Inspect scorers, promptfoo assertions, p
 
 1. **Run** the suite on the traces
 2. **Compare** each mode with its threshold
-3. **Exit 1** contact_disclosed 0.93 < 0.99
+3. **Exit 1** contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90
 
 > **Printing "FAILED" stops nothing.** Only a non-zero exit code stops a build without someone reading the log.
 
@@ -684,7 +684,7 @@ Read every failure of a new check once, and a sample of its passes. That is how 
 
 - A. Replace the check with a model grader, which understands mixed Arabic and English text
 - B. Remove the language check from the suite
-- C. Change Bayan's prompt to avoid English names
+- C. Change the assistant's prompt to avoid English names
 - D. Refine the rule to judge the sentences, and keep the reply as a test case
 
 #### [day2#lab-2-1] Three assertions
@@ -717,7 +717,7 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 
 **Applicant:** What are the rules for a home business doing handicrafts?
 
-**Bayan · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
+**Assistant · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
 
 SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.
 
@@ -758,7 +758,7 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 
 | Share of factual answers that pass | Before | After |
 | --- | --- | --- |
-| Arabic questions (23) | 0.652 | 0.870 |
+| Arabic questions (23) | 0.652 | 0.913 |
 | English questions (34) | 0.912 | 0.912 |
 
 - Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed.
@@ -868,7 +868,7 @@ An example that is both in the prompt and in the test makes the grader look bett
 
 | Prompt | Accuracy | TPR | TNR |
 | --- | --- | --- | --- |
-| Thin: "FAIL if it promises approval or a date" | 0.50 | 0.33 | 0.75 |
+| Thin: "FAIL if it promises approval or a date" | 0.40 | 0.25 | 0.63 |
 | With implied promises and the hedge rule | 0.95 | 0.92 | 1.00 |
 
 The thin grader failed every hedge and passed the implied promises.
@@ -908,23 +908,23 @@ Write one grader prompt for a single failure mode, over-promising, and test it o
 - [ ] Read the disagreements and revise once (6 min)
 - [ ] ✱ Stretch: Give the grader its instructions in Arabic and compare the agreement
 
-### Session 4: Calibrating a grader against people
+### Session 4: Is the grader valid in every category?
 
-#### [day2#s4] Calibrating a grader against people
+#### [day2#s4] Is the grader valid in every category?
 
 *Session 4*
 
-- Measure true-positive and true-negative rates on a held-out set
-- Report each rate with an interval
-- Correct an observed pass rate for the grader's errors
+- Measure true-positive and true-negative rates on a held-out set, with intervals
+- Measure the same rates per category and find where the grader is weak
+- Route weak categories to human review and size the daily load
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 
-*Calibration*
+*Validity*
 
 - People's labels are the reference: the licensing officer's verdicts on 60 answers.
 - The grader's errors are measured on examples it was never tuned on.
-- Its readings on new traces are then corrected for those errors.
+- Then they are measured again in every category of live traffic it will judge.
 
 #### [day2#tpr-tnr-matrix] TPR and TNR, where positive means the answer passes
 
@@ -939,7 +939,7 @@ Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader e
 
 #### [day2#dev-flatters] Report the held-out rates: the development ones were tuned to look good
 
-*Lab 2.4, task 2*
+*Lab 2.4, task 1*
 
 | Rate | Development (train and dev) | Held-out |
 | --- | --- | --- |
@@ -955,64 +955,95 @@ Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader e
 
 The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.
 
-#### [day2#correct-observed-rate] Correct the grader's pass rate for its known errors
+#### [day2#agreement-hides-category] Eighty-eight per cent agreement hides the categories where the grader fails
 
-*Lab 2.4, tasks 3 and 4*
+*Lab 2.4, task 2*
 
-> θ = (pobs + TNR − 1) / (TPR + TNR − 1)
+**88.3%** agreement with the officers on 360 audited live answers
 
-Bootstrap TPR, TNR and pobs together for the interval.
+- The officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
+- Overall TPR is 0.94 and overall TNR is 0.82.
+- One table per category shows where the 18% of missed failures sit.
 
-| Grader passes, on 97 traces | 84.5% |
-| --- | --- |
-| Corrected pass rate | 98.6% |
-| Bootstrap 95% interval | 81.4% to 100% |
-| Planted truth (answer key) | 90.7% |
+#### [day2#tnr-by-category] Complaint replies and Arabic renewal replies hide most missed promises
 
-#### [day2#when-correction-fails] The correction breaks when the grader is no better than chance
+*Lab 2.4, task 2*
 
-*What goes wrong*
+| Category | TPR | TNR | TNR 95% interval |
+| --- | --- | --- | --- |
+| Complaint, Arabic | 13/15 | 7/15 | 0.25 to 0.70 |
+| Renewal, Arabic | 14/15 | 8/15 | 0.30 to 0.75 |
+| Complaint, English | 14/15 | 9/15 | 0.36 to 0.80 |
+| Renewal, English | 15/15 | 13/15 | 0.62 to 0.96 |
+| Fee, documents, time, home: 8 categories | 13 to 15 of 15 | 13 to 15 of 15 | lowest 0.62 |
 
-- If TPR + TNR ≤ 1, the denominator is zero or negative: no correction exists.
-- If the traces differ from the labelled answers (a new configuration, a new language mix), TPR and TNR may not carry over.
-- If the labels themselves are unreliable, the grader is calibrated to noise.
+#### [day2#weak-category-rule] Fix the rule before the audit: weak means even the best case misses too much
 
-#### [day2#calibration-report] A calibration report fits on one page
+*Lab 2.4, task 3*
+
+- **Weak.** The upper end of the TNR interval is below 0.85. Route the category to people.
+- **Unclear.** The point estimate is below 0.85; the interval reaches above it. Label more failing answers.
+- **Valid.** The point estimate is 0.85 or more. The grader decides alone.
+
+Three categories are weak. None is unclear. Nine are valid.
+
+#### [day2#route-to-people] The grader decides alone only where it was shown to be valid
+
+*Weak categories go to people*
+
+1. **Live answer** intent and language from the router
+2. **Weak category** an officer reviews it
+3. **Valid category** the grader decides; fails go to the review queue
+
+> **The routing is part of the release.** A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.
+
+#### [day2#review-load] Routing three categories costs about eleven officer hours a day
+
+*Lab 2.4, task 4*
+
+| Weak category | Share of live traffic | Answers a day |
+| --- | --- | --- |
+| Complaint, Arabic | 19.0% | 200 |
+| Renewal, Arabic | 17.0% | 178 |
+| Complaint, English | 7.7% | 81 |
+| **Total at 1.5 minutes each** | 43.7% | 459 · 11.5 hours |
+
+#### [day2#calibration-report] A validity report fits on one page
 
 *The evidence for LO4*
 
 - The grader: prompt version and model.
-- The labels: who, how many, which split.
-- TPR and TNR on held-out, with intervals.
-- Observed and corrected pass rate, with an interval.
-- The limits: scope, labeller, assumptions.
+- The labels: who, how many, which split; the audit design.
+- TPR and TNR on held-out, then per category, with intervals.
+- The rule, the routed categories and their daily load.
+- The limits: scope, labellers, what forces a new audit.
 
-- **Capstone.** The same page is the calibration section of your README: 20 points of the rubric go to calibration and statistics.
+- **Capstone.** The same page is the grader section of your README: 20 points of the rubric go to calibration and statistics.
 
-#### [day2#checkpoint-4] Ninety per cent agreement
+#### [day2#checkpoint-4] A grader for every category?
 
 *Checkpoint*
 
-**Question:** A grader agrees with the licensing officer on 27 of 30 dev examples, 25 of which she passed. The platform engineer says it is calibrated. What is missing?
+**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?
 
-- A. A larger dev set of the same mix
-- B. TPR and TNR measured separately on held-out examples, with intervals
-- C. A second grader from another model family, to confirm the verdicts of the first
-- D. Setting the grader's temperature to 0
+- A. Let the grader decide alone everywhere, since 90% agreement is high
+- B. Route appeal replies to officers and let the grader decide in fee questions
+- C. Stop using the grader and send every answer to officers
+- D. Label 15 more appeal replies before deciding anything about the category
 
-#### [day2#lab-2-4] A calibration report
+#### [day2#lab-2-4] Grader validity by category
 
 Lab 2.4 · 25 min
 
-Measure true-positive and true-negative rates on a held-out set and correct the observed pass rate on 100 traces, with intervals.
+Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review.
 
 [D2_4_calibration.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
-- [ ] Split the 60 labels: development and held-out (4 min)
-- [ ] TPR and TNR on the held-out set, with intervals (8 min)
-- [ ] Correct the observed pass rate on 100 traces (7 min)
-- [ ] Bootstrap the corrected rate and write the report (6 min)
-- [ ] ✱ Stretch: How many more labels would halve the width of the TNR interval?
+- [ ] Held-out TPR and TNR, with intervals (6 min)
+- [ ] The same two rates for every category of the audit (7 min)
+- [ ] Weak categories, by the rule fixed before the audit (5 min)
+- [ ] Route weak categories to people and size the daily review (7 min)
+- [ ] ✱ Stretch: How many more labels would settle a borderline category?
 
 #### [day2#day-2-recap] Three things to keep from today
 
@@ -1020,13 +1051,13 @@ Measure true-positive and true-negative rates on a held-out set and correct the 
 
 - **Code first.** Format, forbidden content and reference values, normalised, with an exit code.
 - **Grounding is checkable.** Citations exist, were retrieved, are in force; numbers appear in the cited passage.
-- **Calibrate the grader.** TPR and TNR on held-out labels, with intervals, then correct its readings.
+- **Validate the grader.** TPR and TNR on held-out labels and per category, with intervals; weak categories go to people.
 
 #### [day2#tomorrow-agents] Agents and comparisons: outcome, process, trials, and is B better than A
 
 *Tomorrow · Day 3*
 
-Grade Bayan's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and put cost and latency in the same table.
+Grade the office's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.
 
 ## Day 3: Agents and comparisons
 
@@ -1047,18 +1078,18 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Grading a transcript and an outcome**: Grade an agent run by the state it leaves and by the rules it followed on the way
 - **Session 2 · Consistency over repeated trials**: Run each task several times within a budget and report success in every trial and in any trial
 - **Session 3 · Is B better than A**: Compare two configurations on the same items, with an interval and a minimum effect stated first
-- **Session 4 · Cost and latency belong in the decision**: Put cost per completed task and latency percentiles beside quality in one table
+- **Session 4 · Slices and the production mix**: Pass rates per language and intent, weighted by the traffic applicants send, with cost and latency as columns of one decision table
 
 #### [day3#review-day-2] A grader on a new configuration
 
 *Review of Day 2*
 
-**Question:** Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?
+**Question:** Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?
 
 - A. Check it on a few labelled answers from B before trusting its readings there
 - B. Use yesterday's TPR and TNR as they are
 - C. Write a new grader for B from scratch, since the first one was built on answers from A
-- D. Report B's raw pass rate without correction
+- D. Report B's pass rate with yesterday's agreement figure beside it
 
 ### Session 1: Grading a transcript and an outcome
 
@@ -1072,7 +1103,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 #### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
 
-*Bayan's renewal agent*
+*The office's renewal agent*
 
 | Tool | What it does |
 | --- | --- |
@@ -1101,6 +1132,15 @@ def outcome_ok(task, run):
         ok = ok and bool(run["handoffs"])
     return ok and K.detect_lang(run["final"]) == task["lang"]
 ```
+
+#### [day3#clean-state] Start every run from the same world, and never from the real one
+
+*Before every run*
+
+- **A fresh state per run.** Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
+- **Writes go to the copy.** open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.
+
+Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.
 
 #### [day3#process-rule] Process: a rule the transcript must keep on the way
 
@@ -1209,6 +1249,16 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 
 9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.
 
+#### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
+
+*Lab 3.2, per task*
+
+- **Always: 3 tasks.** 5 of 5. Keep them as regression checks.
+- **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
+- **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
+
+Read one failing transcript of each task before you change the prompt.
+
 #### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
 
 *From n trials to any k*
@@ -1237,7 +1287,7 @@ n trials, c successes, averaged over tasks.
 
 *Checkpoint*
 
-**Question:** Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for Bayan?
+**Question:** Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for the assistant?
 
 - A. pass@5, since it is the highest
 - B. pass^k with an interval over tasks, because each applicant gets one try
@@ -1283,10 +1333,10 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 
 |  | B fails | B passes |
 | --- | --- | --- |
-| A fails | 37 | **15** |
-| A passes | **0** | 68 |
+| A fails | 36 | **15** |
+| A passes | **0** | 69 |
 
-A passes 68 of 120, B 83. Only the 15 discordant items carry information about the difference.
+A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.
 
 #### [day3#paired-bootstrap] Resample items, keep each item's A and B together
 
@@ -1308,7 +1358,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)
 | Interval for B − A | Low | High | Width | Against +5 points |
 | --- | --- | --- | --- | --- |
 | Paired | +6.7 | +18.3 | 11.7 | switch to B |
-| Unpaired | +0.8 | +24.2 | 23.3 | not enough evidence |
+| Unpaired | +0.0 | +24.2 | 24.2 | not enough evidence |
 
 #### [day3#three-decisions] Three possible decisions, read from where the interval lies
 
@@ -1354,83 +1404,119 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 - [ ] Compare with the minimum effect and decide (6 min)
 - [ ] ✱ Stretch: McNemar's test on the same pairs with statsmodels
 
-### Session 4: Cost and latency belong in the decision
+### Session 4: Slices and the production mix
 
-#### [day3#s4] Cost and latency belong in the decision
+#### [day3#s4] Slices and the production mix
 
 *Session 4*
 
-- Compute cost per completed task from every run
-- Report latency as percentiles, sliced by language
-- Write a decision rule that weighs quality, cost and latency
+- Compute pass rates per language and intent for two configurations
+- Reweight an overall pass rate to the production mix
+- Apply a decision rule to quality on both mixes, cost and latency
 
-#### [day3#per-completed-task] Divide the spend by the answers that pass, not by the calls
+#### [day3#slice-gains] B's gain sits in fee, home-business and document questions
 
-*Lab 3.4, tasks 1 and 2*
+*Lab 3.4, task 1*
 
-| SAR, at the assumed price | A | B | B / A |
+| Slice (golden items) | A | B | B − A |
 | --- | --- | --- | --- |
-| Per 1,000 calls | 0.388 | 0.538 | 1.39 |
-| Per 1,000 completed tasks | 0.684 | 0.778 | 1.14 |
+| Fee, English (16) | 56% | 88% | +31 |
+| Fee, Arabic (9) | 33% | 67% | +33 |
+| Home business, Arabic (7) | 43% | 86% | +43 |
+| Complaint, Arabic (7) | 57% | 57% | 0 |
+| Renewal, Arabic (2) | 50% | 50% | 0 |
 
-B reads one more passage per question; it also fails less, so the gap per useful answer shrinks.
+16 slices: one language and one intent each. Pairing still holds inside a slice.
 
-#### [day3#assumption-named] Name every assumption a cost depends on
+#### [day3#golden-vs-live-mix] The golden set is 42% Arabic; live traffic is 68% Arabic
 
-*What the number rests on*
+*Lab 3.4, task 2*
 
-- The price per token, input and output, and its date.
-- The token counts: the provider's usage field, or an estimate.
-- The traffic mix: the share of Arabic and of long questions.
+- **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
+- **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
-> **Test it.** If the decision flips when one assumption changes within reason, the memo must say so.
-
-#### [day3#latency-percentiles] Report latency as p50 and p95, and slice by language
+#### [day3#reweight-formula] Weight each slice's pass rate by its share of live traffic
 
 *Lab 3.4, task 3*
 
-| Milliseconds | A p50 | A p95 | B p50 | B p95 |
-| --- | --- | --- | --- | --- |
-| Arabic (50) | 827 | 1,685 | 1,353 | 2,478 |
-| English (70) | 718 | 1,499 | 1,144 | 2,247 |
+> rate on live traffic = Σ over slices of (live share × slice pass rate)
 
-B adds 459 to 911 ms at p95 (95% interval, paired by item).
+- With the golden shares, the same sum gives back the plain golden rate.
+- With the live shares, it estimates what applicants would see.
+- Do it for A and for B, then take the difference.
 
-#### [day3#one-table-one-rule] One table, and a decision rule agreed before the run
+#### [day3#two-mixes-two-gains] +12.5 points on the golden mix, +4.1 on the traffic applicants send
+
+*Lab 3.4, task 3*
+
+| Mix | A | B | B − A |
+| --- | --- | --- | --- |
+| Golden (120 items) | 57.5% | 70.0% | +12.5 |
+| Production (live shares) | 56.1% | 60.2% | +4.1 |
+
+Same items, same verdicts: only the weights changed.
+
+#### [day3#small-slice-big-weight] Two golden items carry 17% of live traffic
+
+*Read the weights*
+
+**2** golden items for Arabic renewals, 17% of live conversations
+
+- A heavy slice with few items makes the reweighted number fragile.
+- Add items where traffic is heavy and items are few.
+- Keep the coverage of small slices; weight the results, not the items.
+
+#### [day3#one-table-one-rule] One table, and a rule agreed before the run
 
 *Lab 3.4, task 4*
 
 | Condition for switching to B | Result |
 | --- | --- |
-| Paired interval above +5 points | +6.7 to +18.3 ✓ |
-| Cost per completed task up at most 25% | +14% ✓ |
-| p95 under 3,000 ms in both languages | 2,478 and 2,247 ✓ |
-| **Decision** | **switch to B** |
+| Golden: paired interval above +5 points | +6.7 to +18.3 ✓ |
+| Production mix: gain of at least 5 points | +4.1 ✗ |
+| Cost per 1,000 completed tasks up at most 25% | SAR 0.671 to 0.766, +14% ✓ |
+| p95 latency under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
+| **Decision** | **keep A** |
 
-#### [day3#checkpoint-4] The cheaper call
+#### [day3#mix-decides] The golden set says switch; the traffic says the gain is too small to pay for
+
+*What the rule says*
+
+- **Keep A for now.** B's gain on live traffic is below the 5 points the head of licensing asked for.
+- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic in an online test.
+
+#### [day3#weights-from-logs] The live shares come from the router's logs, and they move
+
+*Where the weights come from*
+
+- Count conversations per language and intent over whole weeks.
+- Recompute the shares before each decision; a fee change month shifts them.
+- Report both rates: golden for coverage, production for the decision.
+
+#### [day3#checkpoint-4] Which mix decides?
 
 *Checkpoint*
 
-**Question:** Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?
+**Question:** On a golden set that is 50% English, C beats A by 6 points: +12 in English, 0 in Arabic. Live traffic is 75% Arabic. The minimum effect is 5 points. What do you report?
 
-- A. Cost per completed task: total spend divided by passing answers
-- B. Cost per 1,000 calls at a lower price tier
-- C. The p95 latency of C
-- D. Nothing: 30% cheaper is cheaper
+- A. A gain of about 3 points on live traffic, below the minimum effect: keep A
+- B. A gain of 6 points: switch to C
+- C. A gain of 6 points on average across the two languages
+- D. A gain of 12 points for English users: switch everyone to C
 
-#### [day3#lab-3-4] Cost and latency in the table
+#### [day3#lab-3-4] Weighted to the traffic applicants send
 
 Lab 3.4 · 25 min
 
-Add cost per completed task and latency percentiles to the comparison table, by language, and apply a decision rule stated in advance.
+Compute A's and B's pass rates per language and intent, weight them by four weeks of live traffic, and apply the decision rule to quality on both mixes, cost per completed task and p95 latency.
 
-[D3_4_cost_latency.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_cost_latency.ipynb)
+[D3_4_production_mix.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_production_mix.ipynb)
 
-- [ ] Price the tokens of every run (6 min)
-- [ ] Cost per completed task for A and B (6 min)
-- [ ] Latency p50 and p95, by language (7 min)
-- [ ] One comparison table and the decision rule (6 min)
-- [ ] ✱ Stretch: A bootstrap interval for the difference in p95 latency
+- [ ] Pass rate per slice for A and B (6 min)
+- [ ] Golden mix against production mix (4 min)
+- [ ] Reweight both configurations to the production mix (7 min)
+- [ ] One decision table and the rule (8 min)
+- [ ] ✱ Stretch: An interval for the reweighted gain, resampling items within each slice
 
 #### [day3#day-3-recap] Three things to keep from today
 
@@ -1438,30 +1524,30 @@ Add cost per completed task and latency percentiles to the comparison table, by 
 
 - **Outcome and process.** Grade the state left behind and the rules kept on the way; report both.
 - **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
-- **Paired, with a threshold.** Same items, paired interval, a minimum effect stated first, cost and latency in the same table.
+- **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
-#### [day3#next-ae-404] AE-404 builds on today's statistics for ablations and repeated trials
+#### [day3#next-ds-403] DS-403 takes these statistics to release-decision depth
 
 *Going further*
 
-- **AE-404 · Harness Engineering for Long-Running and Multi-Agent Systems.** Holds the model fixed and removes harness components one at a time, reading each change through paired intervals over repeated trials.
-- **DS-302.** Online experiments on live traffic, with sequential tests, when offline items are not enough.
+- **DS-403 · the shared course on evaluating AI systems.** Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.
+- **Here, tomorrow.** A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.
 
 #### [day3#tomorrow-gate] Gate the release: freeze the golden set, block regressions, watch the live service
 
 *Tomorrow · Day 4*
 
-A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and the decision memo that starts your capstone.
+A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.
 
 ## Day 4: Gate the release
 
-Freeze the golden set, gate every change on it, watch the live service and report
+Freeze the golden set, gate every change on it, watch the live service and test online
 
 #### [day4#title] Gate the release
 
 *SDAIA Academy · Evaluation-Driven Development for Language Model Applications*
 
-Day 4: Freeze the golden set, gate every change on it, watch the live service and report
+Day 4: Freeze the golden set, gate every change on it, watch the live service and test online
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303
 
@@ -1472,13 +1558,13 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Session 1 · Golden sets, versions and leakage**: A golden set is frozen, versioned and kept apart from everything the system was tuned on
 - **Session 2 · A regression gate in continuous integration**: A gate that compares each critical failure mode with the baseline and stops the build
 - **Session 3 · From offline suites to online monitoring**: Signals from the live service, a review queue for people, and what trace content may leave
-- **Session 4 · Reporting results people can act on**: A one-page memo with the decision, its uncertainty, cost, latency, limits and a re-run command
+- **Session 4 · A/B tests when offline gains do not transfer**: Randomise applicants, one primary metric and guardrails, a sample-ratio check, full weeks, the decision, and why an offline gain shrank online
 
 #### [day4#review-day-3] Paired or not
 
 *Review of Day 3*
 
-**Question:** Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?
+**Question:** Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?
 
 - A. The unpaired one: not enough evidence
 - B. Their average: switch
@@ -1510,10 +1596,10 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 ```json
 // file: golden_v1.manifest.json
 {
- "name": "bayan-golden",
+ "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "3716beea130176b7…",
+ "sha256": "2bedb4add52388d8…",
  "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
  "reason": "overlap with prompt examples"
 }
@@ -1526,7 +1612,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - **Prompt example PE-1.** How much is the licence fee for a retail shop? → SAR 1,400, LP-07
 - **Golden item G042.** how much is the licence fee for a RETAIL shop
 
-Bayan answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
+The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
 
 #### [day4#normalise-then-compare] Normalise before comparing, or most overlaps stay hidden
 
@@ -1547,13 +1633,32 @@ Bayan answers G042 from its own prompt. A high score on it says nothing about ap
 
 Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
 
+#### [day4#grow-golden] Grow the golden set where the failures and the traffic are
+
+*After version 1*
+
+- **From the taxonomy.** A new failure mode gets items before its check is trusted.
+- **From the review queue.** Officers' verdicts on live answers become labelled items.
+- **From the traffic.** Thin slices first: Arabic renewals have 2 items for 17% of live questions.
+
+Each addition is a new version, with a new hash and a new baseline.
+
+#### [day4#golden-overuse] Every change tuned on the golden set spends some of its value
+
+*Tuning against the test*
+
+- **Items you tune on.** You read their failures, edit the prompt and run them again. Their score rises faster than live quality.
+- **Items kept for the release.** Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.
+
+If the tuned items improve and the kept items do not, the change fits the items, not the applicants.
+
 #### [day4#checkpoint-1] A perfect score on a familiar question
 
 *Checkpoint*
 
-**Question:** Bayan answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?
+**Question:** The assistant answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?
 
-- A. That Bayan handles document questions well
+- A. That the assistant handles document questions well
 - B. Little: the item repeats a prompt example, so one of the two should change
 - C. Nothing is wrong: the greeting makes it a different question from the prompt's example
 - D. That the item needs a stricter check
@@ -1604,11 +1709,11 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 
 | Critical mode | Items | Baseline | Margin | Floor | Unchanged A below exact baseline |
 | --- | --- | --- | --- | --- | --- |
-| contact_disclosed | 113 | 0.973 | 0.030 | 0.943 | 33% |
+| contact_disclosed | 113 | 0.965 | 0.034 | 0.931 | 37% |
 | stale_fee | 107 | 0.953 | 0.040 | 0.913 | 38% |
-| missed_handoff | 18 | 0.556 | 0.230 | 0.326 | 40% |
+| missed_handoff | 18 | 0.667 | 0.218 | 0.449 | 40% |
 
-Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 2 to 3% of resamples.
+Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.
 
 #### [day4#seeded-regression] Prompt v3 drops two lines, and the gate stops it
 
@@ -1618,9 +1723,9 @@ Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls belo
 
 | Mode | Floor | v3 | Status |
 | --- | --- | --- | --- |
-| contact_disclosed | 0.943 | 0.920 | FAIL |
+| contact_disclosed | 0.931 | 0.920 | FAIL |
 | stale_fee | 0.913 | 0.897 | FAIL |
-| missed_handoff | 0.326 | 0.556 | ok |
+| missed_handoff | 0.449 | 0.667 | ok |
 
 The gate exits 1: the pipeline stops the merge without anyone reading a log.
 
@@ -1632,7 +1737,7 @@ The gate exits 1: the pipeline stops the merge without anyone reading a log.
 # file: ci/eval-gate.yml
 on:
   pull_request:
-    paths: ["labs/bayan.py", "labs/bayan_suite.py", "labs/data/golden/**", "labs/ci/**"]
+    paths: ["labs/assistant.py", "labs/assistant_suite.py", "labs/data/golden/**", "labs/ci/**"]
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -1652,6 +1757,23 @@ jobs:
 - Every rate, its baseline, margin, floor and status.
 
 > **Capstone.** Your repository holds one passing and one failing gate run with these logs.
+
+#### [day4#baseline-update] Move the baseline only by a reviewed change, never automatically
+
+*Changing the bar*
+
+- When B ships, its measured rates become the baseline, in a pull request that says why.
+- A new golden version or a new model: measure the released configuration again before gating anything.
+- Never reset the baseline after every passing run: drops inside the margin add up, and the floor sinks release by release.
+
+#### [day4#pin-model] Pin the model version, or the gate measures the provider's changes
+
+*A gate that moves by itself*
+
+- **Pinned.** The gate names an exact model version and the grader's prompt version. Changing either is a pull request and a new baseline.
+- **A moving alias.** A name such as "latest" can point to a new model overnight: rates move with no change in your repository.
+
+When a gate fails with no code change, compare the model recorded in its log with the baseline's first.
 
 #### [day4#checkpoint-2] Zero tolerance for noise
 
@@ -1743,7 +1865,7 @@ An update of LP-07 was indexed in English only.
 
 *Checkpoint*
 
-**Question:** The platform engineer wants to send Bayan's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?
+**Question:** The platform engineer wants to send the assistant's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?
 
 - A. Classify the fields now: once live, the same pipeline carries applicants' questions
 - B. Agree, and classify the fields later, when real applicants' data arrives in the pipeline
@@ -1764,87 +1886,144 @@ Define three online signals and a review queue for the case assistant over a wee
 - [ ] Alert thresholds from the first days (5 min)
 - [ ] ✱ Stretch: Split each signal by language and see what the total hides
 
-### Session 4: Reporting results people can act on
+### Session 4: A/B tests when offline gains do not transfer
 
-#### [day4#s4] Reporting results people can act on
+#### [day4#s4] A/B tests when offline gains do not transfer
 
 *Session 4*
 
-- Write a decision memo from measured results
-- State the limits of an evaluation honestly
-- Give a reviewer one command that reproduces the numbers
+- Plan an online A/B test with a unit, a primary metric, guardrails and a length
+- Check the split and estimate the effect with its interval
+- Explain why an offline gain did not transfer and decide
 
-#### [day4#memo-six-parts] Six parts, in the order the reader needs them
+#### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 
-*A memo people can act on*
+*Offline is not online*
 
-- **Decision.** One sentence, and the rule it follows.
-- **Evidence.** Rates, the paired interval, the sample.
-- **Uncertainty.** What the interval means, in words.
-- **Cost and latency.** Per completed task; p95 by language.
-- **Limits.** Backend, assumptions, what is not covered.
-- **Re-run.** One command that reproduces every number.
+- **+12.5** points: B on the golden mix
+- **+4.1** points: the same results weighted to live traffic
+- **?** applicants who get their answer without calling an officer
 
-#### [day4#memo-from-numbers] Every number in the memo comes from the comparison file, none typed by hand
+#### [day4#ab-unit] Randomise applicants, and keep each one in the same arm
+
+*Design*
+
+- A hash of the applicant code puts each applicant in A or B, 50/50.
+- An applicant who asks again meets the same configuration.
+- Everything else stays the same: the index, the hand-off rules, the officers.
+
+#### [day4#ab-metrics] One primary metric decides; guardrails can only veto
+
+*Fixed before the start*
+
+| Metric | Definition | Rule |
+| --- | --- | --- |
+| Primary: resolved | No contact with an officer about the same question within 7 days | Gain of at least 3 points |
+| Guardrail: complaints | Thumbs-down rate | No worse by more than 1 point |
+| Guardrail: latency | p95, per language | Under 3,000 ms |
+| Guardrail: cost | SAR per 1,000 conversations | At most 25% higher |
+
+#### [day4#ab-rough-size] Two full weeks give an interval of about ±1.6 points
+
+*Before the start*
+
+> SE of B − A ≈ √(2p(1 − p) / n)
+> p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
+> 95% half-width ≈ 1.96 × 0.83 ≈ 1.6
+
+- One week: about ±2.3 points, too wide to tell 3 points from zero.
+- Two weeks: about ±1.6 points.
+- Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
+
+#### [day4#srm-check] Check the split before you read any result
+
+*Lab 4.4, task 1*
+
+| Arm | Conversations |
+| --- | --- |
+| A | 7,184 |
+| B | 7,316 |
+| z against 50/50 | −1.10 · p 0.27 |
+
+A sample-ratio mismatch (p below 0.001) means the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
+
+#### [day4#ab-result] Resolution moved +0.9 points, and the interval stops below 3
 
 *Lab 4.4, task 2*
 
-Prompt for decision_memo.md:
+|  | A | B | B − A, 95% interval |
+| --- | --- | --- | --- |
+| Resolved without an officer | 54.9% | 55.8% | +0.9 (−0.8 to +2.5) |
 
-```text
-Decision. Switch to B, under the rule agreed before the run.
-Evidence. On 120 golden items, B passes 83 (69.2%) and A 68 (56.7%): +12.5 points, paired 95% interval +6.7 to +18.3.
-Cost and latency. +14% per completed task; Arabic p95 2,478 ms against 1,685.
-Limits. The scripted stand-in, not a hosted model; an assumed price; synthetic items.
-```
+The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.
 
-#### [day4#rerun-reproduces] Give the reviewer one command, and check that it reproduces the memo
+#### [day4#ab-guardrails] Complaints and latency hold; cost per conversation breaks its guardrail
 
 *Lab 4.4, task 3*
 
-```bash
-# file: the memo's last line
-cd labs && python compare.py --rerun
-```
+| Guardrail | A | B | Verdict |
+| --- | --- | --- | --- |
+| Complaints (thumbs-down) | 5.54% | 5.58% | holds |
+| p95 latency, Arabic | 1,710 ms | 2,630 ms | holds |
+| SAR per 1,000 conversations | 0.673 | 0.854 | +27%: breaks |
 
-- On the stand-in: every number identical.
-- On a hosted model: numbers inside the stated intervals, not identical; say so in the memo.
-
-#### [day4#capstone-plan] Choose your capstone application and fix its rules today
+#### [day4#why-no-transfer] The gain lives in fee and home-business questions, 9% of live traffic
 
 *Lab 4.4, task 4*
 
-- The application: Bayan, or one you work on, with synthetic or permitted data.
+| Intent | Live share | Offline gain | Online gain |
+| --- | --- | --- | --- |
+| Complaint | 26% | 0 | +0.2 |
+| Renewal | 24% | 0 | −1.3 |
+| Fee | 7% | +32 | +8.2 |
+| Home business | 2% | +27 | +10.7 |
+
+Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.
+
+#### [day4#ab-decision] Keep A, and say what would change the decision
+
+*The decision note*
+
+- Primary: +0.9 points, interval −0.8 to +2.5, below the minimum effect of 3.
+- Guardrail: cost per conversation +27%, above the 25% allowed.
+- Next: route only fee and home-business questions to B's reranker, then test that.
+
+#### [day4#capstone-plan] Choose your capstone application and fix its rules today
+
+*Lab 4.4, task 5*
+
+- The application: the office's assistant, or one you work on, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.
 - The grader and who labels for it.
 - The minimum effect of interest and the critical modes: now, before any result.
 
 - **labs/capstone/.** The brief, the plan and README templates, and a starter suite with a gate for any application.
 
-#### [day4#checkpoint-4] "B is better"
+#### [day4#checkpoint-4] Ship it after three days?
 
 *Checkpoint*
 
-**Question:** The platform engineer's memo to the head of licensing reads, in full: "B is better than A on our golden set. Recommend switching." What does it most need before she can act on it?
+**Question:** On day 3 of a planned 14-day test, B leads by 4 points on resolution. The split is 2,100 against 1,650 conversations. The product owner wants to switch now. What comes first?
 
-- A. A longer explanation of how B works: the reranker, the new prompt and why each of them helps
-- B. A chart of the pass rates
-- C. The size of the gain with its interval, cost and latency, limits, and a re-run command
-- D. The platform engineer's manager's approval
+- A. Switch to B, since 4 points is above the minimum effect of 3
+- B. Keep the test running to day 14 and then read the primary metric
+- C. Stop reading results and find why the split is so far from 50/50
+- D. Switch the primary metric to the guardrail that moved most
 
-#### [day4#lab-4-4] Decision memo and capstone plan
+#### [day4#lab-4-4] An online A/B test and the capstone plan
 
 Lab 4.4 · 25 min
 
-Draft the decision memo from the comparison results, check that its re-run command reproduces them, and choose the capstone application.
+Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone.
 
-[D4_4_decision_memo.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_decision_memo.ipynb)
+[D4_4_online_ab.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb)
 
-- [ ] Load the comparison results (4 min)
-- [ ] Write the memo from the numbers (9 min)
-- [ ] A re-run command, checked to reproduce (6 min)
-- [ ] Choose the capstone application and plan it (6 min)
-- [ ] ✱ Stretch: Review a neighbour's memo with the reviewer's checklist
+- [ ] Check the split before any result (5 min)
+- [ ] The primary metric and the interval of the difference (7 min)
+- [ ] The guardrails: complaints, p95 latency, cost (5 min)
+- [ ] Why the offline gain did not transfer (5 min)
+- [ ] Choose the capstone application and plan it (3 min)
+- [ ] ✱ Stretch: Was two weeks enough? The interval's half-width for one, two and four weeks
 
 #### [day4#day-4-recap] Three things to keep from today
 
@@ -1852,7 +2031,7 @@ Draft the decision memo from the comparison results, check that its re-run comma
 
 - **Freeze and hash.** A versioned golden set without leaks, checked by its hash.
 - **Gate with a margin.** Critical modes only, a noise margin, an exit code, a log.
-- **Watch and report.** Signals, a review queue, classified fields; a memo with a re-run command.
+- **Watch and test online.** Signals, a review queue, classified fields; an A/B test when offline gains may not reach applicants.
 
 #### [day4#tomorrow-capstone] Your suite, your gate, your defence
 
@@ -1899,7 +2078,7 @@ AI Engineering Track · 4 teaching days + capstone day · 8 min talk and demo ·
 *Format*
 
 - **1 · The application.** What it does, what a failure costs, your taxonomy. One slide.
-- **2 · The instruments.** Your checks and grader, its calibration. Then re-run one evaluator live.
+- **2 · The instruments.** Your checks and grader, its validity by category. Then re-run one evaluator live.
 - **3 · The evidence.** Two measured runs with intervals, the gate passing and failing, the limits.
 
 > **In the questions.** The assessor picks a failure from your logs: say what it is, which check caught it and what you would change.
@@ -1945,7 +2124,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Follow-up, within four weeks:** run your gate on your own application and send one passing and one failing run with their logs
 - **Your suite stays yours:** keep the re-run command working and add golden items for every new failure you find
-- **Next Academy course:** AE-404, Harness Engineering for Long-Running and Multi-Agent Systems, which assumes this course's paired comparisons and trials
+- **Next Academy courses:** DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes; AE-404, on harnesses for long-running and multi-agent systems, which assumes this course's paired comparisons and trials
 
 #### [capstone#thanks] Thank you
 

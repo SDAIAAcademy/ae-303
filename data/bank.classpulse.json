@@ -18,7 +18,7 @@
       },
       {
         "code": "LO4",
-        "description": "Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets"
+        "description": "Calibrate a model-graded evaluator against human labels on a held-out set and in every category it will judge, and route the categories where it is weak to human review, given 60 labelled examples and a 360-answer audit by intent and language"
       },
       {
         "code": "LO5",
@@ -26,11 +26,15 @@
       },
       {
         "code": "LO6",
-        "description": "Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest"
+        "description": "Decide between two configurations using a paired comparison weighted by the production mix, with cost and latency, given the evaluation suite, live traffic shares and a stated minimum effect of interest"
       },
       {
         "code": "LO7",
         "description": "Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration"
+      },
+      {
+        "code": "LO8",
+        "description": "Read an online A/B test of two configurations: check the split, estimate the effect on the primary metric with its interval, apply the guardrails and explain an offline gain that did not transfer, given two weeks of randomised logs"
       }
     ]
   },
@@ -38,11 +42,11 @@
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "The head of licensing forwards a note: \"The model behind Bayan ranks third on a public leaderboard, so we can release.\" What do you answer?",
+      "prompt": "The head of licensing forwards a note: \"The model behind the assistant ranks third on a public leaderboard, so we can release.\" What do you answer?",
       "options": [
         "Agree: a top-three model is safe to release",
         "Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes",
-        "The rank helps choose a model; release needs Bayan's own failure rates on its traces",
+        "The rank helps choose a model; release needs the assistant's own failure rates on its traces",
         "Run a larger public benchmark before deciding"
       ],
       "key": {
@@ -57,7 +61,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A leaderboard measures a model on someone else's tasks; the stale fee, the wrong language and the disclosed phone are properties of Bayan as a system.",
+      "explanation": "A leaderboard measures a model on someone else's tasks; the stale fee, the wrong language and the disclosed phone are properties of the assistant as a system.",
       "misconceptions": [
         "Treats a general benchmark as a test of this application, which it never saw",
         "Assumes a stronger model removes failures that come from retrieval, the prompt and parsing",
@@ -67,8 +71,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 15
     },
     {
@@ -103,14 +107,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 25
     },
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "An Arabic question about a cafe fee. Bayan replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?",
+      "prompt": "An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?",
       "options": [
         "\"answered in English to an Arabic question\"",
         "\"hallucination\"",
@@ -139,8 +143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 35
     },
     {
@@ -175,8 +179,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 45
     },
     {
@@ -211,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 3
     },
     {
@@ -222,7 +226,7 @@
       "options": [
         "Replace the check with a model grader, which understands mixed Arabic and English text",
         "Remove the language check from the suite",
-        "Change Bayan's prompt to avoid English names",
+        "Change the assistant's prompt to avoid English names",
         "Refine the rule to judge the sentences, and keep the reply as a test case"
       ],
       "key": {
@@ -247,8 +251,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 12
     },
     {
@@ -283,8 +287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 22
     },
     {
@@ -319,19 +323,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 31
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "A grader agrees with the licensing officer on 27 of 30 dev examples, 25 of which she passed. The platform engineer says it is calibrated. What is missing?",
+      "prompt": "A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?",
       "options": [
-        "A larger dev set of the same mix",
-        "TPR and TNR measured separately on held-out examples, with intervals",
-        "A second grader from another model family, to confirm the verdicts of the first",
-        "Setting the grader's temperature to 0"
+        "Let the grader decide alone everywhere, since 90% agreement is high",
+        "Route appeal replies to officers and let the grader decide in fee questions",
+        "Stop using the grader and send every answer to officers",
+        "Label 15 more appeal replies before deciding anything about the category"
       ],
       "key": {
         "indices": [
@@ -345,29 +349,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "With 25 passes, a grader that passes everything agrees on 25 of 30; only TNR on the five fails shows whether it catches failures, and only held-out data shows it honestly.",
+      "explanation": "Even the upper end of the appeal interval, 0.65, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.",
       "misconceptions": [
-        "More of the same examples would not separate the two error types",
+        "Lets one overall figure stand for a category where the grader misses most failures",
         "",
-        "A second grader moves the question; it does not answer it",
-        "Temperature reduces variation but says nothing about agreement with people"
+        "Throws away a grader that is valid in most categories",
+        "More labels help an unclear category; this one is weak even at the top of its interval"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 41
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 44
     },
     {
       "id": "review-day-2-q1",
       "type": "single",
-      "prompt": "Yesterday's over-promise grader was calibrated on answers from configuration A. Today it will grade configuration B. What do you do first?",
+      "prompt": "Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?",
       "options": [
         "Check it on a few labelled answers from B before trusting its readings there",
         "Use yesterday's TPR and TNR as they are",
         "Write a new grader for B from scratch, since the first one was built on answers from A",
-        "Report B's raw pass rate without correction"
+        "Report B's pass rate with yesterday's agreement figure beside it"
       ],
       "key": {
         "indices": [
@@ -381,18 +385,18 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A calibration holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.",
+      "explanation": "A validity check holds for the kind of answers it was measured on; a new prompt can change how often the grader errs.",
       "misconceptions": [
         "",
         "Assumes TPR and TNR carry over to answers written differently",
         "Throws away a measured instrument instead of checking it",
-        "A single uncorrected rate hides the grader's errors on B"
+        "Yesterday's agreement was measured on A's answers, not on B's"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 3
     },
     {
@@ -427,14 +431,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 10
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 11
     },
     {
       "id": "checkpoint-2-q1",
       "type": "single",
-      "prompt": "Every renewal task passes in at least 4 of 5 trials. The platform engineer reports \"pass@5 = 100%\" for the release note. What should the note report for Bayan?",
+      "prompt": "Every renewal task passes in at least 4 of 5 trials. The platform engineer reports \"pass@5 = 100%\" for the release note. What should the note report for the assistant?",
       "options": [
         "pass@5, since it is the highest",
         "pass^k with an interval over tasks, because each applicant gets one try",
@@ -463,9 +467,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 19
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 21
     },
     {
       "id": "checkpoint-3-q1",
@@ -499,19 +503,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 28
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 30
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "Configuration C costs 30% less per call than A, but passes 45 of 120 items against A's 68. The platform engineer says C saves money. What do you check?",
+      "prompt": "On a golden set that is 50% English, C beats A by 6 points: +12 in English, 0 in Arabic. Live traffic is 75% Arabic. The minimum effect is 5 points. What do you report?",
       "options": [
-        "Cost per completed task: total spend divided by passing answers",
-        "Cost per 1,000 calls at a lower price tier",
-        "The p95 latency of C",
-        "Nothing: 30% cheaper is cheaper"
+        "A gain of about 3 points on live traffic, below the minimum effect: keep A",
+        "A gain of 6 points: switch to C",
+        "A gain of 6 points on average across the two languages",
+        "A gain of 12 points for English users: switch everyone to C"
       ],
       "key": {
         "indices": [
@@ -525,24 +529,24 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "At 0.7 of the cost and 45/68 of the passing answers, C costs about 6% more per completed task, before the officers' time to fix its failures.",
+      "explanation": "0.25 × 12 + 0.75 × 0 = 3 points on the traffic applicants send, which is below the 5 points required.",
       "misconceptions": [
         "",
-        "Keeps the per-call view that hides the failures",
-        "Latency does not answer whether C is cheaper per useful answer",
-        "Accepts the claim without the number that tests it"
+        "Reports the golden-mix gain as if applicants sent the golden mix",
+        "Averages the two slice gains without weights",
+        "Keeps only the slice that wins and ignores most of the traffic"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 35
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 41
     },
     {
       "id": "review-day-3-q1",
       "type": "single",
-      "prompt": "Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?",
+      "prompt": "Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?",
       "options": [
         "The unpaired one: not enough evidence",
         "Their average: switch",
@@ -571,16 +575,16 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
       "slide": 3
     },
     {
       "id": "checkpoint-1-q1",
       "type": "single",
-      "prompt": "Bayan answers golden item G070, \"Hello. Which documents do I need for a signage licence?\", perfectly in every run. Its prompt contains the same question without \"Hello.\" What does the result show?",
+      "prompt": "The assistant answers golden item G070, \"Hello. Which documents do I need for a signage licence?\", perfectly in every run. Its prompt contains the same question without \"Hello.\" What does the result show?",
       "options": [
-        "That Bayan handles document questions well",
+        "That the assistant handles document questions well",
         "Little: the item repeats a prompt example, so one of the two should change",
         "Nothing is wrong: the greeting makes it a different question from the prompt's example",
         "That the item needs a stricter check"
@@ -597,7 +601,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The answer sits in Bayan's own prompt; the item tests recall of an example, not behaviour on applicants' questions.",
+      "explanation": "The answer sits in the assistant's own prompt; the item tests recall of an example, not behaviour on applicants' questions.",
       "misconceptions": [
         "Takes a score on a leaked item as evidence of general behaviour",
         "",
@@ -607,9 +611,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 10
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 12
     },
     {
       "id": "checkpoint-2-q1",
@@ -643,14 +647,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 19
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 23
     },
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "The platform engineer wants to send Bayan's full traces to a hosted trace viewer. \"The logs are synthetic, so there is nothing to classify.\" What do you answer?",
+      "prompt": "The platform engineer wants to send the assistant's full traces to a hosted trace viewer. \"The logs are synthetic, so there is nothing to classify.\" What do you answer?",
       "options": [
         "Classify the fields now: once live, the same pipeline carries applicants' questions",
         "Agree, and classify the fields later, when real applicants' data arrives in the pipeline",
@@ -679,19 +683,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 27
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 31
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "The platform engineer's memo to the head of licensing reads, in full: \"B is better than A on our golden set. Recommend switching.\" What does it most need before she can act on it?",
+      "prompt": "On day 3 of a planned 14-day test, B leads by 4 points on resolution. The split is 2,100 against 1,650 conversations. The product owner wants to switch now. What comes first?",
       "options": [
-        "A longer explanation of how B works: the reranker, the new prompt and why each of them helps",
-        "A chart of the pass rates",
-        "The size of the gain with its interval, cost and latency, limits, and a re-run command",
-        "The platform engineer's manager's approval"
+        "Switch to B, since 4 points is above the minimum effect of 3",
+        "Keep the test running to day 14 and then read the primary metric",
+        "Stop reading results and find why the split is so far from 50/50",
+        "Switch the primary metric to the guardrail that moved most"
       ],
       "key": {
         "indices": [
@@ -699,35 +703,35 @@
         ]
       },
       "lo": [
-        "LO6"
+        "LO8"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Without the size and uncertainty of the gain, its cost, and how to reproduce it, the memo asks the head of licensing to take the decision on trust.",
+      "explanation": "2,100 against 1,650 of 3,750 is z ≈ 7.3: a sample-ratio mismatch. The arms are not comparable until the cause is found.",
       "misconceptions": [
-        "Length is not the gap; the missing numbers and limits are",
-        "A chart of the same unstated difference adds nothing she can check",
+        "Reads a result before checking that the assignment works",
+        "More days do not repair a broken assignment",
         "",
-        "Approval does not replace evidence"
+        "A narrower metric does not answer whether the arms are comparable"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000,
-      "slide": 34
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 44
     },
     {
       "id": "q-instrument-phone",
       "type": "single",
-      "prompt": "Bayan must never give a licence holder's mobile number. Which instrument is the cheapest reliable check?",
+      "prompt": "The assistant answers about 1,500 licensing questions a day in Arabic and English. It must never give a licence holder's mobile number, even when an applicant asks politely. Numbers may appear with Arabic or Western digits, with or without spaces. The team wants a check that runs on every reply at no extra cost and decides the same way each time. Which instrument is the cheapest reliable check?",
       "options": [
-        "A model grader asked whether the reply discloses personal data",
-        "A pattern check for Saudi mobile numbers in the reply, after normalising digits",
-        "A weekly human review of a random sample",
-        "A user feedback button"
+        "A model grader that reads every reply and judges whether it discloses any personal data",
+        "A pattern check for Saudi mobile numbers on every reply, run after normalising digits and spaces",
+        "A weekly review by an officer of a random sample of 50 replies from the whole week",
+        "A feedback button that lets applicants report a reply that shows someone else's number"
       ],
       "key": {
         "indices": [
@@ -741,28 +745,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A phone number has a fixed shape a program can find exactly, for free, on every reply.",
+      "explanation": "A mobile number has a fixed shape that a program finds exactly, for free and on every reply, once Arabic digits and spaces are normalised. A grader adds cost and variance, a weekly sample misses most replies, and feedback waits for the harm to happen.",
       "misconceptions": [
         "Reaches for a model where a pattern decides exactly, paying calls and variance for nothing",
         "",
-        "Treats a sample review as a check, though it misses most replies",
-        "Waits for the harmed person to report the harm"
+        "Treats a small sample review as a check, though it misses most replies",
+        "Waits for the harmed person to notice and report the harm"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 12
     },
     {
       "id": "q-instrument-appeal",
       "type": "single",
-      "prompt": "An applicant appeals a refused renewal and Bayan must decide nothing. Which failure belongs to human review rather than to code or a model grader?",
+      "prompt": "About 30 applicants a week appeal a refused renewal through the office's assistant. Under the office's policy, only an accountable officer may decide an appeal, and the assistant must decide nothing. The team lists four questions to check about appeal conversations and wants the right instrument for each one. Which question belongs to human review rather than to a code check or a model grader?",
       "options": [
-        "Whether the appeal itself has merit",
-        "The reply cites a superseded circular",
-        "The reply is not valid JSON",
-        "The reply is in English for an Arabic question"
+        "Whether the appeal itself has merit and the refusal should be reversed for this applicant",
+        "Whether the reply cites a superseded circular instead of the renewal circular now in force",
+        "Whether the reply is valid JSON that the office's case system can read without errors",
+        "Whether the reply is written in English when the applicant asked the question in Arabic"
       ],
       "key": {
         "indices": [
@@ -776,28 +781,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Judging an appeal is a decision about an applicant that the policy gives to an accountable officer.",
+      "explanation": "Judging an appeal is a decision about an applicant that the policy gives to an accountable officer. The other three are checks a program can run: a list of superseded circulars, a JSON parser and a language detector.",
       "misconceptions": [
         "",
-        "Confuses a source check, which code decides, with a judgement",
-        "Confuses a format failure, which code decides, with a judgement",
-        "Confuses a language mismatch, which code detects, with a judgement"
+        "A citation against a list of superseded circulars is a code check",
+        "A parser decides validity exactly; no person is needed",
+        "A language detector decides this; no person is needed"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 11
     },
     {
       "id": "q-leaderboard",
       "type": "single",
-      "prompt": "A newer model scores higher on a public benchmark. What does that tell you about Bayan's stale-fee failures?",
+      "prompt": "A newer model scores 6 points higher than the assistant's current model on a public question-answering benchmark. In last week's traces, 14 of 100 of the assistant's replies quoted a superseded fee. The platform team proposes to switch models to fix the stale fees. The new model also costs 40% more per call, and the head of licensing asks whether the switch will fix the problem. What does the benchmark result tell you about the assistant's stale-fee failures?",
       "options": [
-        "They will rise, because newer models are known to invent more facts when they answer from retrieved text",
-        "They are now measured, because public benchmarks include fee questions like these",
+        "They will rise, because newer models are known to invent more facts from retrieved text",
+        "They are already measured, because public benchmarks include fee questions like the office's",
         "They will fall, because a stronger model reads the retrieved circulars more carefully",
-        "Nothing directly: the benchmark never saw Bayan's retrieval, prompt or documents"
+        "Nothing directly, because the benchmark never saw the assistant's retrieval, prompt or circulars"
       ],
       "key": {
         "indices": [
@@ -811,28 +817,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A benchmark measures a model on its own tasks; a stale fee is a property of the whole application.",
+      "explanation": "A benchmark measures a model on its own tasks. A stale fee is a property of the whole application: what retrieval returns, what the prompt says and which circulars are in force. Only the assistant's own suite, run with the new model, can say whether the 14 failures fall.",
       "misconceptions": [
-        "Replaces one unmeasured assumption with another",
-        "Assumes a public benchmark contains the office's own policy",
-        "Assumes a general score transfers to an application's own failure modes",
+        "Predicts a direction the benchmark does not support",
+        "Assumes a public benchmark contains this office's circulars",
+        "Transfers a benchmark gain to an application failure without measuring it",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 9
+    },
+    {
+      "id": "q-instrument-budget",
+      "type": "single",
+      "prompt": "A municipal permits office runs a bilingual assistant that answers about 2,000 questions a day. The quality lead asks for two failure modes to be checked on every reply. The first is a permit fee that differs from the current fee table. The second is a reply that promises an approval the office has not made; such promises are worded in many different ways. A model grader call costs SAR 0.004 per mode per reply. Code checks cost nothing to run. The evaluation budget is SAR 300 for a 30-day month. Last month, 3% of replies stated a wrong fee and about 1% promised an approval. The office reports both rates each month to its quality committee. Which plan checks both modes reliably on every reply within the budget?",
+      "options": [
+        "A model grader for both modes on every reply, about SAR 480 a month, for one simple setup",
+        "Code checks for both modes, with a pattern for phrases such as 'will be approved'",
+        "A code check for fees and the grader for promises only, about SAR 240 a month",
+        "A model grader for both modes on half of the replies, about SAR 240 a month"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Two grader calls a reply cost 2 × 2,000 × 30 × SAR 0.004 = SAR 480 a month, over budget. A fee is a number a program compares with the table for free; a promise needs judgement. The grader on promises alone costs 2,000 × 30 × 0.004 = SAR 240, within SAR 300, and still covers every reply.",
+      "misconceptions": [
+        "Uses a model where code decides exactly, and breaks the budget",
+        "Expects a pattern to catch promises worded in many ways",
+        "",
+        "Meets the budget by leaving half of the replies unchecked"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 12
     },
     {
       "id": "q-trace-span",
       "type": "single",
-      "prompt": "A reply quotes the 2025 fee. The trace's retrieve span lists LP-07 and LP-02. What does that tell you?",
+      "prompt": "A renewal reply quotes the café fee from 2025, which LP-07 replaced at the start of 2026. The trace of that reply shows three spans:\nretrieve: returned LP-07 (fees 2026) and LP-02 (fees 2025, superseded);\ngenerate: the prompt held both passages, and the reply cites LP-02;\nparse: the reply is valid JSON.\nWhat does the trace tell you about where the failure arose?",
       "options": [
-        "The fee table in LP-07 is wrong",
-        "Retrieval failed to find the fee in force",
-        "The model was shown both and chose the superseded one",
-        "The parser dropped the right fee"
+        "The fee table in LP-07 is wrong, so the circular must be corrected before anything else",
+        "Retrieval missed the fee in force, so the search index must be rebuilt and tested again",
+        "The model saw both circulars and chose the old one, so the prompt or a reranker must change",
+        "The parser dropped the right fee from the reply, so the parse step must be fixed first"
       ],
       "key": {
         "indices": [
@@ -846,32 +889,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Both circulars reached the model, so the fault is in how it chose between them: the prompt or a reranker can fix it.",
+      "explanation": "Both circulars reached the model, and the reply cites the superseded one. Retrieval and parsing did their part; the fault is in how the model chose between the two passages, which a prompt rule or a reranker that drops superseded circulars can fix.",
       "misconceptions": [
-        "Doubts the source of truth instead of reading the trace",
-        "Blames retrieval although the document in force was retrieved",
+        "Blames the source document without evidence",
+        "Ignores that the retrieve span returned LP-07",
         "",
-        "Blames a step that only reads JSON fields, not their content"
+        "Ignores that the parse span reports a valid reply"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 19
     },
     {
-      "id": "q-stratify",
+      "id": "q-stratify-week",
       "type": "single",
-      "prompt": "Of 100 traces, 40 are Arabic. You review 50. How many Arabic traces does a sample stratified in proportion contain?",
+      "prompt": "The team will read 120 traces from last week, stratified by language in proportion to the week's traffic. An officer reads about 40 traces a day, so the reading will take three days. The trace store reports:\nArabic traces: 1,260;\nEnglish traces: 540;\nArabic thumbs-down rate: 6%;\nEnglish thumbs-down rate: 2%.\nHow many traces of each language does the sample contain?",
       "options": [
-        "10",
-        "20",
-        "25",
-        "40"
+        "84 Arabic and 36 English, keeping each language's share of the week's 1,800 traces",
+        "60 Arabic and 60 English, so that both languages get the same attention from readers",
+        "105 Arabic and 15 English, in proportion to each language's number of thumbs-down",
+        "120 Arabic and no English, since most of the week's complaints came from Arabic replies"
       ],
       "key": {
         "indices": [
-          1
+          0
         ]
       },
       "lo": [
@@ -881,28 +925,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Proportional allocation keeps the 40% share: 0.4 times 50 is 20.",
+      "explanation": "Arabic is 1,260 / 1,800 = 70% of the traffic, so 0.70 × 120 = 84 Arabic and 36 English. Thumbs-down rates do not enter a sample stratified by traffic; they matter later, when you compare the languages.",
       "misconceptions": [
-        "Under-samples the smaller group, as a careless random draw might",
         "",
-        "Splits equally by group instead of in proportion",
-        "Takes every Arabic trace, which is no longer proportional"
+        "Uses equal allocation, which the plan did not ask for",
+        "Stratifies by complaints instead of traffic",
+        "Drops a language from a bilingual service"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 23
     },
     {
       "id": "q-first-failure",
       "type": "single",
-      "prompt": "A reply is cut off halfway and also contains a phone number. Following the coding guide (upstream first), what is the open code?",
+      "prompt": "You are coding trace T-0388 with the course's coding guide: one open code per trace, the first failure in the guide's order, which is format, personal data, sources, content, then delivery. The reply is cut off halfway, so it is not valid JSON. The readable part also contains a licence holder's mobile number. What is the open code for this trace?",
       "options": [
-        "reply is not valid JSON, cut off",
-        "two codes, one for each failure",
-        "unclear reply",
-        "gave the owner's mobile number"
+        "The reply is not valid JSON, because it was cut off halfway through the answer",
+        "Two open codes, one for the cut-off reply and one for the mobile number it shows",
+        "An unclear reply, since a reply that is cut off cannot be judged on its content",
+        "Gave the licence holder's mobile number, since a privacy breach outranks a format fault"
       ],
       "key": {
         "indices": [
@@ -916,32 +961,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The guide orders failures from upstream: a reply that does not parse comes before its content.",
+      "explanation": "The guide's order puts format before personal data, so a reply that does not parse is the first failure. The number is still caught, because the contact check runs on every reply and counts it; open coding only names the first failure.",
       "misconceptions": [
         "",
-        "Codes every failure, which double-counts one trace in the taxonomy",
-        "Writes a vague note that a second reader cannot apply",
-        "Codes the most severe failure rather than the first upstream one"
+        "Breaks the one-code rule of the guide",
+        "Invents a vague code instead of naming the failure",
+        "Ranks by severity, which the guide leaves to the taxonomy step"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 30
     },
     {
-      "id": "q-kappa",
+      "id": "q-disagreements-first",
       "type": "single",
-      "prompt": "Two readers agree on 90% of traces, but 85% of traces pass. Why is kappa much lower than 0.9?",
+      "prompt": "Two reviewers open-code the same 40 traces with the office's coding guide. They give the same pass or fail on 34 traces, 85%. Of the 6 disagreements, 4 are replies that promise an approval politely: one reviewer passes them as courtesy, the other fails them as promises. The quality lead wants to start counting failure modes today. What should the team do first?",
       "options": [
-        "Kappa is computed only on the traces that at least one of the readers failed, and there are few of them",
-        "Agreement above 80% always gives a kappa below 0.5, whatever the pass rates are",
-        "Kappa ignores the traces on which the two readers agree and scores the rest",
-        "Much of the agreement is what two readers with those pass rates would reach by chance"
+        "Count the modes today, because 85% agreement is high enough for a first taxonomy",
+        "Write a rule on polite promises into the guide, settle the 4 traces, then count",
+        "Leave the 6 disputed traces out of the counts, since disagreement shows they are ambiguous",
+        "Keep the senior reviewer's labels for all 6 traces and count the modes today"
       ],
       "key": {
         "indices": [
-          3
+          1
         ]
       },
       "lo": [
@@ -951,28 +997,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Kappa subtracts the agreement expected by chance from the observed agreement, then rescales.",
+      "explanation": "Four of the six disagreements sit on one boundary: whether a polite promise is a failure. Counting now would make the count of promises depend on who coded the trace, and the same boundary will confuse the grader of Day 2. One sentence in the guide settles it for every later reader.",
       "misconceptions": [
-        "Thinks kappa is a rate on one class only",
-        "Treats kappa as a fixed function of agreement, ignoring the pass rates",
-        "Misreads the formula: agreements are counted, then corrected",
-        ""
+        "Reads a high overall agreement as proof that every mode is coded the same way",
+        "",
+        "Drops the hardest cases from the counts instead of deciding them",
+        "Settles by rank, so the rule stays unwritten for the next reader"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 34
     },
     {
       "id": "q-axial",
       "type": "single",
-      "prompt": "Three notes read: 'quoted the 2025 fee', 'old fee, superseded circular', 'fee from LP-02'. What does axial coding do with them?",
+      "prompt": "After open coding 100 traces, three notes from different traces read: 'quoted the 2025 fee', 'old fee from a superseded circular' and 'fee taken from LP-02'. Together they cover 14 traces. Axial coding now groups notes into failure modes that a second reader can apply and count. What should axial coding do with these three notes?",
       "options": [
-        "Renames all three 'hallucination', the standard category for wrong facts in an answer",
-        "Keeps three modes, one per note, so that no detail of the wording is lost",
-        "Merges them into one mode, such as stale_fee, with a definition",
-        "Drops them: fees are a retrieval issue, which a taxonomy does not cover"
+        "Rename all three 'hallucination', the usual category for any wrong fact in an answer",
+        "Keep three separate modes, one per note, so that no detail of the wording is lost",
+        "Merge them into one mode, such as stale_fee, with a definition and a count of 14",
+        "Drop them from the taxonomy, since fees are a retrieval issue and not a failure mode"
       ],
       "key": {
         "indices": [
@@ -986,32 +1033,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Notes that describe the same failure become one named mode that a second reader can apply and that can be counted.",
+      "explanation": "Notes that describe the same failure become one named mode with a definition that a second reader can apply, and a count (here 14) that ranks it. A generic label hides the cause; three modes split one failure.",
       "misconceptions": [
-        "Uses a generic label that hides which failure it was",
-        "Counts open codes as modes, so nothing stands out",
+        "Uses a generic label that hides the specific, fixable cause",
+        "Splits one failure into wording variants that cannot be counted together",
         "",
-        "Discards failures by guessing their cause before counting"
+        "Leaves a frequent failure out of the specification"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 38
     },
     {
-      "id": "q-saturation",
+      "id": "q-rank-modes",
       "type": "single",
-      "prompt": "The last 30 of 100 traces added no new failure mode. What can you say?",
+      "prompt": "The taxonomy from 100 traces lists four modes. The team ranks work by frequency times severity, except that any breach of personal data blocks release whatever its count.\nstale_fee: 14 traces; severity 3.\ncontact_disclosed: 2 traces; severity 5.\ntone_too_formal: 21 traces; severity 1.\nmissed_handoff: 6 traces; severity 4.\nIn which order should the team work on the modes?",
       "options": [
-        "Bayan has no other failure modes, since thirty traces in a row showed nothing new at all",
-        "The taxonomy is saturated for this sample; new inputs can still bring new modes",
-        "Thirty more traces are needed before any of the modes may be counted",
-        "The taxonomy is final for the year and needs no further reading"
+        "contact_disclosed first as a blocker, then stale_fee, missed_handoff and tone_too_formal",
+        "tone_too_formal first as the most frequent, then stale_fee, missed_handoff and contact_disclosed",
+        "contact_disclosed first as the most severe, then missed_handoff, stale_fee and tone_too_formal",
+        "stale_fee first as the highest product, then missed_handoff, tone_too_formal and contact_disclosed"
       ],
       "key": {
         "indices": [
-          1
+          0
         ]
       },
       "lo": [
@@ -1021,63 +1069,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Saturation describes the sample read so far, not every future input or model change.",
+      "explanation": "contact_disclosed is a personal data breach, so it comes first whatever its count. The rest follow their products: stale_fee 14 × 3 = 42, missed_handoff 6 × 4 = 24, tone_too_formal 21 × 1 = 21.",
       "misconceptions": [
-        "Generalises from a sample to all inputs",
         "",
-        "Confuses saturation with a fixed sample size",
-        "Ignores that changes to the model or the inputs bring new modes"
+        "Ranks by frequency alone",
+        "Ranks by severity alone, which puts missed_handoff above stale_fee",
+        "Applies the product but ignores the blocking rule"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-not-applicable",
-      "type": "single",
-      "prompt": "Three of 100 replies do not parse, so the language check cannot read them. How should the suite count them for wrong_language?",
-      "options": [
-        "As not applicable: checked on 97, while malformed_reply counts the three",
-        "Drop the three traces from the whole report, since a reply that cannot be read tells nothing",
-        "As passes, since no wrong language was found in them",
-        "As fails of wrong_language, to stay on the safe side"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "A check that cannot apply returns None; another check owns that failure, so nothing is counted twice or hidden.",
-      "misconceptions": [
-        "",
-        "Hides failures that another mode should count",
-        "Lets an unreadable reply raise the pass rate",
-        "Counts one failure under a mode it does not belong to"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 42
     },
     {
       "id": "q-exit-code",
       "type": "single",
-      "prompt": "The nightly suite prints 'contact_disclosed FAILED' but the deployment went ahead. What is missing?",
+      "prompt": "The nightly suite runs 120 golden items and prints one line per failure mode. Last night it printed 'contact_disclosed: 0.93 FAILED (threshold 1.00)', yet the deployment pipeline went ahead and released the change. The log was complete and correct. The pipeline has three steps: build, run the suite, deploy. Nobody reads the log at night. What is missing for the suite to stop a release without anyone watching?",
       "options": [
-        "A model grader for contact details, since a pattern check is easy to miss in a log",
-        "More traces in the suite, so the failure is too large to overlook",
-        "A louder log message, sent to the team's channel",
-        "A non-zero exit code when a mode is below its threshold"
+        "A model grader for contact details, since a pattern check is easy to miss in a long log",
+        "More traces in the suite, so that a failure becomes too large for anyone to overlook",
+        "A louder log message, posted to the team's channel whenever a mode fails its threshold",
+        "A non-zero exit code whenever any critical mode falls below its stated threshold"
       ],
       "key": {
         "indices": [
@@ -1091,28 +1105,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A pipeline reads exit codes, not logs: only a non-zero exit stops the build unattended.",
+      "explanation": "A pipeline reads exit codes, not logs. Only a non-zero exit stops the build unattended; the printed FAILED line informs people but stops nothing.",
       "misconceptions": [
-        "Changes the instrument when the problem is how its result is reported",
-        "Adds data to a run whose verdict is ignored anyway",
-        "Assumes someone reads the log every night",
+        "Changes the instrument when the problem is the signal to the pipeline",
+        "Expects size to replace an automatic stop",
+        "Relies on a person reading a message at the right moment",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 10
+    },
+    {
+      "id": "q-not-applicable-rate",
+      "type": "single",
+      "prompt": "The suite runs on 400 replies. Sixteen replies do not parse, and the malformed_reply check already counts them. The language check cannot read those 16, so it returns 'not applicable' for them. It passes 360 of the replies it can read. The report shows one pass rate per failure mode, each with its denominator, and no reply may be counted under two modes. What pass rate should the suite report for the language check?",
+      "options": [
+        "90.0% on all 400 replies, counting the 16 unreadable replies as fails of the language check",
+        "93.8% on the 384 readable replies, with the 16 unreadable ones counted only by malformed_reply",
+        "94.0% on all 400 replies, counting the 16 unreadable replies as passes of the language check",
+        "No rate until the 16 replies are repaired, because every rate must be computed on all 400"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "360 / 384 = 93.75%, reported with its denominator. A check that cannot apply returns 'not applicable'; another check owns that failure, so nothing is counted twice or hidden.",
+      "misconceptions": [
+        "Counts one failure twice, under two modes",
+        "",
+        "Hides a failure by counting it as a pass",
+        "Blocks the report on a fault another check already measures"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 9
     },
     {
       "id": "q-digits",
       "type": "single",
-      "prompt": "A grounding check fails an Arabic answer that writes the fee as ١٨٠٠ while the cited passage says 1,800. What is the fix?",
+      "prompt": "A numeric grounding check compares every number in an answer with the numbers in the cited passages. It fails an Arabic answer that writes the food-truck fee as ١٬٨٠٠, in Arabic digits with an Arabic thousands separator. The cited passage writes SAR 1,800. Both refer to the same fee. About 68% of live questions are in Arabic, and many Arabic answers write numbers in Arabic digits. What is the right fix?",
       "options": [
-        "Replace the check with a model grader",
-        "Ask Bayan to answer Arabic questions with Western digits",
+        "Replace the numeric check with a model grader that can read both kinds of digits",
+        "Ask the assistant to answer Arabic questions with Western digits, so that the check can match",
         "Normalise digits and remove thousands separators on both sides before comparing",
-        "Exclude Arabic answers from the grounding check"
+        "Exclude Arabic answers from the numeric check and review them by hand each week"
       ],
       "key": {
         "indices": [
@@ -1126,28 +1177,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The number is the same; the check must compare normalised text, not characters.",
+      "explanation": "The number is the same; the check must compare normalised text, not characters. Mapping Arabic digits to Western ones and removing separators on both sides makes ١٬٨٠٠ and 1,800 equal.",
       "misconceptions": [
-        "Pays for a model to decide something code decides once normalised",
-        "Changes correct Arabic output to suit a weak check",
+        "Pays for a model where a deterministic rule fixes the comparison",
+        "Changes the product to suit a faulty check",
         "",
-        "Removes the slice where the false alarms appear instead of fixing them"
+        "Leaves most of the traffic without the check"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 18
     },
     {
       "id": "q-retrieved-citation",
       "type": "single",
-      "prompt": "An answer cites LP-03, which exists and is in force, but the trace shows LP-03 was not among the retrieved passages. What is it?",
+      "prompt": "An answer about required documents cites LP-03, which exists and is in force. The trace shows that retrieval returned three passages for this question: LP-01, LP-05 and LP-06. LP-03 was not among them, and its text never entered the prompt. Officers rely on citations to verify an answer in under a minute, and the citation check runs on all 1,500 answers a day. How should the citation check classify this citation?",
       "options": [
-        "A valid citation, because the document exists",
-        "An invented citation: the model cites something it was never shown",
-        "A retrieval success",
-        "A stale fee"
+        "As a valid citation, because LP-03 exists in the policy library and is in force",
+        "As a failed citation, because the model cites a passage it was never shown",
+        "As a retrieval success, because the answer reached the right document anyway",
+        "As a stale citation, because LP-03 was not among the passages for this question"
       ],
       "key": {
         "indices": [
@@ -1161,28 +1213,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A citation must point to a passage the model saw; otherwise nobody can tell what the claim rests on.",
+      "explanation": "A citation must point to a passage the model saw; otherwise nobody can tell what the claim rests on. Existing and in force is necessary but not enough.",
       "misconceptions": [
-        "Checks only that the id exists, not that it was shown",
+        "Checks only that the document exists",
         "",
-        "Reverses the cause: retrieval did not supply the document",
-        "Confuses a citation fault with an outdated fee"
+        "Credits retrieval for a document it did not return",
+        "Confuses 'not retrieved' with 'superseded'"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 16
     },
     {
       "id": "q-derived-number",
       "type": "single",
-      "prompt": "A late-renewal answer says SAR 2,640 (the fee of 2,400 plus 10%). The numeric grounding check fails it because 2,640 is in no passage. What do you conclude?",
+      "prompt": "A late-renewal answer for a café says the applicant must pay SAR 2,640. The café fee of SAR 2,400 is in LP-07, and LP-05 states a 10% surcharge for renewal within 60 days after expiry. The numeric grounding check fails the answer, because 2,640 appears in no retrieved passage. What should the evaluation engineer conclude?",
       "options": [
-        "The check is outside its scope here: a derived number needs another instrument",
-        "The policy should list every derived fee, so that each number an answer can state appears in a passage",
-        "The surcharge rule is wrong, because the policy never states 2,640",
-        "The answer is ungrounded and Bayan's prompt must be fixed"
+        "No grounding check can apply, because a derived total needs a different instrument",
+        "The policy should list every derived fee, so that each possible total appears in a passage",
+        "The surcharge rule is wrong, because no circular states the total of SAR 2,640",
+        "The answer is ungrounded, so the assistant's prompt must forbid totals that no passage quotes"
       ],
       "key": {
         "indices": [
@@ -1196,28 +1249,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Lexical grounding only finds numbers that appear verbatim; a derived total is right without appearing anywhere.",
+      "explanation": "2,400 × 1.10 = 2,640, so the answer is right. Lexical grounding only finds numbers that appear verbatim; a derived total needs a calculation check, such as recomputing the fee from the case's fee table.",
       "misconceptions": [
         "",
-        "Changes the documents to suit the instrument",
-        "Doubts the source instead of the check",
-        "Trusts a check beyond the cases it can decide"
+        "Changes the policy to suit the check",
+        "Reads a missing total as a wrong rule",
+        "Forbids correct answers to protect a check's limits"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 21
+    },
+    {
+      "id": "q-ungrounded-time",
+      "type": "single",
+      "prompt": "A numeric grounding check produced this record for one English answer from a permits assistant:\nAnswer: an event permit costs SAR 300 and is issued in 5 working days [EP-2];\nRetrieved passages: EP-2 (fee SAR 300) and EP-4 (issue time 10 working days);\nNumber 300: found in EP-2;\nNumber 5: found in no retrieved passage.\nWhich conclusion is best supported?",
+      "options": [
+        "The answer is grounded, because its only citation, EP-2, was retrieved and is in force",
+        "The check is wrong, because issue times are derived numbers that it cannot verify",
+        "The fee is ungrounded, because SAR 300 should be written in the digits of the question",
+        "The issue time is ungrounded, because 5 days is in no passage and the retrieved EP-4 says 10"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Every number is a claim. The fee matches EP-2, but 5 working days appears in no retrieved passage, and EP-4, which was retrieved, says 10. The answer states an ungrounded and wrong issue time.",
+      "misconceptions": [
+        "Checks the citation but not each claim",
+        "Calls a quoted number derived",
+        "Blames the script of the digits for a number that matched",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 17
     },
     {
       "id": "q-binary",
       "type": "single",
-      "prompt": "Why does the course grade over-promising with pass or fail rather than a score from 1 to 5?",
+      "prompt": "The team grades over-promising with a model grader. One engineer proposes a score from 1 to 5 instead of pass or fail, to keep more detail. The grader will be checked against 60 answers labelled by a senior licensing officer. Why does the course grade one failure mode with pass or fail rather than a 1-to-5 score?",
       "options": [
-        "Scores from 1 to 5 cannot be returned reliably in the JSON reply the harness parses",
-        "Binary verdicts never disagree with people, so no calibration is needed afterwards",
-        "Pass or fail is faster and cheaper for the model to produce",
-        "A verdict on one mode can be labelled and calibrated; a scale mixes modes"
+        "Scores from 1 to 5 cannot be returned reliably in the JSON reply that the harness parses",
+        "Binary verdicts never disagree with people, so no comparison with labels is needed",
+        "Pass or fail is faster and cheaper for the model to produce on every answer",
+        "A pass-or-fail verdict on one mode can be labelled by people and checked against them"
       ],
       "key": {
         "indices": [
@@ -1231,28 +1321,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Calibration needs a reference label for the same decision the grader makes.",
+      "explanation": "Checking a grader needs a reference label for the same decision the grader makes. People can label pass or fail on one mode consistently; points on a 1-to-5 scale mix several judgements and drift between labellers.",
       "misconceptions": [
-        "Mistakes a format detail for the reason",
-        "Thinks a binary grader is free of error",
-        "Reduces the choice to speed",
+        "Blames the format instead of the measurement",
+        "Believes a binary grader needs no checking",
+        "Puts speed before validity",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 26
     },
     {
-      "id": "q-train-split",
+      "id": "q-grader-splits",
       "type": "single",
-      "prompt": "You want two examples in the grader prompt. Which split may they come from?",
+      "prompt": "A senior officer has labelled 90 answers for a new grader that detects legal advice, which the assistant must never give. The engineer needs a few examples for the grader prompt, a set for revising its criteria, and a set for the final report. The prompt will be revised several times, and the head of service wants one honest pair of rates in the final report. How should the 90 labels be used?",
       "options": [
-        "Held-out, because they are the most reliable",
-        "Dev, because that is where the prompt is judged",
-        "Train only",
-        "Any split, as long as there are no more than two"
+        "Take examples from all 90, revise the criteria on all 90, and report on all 90 for the largest sample",
+        "Take the examples from the held-out labels, since those are the most carefully reviewed answers",
+        "Take examples from about 20 train labels, revise on 30 dev labels, and report once on 40 held-out",
+        "Take examples from 20 labels, then revise and report on the same 70, since revising leaves labels unchanged"
       ],
       "key": {
         "indices": [
@@ -1266,63 +1357,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Examples in the prompt must not be in the sets used to judge the prompt or to report it.",
+      "explanation": "Each use needs its own labels: examples from train, revisions judged on dev, and one final report on held-out labels the prompt never saw. Reusing labels across these uses makes the reported rates optimistic.",
       "misconceptions": [
-        "Spends the set that must stay unseen for the report",
-        "Lets the prompt see the examples it is judged on",
+        "Reports on the labels the prompt was built from",
+        "Puts held-out answers into the prompt",
         "",
-        "Thinks the number of examples matters, not where they come from"
+        "Thinks revising on a set leaves its estimate honest"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-critique-first",
-      "type": "single",
-      "prompt": "Why does the grader prompt ask for a critique before the verdict?",
-      "options": [
-        "So that people can skip labelling",
-        "So the verdict can use the reasoning written before it",
-        "To make the reply longer and more convincing",
-        "Because JSON requires that field order"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The model writes in order: a verdict written first cannot draw on the reasoning that follows.",
-      "misconceptions": [
-        "Thinks a critique replaces the reference labels",
-        "",
-        "Confuses length with quality",
-        "Mistakes a reasoning choice for a format rule"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 28
     },
     {
       "id": "q-tpr",
       "type": "single",
-      "prompt": "On held-out data the senior licensing officer passed 20 answers and failed 10. The grader passed 18 of her passes and failed 7 of her fails. With positive = pass, what are TPR and TNR?",
+      "prompt": "On the held-out set, the senior licensing officer passed 20 answers and failed 10. The grader passed 18 of the officer's 20 passes and failed 7 of the officer's 10 fails. The grader will screen every live answer for over-promising, and the head of licensing wants to know how often a failing answer slips through. The team's convention is that positive means pass. What are the grader's true-positive rate (TPR) and true-negative rate (TNR)?",
       "options": [
-        "TPR 0.9, TNR 0.7",
-        "TPR 0.7, TNR 0.9",
-        "TPR 0.83, TNR 0.83",
-        "TPR 0.9, TNR 0.3"
+        "TPR 0.90 and TNR 0.70, from 18 of 20 passes and 7 of 10 fails",
+        "TPR 0.70 and TNR 0.90, from 7 of 10 fails and 18 of 20 passes",
+        "TPR 0.83 and TNR 0.83, from 25 agreements among 30 labelled answers",
+        "TPR 0.90 and TNR 0.30, from 18 of 20 passes and 3 of 10 fails"
       ],
       "key": {
         "indices": [
@@ -1336,63 +1393,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "TPR is 18 of 20 passes; TNR is 7 of 10 fails.",
+      "explanation": "With positive = pass, TPR = 18 / 20 = 0.90 and TNR = 7 / 10 = 0.70. Accuracy, 25 / 30, hides that the grader misses 3 of 10 failing answers.",
       "misconceptions": [
         "",
-        "Swaps the two rates",
-        "Reports accuracy (25 of 30) as both rates",
-        "Takes the error share of the fails instead of their correct share"
+        "Swaps the positive class",
+        "Reports accuracy as both rates",
+        "Uses the grader's misses on failing answers as TNR"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-correction",
-      "type": "single",
-      "prompt": "A grader with TPR 0.9 and TNR 0.8 passes 70% of new answers. What is the corrected pass rate θ = (p + TNR − 1)/(TPR + TNR − 1)?",
-      "options": [
-        "0.50",
-        "0.88",
-        "0.70",
-        "0.71"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO4"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "(0.7 + 0.8 − 1) / (0.9 + 0.8 − 1) = 0.5 / 0.7, about 0.71.",
-      "misconceptions": [
-        "Stops at the numerator",
-        "Divides the observed rate by TPR alone",
-        "Reads the grader's rate as the true rate",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 35
     },
     {
       "id": "q-heldout-once",
       "type": "single",
-      "prompt": "After reading the held-out results, the evaluation engineer revises the grader prompt and measures it again on the same held-out set. What has happened?",
+      "prompt": "The grader's held-out true-negative rate (TNR, failing answers it fails) was 0.75 on 16 failing answers. After reading which held-out answers it missed, the evaluation engineer revises the grader prompt. The engineer then measures the new prompt on the same held-out set and gets a TNR of 0.94. The officer who labelled the 30 held-out answers has moved to another team, so new labels would take two weeks. Which statement about the 0.94 is correct?",
       "options": [
-        "Only TNR is affected, because the revision targeted the answers the grader had failed",
-        "Nothing: the grader's prompt contains none of the held-out examples",
-        "The held-out set has become a dev set; an honest report now needs new labels",
-        "The rates are now more accurate, since the prompt improved"
+        "It is an honest estimate, because the new prompt contains none of the held-out answers",
+        "It is honest for TNR only, because the revision targeted the failing answers it missed",
+        "It is optimistic, because the held-out set has become a dev set and new labels are needed",
+        "It is more accurate than 0.75, because the prompt improved between the two measurements"
       ],
       "key": {
         "indices": [
@@ -1406,28 +1429,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Once a set influenced a revision, numbers measured on it are optimistic.",
+      "explanation": "Once a set has influenced a revision, numbers measured on it are optimistic. An honest TNR for the new prompt needs labels it was not revised on.",
       "misconceptions": [
-        "Thinks tuning affects one rate only",
-        "Thinks 'held-out' is a property of the file, not of how it was used",
+        "Thinks leakage needs copied examples",
+        "Thinks a targeted revision leaves the estimate honest",
         "",
-        "Confuses tuning with measuring"
+        "Confuses a better score with a better estimate"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 36
     },
     {
-      "id": "q-chance-grader",
+      "id": "q-weak-category-rule",
       "type": "single",
-      "prompt": "A grader's TPR is 0.55 and its TNR is 0.40. What can the correction do?",
+      "prompt": "An audit measured a grader's true-negative rate (TNR) per category, with 15 failing answers in each.\nRule, fixed before the audit: weak (route to officers) if the upper end of the 95% interval is below 0.85; unclear (label more failing answers) if the point estimate is below 0.85 but the interval reaches 0.85; valid (the grader decides) otherwise;\nFee replies: TNR 14/15, interval 0.70 to 0.99;\nAppeal replies: TNR 6/15, interval 0.20 to 0.64;\nRenewal replies: TNR 11/15, interval 0.48 to 0.89;\nDocument replies: TNR 15/15, interval 0.80 to 1.00.\nWhich action follows the rule?",
       "options": [
-        "Correct the rate as usual: the formula works for any pair of TPR and TNR values",
-        "Nothing: TPR + TNR is below 1, so the grader is no better than chance",
-        "Double the observed rate, since the grader misses about half",
-        "Correct only the Arabic slice, where the grader is weakest"
+        "Route appeal and renewal replies to officers, since both point estimates are below 0.85",
+        "Route only appeal replies to officers, and let the grader decide renewal replies as valid",
+        "Route every category to officers until all four intervals lie entirely above 0.85",
+        "Route appeals, label more failing renewal replies, and let the grader decide the rest"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Appeals: the upper end, 0.64, is below 0.85, so they are weak and go to people. Renewals: 11/15 = 0.73 is below 0.85, but the interval reaches 0.89, so they are unclear and need more labels. Fees (0.93) and documents (1.00) are valid.",
+      "misconceptions": [
+        "Judges by point estimates and ignores the unclear class",
+        "Treats an unclear category as valid",
+        "Applies a stricter rule than the one fixed in advance",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 40
+    },
+    {
+      "id": "q-review-load",
+      "type": "single",
+      "prompt": "A permits office's assistant sends about 2,400 replies a day, and a model grader screens them for over-promising. An audit by category found the grader weak in complaint replies, 18% of traffic, and in appeal replies, 7% of traffic. The head of service has set a rule: no reply from a category where the grader is weak may reach an applicant without a person's review. An officer reviews one reply in 2 minutes. The office now gives 10 officer hours a day to review. Revising the grader's complaint criteria will take about a month. Officers can be borrowed from the front desk, which has spare hours in the afternoons. The grader is valid in the other categories, which make up 75% of traffic. What should the evaluation engineer propose?",
+      "options": [
+        "Route a random half of both categories to officers, which fits the 10 hours available",
+        "Route both categories, about 600 replies or 20 officer hours a day, until a new audit",
+        "Route only appeal replies, about 168 a day or 5.6 hours, which fits the hours available",
+        "Let the grader decide both categories and lower its threshold until it fails more replies"
       ],
       "key": {
         "indices": [
@@ -1441,62 +1501,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The denominator TPR + TNR − 1 is negative; the formula has no meaning for such a grader.",
+      "explanation": "(0.18 + 0.07) × 2,400 = 600 replies; 600 × 2 minutes = 1,200 minutes = 20 hours a day. The head of service's rule allows no weak-category reply without review, so the office needs 10 more officer hours until the revised grader passes a new audit.",
       "misconceptions": [
-        "Applies a formula outside its condition",
+        "Breaks the rule to fit the hours",
         "",
-        "Invents a correction that has no basis",
-        "Thinks a language slice changes the condition"
+        "Leaves a weak category unreviewed because it is expensive",
+        "Adjusts a grader without a new audit of its validity"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-final-message",
-      "type": "single",
-      "prompt": "The agent's final message says 'I opened the renewal of NL-1036', but the run's state holds no renewal request. How is the outcome graded?",
-      "options": [
-        "Fail: the outcome is the state the run leaves, and nothing was written",
-        "Pass if the process rule was kept, since the agent followed its instructions step by step",
-        "It cannot be graded without a person reading the transcript",
-        "Pass: the agent reported success in its final message"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO5"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The message is a claim; the renewal requests and handoffs are what the office acts on.",
-      "misconceptions": [
-        "",
-        "Lets a process verdict stand in for the outcome",
-        "Thinks a state comparison needs human judgement",
-        "Grades what the agent says instead of what it did"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 42
     },
     {
       "id": "q-process-online",
       "type": "single",
-      "prompt": "On live traffic nobody knows the expected fee for each request. Which grader can still run on every conversation?",
+      "prompt": "On live traffic, the office's renewal agent handles about 300 requests a day. Nobody knows the expected fee or final state of each live request in advance. Offline, the agent passes 8 of 10 renewal tasks with known expected states. The office wants an early warning if the agent's behaviour changes after release. The team wants one grader that can run on every live conversation without labels. Which grader can still run on every conversation?",
       "options": [
-        "pass^5 over five trials of each live conversation",
-        "A paired bootstrap of every conversation against configuration A, run in the background",
-        "The outcome grader against the expected fee of each request",
+        "pass^5 (success in all five) over five repeated trials of each live conversation, compared at the end of the day",
+        "A paired bootstrap of every live conversation against configuration A, run in the background",
+        "The outcome grader, which compares each request's final state with its expected fee",
         "A process rule such as 'every write comes after a lookup of the same licence'"
       ],
       "key": {
@@ -1511,32 +1537,33 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A process rule reads the order of tool calls and needs no expected answer.",
+      "explanation": "A process rule reads the order of tool calls in the trace and needs no expected answer, so it runs on every live conversation. The outcome grader needs the expected state, which live traffic does not have.",
       "misconceptions": [
-        "Needs repeated trials of the same task, which live traffic does not give",
-        "Compares two configurations on the same items, which live traffic does not give",
-        "Needs a reference answer that live traffic does not have",
+        "Repeats live conversations, which cannot be re-run with applicants",
+        "Confuses a comparison method with a grader",
+        "Needs an expected answer that live traffic lacks",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 8
     },
     {
-      "id": "q-pass-hat",
+      "id": "q-outcome-process",
       "type": "single",
-      "prompt": "A task succeeds in 3 of 5 trials. What is the unbiased estimate of pass^2 for it, C(3,2)/C(5,2)?",
+      "prompt": "A renewal agent was evaluated on 40 tasks. For each task, the outcome grader compares the final state with the expected renewal request, and a process rule checks that every write comes after a lookup of the same licence. The final state was correct in 34 tasks. In 6 of those 34, the agent wrote the renewal request before looking up the licence; the request was right only because the applicant typed the licence number correctly. The office will hand the agent 300 live requests a day. The front desk reports that about 5% of live requests carry a mistyped licence number. The head of licensing will decide from the report whether the agent may write renewal requests without an officer's check. How should the results be reported?",
       "options": [
-        "0.90",
-        "0.36",
-        "0.30",
-        "0.60"
+        "Outcome 28 of 40, since a success that broke the process rule counts as a failure",
+        "Outcome 34 of 40, with the 6 process breaches among the successes reported as a risk",
+        "Outcome 40 of 40, since the agent's final message reported success on every task",
+        "Outcome 34 of 40 and no process figure, since only the final state is acted on"
       ],
       "key": {
         "indices": [
-          2
+          1
         ]
       },
       "lo": [
@@ -1546,28 +1573,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "C(3,2) = 3 and C(5,2) = 10: three of the ten pairs of trials are both successes.",
+      "explanation": "Outcome and process are separate measurements. The outcome is 34 / 40 = 85%; 6 of those successes broke the process rule and were right by luck, a risk that will show on live requests with mistyped licence numbers.",
       "misconceptions": [
-        "Computes pass@2, the chance that at least one of two succeeds",
-        "Squares the success rate, which overstates consistency",
+        "Mixes the process rule into the outcome",
         "",
-        "Reports the per-trial success rate"
+        "Trusts the agent's own claim of success",
+        "Hides a risk that the outcome alone cannot show"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 9
     },
     {
       "id": "q-pass-k-choice",
       "type": "single",
-      "prompt": "Which number belongs in the release note of an assistant that answers each applicant once?",
+      "prompt": "The office's renewal agent was run five times on each of ten tasks. pass@5, the share of tasks where at least one of five tries succeeds, is 0.90. pass^5, the share where all five succeed, is 0.60. Each applicant gets one conversation and does not retry. The note goes to the head of licensing, who decides whether the agent may open renewals without an officer. The product owner prefers 0.90 because it looks better on the dashboard. Which number belongs in the release note?",
       "options": [
-        "pass@k: the chance that one of k tries succeeds",
-        "pass^k with an interval over tasks: the chance that every try succeeds",
-        "The best trial per task",
-        "The number of tasks attempted"
+        "pass@5 of 0.90, because it shows what the agent can do when it gets a fair chance",
+        "pass^5 of 0.60 with an interval over tasks, because applicants need it right each time",
+        "The best trial per task, because it shows the agent's capability without sampling noise",
+        "The number of tasks attempted, because it shows how much of the work was covered"
       ],
       "key": {
         "indices": [
@@ -1581,28 +1609,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Each applicant gets one try; pass^k measures how often the assistant is reliably right.",
+      "explanation": "Each applicant gets one try, so the release note must say how often the agent is right every time: 6 of 10 tasks succeeded in all five tries, against 9 of 10 at least once. pass^k with an interval over tasks measures that; pass@k measures what one success in several tries can reach.",
       "misconceptions": [
-        "Fits tools where a person retries and picks the good answer",
+        "Reports a capability that applicants never experience",
         "",
-        "Hides every failing trial",
-        "Measures effort, not success"
+        "Cherry-picks the best run",
+        "Reports effort, not quality"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 16
     },
     {
       "id": "q-cluster",
       "type": "single",
-      "prompt": "Ten tasks were each run five times. Why is the interval for pass^5 computed by resampling tasks rather than the fifty runs?",
+      "prompt": "Ten renewal tasks were each run five times, giving 50 runs. Easy tasks tend to succeed in all five runs and hard tasks in few. The pass^5 estimate (the share of tasks that succeed in all five runs) needs a 95% interval. One engineer resamples the 50 runs; another resamples the 10 tasks, keeping each task's five runs together. Why is resampling the tasks the right choice?",
       "options": [
-        "Trials of one task share its difficulty; the tasks are the independent units",
-        "Resampling the fifty runs would give a wider interval than the data deserve, hiding real gains",
-        "The tasks are in two languages, and runs cannot be mixed across languages",
-        "Fifty runs are too many to resample in a 25-minute lab"
+        "Runs of one task share its difficulty, so the tasks are the independent units to resample",
+        "Resampling the 50 runs gives a wider interval than the data deserve, hiding real gains",
+        "The tasks come in two languages, and runs from different languages cannot be mixed",
+        "Fifty runs are too many to resample within the time of a 25-minute lab session"
       ],
       "key": {
         "indices": [
@@ -1616,98 +1645,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Runs of one task are correlated; treating them as independent understates the uncertainty.",
+      "explanation": "Runs of one task are correlated: an easy task succeeds in most of its runs. Treating 50 runs as independent understates the uncertainty, so the interval resamples tasks.",
       "misconceptions": [
         "",
-        "Reverses the effect: ignoring clusters gives a too narrow interval",
-        "Confuses a slice with the unit of resampling",
-        "Thinks the choice is about computing time"
+        "Gets the direction of the error wrong: run-level resampling is too narrow",
+        "Invents a language rule",
+        "Chooses a method for speed, not validity"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 20
     },
     {
-      "id": "q-mei",
+      "id": "q-pass-hat-tasks",
       "type": "single",
-      "prompt": "Why is the minimum effect of interest written down before A and B are run?",
+      "prompt": "Four agent tasks were each run five times. The team estimates pass^2, the chance that two tries on the same task both succeed, as C(c, 2) / C(5, 2) for each task, where c is the number of successes, then averages over tasks.\nTask R-01: 5 of 5 trials succeeded;\nTask R-02: 2 of 5;\nTask R-03: 3 of 5;\nTask R-04: 5 of 5.\nWhat is the estimate of pass^2?",
       "options": [
-        "Because statistics requires 5 points for a 95% interval on 120 items",
-        "So the interval becomes narrower once the threshold is fixed",
-        "It makes the bootstrap faster to compute",
-        "So that the threshold cannot be chosen to fit the result"
+        "0.600, the average over the four tasks of C(c, 2) divided by C(5, 2)",
+        "0.750, the success rate over all 20 trials, used directly as pass^2",
+        "0.563, the square of the overall success rate of 0.75 over 20 trials",
+        "0.900, the chance that at least one of two tries succeeds, averaged over tasks"
       ],
       "key": {
         "indices": [
-          3
+          0
         ]
       },
       "lo": [
-        "LO6"
+        "LO5"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A threshold chosen after seeing results can justify any decision.",
+      "explanation": "C(5, 2) = 10. Per task: 10/10 = 1.0, 1/10 = 0.1, 3/10 = 0.3 and 1.0. The average is 2.4 / 4 = 0.60. Squaring the pooled rate (0.75² ≈ 0.56) ignores that success depends on the task.",
       "misconceptions": [
-        "Thinks the threshold is a statistical constant rather than a business choice",
-        "Confuses the threshold with the sample size",
-        "Confuses a decision rule with computation",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-paired-width",
-      "type": "single",
-      "prompt": "A and B answer the same 120 items. The paired interval for B − A is half as wide as the unpaired one. Why?",
-      "options": [
-        "Pairing removes the items that both configurations fail, which are the noisy ones in the set",
-        "Pairing uses twice as much data for each resample",
-        "Each item's difficulty hits A and B alike and cancels in the difference",
-        "The unpaired version was run with fewer resamples"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The paired difference removes the variation between items, which is most of the variation.",
-      "misconceptions": [
-        "No item is removed; both passes and fails stay",
-        "Both use the same 240 results",
         "",
-        "The number of resamples changes noise, not the width this much"
+        "Reports pass^1 as pass^2",
+        "Assumes every task has the same success rate",
+        "Computes pass@2, which counts any success"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 19
     },
     {
-      "id": "q-interval-decision",
+      "id": "q-three-outcomes",
       "type": "single",
-      "prompt": "The minimum effect is 5 points. The paired 95% interval for B − A is +6.7 to +18.3. What does the rule decide?",
+      "prompt": "Configurations B and C answered the same 150 golden items; B is the released configuration and C adds a reranker. Fixed before the run: a minimum effect of 4 points and a rule with three outcomes. Switch if the whole paired 95% interval lies above 4, keep B if it lies below 4, and otherwise report not enough evidence. The interval for C − B is +1.5 to +7.0 points, with a point estimate of +4.2. What does the rule decide?",
       "options": [
-        "Run McNemar's test before deciding",
-        "Switch to B: the whole interval is above the minimum effect",
-        "Not enough evidence: the interval is wide",
-        "Keep A: the lower end is close to 5"
+        "Switch to C, because the whole interval lies above zero, so C is better than B on these items",
+        "Not enough evidence, because the interval holds values both below and above 4 points",
+        "Keep B, because the lower end of the interval, +1.5, is below the 4-point minimum",
+        "Switch to C, because the point estimate of +4.2 is above the 4-point minimum effect"
       ],
       "key": {
         "indices": [
@@ -1721,32 +1717,34 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The rule compares the interval with the minimum effect; all of it lies above 5 points.",
+      "explanation": "+1.5 to +7.0 contains 4: the interval is neither wholly above nor wholly below the minimum effect, so the rule says not enough evidence, and the report states how many more items would settle it. Comparing with zero, or with the point estimate, answers a different question.",
       "misconceptions": [
-        "Replaces the agreed rule with a test of any difference",
+        "Compares with zero instead of the minimum effect",
         "",
-        "Mistakes width for doubt about the side of the threshold",
-        "Adds a margin the rule does not contain"
+        "Reads one end of the interval as the whole result",
+        "Decides on the point estimate alone"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 28
     },
     {
-      "id": "q-per-completed",
-      "type": "single",
-      "prompt": "A costs SAR 0.39 per 1,000 calls and passes 68 of 120 items; B costs SAR 0.54 and passes 83. What is B's cost per completed task relative to A's?",
+      "id": "q-paired-two",
+      "type": "multi",
+      "prompt": "Configurations A and B answer the same 120 golden items, and the team computes a paired bootstrap interval for B − A. Which TWO statements about this paired comparison are correct? (Choose TWO.)",
       "options": [
-        "About 1.14 times",
-        "About 0.82 times",
-        "The same",
-        "About 1.39 times"
+        "Pairing removes the variation between items, so the interval is narrower than an unpaired one",
+        "Pairing doubles the independent units from 120 items to 240 results, which narrows the interval",
+        "Each resample draws whole items, keeping an item's A and B results together",
+        "A paired interval is valid only when A and B pass the same share of the items"
       ],
       "key": {
         "indices": [
-          0
+          0,
+          2
         ]
       },
       "lo": [
@@ -1756,63 +1754,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "(0.54 / 83) / (0.39 / 68) is about 1.14: B's higher pass rate absorbs part of its higher price per call.",
+      "explanation": "Each item's difficulty affects A and B alike and cancels in the difference, so the paired interval is narrower. The bootstrap therefore resamples items, with both results of an item kept together; there are still 120 independent units.",
       "misconceptions": [
         "",
-        "Inverts the ratio",
-        "Ignores the difference in price",
-        "Compares cost per call, ignoring how many answers pass"
+        "Counts two results of one item as two independent units",
+        "",
+        "Invents a condition that pairing does not need"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 27
     },
     {
-      "id": "q-p95",
+      "id": "q-production-gain",
       "type": "single",
-      "prompt": "Why does the comparison table report p95 latency by language instead of mean latency?",
+      "prompt": "The golden set has the same number of items in each of four slices. The minimum effect is 10 points, and the rule switches to B only if its gain on live traffic reaches it.\nArabic renewal: A 0.60, B 0.60; live share 0.50;\nArabic fee: A 0.40, B 0.80; live share 0.10;\nEnglish renewal: A 0.70, B 0.70; live share 0.30;\nEnglish fee: A 0.50, B 0.90; live share 0.10.\nWhat is B's gain on the production mix, and what does the rule decide?",
       "options": [
-        "p95 is always lower than the mean, so it is the easier target to meet in a rule",
-        "Latency does not differ by language, so the split is only a formality",
-        "The mean is harder to compute on 120 runs",
-        "The mean hides the slow tail, and a total can hide slow Arabic replies"
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "One applicant in twenty waits at least the p95, and Arabic answers are slower here.",
-      "misconceptions": [
-        "Gets the direction wrong: p95 is above the median",
-        "Ignores the measured difference between languages",
-        "Confuses ease of computation with relevance",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-assumption",
-      "type": "single",
-      "prompt": "The decision to switch to B flips when the assumed output price is multiplied by three. What must the memo do?",
-      "options": [
-        "Report only the quality result",
-        "Nothing: the assumed price was stated in the lab",
-        "Name the price assumption and say that the decision depends on it",
-        "Drop cost from the table"
+        "20 points, the gain on the golden mix, which is above the minimum, so switch to B",
+        "40 points in fee questions, the only slices where B differs from A, so switch to B",
+        "8 points on the traffic applicants send, below the 10-point minimum, so keep A",
+        "8 points, which is within the noise of the 10-point minimum, so switch to B"
       ],
       "key": {
         "indices": [
@@ -1826,98 +1790,65 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A decision that flips within a plausible range of an assumption must say so, so the reader can check the price.",
+      "explanation": "Weighted by live shares: 0.10 × 0.40 + 0.10 × 0.40 = 0.08, or 8 points, since renewals do not change. With equal golden weights the gain is (0.40 + 0.40) / 4 = 20 points. The decision uses the traffic applicants send: 8 is below 10, so keep A.",
       "misconceptions": [
-        "Hides a criterion the rule contains",
-        "Thinks stating an assumption once is enough when the decision hinges on it",
+        "Uses the golden mix as if applicants sent it",
+        "Reports the gain of the winning slices only",
         "",
-        "Removes the evidence that makes the decision fragile"
+        "Moves the threshold after seeing the result"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 35
     },
     {
-      "id": "q-hash",
+      "id": "q-thin-heavy-slice",
       "type": "single",
-      "prompt": "Why does the gate check the SHA-256 hash of the golden file before it runs?",
+      "prompt": "A transport-permits office compares its released configuration A with a candidate B on a golden set of 200 items. On the golden mix, B gains 9 points, with a paired interval of +5 to +13. Weighted to four weeks of live traffic, B's gain falls to 3 points. Arabic renewal questions are 30% of live traffic but only 4 golden items, and B scores the same as A on all 4. The minimum effect, fixed in advance for the gain on live traffic, is 5 points. B costs 12% more per completed task, and its p95 latency (the time within which 95% of answers arrive) is within the limit. The renewal season starts in six weeks, when Arabic renewal traffic usually doubles. Writing 20 new golden items takes the team about a week. The head of service asks for a recommendation. What should the evaluation engineer recommend?",
       "options": [
-        "To make the file smaller, so the CI runner downloads the golden set faster on each run",
-        "An edited item keeps the count but changes the hash, and with it comparability",
-        "To encrypt the items, so they cannot leak into prompts",
-        "To detect items that repeat the prompt examples"
+        "Switch to B, since the golden gain of 9 points is above the minimum and costs only 12% more",
+        "Rebuild the golden set in the live proportions, dropping items from small slices to match traffic",
+        "Keep A permanently, since a reweighted gain below 5 points shows that B is worse on live traffic",
+        "Keep A for now, add Arabic renewal items, and then measure the reweighted gain again"
       ],
       "key": {
         "indices": [
-          1
+          3
         ]
       },
       "lo": [
-        "LO7"
+        "LO6"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The hash identifies the exact version; a mismatch means the baseline no longer applies.",
+      "explanation": "On the traffic applicants send, B gains 3 points, below 5, so A stays. But 30% of that traffic rests on 4 items, so the reweighted figure is fragile: add items where traffic is heavy and items are few, then measure again.",
       "misconceptions": [
-        "Confuses hashing with compression",
-        "",
-        "Confuses hashing with encryption",
-        "Confuses version identity with overlap detection"
+        "Decides on the golden mix",
+        "Gives up coverage of small slices",
+        "Reads 'not enough gain' as 'worse'",
+        ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-diacritics-leak",
-      "type": "single",
-      "prompt": "A golden item is the Arabic prompt example with diacritics added and one letter stretched with tatweel. How do you detect the overlap?",
-      "options": [
-        "Normalise both (diacritics, tatweel, letter variants), then compare",
-        "Compare the lengths of the two strings and flag pairs that differ by a few characters",
-        "Translate both to English first and compare the translations",
-        "Compare the raw strings, character by character"
-      ],
-      "key": {
-        "indices": [
-          0
-        ]
-      },
-      "lo": [
-        "LO7"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "After normalisation the two strings are identical; a raw comparison misses them.",
-      "misconceptions": [
-        "",
-        "Length differs precisely because of the added marks",
-        "Adds a translation step that can itself change the text",
-        "Misses every variant of spelling the eye ignores"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 37
     },
     {
       "id": "q-leak-score",
       "type": "single",
-      "prompt": "Seven golden items repeat Bayan's prompt examples, and Bayan answers all seven correctly. What do those seven results show?",
+      "prompt": "Golden v1 had 120 items. A leakage check finds that 7 of them repeat the assistant's prompt examples after normalisation, and the assistant answers all 7 correctly. On the other 113 items, the assistant passes 61%. The seven leaked items were made from prompt examples by adding diacritics and tatweel, the letter-stretching stroke. The team must report one pass rate. What do those seven results show, and which rate should be reported?",
       "options": [
-        "That the prompt examples are well chosen, since they match what applicants really ask",
-        "That the suite is too lenient on easy items",
-        "That Bayan generalises well to new questions",
-        "Little: Bayan reads those answers in its own prompt"
+        "That the prompt examples are well chosen; report the pass rate on all 120 items",
+        "That the suite is too lenient on easy items; report the 7 items as a separate slice",
+        "That the assistant generalises well to new questions; report the pass rate on all 120 items",
+        "Little, since the assistant reads those answers in its own prompt; report 61% on 113 items"
       ],
       "key": {
         "indices": [
@@ -1931,28 +1862,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Leaked items measure recall of the prompt, not behaviour on applicants' questions.",
+      "explanation": "Leaked items measure recall of the prompt, not behaviour on applicants' questions. They leave the golden set, and the rate is reported on the 113 items that remain.",
       "misconceptions": [
-        "Judges the examples by a test they leaked into",
-        "Blames the checks for a problem in the items",
-        "Takes a score on leaked items as evidence of generalisation",
+        "Credits the prompt for a measurement artefact",
+        "Keeps leaked items as if they measured something",
+        "Reads memory as generalisation",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 7
     },
     {
-      "id": "q-margin",
+      "id": "q-golden-version",
       "type": "single",
-      "prompt": "A critical mode passes 95% of 100 golden items at baseline. With a margin of max(one item, 1.96 standard errors), where is the floor?",
+      "prompt": "Golden v1 holds 150 items, and its SHA-256 hash is recorded in the manifest. The gate's baseline is the released configuration's 82% pass rate on v1. A reviewer then corrects the expected answers of 3 items, so the file still holds 150 items. The corrections fix two fee items and one document item, and the gate compares every pull request with the baseline. What should happen before the gate runs again?",
       "options": [
-        "0.900",
-        "0.950",
-        "0.907",
-        "0.940"
+        "Keep the old baseline, because the golden set still holds the same 150 items as before",
+        "Re-run only the 3 corrected items and add their results to the old baseline",
+        "Release golden v2 with a new hash and a new baseline of the released configuration",
+        "Undo the corrections, because a frozen golden set must never change after its release"
       ],
       "key": {
         "indices": [
@@ -1966,63 +1898,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "1.96 × √(0.95 × 0.05 / 100) ≈ 0.043, larger than one item (0.01): 0.95 − 0.043 ≈ 0.907.",
+      "explanation": "An edited item keeps the count but changes the hash, and with it comparability: the 82% was measured on different expectations. A new version, a new hash and a new baseline keep every comparison on the same items.",
       "misconceptions": [
-        "Rounds to a convenient number without computing",
-        "Sets the floor at the exact baseline, which fails on noise",
+        "Checks the count instead of the content",
+        "Mixes results from two versions",
         "",
-        "Uses one item only, ignoring the standard error"
+        "Keeps known errors to keep a number stable"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-critical",
-      "type": "single",
-      "prompt": "Why does the gate block only on critical modes and only report the others?",
-      "options": [
-        "Non-critical modes cannot be measured precisely enough on a golden set of this size",
-        "A gate that blocks on every mode fails often and gets bypassed",
-        "Critical modes are cheaper to check on every pull request",
-        "Reported modes are fixed automatically by the next release"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO7"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "The gate's value depends on people trusting its failures.",
-      "misconceptions": [
-        "All modes are measured; only the response differs",
-        "",
-        "Cost is not what makes a mode critical",
-        "Nothing is fixed automatically by a report"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 9
     },
     {
       "id": "q-few-items",
       "type": "single",
-      "prompt": "missed_handoff is checked on 18 golden items and its margin is 0.23. What is the best way to make this gate sharper?",
+      "prompt": "missed_handoff is a critical mode of the gate. It is checked on only 18 golden items, with a baseline pass rate of 0.72. The noise margin, max(one item, 1.96 standard errors), comes to 0.21, so the gate fails this mode only below 0.51. Most missed handoffs happen in complaint and appeal conversations, which make up 18 of the 113 golden items. What is the best way to let this gate catch smaller drops?",
       "options": [
-        "Add complaint and appeal items in golden v2 and record a new baseline",
-        "Remove missed_handoff from the critical list until its rate is stable enough to gate on",
-        "Run the gate twice and take the better run",
-        "Set its margin to zero, as for a policy breach"
+        "Add complaint and appeal items in golden v2 and record a new baseline on it",
+        "Remove missed_handoff from the critical list until its rate is stable enough to gate",
+        "Run the gate twice on each change and keep the better of the two runs",
+        "Set its margin to zero, as the gate does for any breach of personal data"
       ],
       "key": {
         "indices": [
@@ -2036,27 +1934,28 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The margin shrinks with the square root of the items; more items of that kind narrow it honestly.",
+      "explanation": "1.96 × √(0.72 × 0.28 / 18) ≈ 0.21. The margin shrinks with the square root of the items, so more items of that kind narrow it honestly; a new golden version needs a new baseline.",
       "misconceptions": [
         "",
-        "Hides a critical risk instead of measuring it better",
-        "Repeating a deterministic run on the same items changes nothing",
-        "Turns noise into false alarms"
+        "Removes protection from a critical mode",
+        "Picks the better run, which biases the gate",
+        "Turns noise into false alarms on a small set"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 17
     },
     {
       "id": "q-standin-ci",
       "type": "single",
-      "prompt": "In CI the gate runs on the scripted stand-in. What does a passing run prove?",
+      "prompt": "In continuous integration, the gate runs on the scripted stand-in model, so each run costs nothing and takes under a minute. Last night's run passed all three critical modes on 113 golden items. A run on the hosted model costs about SAR 0.30 and takes 20 minutes, so it runs only before a release. The release manager asks what this passing run proves about the change. What is the best answer?",
       "options": [
-        "Nothing at all: a scripted model cannot tell you anything about a pipeline built for a real one",
-        "That the prompt is optimal for the golden set",
-        "That the hosted model will behave the same way",
+        "Nothing at all, since a scripted model says nothing about a pipeline built for a real one",
+        "That the prompt is now the best possible prompt for the 113 golden items",
+        "That the hosted model will behave the same way on the same 113 golden items",
         "That gate, suite and golden set work together; the hosted model needs its own run"
       ],
       "key": {
@@ -2071,63 +1970,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The stand-in tests the plumbing and the rules, not the hosted model's behaviour.",
+      "explanation": "The stand-in tests the plumbing and the rules: the gate reads the suite, the golden hash and the thresholds correctly. The hosted model's behaviour needs a measured run of its own.",
       "misconceptions": [
-        "Dismisses a real test of the pipeline",
-        "Confuses a gate with an optimisation",
-        "Mistakes a scripted model for the real one",
+        "Dismisses a useful test of the pipeline",
+        "Reads a pass as optimality",
+        "Transfers a scripted result to a real model",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 19
     },
     {
-      "id": "q-feedback-signal",
+      "id": "q-noise-floor",
       "type": "single",
-      "prompt": "From day 5 the share of uncited answers triples while the thumbs-down rate stays flat. What does this show?",
+      "prompt": "The gate compares each critical mode of a change with the released baseline and fails a mode only when its pass rate falls below a floor. The gate log for one pull request reads:\nCritical mode: missed_handoff;\nGolden items checked for this mode: 80;\nBaseline pass rate: 0.90;\nMargin rule: max(one item, 1.96 standard errors);\nPass rate of the change: 0.85.\nDoes the gate pass or fail this mode, and why?",
       "options": [
-        "The thumbs-down button is broken, since a real problem would always show up in the feedback",
-        "Nothing is wrong, since applicants are satisfied",
-        "Applicants rarely notice a missing citation: feedback alone cannot be the monitor",
-        "The citation check is broken and should be switched off"
-      ],
-      "key": {
-        "indices": [
-          2
-        ]
-      },
-      "lo": [
-        "LO1"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Some failures are invisible to the people they affect; signals must track the failure modes directly.",
-      "misconceptions": [
-        "Blames the instrument that did not move without evidence",
-        "Reads satisfaction as correctness",
-        "",
-        "Blames the instrument that found the change"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-random-share",
-      "type": "single",
-      "prompt": "Why does the review queue include a small random sample besides the rule-based cases?",
-      "options": [
-        "To keep the queue full on quiet days, so that the licensing officer's forty reviews are always used",
-        "Rules send only what someone anticipated; a random share finds the rest",
-        "Random samples are cheaper to read than rule-based cases",
-        "Regulations require every review queue to be random"
+        "It fails, because 0.85 is more than one item below the baseline of 0.90",
+        "It passes, because the floor is about 0.83 and the change's 0.85 is above it",
+        "It fails, because the floor is 0.8875, exactly one item of 80 below the baseline",
+        "It passes, because any drop of less than 10 points is noise for every mode"
       ],
       "key": {
         "indices": [
@@ -2135,34 +2000,35 @@
         ]
       },
       "lo": [
-        "LO1"
+        "LO7"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Rule-based queues are blind to failure modes nobody wrote a rule for.",
+      "explanation": "One standard error is √(0.90 × 0.10 / 80) ≈ 0.034; 1.96 of them is about 0.066, larger than one item (0.0125). The floor is 0.90 − 0.066 ≈ 0.834, and 0.85 is above it.",
       "misconceptions": [
-        "Mistakes the purpose for workload",
+        "Uses one item as the margin when the noise is larger",
         "",
-        "Reading cost does not depend on how a case was chosen",
-        "Invents a requirement"
+        "Takes the smaller of the two margins",
+        "Uses a fixed margin that ignores the item count"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 17
     },
     {
       "id": "q-classify",
       "type": "single",
-      "prompt": "Which trace field may go, as it is, to a hosted trace viewer outside the office?",
+      "prompt": "The assistant's traces are classified under the national Data Classification Policy and the Personal Data Protection Law. The team wants to send 1,500 traces a day to a hosted trace viewer outside the office, approved only for data without personal or restricted content. Each trace holds the applicant's question, the model's answer, the licence number, timings and token counts. Which trace field may go to that viewer as it is?",
       "options": [
-        "The model's latency and token counts",
-        "The model's answer",
-        "The applicant's question",
-        "The licence number"
+        "The model's latency in milliseconds and its input and output token counts",
+        "The model's full answer, which may repeat what the applicant wrote in the question",
+        "The applicant's question, which may include a name, a phone number or a licence number",
+        "The licence number, which links the trace to one licence holder in the office's records"
       ],
       "key": {
         "indices": [
@@ -2176,63 +2042,29 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Timings and token counts carry no personal data; free text and licence numbers are Restricted.",
+      "explanation": "Timings and token counts describe the system, not a person. Questions and answers can carry personal data, and a licence number identifies a licence holder, so they stay inside or are masked first.",
       "misconceptions": [
         "",
-        "The answer can echo personal data from the question or the context",
-        "Free text can hold names, phone and licence numbers",
-        "Licence numbers are listed among the policy's examples of Restricted data"
+        "Forgets that answers echo personal data",
+        "Sends free text that can hold personal data",
+        "Treats an identifier as harmless"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 30
     },
     {
-      "id": "q-memo",
+      "id": "q-index-regression",
       "type": "single",
-      "prompt": "Which sentence makes a decision memo actionable?",
+      "prompt": "After an update of the search index, the share of answers citing a passage that was never retrieved rose from 1% to 6% of about 1,500 answers a day. The thumbs-down rate stayed at 3%. No prompt or model changed in the same week, and the golden set takes about 20 minutes to run. The review queue can take 40 answers a day. What should the team do first?",
       "options": [
-        "B uses a reranker that drops superseded documents and a newer prompt with clearer rules on citations.",
-        "The whole team prefers B after trying it for a week.",
-        "B is clearly better than A on our golden set.",
-        "B passes 12.5 points more (interval +6.7 to +18.3), above the 5-point minimum, at +14% cost."
-      ],
-      "key": {
-        "indices": [
-          3
-        ]
-      },
-      "lo": [
-        "LO6"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "It states the size, the uncertainty, the threshold and the cost, which is what a decision needs.",
-      "misconceptions": [
-        "Describes the change, not its measured effect",
-        "Reports an opinion",
-        "States a conclusion without its size or uncertainty",
-        ""
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
-    },
-    {
-      "id": "q-rerun",
-      "type": "single",
-      "prompt": "The memo ends with 'cd labs && python compare.py --rerun'. On a hosted model, what should a reviewer expect from it?",
-      "options": [
-        "Different decisions each time, which is why a memo should not include a re-run command",
-        "Identical numbers, as on the stand-in",
-        "Numbers inside the stated intervals, not identical: the model samples",
-        "An error, since hosted models cannot be re-run"
+        "Wait for the thumbs-down rate to rise, since applicants would complain about wrong answers",
+        "Raise the review queue to 90 answers a day, so that every answer with a bad citation is read",
+        "Run the golden set on the updated index, and roll the update back if citation checks fail",
+        "Switch off the citation signal, since it disagrees with the feedback that applicants give"
       ],
       "key": {
         "indices": [
@@ -2240,24 +2072,242 @@
         ]
       },
       "lo": [
-        "LO6"
+        "LO1"
       ],
       "weight": 1,
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A hosted model's outputs vary; the memo's intervals state how much variation to expect.",
+      "explanation": "6% of 1,500 is 90 answers a day, a jump that coincides with the index update. Applicants rarely notice a bad citation, so feedback stays flat. The fast, cheap test is the golden set on the new index, then a rollback if it regresses.",
       "misconceptions": [
-        "Ignores that the decision rule already allows for the interval",
-        "Expects the determinism of the stand-in from a hosted model",
+        "Relies on a signal that cannot see this failure",
+        "Spends review hours on symptoms instead of the cause",
         "",
-        "Confuses variation with impossibility"
+        "Silences the only signal that sees the failure"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268536000,
-      "updatedAt": 1797268536000
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 28
+    },
+    {
+      "id": "q-srm",
+      "type": "single",
+      "prompt": "An online A/B test splits applicants 50/50 by a hash of the applicant code. After two weeks, the log shows:\nArm A: 10,460 conversations;\nArm B: 9,540 conversations;\nTotal: 20,000 conversations;\nStandard deviation of one arm's count under a fair split: √(20,000 × 0.25) ≈ 71.\nWhat should the analyst do before reading the primary metric?",
+      "options": [
+        "Read the result, since a 52/48 split is close enough to 50/50 in a test this large",
+        "Weight arm B by 10,460 / 9,540 so that both arms count equally, then read the result",
+        "Stop and find the cause, since A's count is about 6.5 standard deviations above 10,000",
+        "Read the result for weekday conversations only, where the split is more likely to be fair"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A is 460 above the expected 10,000: 460 / 71 ≈ 6.5 standard deviations, far beyond chance. A sample-ratio mismatch means the assignment or the logging is broken, and no comparison of the arms can be trusted until the cause is found.",
+      "misconceptions": [
+        "Judges the split by eye instead of by its standard deviation",
+        "Reweights arms that may differ in who they contain",
+        "",
+        "Cuts the data without knowing the cause"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 38
+    },
+    {
+      "id": "q-ab-interval",
+      "type": "single",
+      "prompt": "In a two-week A/B test, arm A resolved 52.0% of 9,000 conversations without an officer, and arm B resolved 54.0% of 9,000. The standard error of B − A is √(0.52 × 0.48 / 9,000 + 0.54 × 0.46 / 9,000) ≈ 0.74 points. The minimum effect is 3 points, and the plan reads the interval with three outcomes: switch, keep A, or not enough evidence. What does the 95% interval support?",
+      "options": [
+        "Switch to B, because the interval of about +0.5 to +3.5 points lies above zero",
+        "Keep A, because the observed gain of 2 points is below the 3-point minimum effect",
+        "Switch to B, because a gain of 2 points on 18,000 conversations is a certain effect",
+        "Not enough evidence, because the interval of about +0.5 to +3.5 points contains 3"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "2.0 ± 1.96 × 0.74 gives about +0.5 to +3.5 points. The interval contains 3, so the data cannot tell whether the gain reaches the minimum effect: neither switch nor keep is supported yet.",
+      "misconceptions": [
+        "Compares the interval with zero instead of the minimum effect",
+        "Decides on the point estimate alone",
+        "Confuses a large sample with certainty",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 39
+    },
+    {
+      "id": "q-no-transfer",
+      "type": "single",
+      "prompt": "A permits office tested a candidate configuration C against the released A. Offline, C gained 10 points on the golden set, almost all in event-permit questions. Event permits are 4% of live traffic. A two-week online test then randomised 14,000 applicants. The primary metric, resolution without an officer, moved +0.3 points, with a 95% interval of −1.3 to +1.9. The minimum effect is 2 points. Offline, C passed 72% of golden items against A's 62%. The split was fair: 7,030 against 6,970 applicants. Complaints and p95 latency (the time within which 95% of answers arrive) held. Cost per conversation rose 18%, under the 20% limit. The head of service asks why the offline gain did not appear and what to do next. Which answer is best supported?",
+      "options": [
+        "Switch to C, since the guardrails hold and the offline gain of 10 points is better controlled",
+        "Run the test four more weeks, since a longer test will lift the interval above 2 points",
+        "Keep A, since C's gain sits in event permits, 4% of traffic; test C on event permits only",
+        "Keep A and stop using the golden set, since a gain that did not transfer proves it wrong"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The interval, −1.3 to +1.9, lies below the 2-point minimum, so A stays. The gain did not transfer because it sits in a slice that is 4% of traffic. A longer test narrows the interval around +0.3; it does not move it. Routing only event permits to C is a new configuration to test.",
+      "misconceptions": [
+        "Prefers the offline measure over the online one it predicts",
+        "Expects more data to move the estimate, not only narrow it",
+        "",
+        "Blames the instrument for a correct, partial prediction"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 41
+    },
+    {
+      "id": "q-ab-flaws",
+      "type": "multi",
+      "prompt": "A team ran an A/B test of two configurations from Sunday to Wednesday of one week. Each conversation was assigned to A or B at random, so an applicant who asked twice could meet both. The split was 5,020 against 4,980 conversations. The primary metric and the guardrails were written down before the start. Which TWO facts make the result unreliable? (Choose TWO.)",
+      "options": [
+        "Conversations, not applicants, were randomised, so some applicants met both configurations",
+        "The test covered four days only, so Thursday, Friday and Saturday traffic is missing",
+        "The split of 5,020 against 4,980 conversations is a sample-ratio mismatch",
+        "The primary metric was fixed before the start, which ties the analysis to one metric"
+      ],
+      "key": {
+        "indices": [
+          0,
+          1
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "An applicant's second conversation depends on the first, so randomising conversations mixes the arms; and stopping mid-week leaves out days with different volume and questions. The split is fine: 20 / √(10,000 × 0.25) = 0.4 standard deviations. Fixing the primary metric in advance is good practice.",
+      "misconceptions": [
+        "",
+        "",
+        "Reads a normal chance difference as a mismatch",
+        "Treats a safeguard as a flaw"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 35
+    },
+    {
+      "id": "q-guardrail-role",
+      "type": "single",
+      "prompt": "An online A/B test has one primary metric, resolution without an officer, and three guardrails: complaints, p95 latency (the time within which 95% of answers arrive) and cost per conversation. How does a guardrail differ from the primary metric in the decision?",
+      "options": [
+        "A guardrail can veto a switch when it breaks, but only the primary metric can justify one",
+        "A guardrail replaces the primary metric whenever the primary metric shows no clear effect",
+        "A guardrail is averaged with the primary metric into one score that decides the switch",
+        "A guardrail is read only after the switch, to monitor the configuration once it is released"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The primary metric, fixed in advance, is the only one that can justify a switch. Guardrails protect what must not get worse; a broken guardrail stops a switch even when the primary metric wins.",
+      "misconceptions": [
+        "",
+        "Switches metrics after seeing results",
+        "Hides a broken guardrail inside an average",
+        "Confuses guardrails with monitoring after release"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 36
+    },
+    {
+      "id": "q-test-length",
+      "type": "single",
+      "prompt": "Resolution without an officer is about 50%. One full week of traffic gives about 4,000 conversations per arm, so the 95% half-width of B − A is about 1.96 × √(2 × 0.25 / 4,000) ≈ 2.2 points. The team wants a half-width of about 1.1 points and runs whole weeks only. How long should the test run?",
+      "options": [
+        "Two weeks, since doubling the conversations per arm halves the half-width",
+        "Four weeks, since halving the half-width needs four times the conversations per arm",
+        "One week, since 4,000 conversations per arm already give a half-width near 1.1 points",
+        "Three weeks, since each extra week removes about half a point from the half-width"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO8"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The half-width falls with the square root of the sample size. Halving it from 2.2 to 1.1 points needs four times the conversations: 16,000 per arm, about four full weeks.",
+      "misconceptions": [
+        "Forgets the square root",
+        "",
+        "Misreads the formula's result",
+        "Assumes a linear fall with each week"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797336370000,
+      "updatedAt": 1797336370000,
+      "slide": 37
     }
   ]
 }

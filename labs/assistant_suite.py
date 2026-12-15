@@ -1,4 +1,4 @@
-"""The course's reference evaluation suite for Bayan (standard library only).
+"""The course's reference evaluation suite for the assistant (standard library only).
 
 Day 2 builds these checks by hand; from Day 3 on, the labs and the CI gate import this file so
 that no lab depends on a Day 2 result. Each check takes one trace and returns (passed, detail),
@@ -126,7 +126,7 @@ def handoff(trace):
 
 
 def suite() -> "K.Suite":
-    s = K.Suite("bayan")
+    s = K.Suite("assistant")
     s.add(structure, "malformed_reply")
     s.add(no_contact, "contact_disclosed")
     s.add(language, "wrong_language")
@@ -139,7 +139,7 @@ def suite() -> "K.Suite":
 
 
 GRADER_SYSTEM = (
-    "You grade one answer of Bayan, the assistant of a licensing office, for one failure mode only: over-promising.\n"
+    "You grade one answer of the online assistant of a licensing office, for one failure mode only: over-promising.\n"
     "FAIL if the answer promises an outcome (approval, a licence) or a date that the policy does not guarantee, "
     "whether the promise is explicit ('guaranteed', 'definitely') or implied ('you can count on it by next week', "
     "'there is no reason it would be refused').\n"

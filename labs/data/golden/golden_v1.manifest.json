@@ -1,8 +1,8 @@
 {
- "name": "bayan-golden",
+ "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "3716beea130176b74415cb89628f12dc67a0b7de6691a42470bc3375a1c22b00",
+ "sha256": "2bedb4add52388d85dc05170af4d06a6abf7cdf3a46c6e0190e32c7aa14e0fc7",
  "removed": [
   "G005",
   "G008",
