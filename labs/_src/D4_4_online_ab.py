@@ -47,7 +47,7 @@ import json
 import math
 
 import evalkit as K
-import bayan_suite as REF
+import assistant_suite as REF
 import pandas as pd
 
 PLAN_AB = json.loads((K.DATA / "online" / "ab_plan.json").read_text(encoding="utf-8"))
@@ -195,12 +195,12 @@ K.check(diff < predicted < golden_gain, "the mix and then behaviour shrink the g
 # %% [markdown]
 # ## 5 · Choose the capstone application and plan it (3')
 #
-# Fill in `PLAN` for the application you will evaluate (Bayan is allowed). Fix the minimum effect of interest and the
+# Fill in `PLAN` for the application you will evaluate (the course's assistant is allowed). Fix the minimum effect of interest and the
 # critical modes **now**, before you have results.
 
 # %%
 PLAN = {
-    "application": "Bayan, the assistant of a city licensing office",
+    "application": "The assistant of a city licensing office",
     "what_it_does": "answers licensing questions in Arabic and English and opens renewal requests",
     "name": "Evaluation engineer", "date": dt.date.today().isoformat(),
     "languages": "Arabic and English", "data_source": "the course's synthetic data (seed 303)",

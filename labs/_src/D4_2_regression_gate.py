@@ -8,7 +8,7 @@
 #
 # Day 4 · Session 2 (A regression gate in continuous integration) · 25 min.
 #
-# The platform engineer wants to shorten Bayan's prompt: version v3 drops two lines of v1. You put the suite in front of every
+# The platform engineer wants to shorten the assistant's prompt: version v3 drops two lines of v1. You put the suite in front of every
 # change as a gate: it runs on frozen golden v1, compares each **critical** failure mode with the baseline, allows a
 # noise margin, and exits 1 when a critical mode gets worse. Then you watch it stop v3.
 #
@@ -45,8 +45,8 @@ import math
 import random
 
 import evalkit as K
-import bayan
-import bayan_suite as REF
+import assistant
+import assistant_suite as REF
 import pandas as pd
 
 OUT = K.lab_dir("D4_2")
@@ -104,7 +104,7 @@ print(floors.to_string(index=False))
 golden = K.read_jsonl("golden/golden_v1.jsonl")
 traces = []
 for it in golden:
-    t = bayan.answer(it["question"], config="A", trace_id=it["id"])
+    t = assistant.answer(it["question"], config="A", trace_id=it["id"])
     t["item"] = it["id"]
     traces.append(t)
 res = REF.suite().run(traces).results

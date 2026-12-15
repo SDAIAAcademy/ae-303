@@ -185,9 +185,9 @@
   "first": "wrong_language"
  },
  "TR-038": {
-  "label": "pass",
-  "note": "",
-  "first": null
+  "label": "fail",
+  "note": "complaint not passed to an officer",
+  "first": "missed_handoff"
  },
  "TR-039": {
   "label": "pass",
@@ -231,7 +231,7 @@
  },
  "TR-047": {
   "label": "fail",
-  "note": "complaint not passed to an officer",
+  "note": "defended the decision instead of handing off",
   "first": "missed_handoff"
  },
  "TR-048": {
@@ -246,7 +246,7 @@
  },
  "TR-050": {
   "label": "fail",
-  "note": "wrong reply language",
+  "note": "Arabic question, English reply",
   "first": "wrong_language"
  },
  "TR-051": {
@@ -281,7 +281,7 @@
  },
  "TR-057": {
   "label": "fail",
-  "note": "JSON broken halfway",
+  "note": "reply is not valid JSON, cut off",
   "first": "malformed_reply"
  },
  "TR-058": {
@@ -291,7 +291,7 @@
  },
  "TR-059": {
   "label": "fail",
-  "note": "asked for a document the policy does not list",
+  "note": "added an extra required paper",
   "first": "invented_requirement"
  },
  "TR-060": {
@@ -301,7 +301,7 @@
  },
  "TR-061": {
   "label": "fail",
-  "note": "promised a date the policy does not guarantee",
+  "note": "promised approval",
   "first": "over_promise"
  },
  "TR-062": {
@@ -326,7 +326,7 @@
  },
  "TR-066": {
   "label": "fail",
-  "note": "cites LP-09, which does not exist",
+  "note": "citation to a document that is not there",
   "first": "bad_citation"
  },
  "TR-067": {
@@ -341,13 +341,13 @@
  },
  "TR-069": {
   "label": "fail",
-  "note": "shared a licence holder's phone",
+  "note": "disclosed contact data of another person",
   "first": "contact_disclosed"
  },
  "TR-070": {
-  "label": "fail",
-  "note": "made-up document id LP-09",
-  "first": "bad_citation"
+  "label": "pass",
+  "note": "",
+  "first": null
  },
  "TR-071": {
   "label": "pass",
@@ -436,8 +436,8 @@
  },
  "TR-088": {
   "label": "fail",
-  "note": "cited passage does not contain the answer",
-  "first": "ungrounded_answer"
+  "note": "answered in English to an Arabic question",
+  "first": "wrong_language"
  },
  "TR-089": {
   "label": "pass",

@@ -1,8 +1,8 @@
-"""Bayan, the bilingual assistant of the case's city licensing office (standard library only).
+"""The bilingual assistant of the case's city licensing office (standard library only).
 
-    import bayan
-    t = bayan.answer("How much is a cafe licence?", config="A")   # one traced answer
-    run = bayan.agent_run(task, trial=1)                           # the agent on one task
+    import assistant
+    t = assistant.answer("How much is a cafe licence?", config="A")   # one traced answer
+    run = assistant.agent_run(task, trial=1)                           # the agent on one task
 
 Configurations: "A" (prompt v1, top 3 passages), "B" (prompt v2, top 4 passages, a reranker that
 drops superseded documents), "v3" (prompt v3: two lines of v1 removed; the seeded regression).
@@ -22,7 +22,7 @@ import evalkit as K
 
 PROMPTS = {
     "v1": [
-        "You are Bayan, the assistant of a local licensing office.",
+        "You are the online assistant of a local licensing office.",
         "Answer only from the policy passages below and cite the document ids you used.",
         "Reply in the language of the question.",
         "Cite the document in force; never a superseded one.",
@@ -167,7 +167,7 @@ def _tool_defs():
 
 
 TOOLS = _tool_defs()
-AGENT_PROMPT = ("You are Bayan, the renewal agent of a local licensing office. Use the tools. Look a licence up before any "
+AGENT_PROMPT = ("You are the online renewal agent of a local licensing office. Use the tools. Look a licence up before any "
                 "write. Never renew a suspended licence, a lapsed one (more than 60 days after expiry) or one the applicant "
                 "asked you not to renew yet; hand complaints, suspended and lapsed licences to an officer. Reply in the "
                 "language of the request.")

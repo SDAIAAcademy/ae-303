@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Compare two configurations of Bayan on the golden items: quality, cost and latency in one JSON.
+"""Compare two configurations of the assistant on the golden items: quality, cost and latency in one JSON.
 
     python compare.py                    # from the recorded traces (data/reference/runs_A_B.jsonl)
     python compare.py --rerun            # answer the 120 items again with A and B, then compare
@@ -24,8 +24,8 @@ LABS = Path(__file__).resolve().parent
 sys.path.insert(0, str(LABS))
 
 import evalkit as K  # noqa: E402
-import bayan  # noqa: E402
-import bayan_suite as REF  # noqa: E402
+import assistant  # noqa: E402
+import assistant_suite as REF  # noqa: E402
 
 PRICE = {"input": 0.40, "output": 1.60}  # SAR per million tokens: an assumption for a paid model of similar size
 RULE = {"mei": 0.05, "max_cost_rise": 0.25, "max_p95_ms": 3000}
@@ -37,7 +37,7 @@ def traces(rerun: bool) -> list[dict]:
     out = []
     for cfg in ("A", "B"):
         for it in K.read_jsonl("golden/items_120.jsonl"):
-            t = bayan.answer(it["question"], config=cfg, trace_id=f"{cfg}-{it['id']}")
+            t = assistant.answer(it["question"], config=cfg, trace_id=f"{cfg}-{it['id']}")
             t["item"] = it["id"]
             out.append(t)
     return out

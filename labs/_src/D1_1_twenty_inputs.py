@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 1 (Evaluation is the specification) · 25 min.
 #
-# You run Bayan, the assistant of the case organisation (a fictional city licensing office), on 20 applicants' questions and read every reply as
+# You run the assistant of the case organisation (a fictional city licensing office), on 20 applicants' questions and read every reply as
 # a licensing officer would. No metric yet: you write what goes wrong in your own words. Then you decide, for six
 # described failure modes, which instrument would catch each one most cheaply: code, a model grader or a person.
 #
@@ -17,7 +17,7 @@
 # compared with the trainer's.
 #
 # **Tasks**
-# - [ ] 1 · Run Bayan on 20 inputs and read the replies (6')
+# - [ ] 1 · Run the assistant on 20 inputs and read the replies (6')
 # - [ ] 2 · Write one note per reply in your own words (8')
 # - [ ] 3 · Run one input three times and compare (4')
 # - [ ] 4 · Six failure modes, one instrument each (7')
@@ -42,7 +42,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import evalkit as K
-import bayan
+import assistant
 import pandas as pd
 
 pd.set_option("display.max_colwidth", 120)
@@ -50,9 +50,9 @@ INPUTS = K.read_jsonl("inputs/day1_20.jsonl")
 print(len(INPUTS), "inputs |", sum(i["lang"] == "ar" for i in INPUTS), "in Arabic")
 
 # %% [markdown]
-# ## 1 · Run Bayan on 20 inputs and read the replies (6')
+# ## 1 · Run the assistant on 20 inputs and read the replies (6')
 #
-# `bayan.answer(question, config="A", trial=0)` returns one trace: the question, the passages retrieved, the raw
+# `assistant.answer(question, config="A", trial=0)` returns one trace: the question, the passages retrieved, the raw
 # reply and the parsed reply.
 #
 # ✏️ **Exercise** · Write `run_all(inputs)` that returns one trace per input, with the input's `id` as `trace_id`.
@@ -60,14 +60,14 @@ print(len(INPUTS), "inputs |", sum(i["lang"] == "ar" for i in INPUTS), "in Arabi
 # %%
 def run_all(inputs: list[dict]) -> list[dict]:
     # BEGIN SOLUTION
-    return [bayan.answer(i["question"], config="A", trial=0, trace_id=i["id"]) for i in inputs]
+    return [assistant.answer(i["question"], config="A", trial=0, trace_id=i["id"]) for i in inputs]
     # END SOLUTION
 
 
 try:
     traces = run_all(INPUTS)
 except NotImplementedError:
-    traces = [bayan.answer(i["question"], trace_id=i["id"]) for i in INPUTS]
+    traces = [assistant.answer(i["question"], trace_id=i["id"]) for i in INPUTS]
 K.check(len(traces) == 20 and all(t["raw"] for t in traces), "20 replies, none empty")
 view = pd.DataFrame([{"id": t["id"], "lang": t["lang"], "question": t["question"],
                       "reply": (t["reply"] or {}).get("answer", t["raw"][:80] + " [not JSON]")} for t in traces])
@@ -115,7 +115,7 @@ def three_runs(question: str) -> list[str]:
     # BEGIN SOLUTION
     out = []
     for trial in range(3):
-        t = bayan.answer(question, config="A", trial=trial)
+        t = assistant.answer(question, config="A", trial=trial)
         out.append((t["reply"] or {}).get("answer", t["raw"]))
     return out
     # END SOLUTION
@@ -125,7 +125,7 @@ Q = next(i["question"] for i in INPUTS if i["id"] == "D003")
 try:
     runs = three_runs(Q)
 except NotImplementedError:
-    runs = [(bayan.answer(Q, trial=k)["reply"] or {}).get("answer", "") for k in range(3)]
+    runs = [(assistant.answer(Q, trial=k)["reply"] or {}).get("answer", "") for k in range(3)]
 print(Q)
 for k, r in enumerate(runs):
     print(f"  trial {k}: {r}")
@@ -191,7 +191,7 @@ print(claim)
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Two runs of the same question gave different replies. What does that change in how you test Bayan?
+# 1. Two runs of the same question gave different replies. What does that change in how you test the assistant?
 # <details><summary>Answer</summary>One run is an anecdote: a test must run several times or on many inputs, and report a rate, not a single pass.</details>
 #
 # 2. Why is "the reply promises approval" a model grader's job and not an assertion's?

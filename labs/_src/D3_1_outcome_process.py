@@ -8,7 +8,7 @@
 #
 # Day 3 · Session 1 (Grading a transcript and an outcome) · 25 min.
 #
-# Bayan's renewal agent has four tools: `get_licence`, `fee_quote`, `open_renewal` (a write) and `handoff`. You
+# The office's renewal agent has four tools: `get_licence`, `fee_quote`, `open_renewal` (a write) and `handoff`. You
 # read five of its runs, grade each by the **state it leaves** (outcome) and by **a rule it must follow on the way**
 # (process), and show on all fifty recorded runs what each grader misses on its own.
 #
@@ -224,4 +224,4 @@ print(pd.crosstab(graded["outcome"], graded["fee_rule"]))
 # ## Carry forward
 #
 # `artifacts/D3_1/graded_runs.csv`. Lab 3.2 runs the same two graders over trials; the course's versions are
-# `bayan_suite.agent_outcome` and `bayan_suite.agent_process`.
+# `assistant_suite.agent_outcome` and `assistant_suite.agent_process`.

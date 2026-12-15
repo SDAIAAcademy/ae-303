@@ -9,14 +9,14 @@
 # Day 1 · Session 2 (Traces are the raw material) · 25 min.
 #
 # A reply alone does not tell you why it went wrong. A trace does: the question, what retrieval returned, what was
-# sent to the model, what came back, and how long each step took. You wrap Bayan with a tracer, record traces,
+# sent to the model, what came back, and how long each step took. You wrap the assistant with a tracer, record traces,
 # flatten them into a table a licensing officer can review, and draw a review sample stratified by language.
 #
 # **Reference state.** `data/inputs/trace_inputs_100.jsonl` (100 questions) and `data/traces/traces_100.jsonl`
 # (the same 100 questions, already traced: the starting point of Labs 1.3 and 1.4).
 #
 # **Tasks**
-# - [ ] 1 · Wrap Bayan with a tracer: one span per step (7')
+# - [ ] 1 · Wrap the assistant with a tracer: one span per step (7')
 # - [ ] 2 · Run the inputs and write the traces to a file (6')
 # - [ ] 3 · Flatten the traces into a table (6')
 # - [ ] 4 · Draw a review sample of 50, stratified by language (6')
@@ -42,7 +42,7 @@ import json
 import random
 
 import evalkit as K
-import bayan
+import assistant
 import pandas as pd
 
 INPUTS = K.read_jsonl("inputs/trace_inputs_100.jsonl")
@@ -50,10 +50,10 @@ OUT = K.lab_dir("D1_2")
 print(len(INPUTS), "inputs; outputs go to", OUT.relative_to(K.LABS))
 
 # %% [markdown]
-# ## 1 · Wrap Bayan with a tracer: one span per step (7')
+# ## 1 · Wrap the assistant with a tracer: one span per step (7')
 #
 # `K.Tracer(trace_id, **attributes)` records spans: `with tracer.span("name", **inputs) as s: s["outputs"][...] = ...`.
-# Bayan's steps are `bayan.build_messages(question, config)` (retrieval and prompt), `K.chat(...)` (the model call)
+# The assistant's steps are `assistant.build_messages(question, config)` (retrieval and prompt), `K.chat(...)` (the model call)
 # and `K.parse_json(text)` (parsing).
 #
 # ✏️ **Exercise** · Write `traced_answer(inp)` with three spans, `retrieve`, `model_call` and `parse`, and return
@@ -64,7 +64,7 @@ def traced_answer(inp: dict, config: str = "A") -> dict:
     tracer = K.Tracer(inp["id"], lang=inp["lang"], config=config)
     # BEGIN SOLUTION
     with tracer.span("retrieve", question=inp["question"]) as s:
-        messages, hits = bayan.build_messages(inp["question"], config)
+        messages, hits = assistant.build_messages(inp["question"], config)
         s["outputs"]["docs"] = [h["doc"] for h in hits]
     with tracer.span("model_call", model=K.MODEL if K.backend() == "live" else "standin") as s:
         reply = K.chat(messages, json_mode=True, config=config)
@@ -111,7 +111,7 @@ else:
 # %% [markdown]
 # ## 3 · Flatten the traces into a table (6')
 #
-# A reviewer reads rows, not nested JSON. The supplied `traces_100.jsonl` has Bayan's own trace format (one
+# A reviewer reads rows, not nested JSON. The supplied `traces_100.jsonl` has the assistant's own trace format (one
 # record per answer, with `retrieved`, `raw`, `reply`, tokens and latency).
 #
 # ✏️ **Exercise** · Write `flatten(trace)` returning one row: `id`, `lang`, `question`, `docs` (retrieved ids

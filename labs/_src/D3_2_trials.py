@@ -8,13 +8,13 @@
 #
 # Day 3 · Session 2 (Consistency over repeated trials) · 25 min.
 #
-# The same task can succeed on one run and fail on the next. You run Bayan's agent on ten tasks, five trials each,
+# The same task can succeed on one run and fail on the next. You run the assistant's agent on ten tasks, five trials each,
 # inside a fixed budget of model calls, and report two different numbers: the chance that **at least one** of k
 # trials succeeds (pass@k) and the chance that **all** k succeed (pass^k). For an assistant that serves the public,
 # every applicant gets one try: the second number is the one that matters.
 #
-# **Reference state.** `data/agent/tasks.jsonl` and `bayan.agent_run`; `bayan_suite.agent_outcome` and
-# `bayan_suite.agent_process` are the graders of Lab 3.1. `data/reference/agent_runs_50.jsonl` holds the same fifty
+# **Reference state.** `data/agent/tasks.jsonl` and `assistant.agent_run`; `assistant_suite.agent_outcome` and
+# `assistant_suite.agent_process` are the graders of Lab 3.1. `data/reference/agent_runs_50.jsonl` holds the same fifty
 # runs recorded with the stand-in. The evidence for LO5 is the results table: success in every trial and in any
 # trial per task, the cost per completed task, and pass^k with its interval.
 #
@@ -45,8 +45,8 @@ import random
 from math import comb
 
 import evalkit as K
-import bayan
-import bayan_suite as REF
+import assistant
+import assistant_suite as REF
 import pandas as pd
 
 TASKS = K.read_jsonl("agent/tasks.jsonl")
@@ -111,7 +111,7 @@ rows, runs = [], []
 try:
     for task in TASKS:
         for trial in range(1, TRIALS + 1):
-            run = bayan.agent_run(task, trial=trial, budget=BUDGET)
+            run = assistant.agent_run(task, trial=trial, budget=BUDGET)
             runs.append(run)
             rows.append({"task": task["id"], "kind": task["kind"], "lang": task["lang"], "trial": trial,
                          "outcome": REF.agent_outcome(task, run), "process": REF.agent_process(run),

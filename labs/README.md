@@ -1,6 +1,6 @@
 # Evaluation-Driven Development for Language Model Applications: labs
 
-Notebooks for the SDAIA Academy course **AE-303 Evaluation-Driven Development for Language Model Applications (التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية)**. Every lab works on **Bayan (بيان)**, the bilingual assistant of the case organisation, **a fictional city licensing office** that issues shop, cafe, home-business, signage and food-truck licences. Each lab starts from a supplied reference state and has a solution, so none depends on an earlier one.
+Notebooks for the SDAIA Academy course **AE-303 Evaluation-Driven Development for Language Model Applications (التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية)**. Every lab works on the bilingual assistant of the case organisation, **a fictional city licensing office** that issues shop, cafe, home-business, signage and food-truck licences. Each lab starts from a supplied reference state and has a solution, so none depends on an earlier one.
 
 Nothing runs a model on your machine: a laptop processor or a Colab CPU runtime is enough.
 
@@ -22,18 +22,18 @@ On Windows, if an import fails with "The filename or extension is too long", set
 
 ## The scripted stand-in model
 
-`standin.py` answers in place of a model. As Bayan it looks the question up in the case's item table, writes the right answer and plants failure modes at fixed rates per configuration; as a grader it applies keyword patterns that widen when the grader prompt describes implied promises and hedges; as the agent it follows a plan per task and departs from it at fixed rates per trial. It is a script, not a language model: it lets everyone reproduce the same numbers, and the reference runs in `data/reference/` were recorded with it. With a live model your numbers will differ.
+`standin.py` answers in place of a model. As the assistant it looks the question up in the case's item table, writes the right answer and plants failure modes at fixed rates per configuration; as a grader it applies keyword patterns that widen when the grader prompt describes implied promises and hedges; as the agent it follows a plan per task and departs from it at fixed rates per trial. It is a script, not a language model: it lets everyone reproduce the same numbers, and the reference runs in `data/reference/` were recorded with it. With a live model your numbers will differ.
 
 | Setting (`.env`) | Default | Notes |
 |---|---|---|
 | `OPENROUTER_API_KEY` | empty | empty means the stand-in |
-| `EVAL_MODEL` | `google/gemma-4-31b-it:free` | Bayan's model; any free model with JSON output |
+| `EVAL_MODEL` | `google/gemma-4-31b-it:free` | The assistant's model; any free model with JSON output |
 | `EVAL_GRADER_MODEL` | `google/gemma-4-26b-a4b-it:free` | the model grader of Day 2 |
 | `EVAL_FALLBACKS` | `google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-super-vl:free` | tried in order when a model is busy |
 | `EVAL_STANDIN` | `0` | `1` forces the stand-in |
 | `EVAL_QUICK` | `0` | `1` cuts the number of live calls (the stand-in always runs full size) |
 | `EVAL_CACHE` | `1` | `0` sends every request again: needed for fresh samples in repeated trials |
-| `EVAL_TEMPERATURE` | `0.7` | sampling temperature of Bayan and its agent on a live model; the grader always runs at 0 |
+| `EVAL_TEMPERATURE` | `0.7` | sampling temperature of the assistant and its agent on a live model; the grader always runs at 0 |
 
 Free models change often. If a default disappears, pick another free model from <https://openrouter.ai/models?max_price=0>.
 
@@ -72,21 +72,21 @@ Synthetic and deterministic (seed 303, written by `prepare_data.py`); no real pe
 | Policy | `data/policy/LP-01 … LP-08` (`.json` and `.md`) | bilingual documents: scope, fees 2025 (LP-02, superseded), documents, processing times, renewal, home business, fees 2026 (LP-07), complaints and personal data |
 | Case | `data/case/licences.json`, `data/case/items.jsonl` | 60 licences (synthetic contact numbers, personal data in the case's terms); 300 questions with expected facts |
 | Inputs | `data/inputs/` | 20 questions for Lab 1.1, 100 for the traces |
-| Traces | `data/traces/traces_100.jsonl` | Bayan's 100 traces (configuration A, stand-in) |
+| Traces | `data/traces/traces_100.jsonl` | The assistant's 100 traces (configuration A, stand-in) |
 | Labels | `data/labels/` | a second reader's codes on 50 traces; 60 answers labelled for over-promising (train, dev, held-out); an audit of 360 live answers, 30 per intent and language (Lab 2.4) |
 | Agent | `data/agent/tasks.jsonl`, `data/agent/sample_runs.jsonl` | ten renewal tasks; five recorded runs |
 | Golden set | `data/golden/` | 120 items; `golden_v1.jsonl` (113 items, seven overlaps with prompt examples removed) frozen with its manifest |
 | Online | `data/online/` | a week of synthetic production logs (Lab 4.3); the production mix of four weeks (Labs 2.4, 3.4); two weeks of a randomised A/B test with its plan (Lab 4.4) |
 | Reference states | `data/reference/` | every lab's starting point and safety net |
-| Prompt examples | `data/prompt_examples.jsonl` | the six few-shot examples in Bayan's prompt |
+| Prompt examples | `data/prompt_examples.jsonl` | the six few-shot examples in the assistant's prompt |
 
 ## Modules
 
 | File | What it is |
 |---|---|
 | `evalkit.py` | paths, quick mode, reference states; `chat()` (live model with cache, or the stand-in); `Suite`, the small harness; statistics (`wilson`, `bootstrap`, `percentile`, `rogan_gladen`); Arabic `normalize`; `Tracer` |
-| `bayan.py` | the assistant: retrieval, the prompts of configurations A, B and v3, `answer()`; the agent with its tools and `agent_run()` |
-| `bayan_suite.py` | the course's reference suite (from Day 3 on), the reference over-promise grader, and the agent's outcome and process graders |
+| `assistant.py` | the assistant: retrieval, the prompts of configurations A, B and v3, `answer()`; the agent with its tools and `agent_run()` |
+| `assistant_suite.py` | the course's reference suite (from Day 3 on), the reference over-promise grader, and the agent's outcome and process graders |
 | `standin.py` | the scripted stand-in model |
 | `case.py` | the facts of the case: fees, documents, processing times |
 | `compare.py` | A against B in one JSON: quality with the paired interval, cost, latency, the decision (Labs 3.3, 3.4); `--rerun` answers the items again |

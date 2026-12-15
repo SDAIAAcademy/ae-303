@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""The release gate for Bayan: run the suite on golden v1 and fail when a critical failure mode gets worse.
+"""The release gate for the assistant: run the suite on golden v1 and fail when a critical failure mode gets worse.
 
     python ci/eval_gate.py --config A --write-baseline     # record the baseline (once, on the released version)
     python ci/eval_gate.py --config v3                     # gate a change: exit 1 if a critical mode regressed
@@ -28,8 +28,8 @@ LABS = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(LABS))
 
 import evalkit as K  # noqa: E402
-import bayan  # noqa: E402
-import bayan_suite as REF  # noqa: E402
+import assistant  # noqa: E402
+import assistant_suite as REF  # noqa: E402
 
 Z = 1.959963984540054
 
@@ -51,7 +51,7 @@ def verify_golden(path: Path, manifest: Path) -> dict:
 def measure(config: str, golden: list[dict]) -> dict:
     traces = []
     for it in golden:
-        t = bayan.answer(it["question"], config=config, trace_id=it["id"])
+        t = assistant.answer(it["question"], config=config, trace_id=it["id"])
         t["item"] = it["id"]
         traces.append(t)
     return REF.suite().run(traces).by_mode()

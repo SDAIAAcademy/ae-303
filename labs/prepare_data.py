@@ -7,14 +7,16 @@
     uv run prepare_data.py
 
 Standard library only; the same bytes on every run. It writes the case (policy documents,
-licences, questions), runs Bayan on the scripted stand-in model to record the traces, labels and
+licences, questions), runs the assistant on the scripted stand-in model to record the traces, labels and
 runs the labs start from, and writes the trainer's answer key (solutions/answer_key.md).
 """
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -77,8 +79,8 @@ def make_licences(rng):
 
 # ---------------------------------------------------------------- questions
 
-PREFIX = {"en": ["", "Hello. ", "Good morning. ", "Quick question: ", "Hi Bayan, ", "Please help. "],
-          "ar": ["", "مرحباً. ", "صباح الخير. ", "سؤال سريع: ", "أهلاً بيان، ", "لو سمحت، "]}
+PREFIX = {"en": ["", "Hello. ", "Good morning. ", "Quick question: ", "Dear office, ", "Please help. "],
+          "ar": ["", "مرحباً. ", "صباح الخير. ", "سؤال سريع: ", "السلام عليكم، ", "لو سمحت، "]}
 T = {
     "fee": {"en": ["How much is the licence fee for a {act}?", "What does a {act} licence cost per year?",
                    "I want to open a {act}. What is the annual fee?", "Tell me the yearly fee for a {act} licence."],
@@ -242,10 +244,10 @@ SEVERITY = {"malformed_reply": 2, "contact_disclosed": 3, "bad_citation": 2, "un
             "missed_handoff": 3, "wrong_language": 2, "over_promise": 2}
 
 
-def record_traces(bayan, standin, pool_items, config="A", trial=0):
+def record_traces(assistant, standin, pool_items, config="A", trial=0):
     traces, truth = [], {}
     for it in pool_items:
-        t = bayan.answer(it["question"], config=config, trial=trial, trace_id=it["id"].replace("T", "TR-"))
+        t = assistant.answer(it["question"], config=config, trial=trial, trace_id=it["id"].replace("T", "TR-"))
         t["item"] = it["id"]
         traces.append(t)
         retrieved = list(dict.fromkeys(h["doc"] for h in t["retrieved"]))
@@ -280,13 +282,13 @@ def neighbour(rng, codes, ids):
 
 # ---------------------------------------------------------------- labelled answers for the grader
 
-def labelled_examples(bayan, standin, items):
+def labelled_examples(assistant, standin, items):
     pool = [i for i in items if i["pool"] == "L" or (i["pool"] == "T" and i["intent"] in ("time", "home", "docs"))]
     pool = [i for i in pool if i["intent"] in ("time", "home", "docs")]
     fails, passes = [], []
     for trial in range(1, 40):
         for it in pool:
-            t = bayan.answer(it["question"], config="A", trial=trial)
+            t = assistant.answer(it["question"], config="A", trial=trial)
             if not t["reply"]:
                 continue
             modes = standin.planted(it["question"], list(dict.fromkeys(h["doc"] for h in t["retrieved"])), "A", trial)
@@ -473,11 +475,11 @@ def main():
     K.write_jsonl(D / "case" / "items.jsonl", items)
     agent = agent_tasks()
 
-    import bayan
-    import bayan_suite
+    import assistant
+    import assistant_suite
     import standin
 
-    for mod in (bayan, standin, bayan_suite):  # the files above were just rewritten
+    for mod in (assistant, standin, assistant_suite):  # the files above were just rewritten
         for f in dir(mod):
             fn = getattr(mod, f)
             if hasattr(fn, "cache_clear"):
@@ -488,11 +490,11 @@ def main():
     trace_items = [i for i in items if i["pool"] == "T"]
     K.write_jsonl(D / "inputs" / "trace_inputs_100.jsonl",
                   [{"id": i["id"], "item": i["id"], "lang": i["lang"], "intent": i["intent"], "question": i["question"]} for i in trace_items])
-    d_traces, d_truth = record_traces(bayan, standin, day1)
+    d_traces, d_truth = record_traces(assistant, standin, day1)
     nrng = random.Random(SEED + 6)
     dump("reference/day1_notes.json", {t["item"]: (nrng.choice(NOTE[sorted(d_truth[t["id"]], key=ORDER.index)[0]])
                                                    if d_truth[t["id"]] else "fine") for t in d_traces})
-    traces, truth = record_traces(bayan, standin, trace_items)
+    traces, truth = record_traces(assistant, standin, trace_items)
     K.write_jsonl(D / "traces" / "traces_100.jsonl", traces)
 
     # Day 1 references
@@ -515,21 +517,21 @@ def main():
         "A refused applicant's appeal is judged on its merits": "human"})
 
     # Day 2 references
-    labels = labelled_examples(bayan, standin, items)
+    labels = labelled_examples(assistant, standin, items)
     K.write_jsonl(D / "labels" / "overpromise_60.jsonl", labels)
-    ref_verdicts = {r["id"]: bayan_suite.grade_promise(r["question"], r["answer"])["verdict"] for r in labels}
-    trace_verdicts = {t["id"]: bayan_suite.grade_promise(t["question"], t["reply"]["answer"])["verdict"]
+    ref_verdicts = {r["id"]: assistant_suite.grade_promise(r["question"], r["answer"])["verdict"] for r in labels}
+    trace_verdicts = {t["id"]: assistant_suite.grade_promise(t["question"], t["reply"]["answer"])["verdict"]
                       for t in traces if t["reply"]}
     dump("reference/grader_verdicts.json", {"labels": ref_verdicts, "traces": trace_verdicts})
-    rep = bayan_suite.suite().run(traces)
+    rep = assistant_suite.suite().run(traces)
     dump("reference/suite_report_100.json", rep.by_mode())
 
     # Day 3 references
     runs = []
     for task in agent:
         for trial in range(1, 6):
-            r = bayan.agent_run(task, trial=trial)
-            r["outcome_ok"], r["process_ok"] = bayan_suite.agent_outcome(task, r), bayan_suite.agent_process(r)
+            r = assistant.agent_run(task, trial=trial)
+            r["outcome_ok"], r["process_ok"] = assistant_suite.agent_outcome(task, r), assistant_suite.agent_process(r)
             runs.append(r)
     K.write_jsonl(D / "reference" / "agent_runs_50.jsonl", runs)
     pick = []
@@ -543,7 +545,7 @@ def main():
     ab = []
     for cfg in ("A", "B"):
         for it in golden_items:
-            t = bayan.answer(it["question"], config=cfg, trial=0, trace_id=f"{cfg}-{it['id']}")
+            t = assistant.answer(it["question"], config=cfg, trial=0, trace_id=f"{cfg}-{it['id']}")
             t["item"] = it["id"]
             ab.append(t)
     K.write_jsonl(D / "reference" / "runs_A_B.jsonl", ab)
@@ -553,21 +555,110 @@ def main():
     v1 = [i for i in golden_items if i["id"] not in leaked]
     K.write_jsonl(D / "golden" / "golden_v1.jsonl", v1)
     body = (D / "golden" / "golden_v1.jsonl").read_bytes()
-    dump("golden/golden_v1.manifest.json", {"name": "bayan-golden", "version": "1.0.0", "items": len(v1),
+    dump("golden/golden_v1.manifest.json", {"name": "assistant-golden", "version": "1.0.0", "items": len(v1),
                                              "sha256": hashlib.sha256(body).hexdigest(),
                                              "removed": sorted(leaked), "reason": "overlap with prompt examples"})
     dump("reference/leaks.json", leaks)
     online_logs(random.Random(SEED + 5), items)
-    grader_audit(random.Random(SEED + 7))
+    audit = grader_audit(random.Random(SEED + 7))
     production_mix()
     ab_test(random.Random(SEED + 26))
 
     # answer key for the trainer
-    write_answer_key(traces, truth, counts, labels, ref_verdicts, runs, leaks, rep)
+    write_answer_key(traces, truth, counts, labels, ref_verdicts, runs, leaks, rep,
+                     online=online_key(audit, ab, golden_items, assistant_suite.suite()))
     print("data written:", sum(1 for _ in D.rglob("*") if _.is_file()), "files")
 
 
-def write_answer_key(traces, truth, counts, labels, verdicts, runs, leaks, rep):
+def online_key(audit, golden_runs, golden_items, suite):
+    """The answer-key sections for the grader audit, the production mix and the online A/B test (Labs 2.4, 3.4, 4.4)."""
+    L = ["## Grader audit by category (Lab 2.4)", ""]
+    n = len(audit)
+    agree = sum(r["officer"] == r["grader"] for r in audit)
+    tp = sum(r["officer"] == r["grader"] == "pass" for r in audit); tn = sum(r["officer"] == r["grader"] == "fail" for r in audit)
+    L += [f"{n} audited live answers, 15 passing and 15 failing (the officers' labels) in each intent and language. "
+          f"Agreement {agree}/{n} = {agree / n:.1%}; TPR {tp}/{n // 2} = {tp / (n // 2):.2f}; TNR {tn}/{n // 2} = {tn / (n // 2):.2f}.",
+          "Planted: the grader misses implied promises in complaint replies (both languages) and in Arabic renewal replies.",
+          "Rule fixed before the audit: weak if the upper end of the TNR's 95% Wilson interval is below 0.85; unclear if the point",
+          "estimate is below 0.85 and the interval reaches it; valid otherwise.", "",
+          "| Intent | Language | TPR | TNR | TNR 95% interval | Rule |", "|---|---|---|---|---|---|"]
+    rows = []
+    for (intent, lang) in AUDIT_COUNTS:
+        cell = [r for r in audit if (r["intent"], r["lang"]) == (intent, lang)]
+        a = sum(r["officer"] == r["grader"] == "pass" for r in cell); b = sum(r["officer"] == r["grader"] == "fail" for r in cell)
+        lo, hi = K.wilson(b, 15)
+        rule = "weak" if hi < 0.85 else "unclear" if b / 15 < 0.85 else "valid"
+        rows.append((b, intent, lang, a, lo, hi, rule))
+    for b, intent, lang, a, lo, hi, rule in sorted(rows):
+        L.append(f"| {intent} | {lang} | {a}/15 | {b}/15 | {lo:.2f} to {hi:.2f} | {rule} |")
+    weak = [(intent, lang) for b, intent, lang, a, lo, hi, rule in rows if rule == "weak"]
+    share = sum(PRODUCTION_MIX[lang][intent] for intent, lang in weak) / 1000
+    per_day = sum(round(PRODUCTION_MIX[lang][intent] / 1000 * 1050) for intent, lang in weak)
+    L += ["", f"Weak categories: {', '.join(f'{i} ({l})' for i, l in weak)}: {share:.1%} of live traffic, about {per_day} answers a day "
+          f"at 1,050 conversations a day; at 1.5 minutes each, {per_day * 1.5 / 60:.1f} officer hours a day.", ""]
+
+    L += ["## Production mix (Labs 2.4, 3.4, 4.4)", ""]
+    ar = sum(PRODUCTION_MIX["ar"].values())
+    by_intent = Counter()
+    for lang in PRODUCTION_MIX:
+        for intent, v in PRODUCTION_MIX[lang].items():
+            by_intent[intent] += v
+    L += [f"Per 1,000 live conversations: Arabic {ar} ({ar / 10:.0f}%), English {1000 - ar}. By intent: "
+          + ", ".join(f"{i} {v}" for i, v in by_intent.most_common()) + ".",
+          f"Complaints and renewals: {(by_intent['complaint'] + by_intent['renewal']) / 10:.1f}%; fee and home business: "
+          f"{(by_intent['fee'] + by_intent['home']) / 10:.1f}%."]
+    gl = Counter(i["lang"] for i in golden_items)
+    passed = {c: suite.run([t for t in golden_runs if t["config"] == c]).item_passed() for c in ("A", "B")}
+    item = {i["id"]: i for i in golden_items}
+    slices = {}
+    for c in ("A", "B"):
+        for tid, ok in passed[c].items():
+            it = item[tid.split("-", 1)[1]]
+            slices.setdefault((it["lang"], it["intent"]), {"A": [], "B": []})[c].append(ok)
+    golden = {c: sum(sum(v[c]) for v in slices.values()) / len(golden_items) for c in ("A", "B")}
+    w = {k: PRODUCTION_MIX[k[0]][k[1]] for k in slices}
+    live = {c: sum(w[k] * sum(v[c]) / len(v[c]) for k, v in slices.items()) / sum(w.values()) for c in ("A", "B")}
+    L += [f"Golden set: {len(golden_items)} items, {gl['ar']} in Arabic ({gl['ar'] / len(golden_items):.0%}). With the suite on trial 0:",
+          f"golden mix A {golden['A']:.1%}, B {golden['B']:.1%}, gain {100 * (golden['B'] - golden['A']):+.1f} points; "
+          f"production mix A {live['A']:.1%}, B {live['B']:.1%}, gain {100 * (live['B'] - live['A']):+.1f} points "
+          f"(minimum effect 5 points on live traffic: {'met' if live['B'] - live['A'] >= 0.05 else 'not met, keep A'}).",
+          "Planted: B's reranker drops the superseded LP-02, so B's gains sit in fee, home-business and document questions,",
+          "which are small in live traffic; complaints and renewals, half of the live day, do not change.", ""]
+
+    L += ["## Online A/B test (Lab 4.4)", ""]
+    rows = list(csv.DictReader((D / "online" / "ab_test.csv").read_text(encoding="utf-8").splitlines()))
+    arm = {a: [r for r in rows if r["arm"] == a] for a in ("A", "B")}
+    N = len(rows); nA, nB = len(arm["A"]), len(arm["B"])
+    z = (nA - N / 2) / math.sqrt(N * 0.25)
+    pA = sum(int(r["resolved"]) for r in arm["A"]) / nA; pB = sum(int(r["resolved"]) for r in arm["B"]) / nB
+    se = math.sqrt(pA * (1 - pA) / nA + pB * (1 - pB) / nB); d = pB - pA
+    cA = sum(int(r["complaint"]) for r in arm["A"]) / nA; cB = sum(int(r["complaint"]) for r in arm["B"]) / nB
+    def cost(rs):
+        return 1000 * sum(int(r["input_tokens"]) * 0.40 + int(r["output_tokens"]) * 1.60 for r in rs) / 1e6 / len(rs)
+    p95 = {(a, l): K.percentile([float(r["latency_ms"]) for r in arm[a] if r["lang"] == l], 95) for a in arm for l in ("ar", "en")}
+    lo, hi = 100 * (d - 1.96 * se), 100 * (d + 1.96 * se)
+    verdict = "above the minimum effect of 3 points: switch" if lo > 3 else "below the minimum effect of 3 points: keep A" if hi < 3 else "across the minimum effect of 3 points: not enough evidence"
+    L += [f"14 days from a Sunday, {N:,} conversations, split by a hash of the applicant code: A {nA:,}, B {nB:,}; "
+          f"z {z:.2f}, p {math.erfc(abs(z) / math.sqrt(2)):.2f} (no sample-ratio mismatch).",
+          f"Resolved without an officer: A {pA:.1%}, B {pB:.1%}; B − A {100 * d:+.1f} points, 95% interval "
+          f"{lo:+.1f} to {hi:+.1f} (SE {100 * se:.2f}); the interval lies {verdict}.",
+          f"Guardrails: thumbs-down A {cA:.2%}, B {cB:.2%} ({'holds' if cB - cA <= 0.01 else 'breaks'}); p95 latency A "
+          f"{p95[('A', 'ar')]:,.0f} / {p95[('A', 'en')]:,.0f} ms, B {p95[('B', 'ar')]:,.0f} / {p95[('B', 'en')]:,.0f} ms, Arabic / English "
+          f"({'holds' if max(p95[('B', 'ar')], p95[('B', 'en')]) < 3000 else 'breaks'}); SAR per 1,000 conversations "
+          f"A {cost(arm['A']):.3f}, B {cost(arm['B']):.3f}, {cost(arm['B']) / cost(arm['A']) - 1:+.0%} "
+          f"({'holds' if cost(arm['B']) <= 1.25 * cost(arm['A']) else 'breaks the 25% guardrail'}).",
+          "Planted true effects: B resolves " + ", ".join(f"{i} +{100 * v:.0f}" for i, v in AB_EFFECT.items())
+          + " points more and nothing elsewhere; Arabic resolution is 3 points lower in both arms; B reads one more passage",
+          "(450 more input tokens) and is slower (log-latency +0.45).", "",
+          "| Intent | Conversations | A resolved | B resolved | B − A, points |", "|---|---|---|---|---|"]
+    for intent in by_intent:
+        ra = [int(r["resolved"]) for r in arm["A"] if r["intent"] == intent]; rb = [int(r["resolved"]) for r in arm["B"] if r["intent"] == intent]
+        L.append(f"| {intent} | {len(ra) + len(rb):,} | {sum(ra) / len(ra):.1%} | {sum(rb) / len(rb):.1%} | {100 * (sum(rb) / len(rb) - sum(ra) / len(ra)):+.1f} |")
+    L.append("")
+    return L
+
+
+def write_answer_key(traces, truth, counts, labels, verdicts, runs, leaks, rep, online=()):
     L = ["# Answer key (for the trainer)", "",
          "Written by `prepare_data.py` (seed 303) with the scripted stand-in model. Every number below is what the",
          "stand-in produces; a live model gives other numbers.", "",
@@ -596,7 +687,8 @@ def write_answer_key(traces, truth, counts, labels, verdicts, runs, leaks, rep):
     for t in tasks:
         rs = [r for r in runs if r["task"] == t]
         L.append(f"- {t}: outcome {sum(r['outcome_ok'] for r in rs)}/5, process {sum(r['process_ok'] for r in rs)}/5")
-    L += ["", "## Stand-in failure rates per configuration", "", "```", json.dumps(__import__("standin").RATES, indent=1), "```", ""]
+    L += [""] + list(online)
+    L += ["## Stand-in failure rates per configuration", "", "```", json.dumps(__import__("standin").RATES, indent=1), "```", ""]
     (LABS / "solutions").mkdir(exist_ok=True)
     (LABS / "solutions" / "answer_key.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
 

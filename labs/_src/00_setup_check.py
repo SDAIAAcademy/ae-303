@@ -35,11 +35,11 @@ for name in ("numpy", "pandas", "scipy", "statsmodels"):
 print("missing libraries:", missing or "none")
 
 import evalkit as K
-import bayan
+import assistant
 
 traces = K.read_jsonl("traces/traces_100.jsonl")
 print(len(traces), "supplied traces read")
-t = bayan.answer("How much is the licence fee for a cafe?")
+t = assistant.answer("How much is the licence fee for a cafe?")
 print("backend:", t["backend"], "| reply:", t["raw"][:160])
 K.check(not missing and len(traces) == 100 and bool(t["raw"]), "ready for Day 1")
 

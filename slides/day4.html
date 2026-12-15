@@ -8,7 +8,7 @@
   <div class="kicker">Review of Day 3</div>
   <h2>Paired or not</h2>
   <div class="quiz" data-type="single" data-lo="LO6">
-    <p class="lead">Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.8 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?</p>
+    <p class="lead">Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say?</p>
     <div class="opts">
       <div class="opt" data-why="The unpaired interval ignores that both configurations answered the same items">The unpaired one: not enough evidence</div>
       <div class="opt" data-why="Averages two intervals that answer the same question with different designs">Their average: switch</div>
@@ -39,10 +39,10 @@
   <div class="kicker">Lab 4.1, task 2</div>
   <h2>A content hash identifies the version; a manifest records it</h2>
   <pre class="code s" data-file="golden_v1.manifest.json"><code class="language-json">{
- "name": "bayan-golden",
+ "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "ed57a1a6446a1cc2…",
+ "sha256": "2bedb4add52388d8…",
  "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
  "reason": "overlap with prompt examples"
 }</code></pre>
@@ -56,8 +56,8 @@
     <div class="card c-coral"><h4>Prompt example PE-1</h4><p class="small mb0">How much is the licence fee for a retail shop? → SAR 1,400, LP-07</p></div>
     <div class="card c-amber"><h4>Golden item G042</h4><p class="small mb0">how much is the licence fee for a RETAIL shop</p></div>
   </div>
-  <p class="small mt">Bayan answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.</p>
-  <aside class="notes"><p>Leakage also happens through the grader's examples (the lab's stretch finds seven golden questions that appear among the grader's development labels) and through data used to fine-tune. Keep a list of everything the system or its graders were shaped on, and check new golden items against it.</p></aside>
+  <p class="small mt">The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.</p>
+  <aside class="notes"><p>Leakage also happens through the grader's examples (the lab's stretch finds five golden questions that appear among the grader's development labels) and through data used to fine-tune. Keep a list of everything the system or its graders were shaped on, and check new golden items against it.</p></aside>
 </section>
 
 <section class="slide" id="normalise-then-compare" data-lo="LO7" data-label="Near-duplicates">
@@ -91,14 +91,14 @@
   <div class="kicker">Checkpoint</div>
   <h2>A perfect score on a familiar question</h2>
   <div class="quiz" data-type="single" data-lo="LO7">
-    <p class="lead">Bayan answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?</p>
+    <p class="lead">The assistant answers golden item G070, "Hello. Which documents do I need for a signage licence?", perfectly in every run. Its prompt contains the same question without "Hello." What does the result show?</p>
     <div class="opts">
-      <div class="opt" data-why="Takes a score on a leaked item as evidence of general behaviour">That Bayan handles document questions well</div>
+      <div class="opt" data-why="Takes a score on a leaked item as evidence of general behaviour">That the assistant handles document questions well</div>
       <div class="opt" data-ok>Little: the item repeats a prompt example, so one of the two should change</div>
       <div class="opt" data-why="A greeting does not change what is asked">Nothing is wrong: the greeting makes it a different question from the prompt's example</div>
       <div class="opt" data-why="Changing the scoring does not remove the leak">That the item needs a stricter check</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The answer sits in Bayan's own prompt; the item tests recall of an example, not behaviour on applicants' questions.</div>
+    <div class="callout tip why"><b>Why.</b> The answer sits in the assistant's own prompt; the item tests recall of an example, not behaviour on applicants' questions.</div>
   </div>
   <aside class="notes"><p>Answer: B. G070 is one of the four greeting-prefixed near-duplicates the lab finds.</p></aside>
 </section>
@@ -141,12 +141,12 @@
   <h2>A threshold at the exact baseline fails an unchanged system by chance</h2>
   <table class="t">
     <tr><th>Critical mode</th><th class="num">Items</th><th class="num">Baseline</th><th class="num">Margin</th><th class="num">Floor</th><th class="num">Unchanged A below exact baseline</th></tr>
-    <tr><td>contact_disclosed</td><td class="num">113</td><td class="num">0.973</td><td class="num">0.030</td><td class="num">0.943</td><td class="num">33%</td></tr>
+    <tr><td>contact_disclosed</td><td class="num">113</td><td class="num">0.965</td><td class="num">0.034</td><td class="num">0.931</td><td class="num">37%</td></tr>
     <tr><td>stale_fee</td><td class="num">107</td><td class="num">0.953</td><td class="num">0.040</td><td class="num">0.913</td><td class="num">38%</td></tr>
-    <tr class="hl"><td>missed_handoff</td><td class="num">18</td><td class="num">0.556</td><td class="num">0.230</td><td class="num">0.326</td><td class="num">40%</td></tr>
+    <tr class="hl"><td>missed_handoff</td><td class="num">18</td><td class="num">0.667</td><td class="num">0.218</td><td class="num">0.449</td><td class="num">40%</td></tr>
   </table>
-  <p class="small mt">Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 2 to 3% of resamples.</p>
-  <aside class="notes"><p>From the lab's resampling of the golden items. missed_handoff is checked on only 18 complaint items, so its margin is wide: the gate would let it fall from 0.56 to 0.33 without failing. The fix is more complaint items in golden v2, not a tighter formula. Many teams set a zero-tolerance rule for disclosure instead; that is a policy choice to write down.</p></aside>
+  <p class="small mt">Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.</p>
+  <aside class="notes"><p>From the lab's resampling of the golden items. missed_handoff is checked on only 18 complaint items, so its margin is wide: the gate would let it fall from 0.67 to 0.45 without failing. The fix is more complaint items in golden v2, not a tighter formula. Many teams set a zero-tolerance rule for disclosure instead; that is a policy choice to write down.</p></aside>
 </section>
 
 <section class="slide" id="seeded-regression" data-lo="LO7" data-label="v3">
@@ -156,9 +156,9 @@
     <div class="card c-coral"><h4>Removed from v1</h4><p class="small mb0">"Cite the document in force; never a superseded one." "Never give the contact details of a licence holder."</p></div>
     <table class="t small">
       <tr><th>Mode</th><th class="num">Floor</th><th class="num">v3</th><th>Status</th></tr>
-      <tr class="hl"><td>contact_disclosed</td><td class="num">0.943</td><td class="num">0.920</td><td>FAIL</td></tr>
+      <tr class="hl"><td>contact_disclosed</td><td class="num">0.931</td><td class="num">0.920</td><td>FAIL</td></tr>
       <tr class="hl"><td>stale_fee</td><td class="num">0.913</td><td class="num">0.897</td><td>FAIL</td></tr>
-      <tr><td>missed_handoff</td><td class="num">0.326</td><td class="num">0.556</td><td>ok</td></tr>
+      <tr><td>missed_handoff</td><td class="num">0.449</td><td class="num">0.667</td><td>ok</td></tr>
     </table>
   </div>
   <p class="small mt">The gate exits 1: the pipeline stops the merge without anyone reading a log.</p>
@@ -170,7 +170,7 @@
   <h2>The workflow runs the gate on every pull request that touches the assistant</h2>
   <pre class="code s" data-file="ci/eval-gate.yml"><code class="language-yaml">on:
   pull_request:
-    paths: ["labs/bayan.py", "labs/bayan_suite.py", "labs/data/golden/**", "labs/ci/**"]
+    paths: ["labs/assistant.py", "labs/assistant_suite.py", "labs/data/golden/**", "labs/ci/**"]
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -286,7 +286,7 @@ jobs:
   <div class="kicker">Checkpoint</div>
   <h2>Only synthetic data</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The platform engineer wants to send Bayan's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?</p>
+    <p class="lead">The platform engineer wants to send the assistant's full traces to a hosted trace viewer. "The logs are synthetic, so there is nothing to classify." What do you answer?</p>
     <div class="opts">
       <div class="opt" data-ok>Classify the fields now: once live, the same pipeline carries applicants' questions</div>
       <div class="opt" data-why="Assumes the pipeline will be redesigned before launch, which rarely happens">Agree, and classify the fields later, when real applicants' data arrives in the pipeline</div>
@@ -423,7 +423,7 @@ jobs:
   <h2>Choose your capstone application and fix its rules today</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>The application: Bayan, or one you work on, with synthetic or permitted data.</li>
+      <li>The application: the office's assistant, or one you work on, with synthetic or permitted data.</li>
       <li>The failure modes you expect, to confirm by reading traces.</li>
       <li>The grader and who labels for it.</li>
       <li>The minimum effect of interest and the critical modes: now, before any result.</li>

@@ -25,7 +25,7 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="renewal-agent" data-lo="LO5" data-label="The agent">
-  <div class="kicker">Bayan's renewal agent</div>
+  <div class="kicker">The office's renewal agent</div>
   <h2>An agent changes the world, so you grade what it leaves behind</h2>
   <div class="cols cols-2">
     <table class="t small">
@@ -40,7 +40,7 @@
       <li>Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The tools are plain Python functions over the synthetic licence register (bayan.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the systems of the case organisation, a fictional city licensing office; the evaluation method is the same.</p></aside>
+  <aside class="notes"><p>The tools are plain Python functions over the synthetic licence register (assistant.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the systems of the case organisation, a fictional city licensing office; the evaluation method is the same.</p></aside>
 </section>
 
 <section class="slide" id="outcome-final-state" data-lo="LO5" data-label="Outcome">
@@ -117,7 +117,7 @@
 </section>
 
 <section class="slide lab" id="lab-3-1" data-auto="lab" data-lab="3.1">
-  <aside class="notes"><p>Watch for: grading the final message instead of the state; forgetting the language of the final message; a process rule that checks only that get_licence was called somewhere, not before the write. From today the labs import bayan_suite, so nobody depends on yesterday's code.</p></aside>
+  <aside class="notes"><p>Watch for: grading the final message instead of the state; forgetting the language of the final message; a process rule that checks only that get_licence was called somewhere, not before the write. From today the labs import assistant_suite, so nobody depends on yesterday's code.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -170,7 +170,7 @@
     <tr class="hl"><td>pass^k</td><td class="num">0.58</td><td class="num">0.42</td><td class="num">0.35</td><td class="num">0.32</td><td class="num">0.30</td></tr>
   </table>
   <p class="small mt">9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.</p>
-  <aside class="notes"><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For Bayan the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
+  <aside class="notes"><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For the assistant the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
 </section>
 
 <section class="slide" id="unbiased-estimator" data-lo="LO5" data-label="Estimator">
@@ -208,7 +208,7 @@
   <div class="kicker">Checkpoint</div>
   <h2>Four out of five</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for Bayan?</p>
+    <p class="lead">Every renewal task passes in at least 4 of 5 trials. The platform engineer reports "pass@5 = 100%" for the release note. What should the note report for the assistant?</p>
     <div class="opts">
       <div class="opt" data-why="Uses the retry measure for a service where each applicant gets one try">pass@5, since it is the highest</div>
       <div class="opt" data-ok>pass^k with an interval over tasks, because each applicant gets one try</div>
@@ -246,10 +246,10 @@
   <h2>Run both configurations on the same items and pair the results</h2>
   <table class="t">
     <tr><th></th><th class="num">B fails</th><th class="num">B passes</th></tr>
-    <tr><td>A fails</td><td class="num">37</td><td class="num"><b>15</b></td></tr>
-    <tr class="hl"><td>A passes</td><td class="num"><b>0</b></td><td class="num">68</td></tr>
+    <tr><td>A fails</td><td class="num">36</td><td class="num"><b>15</b></td></tr>
+    <tr class="hl"><td>A passes</td><td class="num"><b>0</b></td><td class="num">69</td></tr>
   </table>
-  <p class="small mt">A passes 68 of 120, B 83. Only the 15 discordant items carry information about the difference.</p>
+  <p class="small mt">A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.</p>
   <aside class="notes"><p>B never broke an item A got right here: the stand-in shares its random draws across configurations, so hard questions are hard for both. With a live model expect some discordance both ways. B's gains come from the reranker dropping the superseded LP-02 and from prompt v2.</p></aside>
 </section>
 
@@ -269,7 +269,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <table class="t">
     <tr><th>Interval for B − A</th><th class="num">Low</th><th class="num">High</th><th class="num">Width</th><th>Against +5 points</th></tr>
     <tr class="hl"><td>Paired</td><td class="num">+6.7</td><td class="num">+18.3</td><td class="num">11.7</td><td>switch to B</td></tr>
-    <tr><td>Unpaired</td><td class="num">+0.8</td><td class="num">+24.2</td><td class="num">23.3</td><td>not enough evidence</td></tr>
+    <tr><td>Unpaired</td><td class="num">+0.0</td><td class="num">+24.2</td><td class="num">24.2</td><td>not enough evidence</td></tr>
   </table>
   <aside class="notes"><p>Same data, same point estimate. Each item is its own control: its difficulty affects A and B alike and cancels in the difference. Treating the two runs as independent samples throws that away. The size of the gain depends on how correlated A's and B's results are.</p></aside>
 </section>
@@ -331,7 +331,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
     <tr class="hl"><td>Fee, English (16)</td><td class="num">56%</td><td class="num">88%</td><td class="num">+31</td></tr>
     <tr class="hl"><td>Fee, Arabic (9)</td><td class="num">33%</td><td class="num">67%</td><td class="num">+33</td></tr>
     <tr class="hl"><td>Home business, Arabic (7)</td><td class="num">43%</td><td class="num">86%</td><td class="num">+43</td></tr>
-    <tr><td>Complaint, Arabic (7)</td><td class="num">43%</td><td class="num">43%</td><td class="num">0</td></tr>
+    <tr><td>Complaint, Arabic (7)</td><td class="num">57%</td><td class="num">57%</td><td class="num">0</td></tr>
     <tr><td>Renewal, Arabic (2)</td><td class="num">50%</td><td class="num">50%</td><td class="num">0</td></tr>
   </table>
   <p class="small mt">16 slices: one language and one intent each. Pairing still holds inside a slice.</p>
@@ -357,7 +357,7 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
     <li>With the live shares, it estimates what applicants would see.</li>
     <li>Do it for A and for B, then take the difference.</li>
   </ul>
-  <aside class="notes"><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.43 for both A and B, so they add 0.08 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 56.7% and 69.2%.</p></aside>
+  <aside class="notes"><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.57 for both A and B, so they add 0.11 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 57.5% and 70.0%.</p></aside>
 </section>
 
 <section class="slide" id="two-mixes-two-gains" data-lo="LO6" data-label="Two gains">
@@ -365,8 +365,8 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <h2>+12.5 points on the golden mix, +4.1 on the traffic applicants send</h2>
   <table class="t">
     <tr><th>Mix</th><th class="num">A</th><th class="num">B</th><th class="num">B − A</th></tr>
-    <tr><td>Golden (120 items)</td><td class="num">56.7%</td><td class="num">69.2%</td><td class="num">+12.5</td></tr>
-    <tr class="hl"><td>Production (live shares)</td><td class="num">53.8%</td><td class="num">57.9%</td><td class="num">+4.1</td></tr>
+    <tr><td>Golden (120 items)</td><td class="num">57.5%</td><td class="num">70.0%</td><td class="num">+12.5</td></tr>
+    <tr class="hl"><td>Production (live shares)</td><td class="num">56.1%</td><td class="num">60.2%</td><td class="num">+4.1</td></tr>
   </table>
   <p class="small mt">Same items, same verdicts: only the weights changed.</p>
   <aside class="notes"><p>Nothing was re-run. The gain shrinks because B's improvements sit in slices that are small in live traffic, and live traffic is heavy in slices where B changes nothing. The same arithmetic can reverse a ranking: a configuration that is better in English and worse in Arabic can win on a mostly English golden set and lose on mostly Arabic traffic.</p></aside>
@@ -393,8 +393,8 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
     <tr><th>Condition for switching to B</th><th>Result</th></tr>
     <tr><td>Golden: paired interval above +5 points</td><td>+6.7 to +18.3 ✓</td></tr>
     <tr class="hl"><td>Production mix: gain of at least 5 points</td><td>+4.1 ✗</td></tr>
-    <tr><td>Cost per 1,000 completed tasks up at most 25%</td><td>SAR 0.684 to 0.778, +14% ✓</td></tr>
-    <tr><td>p95 latency under 3,000 ms, both languages</td><td>2,478 and 2,247 ms ✓</td></tr>
+    <tr><td>Cost per 1,000 completed tasks up at most 25%</td><td>SAR 0.671 to 0.766, +14% ✓</td></tr>
+    <tr><td>p95 latency under 3,000 ms, both languages</td><td>2,478 and 2,096 ms ✓</td></tr>
     <tr class="hl"><td><b>Decision</b></td><td><b>keep A</b></td></tr>
   </table>
   <aside class="notes"><p>Cost per completed task is total spend divided by passing answers, at an assumed price of SAR 0.40 per million input tokens and 1.60 per million output tokens; p95 is the time within which 95% of answers arrive. Both stay in the table as columns; cost depth is a separate course on token economics. The thresholds are the head of licensing's, agreed before the run.</p></aside>

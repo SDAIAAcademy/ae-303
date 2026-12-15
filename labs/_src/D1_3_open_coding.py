@@ -10,8 +10,8 @@
 #
 # Open coding is reading. For each trace of the review sample you decide pass or fail, and for a fail you write
 # the **first** thing that went wrong, in plain words. Then you compare your labels with a neighbour's (supplied:
-# a second reader at the office), compute agreement and Cohen's kappa, and settle three disagreements by sharpening
-# the coding guide.
+# a second reader at the office), compute your agreement, read Cohen's kappa as AE-201 taught it, and settle three
+# disagreements by sharpening the coding guide.
 #
 # **Reference state.** `data/traces/traces_100.jsonl`, `data/reference/review_sample.json` (50 ids, stratified by
 # language), `data/labels/neighbour_codes.json` (the second reader's labels on those 50).
@@ -19,9 +19,9 @@
 # **Tasks**
 # - [ ] 1 · Read the coding guide and five worked examples (4')
 # - [ ] 2 · Code traces: pass or fail and the first failure (10')
-# - [ ] 3 · Agreement and kappa with a neighbour's labels (6')
+# - [ ] 3 · Agreement with a neighbour's labels, and where you disagree (6')
 # - [ ] 4 · Settle three disagreements and sharpen the guide (5')
-# - [ ] ✱ Stretch · Compute kappa separately for the Arabic and the English traces
+# - [ ] ✱ Stretch · Agreement and kappa separately for the Arabic and the English traces
 #
 # AI policy: code the traces yourself. The point is what *you* see; a model's codes come on Day 2, checked against yours.
 
@@ -114,41 +114,47 @@ K.check(all(c[0] in ("pass", "fail") and (c[0] == "pass" or c[1]) for c in codes
         "every code is pass or fail, and every fail has a note")
 
 # %% [markdown]
-# ## 3 · Agreement and kappa with a neighbour's labels (6')
+# ## 3 · Agreement with a neighbour's labels, and where you disagree (6')
 #
-# Raw agreement flatters: if most traces pass, two readers who always say "pass" agree often. Cohen's kappa
-# corrects for the agreement expected by chance: κ = (p_o − p_e) / (1 − p_e), where p_o is the observed agreement
-# and p_e the agreement two readers with the same pass rates would reach at random.
+# Agreement is the share of traces both readers label the same way. Raw agreement flatters when most traces pass,
+# which is why AE-201 (labels you can trust) taught Cohen's kappa: it discounts the agreement two readers would reach
+# by chance. Here kappa is read from statsmodels; the time goes to *where* you disagree.
 #
-# ✏️ **Exercise** · Write `cohen_kappa(a, b)` for two lists of `"pass"`/`"fail"` labels.
+# ✏️ **Exercise** · Write `agreement(a, b)` for two lists of `"pass"`/`"fail"` labels, and `split(a, b)`, which counts
+# the disagreements of each kind: you fail and the neighbour passes, and the other way round.
 
 # %%
-def cohen_kappa(a: list[str], b: list[str]) -> float:
+def agreement(a: list[str], b: list[str]) -> float:
     # BEGIN SOLUTION
-    n = len(a)
-    po = sum(x == y for x, y in zip(a, b)) / n
-    pe = sum((a.count(k) / n) * (b.count(k) / n) for k in ("pass", "fail"))
-    return (po - pe) / (1 - pe)
+    return sum(x == y for x, y in zip(a, b)) / len(a)
+    # END SOLUTION
+
+
+def split(a: list[str], b: list[str]) -> dict[str, int]:
+    # BEGIN SOLUTION
+    return {"you fail, neighbour passes": sum(x == "fail" and y == "pass" for x, y in zip(a, b)),
+            "you pass, neighbour fails": sum(x == "pass" and y == "fail" for x, y in zip(a, b))}
     # END SOLUTION
 
 
 mine_l = [codes[t][0] for t in SAMPLE]
 theirs = [NEIGHBOUR[t]["label"] for t in SAMPLE]
-agree = sum(x == y for x, y in zip(mine_l, theirs)) / len(SAMPLE)
+ref_agree = sum(x == y for x, y in zip(mine_l, theirs)) / len(SAMPLE)
 try:
-    kappa = cohen_kappa(mine_l, theirs)
+    agree = agreement(mine_l, theirs)
+    K.check(abs(agree - ref_agree) < 1e-12, "your agreement matches the reference")
 except NotImplementedError:
-    kappa = float("nan")
-from statsmodels.stats.inter_rater import cohens_kappa
+    agree = ref_agree
+    print("agreement is not written yet: the reference value is used below")
+try:
+    print(split(mine_l, theirs))
+except NotImplementedError:
+    print("split is not written yet")
+from statsmodels.stats.inter_rater import cohens_kappa  # recall from AE-201: kappa from the 2 × 2 table
 tab = pd.crosstab(pd.Series(mine_l, name="you"), pd.Series(theirs, name="neighbour"))
 print(tab, "\n")
-ref_kappa = cohens_kappa(tab.reindex(index=["fail", "pass"], columns=["fail", "pass"], fill_value=0).values).kappa
-print(f"agreement {agree:.2f} | kappa {kappa:.2f} | statsmodels {ref_kappa:.2f}")
-if kappa == kappa:  # not NaN: your function ran
-    K.check(abs(kappa - ref_kappa) < 1e-9, "your kappa equals the statsmodels kappa")
-else:
-    kappa = ref_kappa
-    print("cohen_kappa is not written yet: the statsmodels value is used below")
+kappa = cohens_kappa(tab.reindex(index=["fail", "pass"], columns=["fail", "pass"], fill_value=0).values).kappa
+print(f"agreement {agree:.2f} | kappa (statsmodels) {kappa:.2f}")
 
 # %% [markdown]
 # ## 4 · Settle three disagreements and sharpen the guide (5')
@@ -179,21 +185,23 @@ if SETTLED:
             "three disagreements settled, each with a rule")
 
 # %% [markdown]
-# ## ✱ Stretch · Kappa by language
+# ## ✱ Stretch · Agreement and kappa by language
 
 # %%
 # BEGIN SOLUTION
 for lang in ("en", "ar"):
     ids = [t for t in SAMPLE if TRACES[t]["lang"] == lang]
     a, b = [codes[t][0] for t in ids], [NEIGHBOUR[t]["label"] for t in ids]
-    print(lang, len(ids), "traces | kappa", round(cohen_kappa(a, b), 2))
+    tab_l = pd.crosstab(pd.Series(a), pd.Series(b)).reindex(index=["fail", "pass"], columns=["fail", "pass"], fill_value=0)
+    print(lang, len(ids), "traces | agreement", round(sum(x == y for x, y in zip(a, b)) / len(ids), 2),
+          "| kappa", round(cohens_kappa(tab_l.values).kappa, 2))
 # END SOLUTION
 
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. Two readers agree on 88% of traces and kappa is 0.55. How can both be true?
-# <details><summary>Answer</summary>Most traces pass, so chance agreement is high; kappa counts only the agreement above that.</details>
+# 1. You and the neighbour agree on 88% of traces, and most disagreements are wrong-language and promise replies. Why settle them before counting modes?
+# <details><summary>Answer</summary>Those are the modes you are about to count and, on Day 2, to grade: an unclear rule there makes every count of them unreliable.</details>
 #
 # 2. Why write the first failure and not every failure?
 # <details><summary>Answer</summary>Upstream failures cause downstream ones; coding the first keeps counts honest and points at the fix.</details>

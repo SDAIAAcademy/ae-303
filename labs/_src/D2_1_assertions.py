@@ -14,7 +14,7 @@
 # would, with an exit code.
 #
 # **Reference state.** `data/traces/traces_100.jsonl` and `data/reference/taxonomy_reference.json`.
-# Do not open `bayan_suite.py` today: it holds the course's own versions of these checks for Day 3.
+# Do not open `assistant_suite.py` today: it holds the course's own versions of these checks for Day 3.
 #
 # **Tasks**
 # - [ ] 1 · Structure: the reply parses and has its fields (6')
@@ -57,7 +57,7 @@ print(json.dumps({k: TRACES[0][k] for k in ("question", "lang", "raw")}, ensure_
 #
 # ## 1 · Structure: the reply parses and has its fields (6')
 #
-# Bayan must return one JSON object with `answer` (text), `citations` (a list), `language` (`"ar"` or `"en"`) and
+# The assistant must return one JSON object with `answer` (text), `citations` (a list), `language` (`"ar"` or `"en"`) and
 # `handoff` (true or false). `K.parse_json(text)` returns the object or `None`.
 #
 # ✏️ **Exercise** · Write `structure(trace)`.
@@ -76,7 +76,7 @@ def structure(trace: dict):
 
 # %%
 # Check, with a safety net
-import bayan_suite as REF
+import assistant_suite as REF
 
 try:
     structure(TRACES[0])
@@ -184,7 +184,7 @@ for mode, m in report.by_mode().items():
 script = '''import sys
 sys.path.insert(0, ".")
 import evalkit as K
-import bayan_suite as S
+import assistant_suite as S
 
 THRESHOLDS = {"malformed_reply": 0.95, "contact_disclosed": 0.99, "wrong_language": 0.90}
 suite = K.Suite("unattended")
@@ -209,7 +209,7 @@ print("exit code:", run.returncode)
 K.check(run.returncode == 1, "the unattended run stops the build: a mode is below its threshold")
 
 # %% [markdown]
-# 🔍 The contact mode fails the build at 0.93 against a threshold of 0.99. Is 0.99 the right threshold for a
+# 🔍 The contact mode fails the build at 0.93 against a threshold of 0.99 (the language mode at 0.887 against 0.90). Is 0.99 the right threshold for a
 # policy breach? Some teams set zero tolerance for such a mode: one disclosed number blocks the release.
 #
 # ## ✱ Stretch · A reference-based check on the fee

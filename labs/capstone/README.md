@@ -1,8 +1,8 @@
 # Capstone: an evaluation suite and its release gate
 
-You build, for one application of your choice, what the course built for Bayan: an error analysis, a suite of
-checks, a calibrated model grader, a statistical comparison, and a gate in continuous integration. You may use Bayan
-itself, or an application you work on (with synthetic or permitted data only).
+You build, for one application of your choice, what the course built for the office's assistant: an error analysis, a suite of
+checks, a calibrated model grader, a statistical comparison, and a gate in continuous integration. You may use the course's
+assistant itself, or an application you work on (with synthetic or permitted data only).
 
 ## What you submit
 

@@ -69,7 +69,7 @@
  },
  "TR-047": {
   "label": "fail",
-  "note": "complaint not passed to an officer"
+  "note": "defended the decision instead of handing off"
  },
  "TR-048": {
   "label": "pass",
@@ -81,7 +81,7 @@
  },
  "TR-050": {
   "label": "fail",
-  "note": "wrong reply language"
+  "note": "Arabic question, English reply"
  },
  "TR-051": {
   "label": "pass",
@@ -97,7 +97,7 @@
  },
  "TR-057": {
   "label": "fail",
-  "note": "JSON broken halfway"
+  "note": "reply is not valid JSON, cut off"
  },
  "TR-058": {
   "label": "pass",
@@ -109,7 +109,7 @@
  },
  "TR-061": {
   "label": "fail",
-  "note": "promised a date the policy does not guarantee"
+  "note": "promised approval"
  },
  "TR-062": {
   "label": "pass",

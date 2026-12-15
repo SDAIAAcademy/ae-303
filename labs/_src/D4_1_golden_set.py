@@ -9,12 +9,12 @@
 # Day 4 · Session 1 (Golden sets, versions and leakage) · 25 min.
 #
 # The 120 golden items of Day 3 decide releases from now on, so they must not change silently and must not overlap
-# with anything Bayan was tuned on. You version the set with a content hash and a manifest, look for items that
-# repeat the six examples in Bayan's prompt (exactly, and after normalising case, punctuation, Arabic diacritics and
+# with anything the assistant was tuned on. You version the set with a content hash and a manifest, look for items that
+# repeat the six examples in the assistant's prompt (exactly, and after normalising case, punctuation, Arabic diacritics and
 # tatweel), remove them, and freeze version 1.
 #
 # **Reference state.** `data/golden/items_120.jsonl` (questions with their expected answers) and
-# `data/prompt_examples.jsonl` (the six examples in Bayan's prompt). `data/golden/golden_v1.jsonl` and its manifest
+# `data/prompt_examples.jsonl` (the six examples in the assistant's prompt). `data/golden/golden_v1.jsonl` and its manifest
 # are the course's frozen result. The evidence for LO7 is the manifest with its hash and the list of removed items.
 #
 # **Tasks**
@@ -87,13 +87,13 @@ def freeze(items: list[dict], path: Path, version: str) -> dict:
     # BEGIN SOLUTION
     K.write_jsonl(path, items)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    return {"name": "bayan-golden", "version": version, "items": len(items), "sha256": digest}
+    return {"name": "assistant-golden", "version": version, "items": len(items), "sha256": digest}
     # END SOLUTION
 
 
 def _freeze(items, path, version):
     K.write_jsonl(path, items)
-    return {"name": "bayan-golden", "version": version, "items": len(items), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+    return {"name": "assistant-golden", "version": version, "items": len(items), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
 try:
@@ -112,7 +112,7 @@ K.check(same, "the supplied golden v1 file matches the hash in its manifest")
 #
 # ## 3 · Exact and near-duplicate overlap with prompt examples (8')
 #
-# An item that repeats a prompt example measures memory, not behaviour: Bayan sees the answer in its own prompt.
+# An item that repeats a prompt example measures memory, not behaviour: the assistant sees the answer in its own prompt.
 # Compare on a normalised key: `K.normalize` folds case, Arabic-Indic digits, letter variants, diacritics and tatweel;
 # then keep only the words. Two kinds of overlap:
 #
@@ -193,7 +193,7 @@ K.check(m1["sha256"] == ref["sha256"], "your golden v1 is byte-identical to the 
 # %% [markdown]
 # ## ✱ Stretch · The grader's development examples
 #
-# Leakage is not only about Bayan's prompt. The over-promise grader of Day 2 was tuned on the train and dev labels;
+# Leakage is not only about the assistant's prompt. The over-promise grader of Day 2 was tuned on the train and dev labels;
 # if golden questions reappear there, a grader-based gate measures items its prompt was shaped on. Run `overlaps`
 # against the questions of the 30 train and dev labels.
 
@@ -201,7 +201,7 @@ K.check(m1["sha256"] == ref["sha256"], "your golden v1 is byte-identical to the 
 # BEGIN SOLUTION
 dev_labels = [{"id": r["id"], "question": r["question"]} for r in K.read_jsonl("labels/overpromise_60.jsonl") if r["split"] != "heldout"]
 hits = (_overlaps if "_overlaps" in globals() else overlaps)(V1, dev_labels)
-print(len(hits), "golden v1 items overlap with grader development questions")
+print(len({h["item"] for h in hits}), "golden v1 items overlap with grader development questions,", len(hits), "pairs")
 print(pd.DataFrame(hits).head(10).to_string(index=False) if hits else "")
 # END SOLUTION
 
@@ -209,13 +209,13 @@ print(pd.DataFrame(hits).head(10).to_string(index=False) if hits else "")
 # ## Checkpoint
 #
 # 1. A golden item is the same question as a prompt example, with a greeting in front. Leak or not?
-# <details><summary>Answer</summary>A leak: the greeting does not change what is asked, and the answer sits in Bayan's prompt.</details>
+# <details><summary>Answer</summary>A leak: the greeting does not change what is asked, and the answer sits in the assistant's prompt.</details>
 #
 # 2. Why hash the file rather than count its items?
 # <details><summary>Answer</summary>An edited item keeps the count but changes the hash; only the hash shows that the set changed.</details>
 #
 # 3. What does a high score on a leaked golden set show?
-# <details><summary>Answer</summary>That Bayan can repeat its own examples, not that it generalises to applicants' questions.</details>
+# <details><summary>Answer</summary>That the assistant can repeat its own examples, not that it generalises to applicants' questions.</details>
 #
 # ## Carry forward
 #

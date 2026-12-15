@@ -13,8 +13,8 @@
 # minimum effect of interest, stated before anyone looks at results. You run A and B on the same 120 golden items,
 # pair the results, and decide with an interval.
 #
-# **Reference state.** `data/golden/items_120.jsonl`, `bayan.answer(question, config)`, the course's suite
-# (`bayan_suite.suite()`), and `data/reference/runs_A_B.jsonl` (the 240 traces recorded with the stand-in). The
+# **Reference state.** `data/golden/items_120.jsonl`, `assistant.answer(question, config)`, the course's suite
+# (`assistant_suite.suite()`), and `data/reference/runs_A_B.jsonl` (the 240 traces recorded with the stand-in). The
 # evidence for LO6 is the interval and the decision.
 #
 # **Tasks**
@@ -43,8 +43,8 @@ sys.path.insert(0, os.getcwd())
 import random
 
 import evalkit as K
-import bayan
-import bayan_suite as REF
+import assistant
+import assistant_suite as REF
 import pandas as pd
 from scipy import stats
 
@@ -67,7 +67,7 @@ if RERUN:
     traces = []
     for cfg in ("A", "B"):
         for it in ITEMS:
-            t = bayan.answer(it["question"], config=cfg, trace_id=f"{cfg}-{it['id']}")
+            t = assistant.answer(it["question"], config=cfg, trace_id=f"{cfg}-{it['id']}")
             t["item"] = it["id"]
             traces.append(t)
 else:

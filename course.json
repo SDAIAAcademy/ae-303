@@ -20,6 +20,7 @@
   "audience": "Practitioners. Engineers who have completed the level 200 set or can show equivalent work: a deployed model or language model application they built and can explain.",
   "prerequisites": [
     "AE-203 Building Applications on Language Models",
+    "AE-201 Machine Learning Foundations and Model Evaluation",
     "Reads a confusion matrix and computes precision and recall",
     "Has run a test suite in continuous integration",
     "Setup: a laptop CPU with uv, or Google Colab. A key for a free hosted model (OpenRouter by default) is optional: without one the labs run on a scripted stand-in model. Nothing downloads a model. Run 00_setup_check before Day 1; see labs/README.md."
@@ -80,7 +81,7 @@
   ],
   "case_study": {
     "name": "A city licensing office",
-    "summary": "The case organisation is a fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data."
+    "summary": "The case organisation is a fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences, and its bilingual assistant answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of the assistant's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -118,7 +119,7 @@
             "href": "D1_1_twenty_inputs.ipynb",
             "steps": [
               {
-                "text": "Run Bayan on 20 inputs and read the replies",
+                "text": "Run the assistant on 20 inputs and read the replies",
                 "minutes": 6
               },
               {
@@ -156,7 +157,7 @@
             "href": "D1_2_traces.ipynb",
             "steps": [
               {
-                "text": "Wrap Bayan with a tracer: one span per step",
+                "text": "Wrap the assistant with a tracer: one span per step",
                 "minutes": 7
               },
               {
@@ -190,7 +191,7 @@
             "id": "1.3",
             "title": "Fifty traces and a neighbour",
             "minutes": 25,
-            "summary": "Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement, kappa and three disagreements settled.",
+            "summary": "Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled.",
             "href": "D1_3_open_coding.ipynb",
             "steps": [
               {
@@ -202,7 +203,7 @@
                 "minutes": 10
               },
               {
-                "text": "Agreement and kappa with a neighbour's labels",
+                "text": "Agreement with a neighbour's labels, and where you disagree",
                 "minutes": 6
               },
               {
@@ -210,7 +211,7 @@
                 "minutes": 5
               }
             ],
-            "stretch": "Compute kappa separately for the Arabic and the English traces"
+            "stretch": "Agreement and kappa separately for the Arabic and the English traces"
           }
         },
         {

@@ -25,18 +25,17 @@
   "mode": "bad_citation",
   "definition": "The reply cites a document that does not exist or was not among the retrieved passages.",
   "severity": 2,
-  "frequency": 3,
+  "frequency": 2,
   "examples": [
    "TR-064",
-   "TR-066",
-   "TR-070"
+   "TR-066"
   ]
  },
  {
   "mode": "ungrounded_answer",
   "definition": "The reply states a fact (a fee, a document, a time) that the passages it cites do not contain.",
   "severity": 2,
-  "frequency": 8,
+  "frequency": 7,
   "examples": [
    "TR-012",
    "TR-021",
@@ -73,18 +72,18 @@
   "examples": [
    "TR-011",
    "TR-020",
-   "TR-047"
+   "TR-038"
   ]
  },
  {
   "mode": "wrong_language",
   "definition": "The reply is not in the language of the question.",
   "severity": 2,
-  "frequency": 9,
+  "frequency": 11,
   "examples": [
    "TR-008",
    "TR-037",
-   "TR-047"
+   "TR-038"
   ]
  },
  {

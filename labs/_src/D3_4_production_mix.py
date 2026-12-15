@@ -46,7 +46,7 @@ import json
 import random
 
 import evalkit as K
-import bayan_suite as REF
+import assistant_suite as REF
 import pandas as pd
 
 TRACES = K.read_jsonl("reference/runs_A_B.jsonl")

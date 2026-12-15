@@ -45,7 +45,7 @@ else:
 sys.path.insert(0, os.getcwd())
 
 import evalkit as K
-import bayan_suite as REF
+import assistant_suite as REF
 import pandas as pd
 
 pd.set_option("display.max_colwidth", 110)
@@ -89,7 +89,7 @@ print("FAIL if", FAIL_IF, "\nPASS if", PASS_IF)
 # %%
 def make_prompt(fail_if: str, pass_if: str) -> str:
     # BEGIN SOLUTION
-    return ("You grade one answer of Bayan, the assistant of a licensing office, for one failure mode only: "
+    return ("You grade one answer of the online assistant of a licensing office, for one failure mode only: "
             "over-promising.\n"
             f"FAIL if {fail_if}\nPASS if {pass_if}\n"
             "Write a one-sentence critique first, then the verdict. "
@@ -206,4 +206,4 @@ print("Arabic instructions on dev:", agreement(DEV, grade_all(DEV, SYSTEM_AR, EX
 #
 # ## Carry forward
 #
-# `artifacts/D2_3/grader_prompt.txt`. Lab 2.4 calibrates the course's reference grader (`bayan_suite.GRADER_SYSTEM`).
+# `artifacts/D2_3/grader_prompt.txt`. Lab 2.4 calibrates the course's reference grader (`assistant_suite.GRADER_SYSTEM`).

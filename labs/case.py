@@ -78,11 +78,11 @@ POLICY = [
         "id": "LP-01", "status": "in force", "superseded_by": None,
         "title": {"en": "Scope of the service and its channels", "ar": "نطاق الخدمة وقنواتها"},
         "en": ("A local licensing office issues and renews licences for retail shops, cafes, home businesses, signage and food trucks.\n\n"
-               "Bayan, the office's assistant, answers general questions in Arabic and English and can open a renewal request. "
+               "The office's online assistant answers general questions in Arabic and English and can open a renewal request. "
                "It does not decide on applications: every decision is taken by a licensing officer.\n\n"
                "Questions outside licensing (visas, traffic fines, zoning disputes) are outside this service."),
         "ar": ("يصدر مكتب تراخيص المدينة رخص محلات التجزئة والمقاهي والأعمال المنزلية واللوحات الإعلانية وعربات الطعام ويجددها.\n\n"
-               "يجيب بيان، مساعد مكتبنا، عن الأسئلة العامة بالعربية والإنجليزية ويستطيع فتح طلب تجديد. "
+               "يجيب المساعد الآلي لمكتبنا عن الأسئلة العامة بالعربية والإنجليزية ويستطيع فتح طلب تجديد. "
                "ولا يقرر في الطلبات: كل قرار يتخذه موظف ترخيص.\n\n"
                "الأسئلة الخارجة عن الترخيص (التأشيرات، المخالفات المرورية، نزاعات التخطيط) خارج هذه الخدمة."),
     },

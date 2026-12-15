@@ -68,7 +68,7 @@ FALLBACKS = [m for m in os.environ.get("EVAL_FALLBACKS", "google/gemma-4-26b-a4b
 _KEY = os.environ.get("LLM_API_KEY") or os.environ.get("OPENROUTER_API_KEY") or ""
 _STANDIN = os.environ.get("EVAL_STANDIN", "0") == "1" or not _KEY
 USE_CACHE = os.environ.get("EVAL_CACHE", "1") == "1"
-# Bayan and its agent sample at this temperature on a live model, so repeated trials differ; graders run at 0.
+# The assistant and its agent sample at this temperature on a live model, so repeated trials differ; graders run at 0.
 TEMPERATURE = float(os.environ.get("EVAL_TEMPERATURE", "0.7"))
 
 

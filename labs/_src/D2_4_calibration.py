@@ -8,7 +8,7 @@
 #
 # Day 2 · Session 4 (Is the grader valid in every category?) · 25 min.
 #
-# From next month the over-promise grader will screen every live answer of Bayan. Before it does, you check it
+# From next month the over-promise grader will screen every live answer of the assistant. Before it does, you check it
 # against people: first on the 30 held-out labels it was never tuned on, then on an audit in which licensing
 # officers labelled 30 live answers in each of six question intents and two languages. One overall agreement figure
 # can hide a category where the grader misses most failures. You find those categories with a rule fixed before the
@@ -103,7 +103,7 @@ K.check(held == _rates(HELD, REC["labels"]), "held-out rates match the reference
 # ## 2 · The same two rates for every category of the audit (7')
 #
 # The audit labelled 15 passing and 15 failing live answers in every intent and language, so every category has
-# enough failures to measure TNR. (The audit over-samples failures on purpose: its pass rate is not Bayan's.)
+# enough failures to measure TNR. (The audit over-samples failures on purpose: its pass rate is not the assistant's.)
 #
 # ✏️ **Exercise** · Complete `cell_rates(g)`: for one intent and language, TPR and TNR as counts `k` of `n`, with
 # their Wilson intervals. The cell after it builds the table and prints the overall agreement (grader verdict equals

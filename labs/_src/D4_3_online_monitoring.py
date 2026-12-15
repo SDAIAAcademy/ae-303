@@ -8,7 +8,7 @@
 #
 # Day 4 · Session 3 (From offline suites to online monitoring) · 25 min.
 #
-# The golden set covers questions someone thought of. The live service gets the rest. You have a week of Bayan's
+# The golden set covers questions someone thought of. The live service gets the rest. You have a week of the assistant's
 # conversation logs (synthetic, 260 a day): define three signals that track critical failure modes, a daily review
 # queue that the licensing officer can actually work through, alert thresholds from the first days, and you decide which trace fields
 # may leave the office for a hosted trace viewer.
@@ -163,7 +163,7 @@ K.check(not {"question", "answer", "licence_id"} & set(export), "free text and l
 
 # %% [markdown]
 # 🔍 These logs are synthetic. Does that mean the classification exercise is unnecessary? What changes on the day
-# Bayan goes live?
+# The assistant goes live?
 #
 # ## 4 · Alert thresholds from the first days (5')
 #

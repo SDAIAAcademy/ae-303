@@ -3,7 +3,7 @@
 It answers in place of a hosted model when no key works, so that every lab runs offline and
 gives the same numbers on every machine. It is a script, not a language model:
 
-- as Bayan it looks the question up in the case's item table and writes the right answer, then
+- as the assistant it looks the question up in the case's item table and writes the right answer, then
   plants failure modes at fixed rates per configuration (A, B, v3), seeded by question, config
   and trial;
 - as a grader it applies keyword patterns, which widen when the grader prompt describes implied
@@ -83,7 +83,7 @@ def _timing(text_in: str, text_out: str, lang: str, config: str, rng: random.Ran
     return tin, tout, round(ms, 1)
 
 
-# ---------------------------------------------------------------- Bayan, the assistant
+# ---------------------------------------------------------------- the assistant
 
 def _answer(item: dict, retrieved: list[str], config: str, rng: random.Random):
     r = RATES.get(config, RATES["A"])

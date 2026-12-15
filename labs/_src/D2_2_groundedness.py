@@ -42,7 +42,7 @@ import json
 import re
 
 import evalkit as K
-import bayan_suite as REF
+import assistant_suite as REF
 import pandas as pd
 
 TRACES = K.read_jsonl("traces/traces_100.jsonl")
@@ -226,4 +226,4 @@ for sent in re.split(r"(?<=[.؟!])\s+", t["reply"]["answer"]):
 #
 # ## Carry forward
 #
-# Nothing to save: `bayan_suite.py` holds the course's grounding checks for Days 3 and 4.
+# Nothing to save: `assistant_suite.py` holds the course's grounding checks for Days 3 and 4.
