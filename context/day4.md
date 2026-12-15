@@ -141,7 +141,7 @@ Lab 4.1 · 25 min
 
 Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.
 
-[D4_1_golden_set.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 
 - [ ] Assemble the golden set from labelled items (5 min)
 - [ ] Version it with a content hash and a manifest (6 min)
@@ -264,7 +264,7 @@ Lab 4.2 · 25 min
 
 Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs.
 
-[D4_2_regression_gate.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb)
 
 - [ ] Run the gate on the baseline (6 min)
 - [ ] Set thresholds for the critical modes (6 min)
@@ -350,7 +350,7 @@ Lab 4.3 · 25 min
 
 Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation.
 
-[D4_3_online_monitoring.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb)
 
 - [ ] Three signals over a week of logs (7 min)
 - [ ] A review queue: the rule and its daily size (6 min)
@@ -488,7 +488,7 @@ Lab 4.4 · 25 min
 
 Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone.
 
-[D4_4_online_ab.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb)
 
 - [ ] Check the split before any result (5 min)
 - [ ] The primary metric and the interval of the difference (7 min)

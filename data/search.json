@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T12:06:10Z",
     "version": "2027.2.0",
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 1,
       "title": "Twenty inputs, in your own words",
-      "text": "Lab 1.1 · 25 min Twenty inputs, in your own words Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes. D1_1_twenty_inputs.ipynb Run the assistant on 20 inputs and read the replies 6 min Write one note per reply in your own words 8 min Run one input three times and compare 4 min Six failure modes, one instrument each 7 min ✱ Stretch: Find one claim on a public leaderboard that your 20 replies cannot confirm",
+      "text": "Lab 1.1 · 25 min Twenty inputs, in your own words Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes. Open in Colab Run the assistant on 20 inputs and read the replies 6 min Write one note per reply in your own words 8 min Run one input three times and compare 4 min Six failure modes, one instrument each 7 min ✱ Stretch: Find one claim on a public leaderboard that your 20 replies cannot confirm",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -240,7 +240,7 @@
       "n": 26,
       "session": 2,
       "title": "A hundred traces in a table",
-      "text": "Lab 1.2 · 25 min A hundred traces in a table Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language. D1_2_traces.ipynb Wrap the assistant with a tracer: one span per step 7 min Run the inputs and write the traces to a file 6 min Flatten the traces into a table 6 min Draw a review sample of 50, stratified by language 6 min ✱ Stretch: Export the same spans in the OpenTelemetry format for a trace viewer",
+      "text": "Lab 1.2 · 25 min A hundred traces in a table Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language. Open in Colab Wrap the assistant with a tracer: one span per step 7 min Run the inputs and write the traces to a file 6 min Flatten the traces into a table 6 min Draw a review sample of 50, stratified by language 6 min ✱ Stretch: Export the same spans in the OpenTelemetry format for a trace viewer",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -330,7 +330,7 @@
       "n": 36,
       "session": 3,
       "title": "Fifty traces and a neighbour",
-      "text": "Lab 1.3 · 25 min Fifty traces and a neighbour Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled. D1_3_open_coding.ipynb Read the coding guide and five worked examples 4 min Code traces: pass or fail and the first failure 10 min Agreement with a neighbour's labels, and where you disagree 6 min Settle three disagreements and sharpen the guide 5 min ✱ Stretch: Agreement and kappa separately for the Arabic and the English traces",
+      "text": "Lab 1.3 · 25 min Fifty traces and a neighbour Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled. Open in Colab Read the coding guide and five worked examples 4 min Code traces: pass or fail and the first failure 10 min Agreement with a neighbour's labels, and where you disagree 6 min Settle three disagreements and sharpen the guide 5 min ✱ Stretch: Agreement and kappa separately for the Arabic and the English traces",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -420,7 +420,7 @@
       "n": 46,
       "session": 4,
       "title": "A failure taxonomy with counts",
-      "text": "Lab 1.4 · 25 min A failure taxonomy with counts Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity. D1_4_taxonomy.ipynb Draft a mapping from open codes to modes 6 min Name five or more modes, each with a definition 7 min Count, three trace ids each, and a saturation curve 6 min Rank by frequency and severity, by language 6 min ✱ Stretch: Ask a model to propose its own grouping and compare it with yours",
+      "text": "Lab 1.4 · 25 min A failure taxonomy with counts Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity. Open in Colab Draft a mapping from open codes to modes 6 min Name five or more modes, each with a definition 7 min Count, three trace ids each, and a saturation curve 6 min Rank by frequency and severity, by language 6 min ✱ Stretch: Ask a model to propose its own grouping and compare it with yours",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -555,7 +555,7 @@
       "n": 13,
       "session": 1,
       "title": "Three assertions",
-      "text": "Lab 2.1 · 25 min Three assertions Write three assertions for structure and policy rules, run them over the 100 traces with the provided harness and report pass rates per failure mode. D2_1_assertions.ipynb Structure: the reply parses and has its fields 6 min Policy: no other person's contact data 6 min Language: the reply is in the question's language 6 min Run the suite unattended, pass rate per mode 7 min ✱ Stretch: A reference-based check: the quoted fee equals the fee table",
+      "text": "Lab 2.1 · 25 min Three assertions Write three assertions for structure and policy rules, run them over the 100 traces with the provided harness and report pass rates per failure mode. Open in Colab Structure: the reply parses and has its fields 6 min Policy: no other person's contact data 6 min Language: the reply is in the question's language 6 min Run the suite unattended, pass rate per mode 7 min ✱ Stretch: A reference-based check: the quoted fee equals the fee table",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -645,7 +645,7 @@
       "n": 23,
       "session": 2,
       "title": "Groundedness with Arabic sources",
-      "text": "Lab 2.2 · 25 min Groundedness with Arabic sources Add a groundedness check for retrieved answers, including Arabic sources: citations that exist, were retrieved and are in force, numbers found in the cited passage, Arabic normalisation. D2_2_groundedness.ipynb Citations exist and were retrieved 5 min Cited documents are in force, not superseded 5 min Numbers in the answer appear in the cited passage 7 min Normalise Arabic digits and letters, then run again 8 min ✱ Stretch: Sentence-level support: an overlap score per sentence of the answer",
+      "text": "Lab 2.2 · 25 min Groundedness with Arabic sources Add a groundedness check for retrieved answers, including Arabic sources: citations that exist, were retrieved and are in force, numbers found in the cited passage, Arabic normalisation. Open in Colab Citations exist and were retrieved 5 min Cited documents are in force, not superseded 5 min Numbers in the answer appear in the cited passage 7 min Normalise Arabic digits and letters, then run again 8 min ✱ Stretch: Sentence-level support: an overlap score per sentence of the answer",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -726,7 +726,7 @@
       "n": 32,
       "session": 3,
       "title": "One grader, twenty labels",
-      "text": "Lab 2.3 · 25 min One grader, twenty labels Write one grader prompt for a single failure mode, over-promising, and test it on 20 labelled development examples. D2_3_grader.ipynb Write the pass and fail definition of the mode 6 min Write the grader prompt with two examples 7 min Run it on 20 labelled examples 6 min Read the disagreements and revise once 6 min ✱ Stretch: Give the grader its instructions in Arabic and compare the agreement",
+      "text": "Lab 2.3 · 25 min One grader, twenty labels Write one grader prompt for a single failure mode, over-promising, and test it on 20 labelled development examples. Open in Colab Write the pass and fail definition of the mode 6 min Write the grader prompt with two examples 7 min Run it on 20 labelled examples 6 min Read the disagreements and revise once 6 min ✱ Stretch: Give the grader its instructions in Arabic and compare the agreement",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -843,7 +843,7 @@
       "n": 45,
       "session": 4,
       "title": "Grader validity by category",
-      "text": "Lab 2.4 · 25 min Grader validity by category Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review. D2_4_calibration.ipynb Held-out TPR and TNR, with intervals 6 min The same two rates for every category of the audit 7 min Weak categories, by the rule fixed before the audit 5 min Route weak categories to people and size the daily review 7 min ✱ Stretch: How many more labels would settle a borderline category?",
+      "text": "Lab 2.4 · 25 min Grader validity by category Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review. Open in Colab Held-out TPR and TNR, with intervals 6 min The same two rates for every category of the audit 7 min Weak categories, by the rule fixed before the audit 5 min Route weak categories to people and size the daily review 7 min ✱ Stretch: How many more labels would settle a borderline category?",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -969,7 +969,7 @@
       "n": 12,
       "session": 1,
       "title": "Five runs, outcome and process",
-      "text": "Lab 3.1 · 25 min Five runs, outcome and process Score five agent runs for outcome and for one process rule, and show what each grader misses on its own. D3_1_outcome_process.ipynb Read five agent transcripts 5 min Outcome grader on the final state 7 min Process rule: a status lookup before every write 7 min One table: outcome against process 6 min ✱ Stretch: A second process rule: every fee written comes from a fee quote",
+      "text": "Lab 3.1 · 25 min Five runs, outcome and process Score five agent runs for outcome and for one process rule, and show what each grader misses on its own. Open in Colab Read five agent transcripts 5 min Outcome grader on the final state 7 min Process rule: a status lookup before every write 7 min One table: outcome against process 6 min ✱ Stretch: A second process rule: every fee written comes from a fee quote",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -1059,7 +1059,7 @@
       "n": 22,
       "session": 2,
       "title": "Ten tasks, five trials, one budget",
-      "text": "Lab 3.2 · 25 min Ten tasks, five trials, one budget Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task. D3_2_trials.ipynb Set the call budget and the trial runner 5 min Run ten tasks five times within the budget 8 min Success in every and in any trial, cost per completed task 6 min pass^k for k from 1 to 5, with an interval 6 min ✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator",
+      "text": "Lab 3.2 · 25 min Ten tasks, five trials, one budget Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task. Open in Colab Set the call budget and the trial runner 5 min Run ten tasks five times within the budget 8 min Success in every and in any trial, cost per completed task 6 min pass^k for k from 1 to 5, with an interval 6 min ✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1140,7 +1140,7 @@
       "n": 31,
       "session": 3,
       "title": "A paired bootstrap",
-      "text": "Lab 3.3 · 25 min A paired bootstrap Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest. D3_3_paired_bootstrap.ipynb Run A and B on the same 120 items 6 min Paired differences and the bootstrap interval 8 min The unpaired interval, for comparison 5 min Compare with the minimum effect and decide 6 min ✱ Stretch: McNemar's test on the same pairs with statsmodels",
+      "text": "Lab 3.3 · 25 min A paired bootstrap Compare two configurations with a paired bootstrap on 120 golden items and report the interval against a minimum effect of interest. Open in Colab Run A and B on the same 120 items 6 min Paired differences and the bootstrap interval 8 min The unpaired interval, for comparison 5 min Compare with the minimum effect and decide 6 min ✱ Stretch: McNemar's test on the same pairs with statsmodels",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 42,
       "session": 4,
       "title": "Weighted to the traffic applicants send",
-      "text": "Lab 3.4 · 25 min Weighted to the traffic applicants send Compute A's and B's pass rates per language and intent, weight them by four weeks of live traffic, and apply the decision rule to quality on both mixes, cost per completed task and p95 latency. D3_4_production_mix.ipynb Pass rate per slice for A and B 6 min Golden mix against production mix 4 min Reweight both configurations to the production mix 7 min One decision table and the rule 8 min ✱ Stretch: An interval for the reweighted gain, resampling items within each slice",
+      "text": "Lab 3.4 · 25 min Weighted to the traffic applicants send Compute A's and B's pass rates per language and intent, weight them by four weeks of live traffic, and apply the decision rule to quality on both mixes, cost per completed task and p95 latency. Open in Colab Pass rate per slice for A and B 6 min Golden mix against production mix 4 min Reweight both configurations to the production mix 7 min One decision table and the rule 8 min ✱ Stretch: An interval for the reweighted gain, resampling items within each slice",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
@@ -1383,7 +1383,7 @@
       "n": 13,
       "session": 1,
       "title": "Freeze golden v1",
-      "text": "Lab 4.1 · 25 min Freeze golden v1 Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English. D4_1_golden_set.ipynb Assemble the golden set from labelled items 5 min Version it with a content hash and a manifest 6 min Exact and near-duplicate overlap with prompt examples 8 min Remove the leaks, freeze again, record the change 6 min ✱ Stretch: Check the golden set against the grader's development examples too",
+      "text": "Lab 4.1 · 25 min Freeze golden v1 Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English. Open in Colab Assemble the golden set from labelled items 5 min Version it with a content hash and a manifest 6 min Exact and near-duplicate overlap with prompt examples 8 min Remove the leaks, freeze again, record the change 6 min ✱ Stretch: Check the golden set against the grader's development examples too",
       "href": "../slides/day4.html#lab-4-1"
     },
     {
@@ -1482,7 +1482,7 @@
       "n": 24,
       "session": 2,
       "title": "A gate that fails on purpose",
-      "text": "Lab 4.2 · 25 min A gate that fails on purpose Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs. D4_2_regression_gate.ipynb Run the gate on the baseline 6 min Set thresholds for the critical modes 6 min Seed a regression and watch the gate fail 7 min Read the logs and the workflow file 6 min ✱ Stretch: Write the same gate as a GitLab CI job",
+      "text": "Lab 4.2 · 25 min A gate that fails on purpose Add the suite to the pipeline and make a seeded regression fail the build, with the logs of both runs. Open in Colab Run the gate on the baseline 6 min Set thresholds for the critical modes 6 min Seed a regression and watch the gate fail 7 min Read the logs and the workflow file 6 min ✱ Stretch: Write the same gate as a GitLab CI job",
       "href": "../slides/day4.html#lab-4-2"
     },
     {
@@ -1554,7 +1554,7 @@
       "n": 32,
       "session": 3,
       "title": "Three signals and a review queue",
-      "text": "Lab 4.3 · 25 min Three signals and a review queue Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation. D4_3_online_monitoring.ipynb Three signals over a week of logs 7 min A review queue: the rule and its daily size 6 min Classify trace fields, decide what may leave 7 min Alert thresholds from the first days 5 min ✱ Stretch: Split each signal by language and see what the total hides",
+      "text": "Lab 4.3 · 25 min Three signals and a review queue Define three online signals and a review queue for the case assistant over a week of synthetic logs, and classify trace fields to decide what may leave the organisation. Open in Colab Three signals over a week of logs 7 min A review queue: the rule and its daily size 6 min Classify trace fields, decide what may leave 7 min Alert thresholds from the first days 5 min ✱ Stretch: Split each signal by language and see what the total hides",
       "href": "../slides/day4.html#lab-4-3"
     },
     {
@@ -1671,7 +1671,7 @@
       "n": 45,
       "session": 4,
       "title": "An online A/B test and the capstone plan",
-      "text": "Lab 4.4 · 25 min An online A/B test and the capstone plan Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone. D4_4_online_ab.ipynb Check the split before any result 5 min The primary metric and the interval of the difference 7 min The guardrails: complaints, p95 latency, cost 5 min Why the offline gain did not transfer 5 min Choose the capstone application and plan it 3 min ✱ Stretch: Was two weeks enough? The interval's half-width for one, two and four weeks",
+      "text": "Lab 4.4 · 25 min An online A/B test and the capstone plan Read two weeks of randomised logs for configurations A and B: check the split, estimate the effect on resolution with its interval, read the guardrails, explain why the offline gain did not transfer, and plan the capstone. Open in Colab Check the split before any result 5 min The primary metric and the interval of the difference 7 min The guardrails: complaints, p95 latency, cost 5 min Why the offline gain did not transfer 5 min Choose the capstone application and plan it 3 min ✱ Stretch: Was two weeks enough? The interval's half-width for one, two and four weeks",
       "href": "../slides/day4.html#lab-4-4"
     },
     {

@@ -155,7 +155,7 @@ Lab 2.1 · 25 min
 
 Write three assertions for structure and policy rules, run them over the 100 traces with the provided harness and report pass rates per failure mode.
 
-[D2_1_assertions.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_1_assertions.ipynb)
 
 - [ ] Structure: the reply parses and has its fields (6 min)
 - [ ] Policy: no other person's contact data (6 min)
@@ -261,7 +261,7 @@ Lab 2.2 · 25 min
 
 Add a groundedness check for retrieved answers, including Arabic sources: citations that exist, were retrieved and are in force, numbers found in the cited passage, Arabic normalisation.
 
-[D2_2_groundedness.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_2_groundedness.ipynb)
 
 - [ ] Citations exist and were retrieved (5 min)
 - [ ] Cited documents are in force, not superseded (5 min)
@@ -362,7 +362,7 @@ Lab 2.3 · 25 min
 
 Write one grader prompt for a single failure mode, over-promising, and test it on 20 labelled development examples.
 
-[D2_3_grader.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb)
 
 - [ ] Write the pass and fail definition of the mode (6 min)
 - [ ] Write the grader prompt with two examples (7 min)
@@ -499,7 +499,7 @@ Lab 2.4 · 25 min
 
 Measure the over-promise grader's true-positive and true-negative rates on held-out labels and on a 360-answer audit by intent and language, find the weak categories with a rule fixed in advance, and size the officers' daily review.
 
-[D2_4_calibration.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb)
 
 - [ ] Held-out TPR and TNR, with intervals (6 min)
 - [ ] The same two rates for every category of the audit (7 min)
