@@ -214,4 +214,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit eedabf6
+Course version 2027.1.0 · engine 1.0.4 · built 2026-12-14 · commit eedabf6
