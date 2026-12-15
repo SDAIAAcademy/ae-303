@@ -87,6 +87,29 @@
   <aside class="notes"><p>Participants check that their own freeze is byte-identical to the course's copy (same hash). Removing items is not the only remedy: replacing the prompt example is another, if the item is more valuable in the golden set.</p></aside>
 </section>
 
+<section class="slide" id="grow-golden" data-lo="LO7" data-label="Growth">
+  <div class="kicker">After version 1</div>
+  <h2>Grow the golden set where the failures and the traffic are</h2>
+  <div class="cols cols-3">
+    <div class="card c-coral"><h4>From the taxonomy</h4><p class="small mb0">A new failure mode gets items before its check is trusted.</p></div>
+    <div class="card c-cyan"><h4>From the review queue</h4><p class="small mb0">Officers' verdicts on live answers become labelled items.</p></div>
+    <div class="card c-teal"><h4>From the traffic</h4><p class="small mb0">Thin slices first: Arabic renewals have 2 items for 17% of live questions.</p></div>
+  </div>
+  <p class="small mt">Each addition is a new version, with a new hash and a new baseline.</p>
+  <aside class="notes"><p>Golden v1 is a start, not the end. Grow it in order of risk: critical modes and heavy live slices first. Day 3 found two golden items standing for 17% of live traffic; Session 2 will show that missed_handoff, with only 18 complaint items, gets a margin so wide the gate can hardly see it. Both are fixed by adding items, and each addition is measured once on the released configuration to set the new baseline. The review queue of Session 3 is the cheapest source: its items come with an officer's label.</p></aside>
+</section>
+
+<section class="slide" id="golden-overuse" data-lo="LO7" data-label="Overuse">
+  <div class="kicker">Tuning against the test</div>
+  <h2>Every change tuned on the golden set spends some of its value</h2>
+  <div class="cols cols-2">
+    <div class="card c-cyan"><h4>Items you tune on</h4><p class="small mb0">You read their failures, edit the prompt and run them again. Their score rises faster than live quality.</p></div>
+    <div class="card c-teal"><h4>Items kept for the release</h4><p class="small mb0">Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.</p></div>
+  </div>
+  <p class="small mt">If the tuned items improve and the kept items do not, the change fits the items, not the applicants.</p>
+  <aside class="notes"><p>Each look at a test set followed by a change chosen because of it makes the next score a little less honest: the set starts to measure how well the team has learned its items. With 113 items, keeping a third apart gives wide intervals on that part, so most teams instead refresh: each new version adds items from live traffic that nobody has tuned against. Source: Dwork and others, "The reusable holdout: preserving validity in adaptive data analysis", Science, 2015.</p></aside>
+</section>
+
 <section class="slide" id="checkpoint-1" data-lo="LO7">
   <div class="kicker">Checkpoint</div>
   <h2>A perfect score on a familiar question</h2>
@@ -192,6 +215,28 @@ jobs:
   </ul>
   <div class="callout note mt"><b>Capstone.</b> Your repository holds one passing and one failing gate run with these logs.</div>
   <aside class="notes"><p>The lab writes gate_A.json and gate_v3.json under artifacts/D4_2. In CI, the upload-artifact step keeps the log with the run. A log without the golden hash cannot show that two runs were comparable.</p></aside>
+</section>
+
+<section class="slide" id="baseline-update" data-lo="LO7" data-label="Baseline">
+  <div class="kicker">Changing the bar</div>
+  <h2>Move the baseline only by a reviewed change, never automatically</h2>
+  <ul class="bullets">
+    <li>When B ships, its measured rates become the baseline, in a pull request that says why.</li>
+    <li>A new golden version or a new model: measure the released configuration again before gating anything.</li>
+    <li>Never reset the baseline after every passing run: drops inside the margin add up, and the floor sinks release by release.</li>
+  </ul>
+  <aside class="notes"><p>In the lab the baseline is written once, with --write-baseline, from configuration A on golden v1, and the gate refuses a baseline measured on another golden version: it compares the hashes. Keeping ci/baseline.json in the repository means that the same review that changes the assistant also sees any change to the bar. The third rule is the reason for the first: an automatic update lets a series of small regressions, each inside the margin, pass one at a time.</p></aside>
+</section>
+
+<section class="slide" id="pin-model" data-lo="LO7" data-label="Pinning">
+  <div class="kicker">A gate that moves by itself</div>
+  <h2>Pin the model version, or the gate measures the provider's changes</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>Pinned</h4><p class="small mb0">The gate names an exact model version and the grader's prompt version. Changing either is a pull request and a new baseline.</p></div>
+    <div class="card c-coral"><h4>A moving alias</h4><p class="small mb0">A name such as "latest" can point to a new model overnight: rates move with no change in your repository.</p></div>
+  </div>
+  <p class="small mt">When a gate fails with no code change, compare the model recorded in its log with the baseline's first.</p>
+  <aside class="notes"><p>Hosted providers publish dated model versions beside aliases that move, and free hosted models can be withdrawn. The stand-in never changes, which is why it suits the pipeline check; the hosted run before a release is the one that needs the pin. The log of Lab 4.2 records the backend and the model of every run. Graders run at temperature 0 (Day 2), but the assistant samples, so the noise margin of this session also covers that variation.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO7">

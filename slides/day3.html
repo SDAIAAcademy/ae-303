@@ -59,6 +59,17 @@
   <aside class="notes"><p>The final message is a claim; the renewal requests and handoffs are what the office acts on. A message can say "renewed" when nothing was written. Grading the outcome is the agent equivalent of reference-based checks from Day 2. Source: Anthropic, "Demystifying evals for AI agents".</p></aside>
 </section>
 
+<section class="slide" id="clean-state" data-lo="LO5" data-label="Clean state">
+  <div class="kicker">Before every run</div>
+  <h2>Start every run from the same world, and never from the real one</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>A fresh state per run</h4><p class="small mb0">Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".</p></div>
+    <div class="card c-cyan"><h4>Writes go to the copy</h4><p class="small mb0">open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.</p></div>
+  </div>
+  <p class="small mt">Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.</p>
+  <aside class="notes"><p>In the lab, agent_run creates a new State for every run: get_licence reads the synthetic register, and open_renewal and handoff append to lists that belong to that run only. Real agents need the same at a larger scale: a container, a database snapshot or a test account per trial, rebuilt each time, and never the production system. Shared state is also a source of correlated failures: if one trial fills a queue or a disk, the next ones fail for reasons that have nothing to do with the agent.</p></aside>
+</section>
+
 <section class="slide" id="process-rule" data-lo="LO5" data-label="Process">
   <div class="kicker">Lab 3.1, task 3</div>
   <h2>Process: a rule the transcript must keep on the way</h2>
@@ -171,6 +182,18 @@
   </table>
   <p class="small mt">9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.</p>
   <aside class="notes"><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For the assistant the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
+</section>
+
+<section class="slide" id="task-spread" data-lo="LO5" data-label="Per task">
+  <div class="kicker">Lab 3.2, per task</div>
+  <h2>Read the tasks that sometimes pass: that is where the agent is unreliable</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Always: 3 tasks</h4><p class="small mb0">5 of 5. Keep them as regression checks.</p></div>
+    <div class="card c-cyan"><h4>Sometimes: 6 tasks</h4><p class="small mb0">1 to 4 of 5. A08 passed once. A fix shows here first.</p></div>
+    <div class="card c-coral"><h4>Never: 1 task</h4><p class="small mb0">A10, 0 of 5. A missing ability, or a wrong expectation?</p></div>
+  </div>
+  <p class="small mt">Read one failing transcript of each task before you change the prompt.</p>
+  <aside class="notes"><p>From the Lab 3.2 solution run. A task that never passes is either beyond the agent or a task whose expected state is wrong: check the task's expectation against the policy (LP-05's surcharge, for A10's late renewal) before blaming the agent. A task that always passes protects against regressions but says little about the next change. The six tasks in between carry the information about consistency, and pass^k is low because of them.</p></aside>
 </section>
 
 <section class="slide" id="unbiased-estimator" data-lo="LO5" data-label="Estimator">
