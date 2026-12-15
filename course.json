@@ -79,8 +79,8 @@
     }
   ],
   "case_study": {
-    "name": "Nafitha Licensing Office",
-    "summary": "Nafitha Licensing Office is a fictional city office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data."
+    "name": "A city licensing office",
+    "summary": "The case organisation is a fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences, and Bayan is its bilingual assistant, which answers applicants in Arabic and English from eight policy documents and a licence register and, as an agent, opens renewals. Participants read 100 of Bayan's traces, build a failure taxonomy, write code and model graders, calibrate one against a licensing officer's labels, run the agent over repeated trials, compare two configurations and gate a release in CI; all data is synthetic, written by one generator with a fixed seed, and no record holds real personal data."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",

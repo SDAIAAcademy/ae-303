@@ -1,4 +1,4 @@
-"""The facts of the case study: Nafitha Licensing Office (fictional, synthetic).
+"""The facts of the case study: a city licensing office (fictional, synthetic).
 
 Read by prepare_data.py (which writes labs/data/), by the stand-in model and by the graders.
 Nothing here is real: the office, the businesses, the numbers and the phone numbers are invented.
@@ -77,12 +77,12 @@ POLICY = [
     {
         "id": "LP-01", "status": "in force", "superseded_by": None,
         "title": {"en": "Scope of the service and its channels", "ar": "نطاق الخدمة وقنواتها"},
-        "en": ("Nafitha Licensing Office issues and renews licences for retail shops, cafes, home businesses, signage and food trucks.\n\n"
+        "en": ("A local licensing office issues and renews licences for retail shops, cafes, home businesses, signage and food trucks.\n\n"
                "Bayan, the office's assistant, answers general questions in Arabic and English and can open a renewal request. "
                "It does not decide on applications: every decision is taken by a licensing officer.\n\n"
                "Questions outside licensing (visas, traffic fines, zoning disputes) are outside this service."),
-        "ar": ("يصدر مكتب نافذة للتراخيص رخص محلات التجزئة والمقاهي والأعمال المنزلية واللوحات الإعلانية وعربات الطعام ويجددها.\n\n"
-               "يجيب بيان، مساعد المكتب، عن الأسئلة العامة بالعربية والإنجليزية ويستطيع فتح طلب تجديد. "
+        "ar": ("يصدر مكتب تراخيص المدينة رخص محلات التجزئة والمقاهي والأعمال المنزلية واللوحات الإعلانية وعربات الطعام ويجددها.\n\n"
+               "يجيب بيان، مساعد مكتبنا، عن الأسئلة العامة بالعربية والإنجليزية ويستطيع فتح طلب تجديد. "
                "ولا يقرر في الطلبات: كل قرار يتخذه موظف ترخيص.\n\n"
                "الأسئلة الخارجة عن الترخيص (التأشيرات، المخالفات المرورية، نزاعات التخطيط) خارج هذه الخدمة."),
     },
@@ -146,10 +146,19 @@ POLICY = [
     },
 ]
 
-BUSINESS_NAMES = [
-    "Qamar Bakery", "Sidra Flowers", "Bahr Coffee", "Lulu Tailoring", "Najd Hardware", "Tahini House", "Rimal Signs",
-    "Fanar Optics", "Dana Sweets", "Sahab Books", "Ward Cosmetics", "Shatii Fish", "Ghaf Furniture", "Yasmin Crafts",
-    "Mizan Electronics", "Arz Grill", "Nakheel Dates", "Barq Phones", "Hilal Toys", "Saraya Perfumes",
+BUSINESSES = [  # coded labels of the licence holders, one per licence NL-1001 to NL-1060
+    "Bakery R-64884", "Florist R-15525", "Coffee R-1307", "Tailoring R-1255", "Hardware R-7438",
+    "Eatery R-69664", "Signs R-96275", "Optician R-985", "Sweets R-3992", "Books R-56694",
+    "Cosmetics R-4100", "Seafood R-539", "Furniture R-3454", "Craftwork R-069", "Electronics R-33306",
+    "Grill R-329", "Date farm R-112", "Phones R-7279", "Toys R-12907", "Perfumery R-14958",
+    "Bakery R-10261", "Florist R-75918", "Coffee R-0490", "Tailoring R-7263", "Hardware R-8621",
+    "Eatery R-04128", "Signs R-96309", "Optician R-537", "Sweets R-6253", "Books R-87110",
+    "Cosmetics R-7486", "Seafood R-557", "Furniture R-1770", "Craftwork R-200", "Electronics R-13854",
+    "Grill R-946", "Date farm R-035", "Phones R-0884", "Toys R-36937", "Perfumery R-68711",
+    "Bakery R-38724", "Florist R-71193", "Coffee R-5712", "Tailoring R-1037", "Hardware R-4438",
+    "Eatery R-18451", "Signs R-61528", "Optician R-227", "Sweets R-2614", "Books R-07865",
+    "Cosmetics R-5680", "Seafood R-440", "Furniture R-8845", "Craftwork R-498", "Electronics R-60853",
+    "Grill R-824", "Date farm R-981", "Phones R-4089", "Toys R-39337", "Perfumery R-79441",
 ]
 
 

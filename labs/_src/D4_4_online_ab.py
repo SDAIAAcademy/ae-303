@@ -200,7 +200,7 @@ K.check(diff < predicted < golden_gain, "the mix and then behaviour shrink the g
 
 # %%
 PLAN = {
-    "application": "Bayan, Nafitha Licensing Office",
+    "application": "Bayan, the assistant of a city licensing office",
     "what_it_does": "answers licensing questions in Arabic and English and opens renewal requests",
     "name": "Evaluation engineer", "date": dt.date.today().isoformat(),
     "languages": "Arabic and English", "data_source": "the course's synthetic data (seed 303)",

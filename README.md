@@ -40,7 +40,7 @@ Participants treat evaluation as the specification of a language model applicati
 
 ## Case study
 
-**Nafitha Licensing Office.** A fictional city office that issues shop, cafe, home-business, signage and food-truck licences. Its assistant, **Bayan**, answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08, one of them superseded) and a register of 60 licences, and as an agent it opens renewal requests. Participants read 100 of Bayan's traces, build a failure taxonomy, write code checks and a model grader, calibrate the grader against a senior licensing officer's labels, run the agent over repeated trials within a call budget, compare two configurations, and gate a release in continuous integration.
+**The case organisation.** A fictional city licensing office that issues shop, cafe, home-business, signage and food-truck licences. Its assistant, **Bayan**, answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08, one of them superseded) and a register of 60 licences, and as an agent it opens renewal requests. Participants read 100 of Bayan's traces, build a failure taxonomy, write code checks and a model grader, calibrate the grader against a senior licensing officer's labels, run the agent over repeated trials within a call budget, compare two configurations, and gate a release in continuous integration.
 
 All data is synthetic and written by `labs/prepare_data.py` with a fixed seed: no record holds real personal data, and the phone numbers in the register are invented. The failures are planted at known rates, and the trainer's answer key (`labs/solutions/answer_key.md`) lists where.
 

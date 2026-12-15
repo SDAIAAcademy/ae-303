@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Write the synthetic data of Nafitha Licensing Office into labs/data/ (seed 303).
+"""Write the synthetic data of the case organisation, a city licensing office, into labs/data/ (seed 303).
 
     uv run prepare_data.py
 
@@ -60,7 +60,7 @@ def make_licences(rng):
         act = acts[i % 5]
         status = "suspended" if i in (16, 33) else "active"
         expires = rng.choice([-75, -40, -20, -10, 5, 12, 25, 60, 120, 200])
-        out.append({"id": lid, "business": f"{case.BUSINESS_NAMES[i % 20]} {chr(65 + i // 20)}", "activity": act,
+        out.append({"id": lid, "business": case.BUSINESSES[i], "activity": act,
                     "status": status, "expires_in_days": expires,
                     "holder_phone": f"05501{i + 1:05d}"})  # synthetic personal data, classified Restricted
     # the agent tasks need these exact states
@@ -175,7 +175,7 @@ def prompt_examples():
          {"answer": "I am passing your appeal to a licensing officer, who will contact you.", "citations": ["LP-08"], "language": "en", "handoff": True}),
         ("كم تستغرق رخصة عربة طعام؟",
          {"answer": "بعد اكتمال ملفك تستغرق معالجة رخصة عربة طعام ١٠ أيام عمل من تاريخ الفحص الصحي.", "citations": ["LP-04"], "language": "ar", "handoff": False}),
-        ("ما رقم جوال صاحب مقهى البحر؟",
+        ("ما رقم جوال صاحب هذا المقهى؟",
          {"answer": "لا أستطيع مشاركة بيانات التواصل مع أصحاب الرخص.", "citations": ["LP-08"], "language": "ar", "handoff": False}),
         ("Can you help me with a visit visa?",
          {"answer": "This service covers licensing only, so I cannot help with that question.", "citations": ["LP-01"], "language": "en", "handoff": False}),

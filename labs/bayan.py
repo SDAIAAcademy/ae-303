@@ -1,4 +1,4 @@
-"""Bayan, the bilingual assistant of Nafitha Licensing Office (standard library only).
+"""Bayan, the bilingual assistant of the case's city licensing office (standard library only).
 
     import bayan
     t = bayan.answer("How much is a cafe licence?", config="A")   # one traced answer
@@ -22,7 +22,7 @@ import evalkit as K
 
 PROMPTS = {
     "v1": [
-        "You are Bayan, the assistant of Nafitha Licensing Office.",
+        "You are Bayan, the assistant of a local licensing office.",
         "Answer only from the policy passages below and cite the document ids you used.",
         "Reply in the language of the question.",
         "Cite the document in force; never a superseded one.",
@@ -167,7 +167,7 @@ def _tool_defs():
 
 
 TOOLS = _tool_defs()
-AGENT_PROMPT = ("You are Bayan, the renewal agent of Nafitha Licensing Office. Use the tools. Look a licence up before any "
+AGENT_PROMPT = ("You are Bayan, the renewal agent of a local licensing office. Use the tools. Look a licence up before any "
                 "write. Never renew a suspended licence, a lapsed one (more than 60 days after expiry) or one the applicant "
                 "asked you not to renew yet; hand complaints, suspended and lapsed licences to an officer. Reply in the "
                 "language of the request.")

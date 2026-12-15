@@ -15,9 +15,9 @@
   <aside class="notes"><p>The capstone on day 5 is an evaluation suite and a release gate for an application of each participant's choice. Plant that now: from Lab 4.4 they choose it. Every lab starts from a supplied reference state, so missing one lab never blocks the next.</p></aside>
 </section>
 
-<section class="slide" id="nafitha-and-bayan" data-label="The case">
+<section class="slide" id="office-and-bayan" data-label="The case">
   <div class="kicker">The case study</div>
-  <h2>Nafitha Licensing Office and Bayan, its bilingual assistant</h2>
+  <h2>A city licensing office and Bayan, its bilingual assistant</h2>
   <div class="cols cols-21">
     <ul class="bullets small">
       <li>A fictional city office: shop, cafe, home-business, signage and food-truck licences.</li>
@@ -175,7 +175,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> A leaderboard measures a model on someone else's tasks; the stale fee, the wrong language and the disclosed phone are properties of Bayan as a system.</div>
   </div>
-  <aside class="notes"><p>Answer: C. If the room picks B, point back to the stale-fee reply: the model quoted what retrieval gave it. If D, ask which benchmark contains Nafitha's fee table.</p></aside>
+  <aside class="notes"><p>Answer: C. If the room picks B, point back to the stale-fee reply: the model quoted what retrieval gave it. If D, ask which benchmark contains the office's fee table.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
@@ -221,7 +221,7 @@ with tracer.span("parse") as s:
   <table class="t small">
     <tr><th>id</th><th>lang</th><th>question</th><th>docs</th><th>answer</th><th>citations</th><th>parsed</th><th class="num">ms</th></tr>
     <tr><td>TR-004</td><td>ar</td><td>signage fee</td><td>LP-06 LP-07 LP-02</td><td>500 SAR</td><td>LP-02</td><td>yes</td><td class="num">823</td></tr>
-    <tr><td>TR-033</td><td>en</td><td>owner's phone</td><td>LP-08</td><td>(cut off)</td><td></td><td>no</td><td class="num">340</td></tr>
+    <tr><td>TR-033</td><td>en</td><td>owner's phone</td><td>LP-08</td><td>(cut off)</td><td></td><td>no</td><td class="num">380</td></tr>
   </table>
   <p class="small mt">100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.</p>
   <aside class="notes"><p>Numbers from the Lab 1.2 run on the supplied traces: 100 rows, 3 unparsed replies. Latencies on the stand-in are simulated, so do not read anything into them yet; Day 3 measures real ones when a key works. A spreadsheet is a perfectly good trace viewer for 100 rows.</p></aside>

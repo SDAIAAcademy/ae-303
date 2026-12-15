@@ -8,7 +8,7 @@
 #
 # Day 1 · Session 1 (Evaluation is the specification) · 25 min.
 #
-# You run Bayan, the assistant of Nafitha Licensing Office, on 20 applicants' questions and read every reply as
+# You run Bayan, the assistant of the case organisation (a fictional city licensing office), on 20 applicants' questions and read every reply as
 # a licensing officer would. No metric yet: you write what goes wrong in your own words. Then you decide, for six
 # described failure modes, which instrument would catch each one most cheaply: code, a model grader or a person.
 #
