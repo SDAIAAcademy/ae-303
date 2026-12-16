@@ -1,7 +1,7 @@
 <!-- academy:title -->
 # Evaluation-Driven Development for Language Model Applications
 
-التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية
+التطوير المبني على التقييم لتطبيقات النماذج اللغوية
 
 AI Engineering Track · SDAIA Academy · AE-303 · Level 300
 
