@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Detect exact and near-duplicate overlap with prompt examples
 - Record a change to the golden set as a new version
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#golden-decides] The golden set decides releases, so it must not change silently
 
 *What a golden set is for*
@@ -158,6 +160,8 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 - Set a threshold per critical failure mode with a noise margin
 - Run the gate on a baseline and on a seeded regression
 - Read the gate's logs as evidence for a release decision
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#gate-parts] Suite, frozen items, a baseline, and a threshold per critical mode
 
@@ -282,6 +286,8 @@ Add the suite to the pipeline and make a seeded regression fail the build, with 
 - Design a review queue with a sampling rule and a daily size
 - Classify trace fields to decide what may leave the organisation
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#instrument-by-stage] Offline suites see the questions you wrote; the live service sees the rest
 
 *The three instruments, after release*
@@ -367,6 +373,8 @@ Define three online signals and a review queue for the case assistant over a wee
 - Plan an online A/B test with a unit, a primary metric, guardrails and a length
 - Check the split and estimate the effect with its interval
 - Explain why an offline gain did not transfer and decide
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 

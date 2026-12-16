@@ -82,6 +82,8 @@ Or open any notebook in Colab from the course page.
 - Contrast a public benchmark with an evaluation of one application
 - Choose code, a model grader or a person as the cheapest reliable check for a failure
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#same-question-three-replies] The same question got three different replies
 
 *Lab 1.1, input D003*
@@ -201,6 +203,8 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 - Flatten traces into a table that a person can review
 - Sample traces by language and intent for review
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#trace-whole-story] A trace is the whole story of one answer, not only its last line
 
 *What a trace holds · trace TR-004*
@@ -312,6 +316,8 @@ Instrument the assistant and export 100 traces to a table, then draw a review sa
 - Label a trace pass or fail before describing it
 - Measure agreement with a second reader and settle disagreements
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#open-coding-is-reading] Open coding is reading each trace and writing what went wrong
 
 *Open coding*
@@ -412,6 +418,8 @@ Code 50 traces and compare labels with a neighbour: pass or fail and a note on t
 - Merge open codes into failure modes with definitions
 - Count each mode and show when the taxonomy is saturated
 - Rank failure modes by frequency and severity, by language
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#axial-coding] Group notes that describe the same failure into one mode
 

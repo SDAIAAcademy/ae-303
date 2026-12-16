@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T12:06:10Z",
     "version": "2027.2.0",
@@ -60,7 +60,7 @@
       "n": 6,
       "session": 1,
       "title": "Evaluation is the specification",
-      "text": "Session 1 Evaluation is the specification Explain why the same input can give different outputs and what that means for testing Contrast a public benchmark with an evaluation of one application Choose code, a model grader or a person as the cheapest reliable check for a failure 01",
+      "text": "Session 1 Evaluation is the specification Explain why the same input can give different outputs and what that means for testing Contrast a public benchmark with an evaluation of one application Choose code, a model grader or a person as the cheapest reliable check for a failure 01 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -159,7 +159,7 @@
       "n": 17,
       "session": 2,
       "title": "Traces are the raw material",
-      "text": "Session 2 Traces are the raw material Record a trace with its input, retrieval, model call and output Flatten traces into a table that a person can review Sample traces by language and intent for review 02",
+      "text": "Session 2 Traces are the raw material Record a trace with its input, retrieval, model call and output Flatten traces into a table that a person can review Sample traces by language and intent for review 02 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -249,7 +249,7 @@
       "n": 27,
       "session": 3,
       "title": "Open coding",
-      "text": "Session 3 Open coding Write an open code for the first failure in a trace Label a trace pass or fail before describing it Measure agreement with a second reader and settle disagreements 03",
+      "text": "Session 3 Open coding Write an open code for the first failure in a trace Label a trace pass or fail before describing it Measure agreement with a second reader and settle disagreements 03 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -339,7 +339,7 @@
       "n": 37,
       "session": 4,
       "title": "From codes to a failure taxonomy",
-      "text": "Session 4 From codes to a failure taxonomy Merge open codes into failure modes with definitions Count each mode and show when the taxonomy is saturated Rank failure modes by frequency and severity, by language 04",
+      "text": "Session 4 From codes to a failure taxonomy Merge open codes into failure modes with definitions Count each mode and show when the taxonomy is saturated Rank failure modes by frequency and severity, by language 04 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -474,7 +474,7 @@
       "n": 4,
       "session": 1,
       "title": "Checks you can write in code",
-      "text": "Session 1 Checks you can write in code Write assertions that test structure, policy and language Run a suite unattended and read pass rates per failure mode Find the false alarms of a code check 01",
+      "text": "Session 1 Checks you can write in code Write assertions that test structure, policy and language Run a suite unattended and read pass rates per failure mode Find the false alarms of a code check 01 Day 1 See the failures Day 2 Build the instruments You are here Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -564,7 +564,7 @@
       "n": 14,
       "session": 2,
       "title": "Grounding and citation checks",
-      "text": "Session 2 Grounding and citation checks Check that cited documents exist, were retrieved and are in force Check that numbers in an answer appear in the cited passage Normalise Arabic digits and letters before comparing text 02",
+      "text": "Session 2 Grounding and citation checks Check that cited documents exist, were retrieved and are in force Check that numbers in an answer appear in the cited passage Normalise Arabic digits and letters before comparing text 02 Day 1 See the failures Day 2 Build the instruments You are here Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -654,7 +654,7 @@
       "n": 24,
       "session": 3,
       "title": "Model graders with binary criteria",
-      "text": "Session 3 Model graders with binary criteria Decide which failure modes need a model grader Write a binary grader prompt with definitions and examples Test a grader on labelled examples and revise it once 03",
+      "text": "Session 3 Model graders with binary criteria Decide which failure modes need a model grader Write a binary grader prompt with definitions and examples Test a grader on labelled examples and revise it once 03 Day 1 See the failures Day 2 Build the instruments You are here Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -735,7 +735,7 @@
       "n": 33,
       "session": 4,
       "title": "Is the grader valid in every category?",
-      "text": "Session 4 Is the grader valid in every category? Measure true-positive and true-negative rates on a held-out set, with intervals Measure the same rates per category and find where the grader is weak Route weak categories to human review and size the daily load 04",
+      "text": "Session 4 Is the grader valid in every category? Measure true-positive and true-negative rates on a held-out set, with intervals Measure the same rates per category and find where the grader is weak Route weak categories to human review and size the daily load 04 Day 1 See the failures Day 2 Build the instruments You are here Day 3 Agents and comparisons Day 4 Gate the release Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -897,7 +897,7 @@
       "n": 4,
       "session": 1,
       "title": "Grading a transcript and an outcome",
-      "text": "Session 1 Grading a transcript and an outcome Grade an agent run by its final state Write a process rule over a transcript Explain what outcome grading and process grading each miss 01",
+      "text": "Session 1 Grading a transcript and an outcome Grade an agent run by its final state Write a process rule over a transcript Explain what outcome grading and process grading each miss 01 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons You are here Day 4 Gate the release Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -978,7 +978,7 @@
       "n": 13,
       "session": 2,
       "title": "Consistency over repeated trials",
-      "text": "Session 2 Consistency over repeated trials Plan repeated trials within a fixed budget of model calls Compute success in every trial and in any trial Report pass^k with an interval over tasks 02",
+      "text": "Session 2 Consistency over repeated trials Plan repeated trials within a fixed budget of model calls Compute success in every trial and in any trial Report pass^k with an interval over tasks 02 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons You are here Day 4 Gate the release Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 23,
       "session": 3,
       "title": "Is B better than A",
-      "text": "Session 3 Is B better than A Run two configurations on the same items and pair the results Compute a paired bootstrap interval for the difference Decide against a minimum effect of interest stated in advance 03",
+      "text": "Session 3 Is B better than A Run two configurations on the same items and pair the results Compute a paired bootstrap interval for the difference Decide against a minimum effect of interest stated in advance 03 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons You are here Day 4 Gate the release Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1149,7 +1149,7 @@
       "n": 32,
       "session": 4,
       "title": "Slices and the production mix",
-      "text": "Session 4 Slices and the production mix Compute pass rates per language and intent for two configurations Reweight an overall pass rate to the production mix Apply a decision rule to quality on both mixes, cost and latency 04",
+      "text": "Session 4 Slices and the production mix Compute pass rates per language and intent for two configurations Reweight an overall pass rate to the production mix Apply a decision rule to quality on both mixes, cost and latency 04 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons You are here Day 4 Gate the release Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1302,7 +1302,7 @@
       "n": 4,
       "session": 1,
       "title": "Golden sets, versions and leakage",
-      "text": "Session 1 Golden sets, versions and leakage Freeze a golden set with a content hash and a manifest Detect exact and near-duplicate overlap with prompt examples Record a change to the golden set as a new version 01",
+      "text": "Session 1 Golden sets, versions and leakage Freeze a golden set with a content hash and a manifest Detect exact and near-duplicate overlap with prompt examples Record a change to the golden set as a new version 01 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 14,
       "session": 2,
       "title": "A regression gate in continuous integration",
-      "text": "Session 2 A regression gate in continuous integration Set a threshold per critical failure mode with a noise margin Run the gate on a baseline and on a seeded regression Read the gate's logs as evidence for a release decision 02",
+      "text": "Session 2 A regression gate in continuous integration Set a threshold per critical failure mode with a noise margin Run the gate on a baseline and on a seeded regression Read the gate's logs as evidence for a release decision 02 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1491,7 +1491,7 @@
       "n": 25,
       "session": 3,
       "title": "From offline suites to online monitoring",
-      "text": "Session 3 From offline suites to online monitoring Define online signals that track the critical failure modes Design a review queue with a sampling rule and a daily size Classify trace fields to decide what may leave the organisation 03",
+      "text": "Session 3 From offline suites to online monitoring Define online signals that track the critical failure modes Design a review queue with a sampling rule and a daily size Classify trace fields to decide what may leave the organisation 03 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1563,7 +1563,7 @@
       "n": 33,
       "session": 4,
       "title": "A/B tests when offline gains do not transfer",
-      "text": "Session 4 A/B tests when offline gains do not transfer Plan an online A/B test with a unit, a primary metric, guardrails and a length Check the split and estimate the effect with its interval Explain why an offline gain did not transfer and decide 04",
+      "text": "Session 4 A/B tests when offline gains do not transfer Plan an online A/B test with a unit, a primary metric, guardrails and a length Check the split and estimate the effect with its interval Explain why an offline gain did not transfer and decide 04 Day 1 See the failures Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {

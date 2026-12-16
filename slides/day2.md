@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run a suite unattended and read pass rates per failure mode
 - Find the false alarms of a code check
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#assertion-program-decides] An assertion is a test that a program can decide on its own
 
 *Code-based checks*
@@ -173,6 +175,8 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 - Check that numbers in an answer appear in the cited passage
 - Normalise Arabic digits and letters before comparing text
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#fluent-not-grounded] A correct, fluent answer can still rest on nothing it cites
 
 *Trace TR-021*
@@ -279,6 +283,8 @@ Add a groundedness check for retrieved answers, including Arabic sources: citati
 - Write a binary grader prompt with definitions and examples
 - Test a grader on labelled examples and revise it once
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#where-code-cannot] Use a model grader where no rule can list the phrasings
 
 *Over-promising*
@@ -379,6 +385,8 @@ Write one grader prompt for a single failure mode, over-promising, and test it o
 - Measure true-positive and true-negative rates on a held-out set, with intervals
 - Measure the same rates per category and find where the grader is weak
 - Route weak categories to human review and size the daily load
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 

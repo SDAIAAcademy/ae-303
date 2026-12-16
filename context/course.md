@@ -100,6 +100,8 @@ Or open any notebook in Colab from the course page.
 - Contrast a public benchmark with an evaluation of one application
 - Choose code, a model grader or a person as the cheapest reliable check for a failure
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#same-question-three-replies] The same question got three different replies
 
 *Lab 1.1, input D003*
@@ -219,6 +221,8 @@ Run the case assistant on 20 inputs and record what goes wrong in your own words
 - Flatten traces into a table that a person can review
 - Sample traces by language and intent for review
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#trace-whole-story] A trace is the whole story of one answer, not only its last line
 
 *What a trace holds · trace TR-004*
@@ -330,6 +334,8 @@ Instrument the assistant and export 100 traces to a table, then draw a review sa
 - Label a trace pass or fail before describing it
 - Measure agreement with a second reader and settle disagreements
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#open-coding-is-reading] Open coding is reading each trace and writing what went wrong
 
 *Open coding*
@@ -430,6 +436,8 @@ Code 50 traces and compare labels with a neighbour: pass or fail and a note on t
 - Merge open codes into failure modes with definitions
 - Count each mode and show when the taxonomy is saturated
 - Rank failure modes by frequency and severity, by language
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#axial-coding] Group notes that describe the same failure into one mode
 
@@ -591,6 +599,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Run a suite unattended and read pass rates per failure mode
 - Find the false alarms of a code check
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#assertion-program-decides] An assertion is a test that a program can decide on its own
 
 *Code-based checks*
@@ -711,6 +721,8 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 - Check that numbers in an answer appear in the cited passage
 - Normalise Arabic digits and letters before comparing text
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#fluent-not-grounded] A correct, fluent answer can still rest on nothing it cites
 
 *Trace TR-021*
@@ -817,6 +829,8 @@ Add a groundedness check for retrieved answers, including Arabic sources: citati
 - Write a binary grader prompt with definitions and examples
 - Test a grader on labelled examples and revise it once
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#where-code-cannot] Use a model grader where no rule can list the phrasings
 
 *Over-promising*
@@ -917,6 +931,8 @@ Write one grader prompt for a single failure mode, over-promising, and test it o
 - Measure true-positive and true-negative rates on a held-out set, with intervals
 - Measure the same rates per category and find where the grader is weak
 - Route weak categories to human review and size the daily load
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 
@@ -1101,6 +1117,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Write a process rule over a transcript
 - Explain what outcome grading and process grading each miss
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
 
 *The office's renewal agent*
@@ -1211,6 +1229,8 @@ Score five agent runs for outcome and for one process rule, and show what each g
 - Compute success in every trial and in any trial
 - Report pass^k with an interval over tasks
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#same-task-twice] One run of a task is a sample, not a result
 
 *Non-determinism, again*
@@ -1318,6 +1338,8 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 - Compute a paired bootstrap interval for the difference
 - Decide against a minimum effect of interest stated in advance
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#state-mei-first] Write the minimum effect of interest down before you run anything
 
 *Is B better than A*
@@ -1413,6 +1435,8 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 - Compute pass rates per language and intent for two configurations
 - Reweight an overall pass rate to the production mix
 - Apply a decision rule to quality on both mixes, cost and latency
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#slice-gains] B's gain sits in fee, home-business and document questions
 
@@ -1581,6 +1605,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Detect exact and near-duplicate overlap with prompt examples
 - Record a change to the golden set as a new version
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#golden-decides] The golden set decides releases, so it must not change silently
 
 *What a golden set is for*
@@ -1686,6 +1712,8 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 - Set a threshold per critical failure mode with a noise margin
 - Run the gate on a baseline and on a seeded regression
 - Read the gate's logs as evidence for a release decision
+
+Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#gate-parts] Suite, frozen items, a baseline, and a threshold per critical mode
 
@@ -1810,6 +1838,8 @@ Add the suite to the pipeline and make a seeded regression fail the build, with 
 - Design a review queue with a sampling rule and a daily size
 - Classify trace fields to decide what may leave the organisation
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#instrument-by-stage] Offline suites see the questions you wrote; the live service sees the rest
 
 *The three instruments, after release*
@@ -1895,6 +1925,8 @@ Define three online signals and a review queue for the case assistant over a wee
 - Plan an online A/B test with a unit, a primary metric, guardrails and a length
 - Check the split and estimate the effect with its interval
 - Explain why an offline gain did not transfer and decide
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 

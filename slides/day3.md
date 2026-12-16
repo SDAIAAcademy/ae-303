@@ -53,6 +53,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - Write a process rule over a transcript
 - Explain what outcome grading and process grading each miss
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
 
 *The office's renewal agent*
@@ -163,6 +165,8 @@ Score five agent runs for outcome and for one process rule, and show what each g
 - Compute success in every trial and in any trial
 - Report pass^k with an interval over tasks
 
+Course map: Day 3 of 4, session 2 of 4
+
 #### [day3#same-task-twice] One run of a task is a sample, not a result
 
 *Non-determinism, again*
@@ -270,6 +274,8 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 - Compute a paired bootstrap interval for the difference
 - Decide against a minimum effect of interest stated in advance
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#state-mei-first] Write the minimum effect of interest down before you run anything
 
 *Is B better than A*
@@ -365,6 +371,8 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 - Compute pass rates per language and intent for two configurations
 - Reweight an overall pass rate to the production mix
 - Apply a decision rule to quality on both mixes, cost and latency
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#slice-gains] B's gain sits in fee, home-business and document questions
 
