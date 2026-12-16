@@ -9,7 +9,7 @@ source: "https://sdaiaacademy.github.io/ae-303/index.html"
 
 # Evaluation-Driven Development for Language Model Applications
 
-التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية
+التطوير المبني على التقييم لتطبيقات النماذج اللغوية
 
 AI Engineering Track · 4 teaching days + capstone day · 26 hours · Level 300
 
@@ -216,4 +216,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.2.0 · engine 1.1.1 · built 2026-12-15 · commit b40bd13
+Course version 2027.2.0 · engine 1.1.1 · built 2026-12-16 · commit 33c3eee

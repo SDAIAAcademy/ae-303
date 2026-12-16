@@ -1,6 +1,6 @@
 # Evaluation-Driven Development for Language Model Applications: labs
 
-Notebooks for the SDAIA Academy course **AE-303 Evaluation-Driven Development for Language Model Applications (التطوير المُوجَّه بالتقييم لتطبيقات النماذج اللغوية)**. Every lab works on the bilingual assistant of the case organisation, **a fictional city licensing office** that issues shop, cafe, home-business, signage and food-truck licences. Each lab starts from a supplied reference state and has a solution, so none depends on an earlier one.
+Notebooks for the SDAIA Academy course **AE-303 Evaluation-Driven Development for Language Model Applications (التطوير المبني على التقييم لتطبيقات النماذج اللغوية)**. Every lab works on the bilingual assistant of the case organisation, **a fictional city licensing office** that issues shop, cafe, home-business, signage and food-truck licences. Each lab starts from a supplied reference state and has a solution, so none depends on an earlier one.
 
 Nothing runs a model on your machine: a laptop processor or a Colab CPU runtime is enough.
 
