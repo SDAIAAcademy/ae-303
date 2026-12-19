@@ -62,7 +62,7 @@
 
 <section class="slide" id="normalise-then-compare" data-lo="LO7" data-label="Near-duplicates">
   <div class="kicker">Finding the overlaps</div>
-  <h2>Seven golden items repeat a prompt example: which ones does a raw match find?</h2>
+  <h2>Seven golden items repeat a prompt example, each in its own way</h2>
   <table class="t">
     <tr><th>Item</th><th>How it differs from the example</th><th>Raw match</th><th>Normalised</th></tr>
     <tr><td>G008</td><td>identical</td><td class="frag" data-frag="a">found</td><td class="frag" data-frag="b">exact</td></tr>
@@ -70,7 +70,7 @@
     <tr><td>G089</td><td>Arabic diacritics and tatweel: <span class="ar">كَمْ تَسْتَغْرِقُ … طَعَـــامٍ</span></td><td class="frag" data-frag="a">missed</td><td class="frag" data-frag="b">exact</td></tr>
     <tr><td>G005, G015, G070, G071</td><td>a greeting in front</td><td class="frag" data-frag="a">missed</td><td class="frag" data-frag="b">near-duplicate</td></tr>
   </table>
-  <aside class="notes"><p>Lab 4.1, task 3. The differences are on the slide. Ask the heading's question. Press 1: one of seven. Press 2: all seven once both texts are normalised.</p><p>The normalisation is Day 2's: case, Arabic-Indic digits, letter variants, diacritics and tatweel. The near-duplicate rule used here is simple (every word of the example appears in the item); embeddings catch paraphrases too, at the cost of a threshold to choose and check.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 3. The differences are on the slide. Ask: "How many of the seven does a raw match find?" Press 1: one of seven. Press 2: all seven once both texts are normalised.</p><p>The normalisation is Day 2's: case, Arabic-Indic digits, letter variants, diacritics and tatweel. The near-duplicate rule used here is simple (every word of the example appears in the item); embeddings catch paraphrases too, at the cost of a threshold to choose and check.</p></aside>
 </section>
 
 <section class="slide" id="record-change" data-lo="LO7" data-label="The change">
@@ -175,7 +175,7 @@
 </section>
 
 <section class="slide" id="seeded-regression" data-lo="LO7" data-label="v3">
-  <div class="kicker">A change that should fail</div>
+  <div class="kicker">One change to the prompt</div>
   <h2>Prompt v3 drops two lines: does the gate stop it?</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>Removed from v1</h4><p class="small mb0">"Cite the document in force; never a superseded one." "Never give the contact details of a licence holder."</p></div>
@@ -238,7 +238,7 @@ jobs:
     <div class="card c-coral frag"><h4>A moving alias</h4><p class="small mb0">A name such as "latest" can point to a new model overnight: rates move with no change in your repository.</p></div>
   </div>
   <p class="small mt frag">When a gate fails with no code change, compare the model recorded in its log with the baseline's first.</p>
-  <aside class="notes"><p>Press 1: pinned. Press 2: a moving name. Ask: "The gate fails and nobody changed the code. What do you look at?" Press 3: the model in the log.</p><p>Hosted providers publish dated model versions beside aliases that move, and free hosted models can be withdrawn. The stand-in never changes, which is why it suits the pipeline check; the hosted run before a release is the one that needs the pin. The log of Lab 4.2 records the backend and the model of every run. Graders run at temperature 0 (Day 2), but the assistant samples, so the noise margin of this session also covers that variation.</p></aside>
+  <aside class="notes"><p>Press 1: pinned. Press 2: a moving name. Ask: "Which model names in your own code can move like this?" Press 3: what to compare first when a gate fails and nobody changed the code.</p><p>Hosted providers publish dated model versions beside aliases that move, and free hosted models can be withdrawn. The stand-in never changes, which is why it suits the pipeline check; the hosted run before a release is the one that needs the pin. The log of Lab 4.2 records the backend and the model of every run. Graders run at temperature 0 (Day 2), but the assistant samples, so the noise margin of this session also covers that variation.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO7">

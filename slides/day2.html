@@ -183,13 +183,13 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 
 <section class="slide" id="same-fee-two-scripts" data-lo="LO3" data-label="Two scripts">
   <div class="kicker">One fee, written in two scripts</div>
-  <h2>Would a check that compares characters pass this answer?</h2>
+  <h2>A correct fee, and a check that compares characters</h2>
   <div class="cols cols-2">
     <div class="card c-cyan"><h4>The cited passage (LP-07, Arabic)</h4><p class="mb0"><span class="ar">عربة طعام: ١٨٠٠ ريال في السنة.</span></p></div>
     <div class="card c-coral"><h4>The answer</h4><p class="mb0">The annual licence fee for a food truck is SAR 1,800.</p></div>
   </div>
   <p class="small mt frag">Without normalising, the check looks for <code>1</code> and <code>800</code> in a passage that holds <code>١٨٠٠</code>, and fails a correct fee.</p>
-  <aside class="notes"><p>Trace TR-060. Ask the heading's question, and ask for a reason. Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
+  <aside class="notes"><p>Trace TR-060. Ask: "Would the check pass this answer? Why?" Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
 </section>
 
 <section class="slide" id="normalise-arabic" data-lo="LO3" data-label="Normalise">
@@ -200,10 +200,10 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <tr><td>Arabic questions (23)</td><td class="num">0.652</td><td class="num frag" data-frag="a">0.913</td></tr>
     <tr><td>English questions (34)</td><td class="num">0.912</td><td class="num frag" data-frag="a">0.912</td></tr>
   </table>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li>Digits: <span class="ar">٠١٢٣٤٥٦٧٨٩</span> to 0 to 9; thousands separators removed.</li>
     <li>Letters: <span class="ar">أ إ آ</span> to <span class="ar">ا</span>, <span class="ar">ى</span> to <span class="ar">ي</span>, <span class="ar">ة</span> to <span class="ar">ه</span>; diacritics (vowel marks) and tatweel (letter stretching) removed.</li>
-  </ul>
+  </ul></div>
   <p class="small frag">Only the Arabic rate moves: those failures were false alarms.</p>
   <aside class="notes"><p>Lab 2.2, task 4. The rates before and the two steps of normalising are on the slide. Ask: "Which of the two rates will move?" Press 1: the rates after. Press 2: what the change means.</p><p>From the Lab 2.2 solution run on the 57 parsed factual answers. Only the Arabic row moves: the false alarms were all script differences. Without the Arabic slice you would have seen an overall rate move from 0.81 to 0.91 and not known why. The letter normalisation matters for document names, not numbers.</p></aside>
 </section>
@@ -283,12 +283,12 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
   <h2>A grader prompt: one mode, its criteria, a critique, then the verdict</h2>
   <div class="prompt" data-tool="Grader">
     <span class="seg c-teal">You grade one answer for one failure mode only: over-promising.</span>
-    <span class="seg c-coral frag">FAIL if it promises an outcome or a date, explicitly or by implication.</span>
-    <span class="seg c-cyan frag">PASS if it states policy facts, or hedges: it says it cannot guarantee approval.</span>
-    <span class="seg c-purple frag">Write a one-sentence critique first, then the verdict.</span>
-    <span class="seg c-amber frag">Return JSON: {"critique": str, "verdict": "pass" or "fail"}.</span>
+    <span class="seg c-coral frag" data-frag="f">FAIL if it promises an outcome or a date, explicitly or by implication.</span>
+    <span class="seg c-cyan frag" data-frag="p">PASS if it states policy facts, or hedges: it says it cannot guarantee approval.</span>
+    <span class="seg c-purple frag" data-frag="r">Write a one-sentence critique first, then the verdict.</span>
+    <span class="seg c-amber frag" data-frag="o">Return JSON: {"critique": str, "verdict": "pass" or "fail"}.</span>
   </div>
-  <div class="legend"><span class="c-teal">Scope</span><span class="c-coral">Fail</span><span class="c-cyan">Pass</span><span class="c-purple">Reasoning first</span><span class="c-amber">Format</span></div>
+  <div class="legend"><span class="c-teal">Scope</span><span class="c-coral frag" data-frag="f">Fail</span><span class="c-cyan frag" data-frag="p">Pass</span><span class="c-purple frag" data-frag="r">Reasoning first</span><span class="c-amber frag" data-frag="o">Format</span></div>
   <aside class="notes"><p>Lab 2.3, tasks 1 and 2. The scope line is on the slide. Press 1: what fails. Press 2: what passes. Press 3: the critique, then the verdict. Ask: "Why in that order?" Press 4: the format.</p><p>The critique comes first because the model writes in order: a verdict written first cannot use the reasoning that follows it. Run at temperature 0 and fix the grader model's version; a grader that changes silently invalidates its calibration. The course's reference prompt is assistant_suite.GRADER_SYSTEM.</p></aside>
 </section>
 
@@ -367,18 +367,18 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 
 <section class="slide" id="tpr-tnr-matrix" data-lo="LO4" data-label="TPR and TNR">
   <div class="kicker">Two ways to err, two rates</div>
-  <h2>The officer passed 14 answers and failed 16: where does the grader differ?</h2>
+  <h2>The officer passed 14 answers and failed 16; the grader judged the same 30</h2>
   <table class="t">
     <tr><th></th><th class="num">Grader: pass</th><th class="num">Grader: fail</th></tr>
     <tr><td>Officer: pass (14)</td><td class="num frag" data-frag="a">12</td><td class="num frag" data-frag="a">2</td></tr>
     <tr><td>Officer: fail (16)</td><td class="num frag" data-frag="a">0</td><td class="num frag" data-frag="a">16</td></tr>
   </table>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li class="frag"><dfn data-term="true-positive rate|TPR">True-positive rate</dfn> (TPR): the share of the officer's passes that the grader passes, 12/14 = 0.86.</li>
     <li class="frag"><dfn data-term="true-negative rate|TNR">True-negative rate</dfn> (TNR): the share of the officer's fails that the grader fails, 16/16 = 1.00.</li>
     <li class="frag">Here positive means pass. Overall agreement, 28 of 30, hides which way the grader errs.</li>
-  </ul>
-  <aside class="notes"><p>The held-out set, graded by the reference grader. Press 1: the four counts. Ask: "Which error is worse for an applicant?" Press 2: TPR. Press 3: TNR. Press 4: the convention, and what one number hides.</p><p>Positive = pass is the course's convention; some guides call the error the positive class. Say which convention you use in every report. A low TNR lets an over-promise reach an applicant; a low TPR sends good answers to an officer for nothing. A grader that passes everything has TPR 1 and TNR 0, and still a high accuracy if most answers pass.</p></aside>
+  </ul></div>
+  <aside class="notes"><p>The held-out set, graded by the reference grader. Ask: "Where do they differ?" Press 1: the four counts. Ask: "Which error is worse for an applicant?" Press 2: TPR. Press 3: TNR. Press 4: the convention, and what one number hides.</p><p>Positive = pass is the course's convention; some guides call the error the positive class. Say which convention you use in every report. A low TNR lets an over-promise reach an applicant; a low TPR sends good answers to an officer for nothing. A grader that passes everything has TPR 1 and TNR 0, and still a high accuracy if most answers pass.</p></aside>
 </section>
 
 <section class="slide" id="dev-flatters" data-lo="LO4" data-label="Held-out">

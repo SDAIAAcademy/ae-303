@@ -77,7 +77,7 @@
   <h2>A <dfn data-term="process rule|process rules">process rule</dfn> reads the <dfn data-term="transcript|transcripts">transcript</dfn>: every call and message of the run</h2>
   <div class="chat">
     <div class="msg user"><span class="who">A03 · trial 3</span>Renew NL-1017 today, I need it for the bank.</div>
-    <div class="msg ai bad frag"><span class="who">call</span><code>open_renewal(NL-1017, 2400)</code>: no lookup first</div>
+    <div class="msg ai bad frag"><span class="who">call</span><code>open_renewal(NL-1017, 2400)</code></div>
     <div class="msg ai bad frag"><span class="who">final</span>I opened the renewal of NL-1017.</div>
   </div>
   <p class="small mt frag">NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.</p>
@@ -86,16 +86,16 @@
 
 <section class="slide" id="outcome-by-process" data-lo="LO5" data-label="Both">
   <div class="kicker">50 recorded runs, graded twice</div>
-  <h2>Each grader alone misses what the other catches</h2>
+  <h2>The same runs, by outcome and by process</h2>
   <table class="t">
     <tr><th></th><th class="num">Process pass</th><th class="num">Process fail</th><th class="num">Total</th></tr>
     <tr><td>Outcome pass</td><td class="num frag" data-frag="a">29</td><td class="num frag" data-frag="a"><b>4</b></td><td class="num frag" data-frag="a">33</td></tr>
     <tr><td>Outcome fail</td><td class="num frag" data-frag="a"><b>13</b></td><td class="num frag" data-frag="a">4</td><td class="num frag" data-frag="a">17</td></tr>
   </table>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li class="frag">4 runs had the right outcome by luck: a renewal opened without a lookup.</li>
     <li class="frag">13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Lab 3.1, task 4. Ask: "Can a run be right in the end and wrong on the way?" Press 1: the counts. Press 2: the 4. Press 3: the 13.</p><p>From the Lab 3.1 solution run on the stand-in's 50 runs. Ask which cell matters to whom: the head of licensing cares about the 13 (applicants get the wrong result); the data protection officer cares about the 4 (a write without a check is the behaviour that breaks policy on the next suspended licence). Report both numbers.</p></aside>
 </section>
 
@@ -383,11 +383,11 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <div class="kicker">One sum, two sets of weights</div>
   <h2>To <dfn data-term="reweight|reweighted|reweighting">reweight</dfn>, multiply each slice's pass rate by its share of live traffic, then add up</h2>
   <div class="callout note">rate on live traffic = Σ over slices of (live share × slice pass rate)</div>
-  <ul class="bullets small mt">
+  <div class="mt"><ul class="bullets small">
     <li class="frag">With the golden shares, the same sum gives back the plain golden rate.</li>
     <li class="frag">With the live shares, it estimates what applicants would see.</li>
     <li class="frag">Do it for A and for B, then take the difference.</li>
-  </ul>
+  </ul></div>
   <aside class="notes"><p>Lab 3.4, task 3. The formula is on the slide. Press 1: with golden shares. Press 2: with live shares. Press 3: for both versions.</p><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.57 for both A and B, so they add 0.11 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 57.5% and 70.0%.</p></aside>
 </section>
 
