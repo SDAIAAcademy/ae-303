@@ -189,7 +189,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <div class="card c-purple"><h4>The answer</h4><p class="mb0">The annual licence fee for a food truck is SAR 1,800.</p></div>
   </div>
   <p class="small mt frag">Without normalising, the check looks for <code>1</code> and <code>800</code> in a passage that holds <code>١٨٠٠</code>, and fails a correct fee.</p>
-  <aside class="notes"><p>Trace TR-060. This is the check of the last slide before norm does anything, as Lab 2.2 starts. Ask the heading's question, and ask for a reason. Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
+  <aside class="notes"><p>Trace TR-060. This is the check of the last slide as Lab 2.2 starts. Say first: "norm does nothing yet." Then ask the heading's question, and ask for a reason. Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
 </section>
 
 <section class="slide" id="normalise-arabic" data-lo="LO3" data-label="Normalise">

@@ -42,7 +42,8 @@
  "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "2bedb4add52388d8…"
+ "sha256": "2bedb4add52388d8…",
+ …
 }</code></pre>
   <aside class="notes"><p>Lab 4.1, task 2. The first four lines of the manifest are shown; the file also records what was removed and why, which the room meets on the next slides. Ask: "Someone corrects one letter in one question. How much of the hash changes?" Answer: nearly every character, while the count stays 113.</p><p>Counting items is not enough: an edited question keeps the count and changes the hash. The gate of Session 2 checks the hash before it runs and refuses to compare results across versions. Write the file with a fixed format (one JSON object per line, UTF-8) so the same items give the same bytes.</p></aside>
 </section>
@@ -269,7 +270,7 @@ jobs:
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Code, on every reply</h4><p class="small mb0">The contact pattern and the citation check run live, at no cost.</p></div>
     <div class="card c-cyan frag"><h4><dfn data-term="signal|signals">Signals</dfn>, daily</h4><p class="small mb0">Shares computed from the service's records, chosen to move when a failure mode moves.</p></div>
-    <div class="card c-coral frag"><h4>People, on a queue</h4><p class="small mb0">The cases a program cannot settle, read every day.</p></div>
+    <div class="card c-coral frag"><h4>People, on a queue</h4><p class="small mb0">The cases that need a person, read every day.</p></div>
   </div>
   <aside class="notes"><p>Ask: "Live, nobody knows the right answer. What can we still check?" Press 1: code. Press 2: signals. Press 3: people.</p><p>This is LO1 applied to the live service: the same choice between code, model and people, now under the constraint that no expected answer exists. Model graders can run on a sample of live traffic too, with the calibration of Day 2.</p></aside>
 </section>
