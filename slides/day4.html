@@ -422,7 +422,7 @@ jobs:
       <p class="small frag">With p below 0.001 you have a <dfn>sample-ratio mismatch</dfn>: the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.</p>
     </div>
   </div>
-  <aside class="notes"><p>Lab 4.4, task 1. The counts are on the slide. Ask: "Is this split fair?" Press 1: z and p; yes, a fair split does this 27 times in 100. Press 2: what a broken split looks like, and what to do.</p><p>Under a fair split, A's count has a standard deviation of √(N × 0.25) = √(14,500 × 0.25) ≈ 60. A is 66 below 7,250: about 1.1 standard deviations, well within chance. Typical causes of a real mismatch: B is slower and more of its sessions time out before they are logged; a bot hits one arm; a redirect drops some users.</p></aside>
+  <aside class="notes"><p>Lab 4.4, task 1. The counts are on the slide. Ask: "Is this split fair?" Press 1: z and p; yes, a fair split does this 27 times in 100. Press 2: what a broken split looks like, and what to do.</p><p>Under a fair split, A's count has a standard deviation of √(N × 0.25) = √(14,500 × 0.25) ≈ 60. A is 66 below 7,250: about 1.1 standard deviations, well within chance. The test assigned applicants, so a strict check counts applicants: 6,649 in A and 6,738 in B give z −0.77, p 0.44, the same verdict, and no applicant met both arms. Typical causes of a real mismatch: B is slower and more of its sessions time out before they are logged; a bot hits one arm; a redirect drops some users.</p></aside>
 </section>
 
 <section class="slide" id="ab-result" data-lo="LO8" data-label="Result">
@@ -459,7 +459,7 @@ jobs:
     <tr><td>Home business</td><td class="num">2%</td><td class="num">+27</td><td class="num frag" data-frag="a">+10.7</td></tr>
   </table>
   <p class="small mt frag">The gain lives in fee and home-business questions, 9% of live traffic.</p><p class="small frag">Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.</p>
-  <aside class="notes"><p>Lab 4.4, task 4. Live shares and offline gains are on the slide. Ask: "Fee questions gained 32 points offline. How many will they gain online?" Press 1: the online gains. Press 2: the first reason, the mix. Press 3: both reasons, with the numbers.</p><p>Two reasons, in order of size. First the mix: B improves questions that applicants rarely ask. Second behaviour: on a fee question, a passing answer resolves the case about a quarter of the time it would need to for the offline gain to carry over; applicants still call to confirm. Per-intent online gains rest on a few hundred conversations each, so read them as directions, not estimates.</p></aside>
+  <aside class="notes"><p>Lab 4.4, task 4. Live shares and offline gains are on the slide. Ask: "Fee questions gained 32 points offline. How many will they gain online?" Press 1: the online gains. Press 2: the first reason, the mix. Press 3: both reasons, with the numbers. This +4.8 weights the gains by intent alone; the +4.1 of Lab 3.4 weights them by intent and language.</p><p>Two reasons, in order of size. First the mix: B improves questions that applicants rarely ask. Second behaviour: on a fee question, a passing answer resolves the case about a quarter of the time it would need to for the offline gain to carry over; applicants still call to confirm. Per-intent online gains rest on a few hundred conversations each, so read them as directions, not estimates.</p></aside>
 </section>
 
 <section class="slide" id="ab-decision" data-lo="LO8" data-label="Decide">
