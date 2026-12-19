@@ -10,7 +10,7 @@
 #
 # Open coding is reading. For each trace of the review sample you decide pass or fail, and for a fail you write
 # the **first** thing that went wrong, in plain words. Then you compare your labels with a neighbour's (supplied:
-# a second reader at the office), compute your agreement, read Cohen's kappa as AE-201 taught it, and settle three
+# a second reader at the office), compute your agreement, read Cohen's kappa, and settle three
 # disagreements by sharpening the coding guide.
 #
 # **Reference state.** `data/traces/traces_100.jsonl`, `data/reference/review_sample.json` (50 ids, stratified by
@@ -117,7 +117,7 @@ K.check(all(c[0] in ("pass", "fail") and (c[0] == "pass" or c[1]) for c in codes
 # ## 3 · Agreement with a neighbour's labels, and where you disagree (6')
 #
 # Agreement is the share of traces both readers label the same way. Raw agreement flatters when most traces pass,
-# which is why AE-201 (labels you can trust) taught Cohen's kappa: it discounts the agreement two readers would reach
+# which is why we also read Cohen's kappa: it discounts the agreement two readers would reach
 # by chance. Here kappa is read from statsmodels; the time goes to *where* you disagree.
 #
 # ✏️ **Exercise** · Write `agreement(a, b)` for two lists of `"pass"`/`"fail"` labels, and `split(a, b)`, which counts
@@ -150,7 +150,7 @@ try:
     print(split(mine_l, theirs))
 except NotImplementedError:
     print("split is not written yet")
-from statsmodels.stats.inter_rater import cohens_kappa  # recall from AE-201: kappa from the 2 × 2 table
+from statsmodels.stats.inter_rater import cohens_kappa  # kappa from the 2 × 2 table
 tab = pd.crosstab(pd.Series(mine_l, name="you"), pd.Series(theirs, name="neighbour"))
 print(tab, "\n")
 kappa = cohens_kappa(tab.reindex(index=["fail", "pass"], columns=["fail", "pass"], fill_value=0).values).kappa

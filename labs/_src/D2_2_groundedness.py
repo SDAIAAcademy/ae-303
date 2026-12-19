@@ -222,7 +222,7 @@ for sent in re.split(r"(?<=[.؟!])\s+", t["reply"]["answer"]):
 # <details><summary>Answer</summary>The grounding check: the cited passage does not contain the fee. Fair: an applicant who opens LP-06 cannot verify the claim.</details>
 #
 # 3. What can a lexical grounding check not see?
-# <details><summary>Answer</summary>Paraphrases and derived numbers (a fee plus 10%); for those a model grader with a binary groundedness criterion helps, calibrated like Lab 2.4.</details>
+# <details><summary>Answer</summary>Paraphrases and derived numbers (a fee plus 10%); for those a model grader that answers one yes-or-no question about grounding helps, calibrated like Lab 2.4.</details>
 #
 # ## Carry forward
 #

@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.3.0 (2026-12-19)
+
+- Pacing: slides open with the question or the case and reveal the answer step by step; the notes say what each press shows. Kickers name ideas, and the lab task numbers moved to the notes.
+- Terms: every technical term is introduced with a one-line definition before a slide, checkpoint or lab relies on it. `course.json` lists them in `terms`.
+- Day 1 opens with a course map and a short refresher (token, system prompt, retrieval, grounded). Short recaps for Cohen's kappa, continuous integration, 95% intervals, agents and data classification sit where they are used.
+- Capstone: "Keep going" no longer points to AE-404, which is archived.
+- Labs 1.1, 1.3, 2.2 and 2.3: wording only, no code or number changed. Practice bank: three items reworded to use terms already taught; keys unchanged.
+
 ## 2027.2.0 (2026-12-14)
 
 - Case names: the case organisation is described instead of named ("a city licensing office", short form "the office"; «مكتب تراخيص في مدينة خيالية»). The 60 licence holders carry coded labels ("Bakery R-64884"), chosen so that the stand-in's planted failures, every count and every pass rate stay as they were; only some simulated latencies moved (Day 1's table now shows 380 ms for TR-033), and golden v1 has a new hash (`ed57a1a6446a1cc2…`, also in `ci/baseline.json`). LP-01 calls Bayan «مساعد مكتبنا», and a prompt example no longer names a cafe. The slide `nafitha-and-bayan` is now `office-and-bayan`.

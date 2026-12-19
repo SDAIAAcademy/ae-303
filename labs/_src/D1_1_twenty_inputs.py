@@ -136,7 +136,7 @@ K.check(len(runs) == 3, "three replies to the same question")
 # ## 4 · Six failure modes, one instrument each (7')
 #
 # For each failure below choose the **cheapest instrument that is still reliable**: `"code"` (an assertion
-# that a program checks), `"model"` (a model grader with a binary criterion, checked against people) or `"human"`
+# that a program checks), `"model"` (a model grader that answers one yes-or-no question, checked against people) or `"human"`
 # (a person reviews it, because the judgement belongs to someone accountable).
 #
 # ✏️ **Exercise** · Fill `MY_TABLE`, then compare with the reference. The evidence for LO1 is a table that
@@ -194,7 +194,7 @@ print(claim)
 # 1. Two runs of the same question gave different replies. What does that change in how you test the assistant?
 # <details><summary>Answer</summary>One run is an anecdote: a test must run several times or on many inputs, and report a rate, not a single pass.</details>
 #
-# 2. Why is "the reply promises approval" a model grader's job and not an assertion's?
+# 2. Why is "the reply promises approval" a model grader's job and not a program's?
 # <details><summary>Answer</summary>Promises can be implied in many phrasings; a list of words misses them or flags hedges. A binary model grader, checked against labels, generalises better.</details>
 #
 # 3. Why does the appeal stay with a person?

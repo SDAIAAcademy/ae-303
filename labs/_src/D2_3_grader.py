@@ -112,7 +112,7 @@ K.check(all(e["split"] == "train" for e in EXAMPLES), "the examples come from th
 # %% [markdown]
 # ## 3 · Run it on 20 labelled examples (6')
 #
-# Positive means **pass** in this course (the convention of the correction formula in Lab 2.4):
+# Positive means **pass** in this course:
 # TPR = share of the answers the officer passed that the grader also passes; TNR = share of the answers she failed
 # that the grader also fails.
 #

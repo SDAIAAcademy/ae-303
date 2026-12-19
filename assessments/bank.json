@@ -129,13 +129,13 @@
       "options": [
         "The fee table in LP-07 is wrong, so the circular must be corrected before anything else",
         "Retrieval missed the fee in force, so the search index must be rebuilt and tested again",
-        "The model saw both circulars and chose the old one, so the prompt or a reranker must change",
+        "The model saw both circulars and chose the old one, so the prompt or the ranking step must change",
         "The parser dropped the right fee from the reply, so the parse step must be fixed first"
       ],
       "correct": [
         2
       ],
-      "explanation": "Both circulars reached the model, and the reply cites the superseded one. Retrieval and parsing did their part; the fault is in how the model chose between the two passages, which a prompt rule or a reranker that drops superseded circulars can fix.",
+      "explanation": "Both circulars reached the model, and the reply cites the superseded one. Retrieval and parsing did their part; the fault is in how the model chose between the two passages, which a prompt rule or a ranking step that drops superseded circulars can fix.",
       "misconceptions": [
         "Blames the source document without evidence",
         "Ignores that the retrieve span returned LP-07",
@@ -305,7 +305,7 @@
     {
       "id": "q-exit-code",
       "type": "single",
-      "prompt": "The nightly suite runs 120 golden items and prints one line per failure mode. Last night it printed 'contact_disclosed: 0.93 FAILED (threshold 1.00)', yet the deployment pipeline went ahead and released the change. The log was complete and correct. The pipeline has three steps: build, run the suite, deploy. Nobody reads the log at night. What is missing for the suite to stop a release without anyone watching?",
+      "prompt": "The nightly suite runs 120 test items and prints one line per failure mode. Last night it printed 'contact_disclosed: 0.93 FAILED (threshold 1.00)', yet the deployment pipeline went ahead and released the change. The log was complete and correct. The pipeline has three steps: build, run the suite, deploy. Nobody reads the log at night. What is missing for the suite to stop a release without anyone watching?",
       "options": [
         "A model grader for contact details, since a pattern check is easy to miss in a long log",
         "More traces in the suite, so that a failure becomes too large for anyone to overlook",
@@ -668,7 +668,7 @@
       "prompt": "On live traffic, the office's renewal agent handles about 300 requests a day. Nobody knows the expected fee or final state of each live request in advance. Offline, the agent passes 8 of 10 renewal tasks with known expected states. The office wants an early warning if the agent's behaviour changes after release. The team wants one grader that can run on every live conversation without labels. Which grader can still run on every conversation?",
       "options": [
         "pass^5 (success in all five) over five repeated trials of each live conversation, compared at the end of the day",
-        "A paired bootstrap of every live conversation against configuration A, run in the background",
+        "A comparison of every live conversation with the earlier version's reply, run in the background",
         "The outcome grader, which compares each request's final state with its expected fee",
         "A process rule such as 'every write comes after a lookup of the same licence'"
       ],
