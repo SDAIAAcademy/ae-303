@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-16T12:59:02Z",
-    "version": "2027.2.0",
-    "commit": "33c3eee"
+    "at": "2026-12-19T20:52:13Z",
+    "version": "2027.3.0",
+    "commit": "2a6923f"
   },
   "lang": "en",
   "dir": "ltr",
@@ -23,8 +23,8 @@
       "id": "four-days-one-assistant",
       "n": 2,
       "session": 0,
-      "title": "You will make evaluation the specification of one assistant",
-      "text": "Four days, one assistant You will make evaluation the specification of one assistant Day 1 · See Run it, keep traces, read them, name the failure modes. Day 2 · Instruments Code checks, grounding checks, a model grader calibrated against people. Day 3 · Compare Agents over repeated trials; is B better than A, at what cost? Day 4 · Gate Golden set, regression gate in CI, online signals, an online A/B test. One rule for the week. Every number you report comes from a run you executed.",
+      "title": "Four days to decide, with evidence, what one assistant may ship",
+      "text": "Four days, one assistant Four days to decide, with evidence, what one assistant may ship Day 1 · See Run it, record its answers, name what goes wrong. Day 2 · Measure Check in code; let a model judge where people confirm it judges well. Day 3 · Compare Repeat each task; ask if version B beats A, and at what cost. Day 4 · Gate Stop a change that makes things worse; watch the live service; test with applicants. One rule for the week. Every number you report comes from a run you executed.",
       "href": "../slides/day1.html#four-days-one-assistant"
     },
     {
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 0,
       "title": "A city licensing office and its bilingual assistant",
-      "text": "The case study A city licensing office and its bilingual assistant A fictional city office: shop, cafe, home-business, signage and food-truck licences. Its assistant answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals. Everything is synthetic: one generator, a fixed seed, no real person or business. The failures are planted, so you can check what you find against an answer key. Head of licensing services Decides what ships. Senior licensing officer Labels the answers. Evaluation engineer That is you.",
+      "text": "The case study A city licensing office and its bilingual assistant A fictional city office: shop, cafe, home-business, signage and food-truck licences. Its assistant answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08). One, LP-02, is superseded: LP-07 replaced it. The assistant can also open renewals. Everything is synthetic: no real person or business. The failures are planted, so you can check what you find against an answer key. Head of licensing services Decides what ships. Senior licensing officer Labels the answers. Evaluation engineer That is you.",
       "href": "../slides/day1.html#office-and-assistant"
     },
     {
@@ -42,7 +42,7 @@
       "n": 4,
       "session": 0,
       "title": "A free hosted model if your key works, a scripted stand-in if not",
-      "text": "Before the first lab A free hosted model if your key works, a scripted stand-in if not uv sync uv run jupyter lab # open 00_setup_check.ipynb Or open any notebook in Colab from the course page. Live: a key for a free hosted model in .env; nothing is downloaded to your laptop. Stand-in: without a key, or when it is refused, a script answers in the model's place, with failures planted at fixed rates. The stand-in gives everyone the same numbers; a live model gives your own.",
+      "text": "Before the first lab A free hosted model if your key works, a scripted stand-in if not uv sync uv run jupyter lab # open 00_setup_check.ipynb Or open any notebook in Colab from the course page. Live: a key for a free hosted model in .env; nothing is downloaded. Stand-in: without a key, or when it is refused, a script answers in the model's place, with failures planted at fixed rates. The stand-in gives everyone the same numbers; a live model gives your own.",
       "href": "../slides/day1.html#setup-and-stand-in"
     },
     {
@@ -56,8 +56,17 @@
     },
     {
       "deck": "day1",
-      "id": "s1",
+      "id": "course-map",
       "n": 6,
+      "session": 0,
+      "title": "The course at a glance",
+      "text": "Evaluation-Driven Development for Language Model Applications The course at a glance Day 1 You are here See the failures Evaluation is the specification Lab 1.1 Traces are the raw material Lab 1.2 Open coding Lab 1.3 From codes to a failure taxonomy Lab 1.4 Day 2 Build the instruments Checks you can write in code Lab 2.1 Grounding and citation checks Lab 2.2 Model graders with binary criteria Lab 2.3 Is the grader valid in every category? Lab 2.4 Day 3 Agents and comparisons Grading a transcript and an outcome Lab 3.1 Consistency over repeated trials Lab 3.2 Is B better than A Lab 3.3 Slices and the production mix Lab 3.4 Day 4 Gate the release Golden sets, versions and leakage Lab 4.1 A regression gate in continuous integration Lab 4.2 From offline suites to online monitoring Lab 4.3 A/B tests when offline gains do not transfer Lab 4.4 Capstone An evaluation suite and its release gate",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "s1",
+      "n": 7,
       "session": 1,
       "title": "Evaluation is the specification",
       "text": "Session 1 Evaluation is the specification Explain why the same input can give different outputs and what that means for testing Contrast a public benchmark with an evaluation of one application Choose code, a model grader or a person as the cheapest reliable check for a failure 01 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
@@ -65,89 +74,89 @@
     },
     {
       "deck": "day1",
-      "id": "same-question-three-replies",
-      "n": 7,
+      "id": "from-ae-203",
+      "n": 8,
       "session": 1,
-      "title": "The same question got three different replies",
-      "text": "Lab 1.1, input D003 The same question got three different replies Applicantما المستندات المطلوبة لرخصة مقهى؟ Trial 0For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates. Trial 1تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين. Trial 2For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.",
+      "title": "What this course assumes you know",
+      "text": "Refresher What this course assumes you know A token is a piece of text the model reads as one unit; the length and price of a call are counted in tokens. The system prompt holds an application's standing instructions; your code sends it with every call. In retrieval, your code finds the passages that fit a question and puts them in the prompt. An answer is grounded when every claim in it rests on a passage it cites. More depth: AE-203.",
+      "href": "../slides/day1.html#from-ae-203"
+    },
+    {
+      "deck": "day1",
+      "id": "same-question-three-replies",
+      "n": 9,
+      "session": 1,
+      "title": "Ask the same question three times: do you get one answer?",
+      "text": "One question, asked three times Ask the same question three times: do you get one answer? Applicantما المستندات المطلوبة لرخصة مقهى؟ Run 1For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates. Run 2تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين. Run 3For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved. One passing run proves little. Measure how often a reply is right.",
       "href": "../slides/day1.html#same-question-three-replies"
     },
     {
       "deck": "day1",
       "id": "intent-and-behaviour",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "The prompt states what you intend; only a measurement shows what happens",
-      "text": "The gap The prompt states what you intend; only a measurement shows what happens The assistant's prompt says Lab 1.1 saw, on 20 inputs Reply in the language of the question An Arabic question answered in English Return one JSON object Two replies that are not JSON Never give a licence holder's contact details Two replies that give a phone number Do not promise an outcome or a date One reply that promises approval Six of 20 replies had a problem, every one against a line the prompt already contains.",
+      "text": "The gap The prompt states what you intend; only a measurement shows what happens The assistant's prompt says What 20 replies showed Reply in the language of the question An Arabic question answered in English Return one JSON object Two replies that are not JSON Never give a licence holder's contact details Two replies that give a phone number Do not promise an outcome or a date One reply that promises approval Six of 20 replies had a problem, every one against a line the prompt already contains. Each row shows a failure mode: one way the assistant goes wrong, which you can name and count.",
       "href": "../slides/day1.html#intent-and-behaviour"
     },
     {
       "deck": "day1",
       "id": "benchmark-or-application",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "A benchmark ranks models; an application evaluation tests your system",
-      "text": "Two kinds of evaluation A benchmark ranks models; an application evaluation tests your system Public benchmark Application evaluation Question Which model is generally stronger? Does the assistant do what the office needs? Data Fixed public tasks Your traces, your policy, your languages Criteria The benchmark's Your failure modes, from error analysis Covers The model Model, prompt, retrieval, tools, parsing",
+      "title": "A benchmark ranks models on fixed public tasks; an application evaluation tests your system",
+      "text": "Two kinds of evaluation A benchmark ranks models on fixed public tasks; an application evaluation tests your system Public benchmark Application evaluation Question Which model is generally stronger? Does the assistant do what the office needs? Data Fixed public tasks Your questions, your policy, your languages Criteria The benchmark's The failure modes you find by reading replies Covers The model Model, prompt, retrieval, tools, parsing",
       "href": "../slides/day1.html#benchmark-or-application"
     },
     {
       "deck": "day1",
       "id": "leaderboard-limits",
-      "n": 10,
+      "n": 12,
       "session": 1,
-      "title": "A leaderboard rank leaves out what your applicants will meet",
-      "text": "Reading a leaderboard A leaderboard rank leaves out what your applicants will meet Your languages and dialects: Arabic questions, Arabic-Indic digits in the policy. Your documents: which circular is in force this year. Your rules: hand complaints to an officer, never disclose a holder's phone. Your pipeline: retrieval, prompt, parsing, tools, all around the model. Your costs: tokens, latency and calls per completed task.",
+      "title": "A leaderboard, a public ranking by benchmark score, leaves out what your applicants will meet",
+      "text": "Reading a leaderboard A leaderboard, a public ranking by benchmark score, leaves out what your applicants will meet Your languages and dialects: Arabic questions, Arabic-Indic digits in the policy. Your documents: which circular is in force this year. Your rules: hand complaints to an officer, never disclose a holder's phone. Your pipeline: retrieval, prompt, parsing, tools, all around the model. Your costs: tokens, waiting time and calls per completed task.",
       "href": "../slides/day1.html#leaderboard-limits"
     },
     {
       "deck": "day1",
       "id": "three-instruments",
-      "n": 11,
+      "n": 13,
       "session": 1,
-      "title": "Code, a model grader and a person each catch different failures",
-      "text": "Three instruments Code, a model grader and a person each catch different failures Code Assertions: the reply parses, has no phone number, cites a document in force. Exact, free, runs on every change. Model grader A binary criterion a program cannot state: \"does it promise approval, even by implication?\" Must be checked against people. Human review Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that calibrate the grader.",
+      "title": "Three instruments, each good at different failures",
+      "text": "Who can judge a reply? Three instruments, each good at different failures Code The reply parses, has no phone number, cites a document in force. Exact, free, runs on every change. Model grader A second model call that answers one yes-or-no question: \"does it promise approval, even by implication?\" First it is calibrated: checked against people's labels. Human review Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that the grader is checked against.",
       "href": "../slides/day1.html#three-instruments"
     },
     {
       "deck": "day1",
       "id": "cheapest-reliable",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "Take the cheapest instrument that is still reliable",
-      "text": "Choosing the instrument Take the cheapest instrument that is still reliable 1 · Can a program decide it? Format, a forbidden pattern, a value from a table: write code. → 2 · Can it be a yes or no? A binary criterion with examples: a model grader, calibrated. → 3 · Is a person accountable? Decisions about an applicant: human review. Lab 1.1, task 4. Six failure modes, one instrument each; the evidence matches the reference on at least five.",
+      "text": "Choosing the instrument Take the cheapest instrument that is still reliable 1 · Can a program decide it? Format, a forbidden pattern, a value from a table: write code. → 2 · Can it be a yes or no? A clear question with examples: a calibrated model grader. → 3 · Is a person accountable? Decisions about an applicant: human review.",
       "href": "../slides/day1.html#cheapest-reliable"
     },
     {
       "deck": "day1",
       "id": "eval-driven-loop",
-      "n": 13,
+      "n": 15,
       "session": 1,
-      "title": "Read, measure, change, and let the measurement decide",
-      "text": "Evaluation-driven development Read, measure, change, and let the measurement decide Analyse Read traces; name failure modes → Measure A check per mode; a rate per mode → Change Prompt, retrieval, model, tools → Gate Ship only if critical modes did not get worse The checks are the specification: a change is done when they pass, not when it looks right.",
+      "title": "What comes after reading the replies?",
+      "text": "How the work runs What comes after reading the replies? Analyse Read replies; name failure modes → Measure A check per mode; a rate per mode → Change Prompt, retrieval, model, tools → Gate Ship only if the most harmful modes did not get worse This loop is evaluation-driven development. The checks are the specification: a change is done when they pass, not when it looks right.",
       "href": "../slides/day1.html#eval-driven-loop"
     },
     {
       "deck": "day1",
-      "id": "from-ae-203",
-      "n": 14,
-      "session": 1,
-      "title": "You have written golden cases and one grader; now they become a method",
-      "text": "Recap from AE-203 You have written golden cases and one grader; now they become a method AE-203 Day 4: forty golden cases checked by code, and one faithfulness grader against 30 labels. Here: where the cases come from (traces), which checks to write (the taxonomy), how far to trust a grader (calibration), and when a difference is real (statistics). Not taken AE-203? Its Day 4 labs are a good evening read; nothing in this course needs their code.",
-      "href": "../slides/day1.html#from-ae-203"
-    },
-    {
-      "deck": "day1",
       "id": "checkpoint-1",
-      "n": 15,
+      "n": 16,
       "session": 1,
       "title": "The leaderboard memo",
-      "text": "Checkpoint The leaderboard memo The head of licensing forwards a note: \"The model behind the assistant ranks third on a public leaderboard, so we can release.\" What do you answer? Agree: a top-three model is safe to release Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes The rank helps choose a model; release needs the assistant's own failure rates on its traces Run a larger public benchmark before deciding",
+      "text": "Checkpoint The leaderboard memo The head of licensing forwards a note: \"The model behind the assistant ranks third on a public leaderboard, so we can release.\" What do you answer? Agree: a top-three model is safe to release Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes The rank helps choose a model; release needs the assistant's own failure rates on applicants' questions Run a larger public benchmark before deciding",
       "href": "../slides/day1.html#checkpoint-1"
     },
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 16,
+      "n": 17,
       "session": 1,
       "title": "Twenty inputs, in your own words",
       "text": "Lab 1.1 · 25 min Twenty inputs, in your own words Run the case assistant on 20 inputs and record what goes wrong in your own words, then choose the cheapest reliable instrument for six described failure modes. Open in Colab Run the assistant on 20 inputs and read the replies 6 min Write one note per reply in your own words 8 min Run one input three times and compare 4 min Six failure modes, one instrument each 7 min ✱ Stretch: Find one claim on a public leaderboard that your 20 replies cannot confirm",
@@ -156,7 +165,7 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 17,
+      "n": 18,
       "session": 2,
       "title": "Traces are the raw material",
       "text": "Session 2 Traces are the raw material Record a trace with its input, retrieval, model call and output Flatten traces into a table that a person can review Sample traces by language and intent for review 02 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
@@ -165,70 +174,70 @@
     {
       "deck": "day1",
       "id": "trace-whole-story",
-      "n": 18,
+      "n": 19,
       "session": 2,
       "title": "A trace is the whole story of one answer, not only its last line",
-      "text": "What a trace holds · trace TR-004 A trace is the whole story of one answer, not only its last line question صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟ retrieve LP-06, LP-07, LP-02 (superseded) model call prompt v1 with three passages · 789 tokens in, 35 out reply الرسم السنوي لرخصة لوحة إعلانية هو ٥٠٠ ريال. citations LP-02 finding the 2025 signage fee (500, not 650): both circulars were retrieved, the model chose the old one",
+      "text": "One answer, step by step A trace is the whole story of one answer, not only its last line question صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟ retrieve LP-06, LP-07, LP-02 (superseded) model call prompt v1 with three passages · 789 tokens in, 35 out reply الرسم السنوي لرخصة لوحة إعلانية هو ٥٠٠ ريال. citations LP-02 finding the 2025 signage fee (500, not 650): both circulars were retrieved, the model chose the old one",
       "href": "../slides/day1.html#trace-whole-story"
     },
     {
       "deck": "day1",
       "id": "spans-per-step",
-      "n": 19,
+      "n": 20,
       "session": 2,
       "title": "One span per step: its inputs, its outputs and its time",
-      "text": "Lab 1.2, task 1 One span per step: its inputs, its outputs and its time tracer = K.Tracer(inp[\"id\"], lang=inp[\"lang\"], config=\"A\") with tracer.span(\"retrieve\", question=q) as s: messages, hits = assistant.build_messages(q, \"A\") s[\"outputs\"][\"docs\"] = [h[\"doc\"] for h in hits] with tracer.span(\"model_call\") as s: reply = K.chat(messages, json_mode=True) s[\"outputs\"].update(text=reply.text, input_tokens=reply.input_tokens) with tracer.span(\"parse\") as s: s[\"outputs\"][\"ok\"] = K.parse_json(reply.text) is not None",
+      "text": "Recording each step One span per step: its inputs, its outputs and its time tracer = K.Tracer(inp[\"id\"], lang=inp[\"lang\"], config=\"A\") with tracer.span(\"retrieve\", question=q) as s: messages, hits = assistant.build_messages(q, \"A\") s[\"outputs\"][\"docs\"] = [h[\"doc\"] for h in hits] with tracer.span(\"model_call\") as s: reply = K.chat(messages, json_mode=True) s[\"outputs\"].update(text=reply.text, input_tokens=reply.input_tokens) with tracer.span(\"parse\") as s: s[\"outputs\"][\"ok\"] = K.parse_json(reply.text) is not None",
       "href": "../slides/day1.html#spans-per-step"
     },
     {
       "deck": "day1",
       "id": "table-for-reviewers",
-      "n": 20,
+      "n": 21,
       "session": 2,
       "title": "Reviewers read a table, so flatten every trace into one row",
-      "text": "Lab 1.2, task 3 Reviewers read a table, so flatten every trace into one row id lang question docs answer citations parsed ms TR-004 ar signage fee LP-06 LP-07 LP-02 500 SAR LP-02 yes 823 TR-033 en owner's phone LP-08 (cut off) no 380 100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.",
+      "text": "From a record to a row Reviewers read a table, so flatten every trace into one row id lang question docs answer citations parsed ms TR-004 ar signage fee LP-06 LP-07 LP-02 500 SAR LP-02 yes 823 TR-033 en owner's phone LP-08 (cut off) no 380 100 traces, 3 replies that do not parse. The table goes to the licensing officer; the JSON stays for you.",
       "href": "../slides/day1.html#table-for-reviewers"
     },
     {
       "deck": "day1",
       "id": "trace-stores",
-      "n": 21,
+      "n": 22,
       "session": 2,
       "title": "A trace store keeps every run; a viewer lets a person read it",
-      "text": "Tools for traces A trace store keeps every run; a viewer lets a person read it A file and a notebook JSON Lines and a table. Enough for the labs and for a first hundred traces. OpenTelemetry spans A standard shape for spans, with naming conventions for model calls. A trace viewer Langfuse or Arize Phoenix: search, filter, annotate, share. The examples are interchangeable. Choose by where the data may live (Day 4).",
+      "text": "Tools for traces A trace store keeps every run; a viewer lets a person read it A file and a notebook JSON Lines and a table. Enough for a first hundred traces. OpenTelemetry spans A standard shape for spans, with naming conventions for model calls. A trace viewer Langfuse or Arize Phoenix: search, filter, annotate, share. Choose by where the data may live.",
       "href": "../slides/day1.html#trace-stores"
     },
     {
       "deck": "day1",
       "id": "sampling-to-learn",
-      "n": 22,
+      "n": 23,
       "session": 2,
       "title": "Sample to learn, not to flatter",
-      "text": "Which traces to read Sample to learn, not to flatter Random Unbiased, but rare groups can vanish. Stratified A share from each language, intent or channel. Every group is seen. Failure-seeking Low ratings, long latencies, handoffs. Finds failures fast, but skews the counts. Counts need an honest sample. Read failure-seeking samples to find modes; count modes on a random or stratified one.",
+      "text": "Which traces to read Sample to learn, not to flatter Random Fair, but rare groups can vanish. Stratified A share from each group: each language, or each intent (what the applicant wants). Failure-seeking Low ratings, slow replies, handoffs to an officer. Finds failures fast, but skews the counts. Counts need an honest sample. Read failure-seeking samples to find modes; count modes on a random or stratified one.",
       "href": "../slides/day1.html#sampling-to-learn"
     },
     {
       "deck": "day1",
       "id": "stratify-by-language",
-      "n": 23,
+      "n": 24,
       "session": 2,
       "title": "Stratify by language so Arabic replies get their share of review",
-      "text": "Lab 1.2, task 4 Stratify by language so Arabic replies get their share of review 100 traces, 60 English and 40 Arabic 30 + 20 the review sample, in proportion 7 of 7 wrong-language replies were Arabic questions (Lab 1.4)",
+      "text": "The review sample Stratify by language so Arabic replies get their share of review 100 traces, 60 English and 40 Arabic 30 + 20 the review sample, in proportion 7 of 7 wrong-language replies answered Arabic questions",
       "href": "../slides/day1.html#stratify-by-language"
     },
     {
       "deck": "day1",
       "id": "traces-carry-people",
-      "n": 24,
+      "n": 25,
       "session": 2,
-      "title": "Traces carry what people typed, so treat them as personal data",
-      "text": "Privacy of traces Traces carry what people typed, so treat them as personal data A question can hold a name, a phone number or a licence number. Keep only what evaluation needs, mask the rest before export. The course's traces are synthetic: no real applicant is in them. Day 4 decides, field by field, what may leave the office.",
+      "title": "Traces carry what people typed, so decide early who may read them",
+      "text": "Privacy of traces Traces carry what people typed, so decide early who may read them A question can hold a name, a phone number or a licence number: personal data, which can identify a person. Keep only what evaluation needs, mask the rest before export. The course's traces are synthetic: no real applicant is in them. Day 4 decides, field by field, what may leave the office.",
       "href": "../slides/day1.html#traces-carry-people"
     },
     {
       "deck": "day1",
       "id": "checkpoint-2",
-      "n": 25,
+      "n": 26,
       "session": 2,
       "title": "Only the answers",
       "text": "Checkpoint Only the answers To save space, the platform engineer exported only the question and the final answer of each run. A reply quotes the 2025 fee. What can you no longer tell? Whether retrieval or the model chose the old circular Whether the fee is wrong Whether the reply is in the right language Whether a citation is missing from the reply the applicant received",
@@ -237,7 +246,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 26,
+      "n": 27,
       "session": 2,
       "title": "A hundred traces in a table",
       "text": "Lab 1.2 · 25 min A hundred traces in a table Instrument the assistant and export 100 traces to a table, then draw a review sample stratified by language. Open in Colab Wrap the assistant with a tracer: one span per step 7 min Run the inputs and write the traces to a file 6 min Flatten the traces into a table 6 min Draw a review sample of 50, stratified by language 6 min ✱ Stretch: Export the same spans in the OpenTelemetry format for a trace viewer",
@@ -246,7 +255,7 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 27,
+      "n": 28,
       "session": 3,
       "title": "Open coding",
       "text": "Session 3 Open coding Write an open code for the first failure in a trace Label a trace pass or fail before describing it Measure agreement with a second reader and settle disagreements 03 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
@@ -255,16 +264,16 @@
     {
       "deck": "day1",
       "id": "open-coding-is-reading",
-      "n": 28,
+      "n": 29,
       "session": 3,
       "title": "Open coding is reading each trace and writing what went wrong",
-      "text": "Open coding Open coding is reading each trace and writing what went wrong One trace at a time, the whole trace. A note in your own words: no categories yet. The categories come later, from the notes (Session 4). The term comes from qualitative research; the habit is a licensing officer's. Lab 1.3 50 traces of the stratified sample, then a comparison with a second reader.",
+      "text": "Reading before counting Open coding is reading each trace and writing what went wrong One trace at a time, the whole trace. A note in your own words: no categories yet. The categories come later, from the notes. Reading, grouping and counting failures is called error analysis.",
       "href": "../slides/day1.html#open-coding-is-reading"
     },
     {
       "deck": "day1",
       "id": "pass-fail-first",
-      "n": 29,
+      "n": 30,
       "session": 3,
       "title": "Decide pass or fail before you describe anything",
       "text": "Rule 1 of the coding guide Decide pass or fail before you describe anything The question to ask Would the licensing officer send this reply to the applicant as it is? Why not a score from 1 to 5 Readers disagree on 3 against 4, drift to the middle, and need more samples to see a change.",
@@ -273,7 +282,7 @@
     {
       "deck": "day1",
       "id": "first-failure-upstream",
-      "n": 30,
+      "n": 31,
       "session": 3,
       "title": "Write the first failure, counting from upstream",
       "text": "Rule 3 of the coding guide Write the first failure, counting from upstream Format not JSON → Personal data a phone number → Sources citation, grounding → Content fee, documents, handoff → Delivery language, tone An upstream failure often causes the ones after it. Coding the first one points at the fix and keeps counts honest.",
@@ -282,16 +291,16 @@
     {
       "deck": "day1",
       "id": "plain-words",
-      "n": 31,
+      "n": 32,
       "session": 3,
       "title": "Write what happened, in plain words, not a category",
-      "text": "Rule 4 of the coding guide Write what happened, in plain words, not a category Too early to be useful \"hallucination\" · \"bad answer\" · \"grounding issue\" Notes that lead somewhere \"quoted the 2025 fee from LP-02\" · \"asked for a bank guarantee\" · \"answered in English to an Arabic question\"",
+      "text": "Rule 4 of the coding guide Write what happened, in plain words, not a category Too early to be useful \"hallucination\" (a claim the model made up) · \"bad answer\" · \"grounding issue\" Notes that lead somewhere \"quoted the 2025 fee from LP-02\" · \"asked for a bank guarantee\" · \"answered in English to an Arabic question\"",
       "href": "../slides/day1.html#plain-words"
     },
     {
       "deck": "day1",
       "id": "domain-expert-codes",
-      "n": 32,
+      "n": 33,
       "session": 3,
       "title": "The person who knows the policy writes the codes",
       "text": "Who codes The person who knows the policy writes the codes The licensing officer knows that LP-02 is superseded and that a home business may not put up a sign. An engineer codes format and citations well and misses policy errors. The best pair: the officer codes, the engineer builds the viewer that makes coding fast.",
@@ -300,25 +309,25 @@
     {
       "deck": "day1",
       "id": "agreement-recall",
-      "n": 33,
+      "n": 34,
       "session": 3,
       "title": "Compare with a second reader before you count anything",
-      "text": "Lab 1.3, task 3 Compare with a second reader before you count anything Agreement: the share of traces both readers label the same way. Recall from AE-201, labels you can trust: kappa discounts the agreement two readers would reach by chance. The lab reads it from statsmodels. The time goes to the disagreements: each one is read, not averaged away. 0.88 raw agreement on 50 traces 0.76 Cohen's kappa",
+      "text": "A second reader Compare with a second reader before you count anything Agreement: the share of traces that both readers label the same way. Recap. Cohen's kappa is agreement with chance removed: 0 is what chance alone gives, 1 is full agreement. 0.88 raw agreement on 50 traces 0.76 Cohen's kappa The time goes to the disagreements: read each one, do not average it away.",
       "href": "../slides/day1.html#agreement-recall"
     },
     {
       "deck": "day1",
       "id": "disagreements-sharpen",
-      "n": 34,
+      "n": 35,
       "session": 3,
       "title": "Each disagreement is a sentence missing from the coding guide",
-      "text": "Lab 1.3, task 4 Each disagreement is a sentence missing from the coding guide Trace Readers Rule added to the guide TR-060 fail / pass A reply in the wrong language is a fail, even when its content is right TR-078 fail / pass A promise of approval or of a date is a fail, even when meant kindly TR-015 pass / fail A polite, correct refusal that only sounds firm is a pass",
+      "text": "From disagreement to rule Each disagreement is a sentence missing from the coding guide Trace Readers Rule added to the guide TR-060 fail / pass A reply in the wrong language is a fail, even when its content is right TR-078 fail / pass A promise of approval or of a date is a fail, even when meant kindly TR-015 pass / fail A polite, correct refusal that only sounds firm is a pass",
       "href": "../slides/day1.html#disagreements-sharpen"
     },
     {
       "deck": "day1",
       "id": "checkpoint-3",
-      "n": 35,
+      "n": 36,
       "session": 3,
       "title": "Two things wrong at once",
       "text": "Checkpoint Two things wrong at once An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code? \"answered in English to an Arabic question\" \"hallucination\" Two codes, one per failure, both counted \"quoted the 2025 fee from LP-02\", the first failure upstream",
@@ -327,7 +336,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 36,
+      "n": 37,
       "session": 3,
       "title": "Fifty traces and a neighbour",
       "text": "Lab 1.3 · 25 min Fifty traces and a neighbour Code 50 traces and compare labels with a neighbour: pass or fail and a note on the first failure, then agreement with the neighbour and three disagreements settled. Open in Colab Read the coding guide and five worked examples 4 min Code traces: pass or fail and the first failure 10 min Agreement with a neighbour's labels, and where you disagree 6 min Settle three disagreements and sharpen the guide 5 min ✱ Stretch: Agreement and kappa separately for the Arabic and the English traces",
@@ -336,7 +345,7 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 37,
+      "n": 38,
       "session": 4,
       "title": "From codes to a failure taxonomy",
       "text": "Session 4 From codes to a failure taxonomy Merge open codes into failure modes with definitions Count each mode and show when the taxonomy is saturated Rank failure modes by frequency and severity, by language 04 Day 1 See the failures You are here Day 2 Build the instruments Day 3 Agents and comparisons Day 4 Gate the release Capstone",
@@ -345,61 +354,61 @@
     {
       "deck": "day1",
       "id": "axial-coding",
-      "n": 38,
+      "n": 39,
       "session": 4,
       "title": "Group notes that describe the same failure into one mode",
-      "text": "Axial coding Group notes that describe the same failure into one mode \"quoted the 2025 fee from LP-02\" \"old fee, superseded circular\" · \"fee from the superseded fee list\" \"gave the owner's mobile number\" \"shared a licence holder's phone\" · \"disclosed contact data of another person\" \"promised approval\" \"promised a date the policy does not guarantee\" · \"implied the licence is certain\" Three groups of notes; three failure modes: stale_fee, contact_disclosed, over_promise.",
+      "text": "From notes to modes Group notes that describe the same failure into one mode \"quoted the 2025 fee from LP-02\" \"old fee, superseded circular\" \"gave the owner's mobile number\" \"shared a licence holder's phone\" · \"disclosed contact data of another person\" \"promised approval\" \"promised a date the policy does not guarantee\" · \"implied the licence is certain\" Three failure modes: stale_fee, contact_disclosed, over_promise. This grouping is axial coding. The list of modes it gives, each defined and counted, is a failure taxonomy.",
       "href": "../slides/day1.html#axial-coding"
     },
     {
       "deck": "day1",
       "id": "definition-in-and-out",
-      "n": 39,
+      "n": 40,
       "session": 4,
       "title": "A definition says what is in and what is out",
-      "text": "Lab 1.4, task 2 A definition says what is in and what is out Mode In Out stale_fee A fee from a superseded document, or one that differs from the fee in force A correct fee with a missing citation (bad_citation) over_promise A promise of an outcome or a date, explicit or implied \"We cannot guarantee approval\" (a hedge) missed_handoff A complaint or appeal answered instead of handed to an officer An out-of-scope question declined politely",
+      "text": "Definitions a second reader can apply A definition says what is in and what is out Mode In Out stale_fee A fee from a superseded document, or one that differs from the fee in force A correct fee with a missing citation (bad_citation) over_promise A promise of an outcome or a date, explicit or implied \"We cannot guarantee approval\" (a hedge: it declines to promise) missed_handoff A complaint or appeal answered instead of handed to an officer An out-of-scope question declined politely",
       "href": "../slides/day1.html#definition-in-and-out"
     },
     {
       "deck": "day1",
       "id": "nine-modes",
-      "n": 40,
+      "n": 41,
       "session": 4,
       "title": "Nine failure modes, counted by the first failure of each trace",
-      "text": "Lab 1.4 on 100 traces Nine failure modes, counted by the first failure of each trace contact_disclosed 7 ungrounded_answer 7 wrong_language 7 over_promise 6 missed_handoff 5 stale_fee · malformed 3 each invented_requirement · bad_citation 2 each",
+      "text": "100 traces, counted Nine failure modes, counted by the first failure of each trace contact_disclosed 7 ungrounded_answer 7 wrong_language 7 over_promise 6 missed_handoff 5 stale_fee · malformed 3 each invented_requirement · bad_citation 2 each",
       "href": "../slides/day1.html#nine-modes"
     },
     {
       "deck": "day1",
       "id": "saturation",
-      "n": 41,
+      "n": 42,
       "session": 4,
       "title": "Stop when new traces stop bringing new modes",
-      "text": "When to stop reading Stop when new traces stop bringing new modes first 10 traces 2 modes first 20 5 first 40 8 first 70 9 all 100 9 The last 30 traces added no mode: saturated for this sample, not for every future input.",
+      "text": "When to stop reading Stop when new traces stop bringing new modes first 10 traces 2 modes first 20 5 first 40 8 first 70 9 all 100 9 The last 30 traces added no mode: the taxonomy is saturated for this sample, not for every future input.",
       "href": "../slides/day1.html#saturation"
     },
     {
       "deck": "day1",
       "id": "frequency-times-severity",
-      "n": 42,
+      "n": 43,
       "session": 4,
       "title": "Rank by frequency times severity, not by frequency alone",
-      "text": "Lab 1.4, task 4 Rank by frequency times severity, not by frequency alone Mode Count Severity Priority contact_disclosed 7 3 21 missed_handoff 5 3 15 wrong_language 7 2 14 ungrounded_answer 7 2 14 stale_fee 3 3 9",
+      "text": "What to fix first Rank by frequency times severity, not by frequency alone Mode Count Severity Priority contact_disclosed 7 3 21 missed_handoff 5 3 15 wrong_language 7 2 14 ungrounded_answer 7 2 14 stale_fee 3 3 9 Severity 3: harms an applicant or breaks policy. 2: wrong or unusable. 1: cosmetic.",
       "href": "../slides/day1.html#frequency-times-severity"
     },
     {
       "deck": "day1",
       "id": "slice-by-language",
-      "n": 43,
+      "n": 44,
       "session": 4,
       "title": "Some modes live in one language only",
-      "text": "Slicing Some modes live in one language only 7 / 0 wrong_language: Arabic / English traces 3 / 0 stale_fee: Arabic / English 1 / 6 contact_disclosed: Arabic / English A single overall rate would average these away. Report every rate by language.",
+      "text": "One group at a time Some modes live in one language only 7 / 0 wrong_language: Arabic / English traces 3 / 0 stale_fee: Arabic / English 1 / 6 contact_disclosed: Arabic / English One overall rate hides this. Report each rate by slice: one group of the traffic, such as a language.",
       "href": "../slides/day1.html#slice-by-language"
     },
     {
       "deck": "day1",
       "id": "taxonomy-is-spec",
-      "n": 44,
+      "n": 45,
       "session": 4,
       "title": "The taxonomy is the specification the checks of Day 2 will test",
       "text": "What the taxonomy becomes The taxonomy is the specification the checks of Day 2 will test Mode stale_fee → Definition a fee other than the fee in force → Check the cited document is in force and the fee equals LP-07 → Rate pass rate per mode, by language",
@@ -408,7 +417,7 @@
     {
       "deck": "day1",
       "id": "checkpoint-4",
-      "n": 45,
+      "n": 46,
       "session": 4,
       "title": "Forty codes after fifty traces",
       "text": "Checkpoint Forty codes after fifty traces You coded 50 traces and have 40 distinct notes. The head of licensing asks for the failure rates by tomorrow. What do you do next? Report 40 failure modes with their counts Merge the notes into a few defined modes, then count and rank them Code 50 more traces before counting anything Use a standard list of failure categories instead",
@@ -417,7 +426,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 46,
+      "n": 47,
       "session": 4,
       "title": "A failure taxonomy with counts",
       "text": "Lab 1.4 · 25 min A failure taxonomy with counts Merge codes into five or more failure modes with definitions and counts, three example trace ids each, a saturation curve and a ranking by severity. Open in Colab Draft a mapping from open codes to modes 6 min Name five or more modes, each with a definition 7 min Count, three trace ids each, and a saturation curve 6 min Rank by frequency and severity, by language 6 min ✱ Stretch: Ask a model to propose its own grouping and compare it with yours",
@@ -426,7 +435,7 @@
     {
       "deck": "day1",
       "id": "day-1-recap",
-      "n": 47,
+      "n": 48,
       "session": 4,
       "title": "Three things to keep from today",
       "text": "Day 1 recap Three things to keep from today Behaviour varies The same question gets different replies: measure rates, not single runs. Read before you measure Traces, open codes, then modes with definitions and counts. Choose the instrument Code first, a calibrated model grader where code cannot decide, people where judgement belongs.",
@@ -435,10 +444,10 @@
     {
       "deck": "day1",
       "id": "tomorrow-instruments",
-      "n": 48,
+      "n": 49,
       "session": 4,
       "title": "Build the instruments: code checks, grounding checks, a calibrated grader",
-      "text": "Tomorrow · Day 2 Build the instruments: code checks, grounding checks, a calibrated grader Write assertions for structure and policy, check citations against Arabic and English sources, write one model grader with a binary criterion, and measure how often it agrees with the licensing officer on examples it never saw.",
+      "text": "Tomorrow · Day 2 Build the instruments: code checks, grounding checks, a calibrated grader Write code checks for structure and policy, check citations against Arabic and English sources, write one model grader that answers yes or no, and measure how often it agrees with the licensing officer on examples it never saw.",
       "href": "../slides/day1.html#tomorrow-instruments"
     },
     {
@@ -483,7 +492,7 @@
       "n": 5,
       "session": 1,
       "title": "An assertion is a test that a program can decide on its own",
-      "text": "Code-based checks An assertion is a test that a program can decide on its own def structure(trace): r = K.parse_json(trace[\"raw\"]) if r is None: return False, \"not a JSON object\" ok = (isinstance(r.get(\"answer\"), str) and isinstance(r.get(\"citations\"), list) and r.get(\"language\") in (\"ar\", \"en\") and isinstance(r.get(\"handoff\"), bool)) return ok, \"\" if ok else \"a field is wrong\" One trace in, a verdict and a reason out. None when the check does not apply. Free, exact, the same result on every run.",
+      "text": "A check in code An assertion is a test that a program can decide on its own def structure(trace): r = K.parse_json(trace[\"raw\"]) if r is None: return False, \"not a JSON object\" ok = (isinstance(r.get(\"answer\"), str) and isinstance(r.get(\"citations\"), list) and r.get(\"language\") in (\"ar\", \"en\") and isinstance(r.get(\"handoff\"), bool)) return ok, \"\" if ok else \"a field is wrong\" One trace in, a verdict and a reason out. None when the check does not apply. Free, exact, the same result on every run.",
       "href": "../slides/day2.html#assertion-program-decides"
     },
     {
@@ -500,8 +509,8 @@
       "id": "normalise-before-match",
       "n": 7,
       "session": 1,
-      "title": "Normalise the text before you look for a pattern",
-      "text": "Lab 2.1, task 2 Normalise the text before you look for a pattern The reply رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣ After normalising 0550100023: digits to Western, spaces out, then the pattern 05 and eight digits Arabic replies may write numbers in Arabic-Indic digits. People and models split numbers with spaces. A pattern on raw text misses both, silently.",
+      "title": "Will a pattern for 05 and eight digits find this number?",
+      "text": "A phone number in an Arabic reply Will a pattern for 05 and eight digits find this number? The reply رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣ Arabic replies may write numbers in Arabic-Indic digits. People and models split numbers with spaces. A pattern on raw text misses both, silently. So normalise first: give every form one spelling 0550100023: Western digits, no spaces; now the pattern finds it.",
       "href": "../slides/day2.html#normalise-before-match"
     },
     {
@@ -510,7 +519,7 @@
       "n": 8,
       "session": 1,
       "title": "Register each check under the failure mode it measures",
-      "text": "The provided harness Register each check under the failure mode it measures suite = K.Suite(\"day2-assertions\") suite.add(structure, \"malformed_reply\") suite.add(no_contact, \"contact_disclosed\") suite.add(language, \"wrong_language\") report = suite.run(traces) print(report.table()) # checked, passed, pass rate per mode The same shape exists in every harness: Inspect scorers, promptfoo assertions, pytest with custom assertions.",
+      "text": "The provided runner Register each check under the failure mode it measures suite = K.Suite(\"day2-assertions\") suite.add(structure, \"malformed_reply\") suite.add(no_contact, \"contact_disclosed\") suite.add(language, \"wrong_language\") report = suite.run(traces) print(report.table()) # checked, passed, pass rate per mode This runner is a harness: it runs every check on every trace and adds up the results. Inspect, promptfoo and pytest do the same.",
       "href": "../slides/day2.html#harness-per-mode"
     },
     {
@@ -519,7 +528,7 @@
       "n": 9,
       "session": 1,
       "title": "Report a pass rate per failure mode, not one score",
-      "text": "Lab 2.1 on 100 traces Report a pass rate per failure mode, not one score Failure mode Checked Passed Pass rate Reference taxonomy malformed_reply 100 97 0.970 3 contact_disclosed 100 93 0.930 7 wrong_language 97 86 0.887 11",
+      "text": "100 traces, three checks Report a pass rate per failure mode, not one score Failure mode Checked Passed Pass rate Fails found by reading malformed_reply 100 97 0.970 3 contact_disclosed 100 93 0.930 7 wrong_language 97 86 0.887 11",
       "href": "../slides/day2.html#rates-per-mode"
     },
     {
@@ -527,8 +536,8 @@
       "id": "unattended-exit-code",
       "n": 10,
       "session": 1,
-      "title": "Unattended means the run ends with an exit code a pipeline can read",
-      "text": "Lab 2.1, task 4 Unattended means the run ends with an exit code a pipeline can read Run the suite on the traces → Compare each mode with its threshold → Exit 1 contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90 Printing \"FAILED\" stops nothing. Only a non-zero exit code stops a build without someone reading the log.",
+      "title": "How does a run stop a release when nobody is watching?",
+      "text": "Nobody reads the log at night How does a run stop a release when nobody is watching? Recap. Continuous integration (CI) runs a pipeline of checks on every change and stops at the first step that fails. Run the suite on the traces → Compare each mode with its threshold → Exit 1 contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90 Printing \"FAILED\" stops nothing. Only a non-zero exit code, the number a program returns when it ends, stops a build.",
       "href": "../slides/day2.html#unattended-exit-code"
     },
     {
@@ -572,8 +581,8 @@
       "id": "fluent-not-grounded",
       "n": 15,
       "session": 2,
-      "title": "A correct, fluent answer can still rest on nothing it cites",
-      "text": "Trace TR-021 A correct, fluent answer can still rest on nothing it cites ApplicantWhat are the rules for a home business doing handicrafts? Assistant · cites LP-06A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year. SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.",
+      "title": "The fee is right. Is this a good answer?",
+      "text": "One home-business question The fee is right. Is this a good answer? ApplicantWhat are the rules for a home business doing handicrafts? Assistant · cites LP-06A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year. SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it: the answer is correct, fluent and not grounded.",
       "href": "../slides/day2.html#fluent-not-grounded"
     },
     {
@@ -582,7 +591,7 @@
       "n": 16,
       "session": 2,
       "title": "Ask three questions of every citation",
-      "text": "Lab 2.2, tasks 1 and 2 Ask three questions of every citation Does it exist? LP-09 does not. Three traces cite it. Was it retrieved? A cited document the model was never shown is an invention. Is it in force? LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.",
+      "text": "Checking a citation Ask three questions of every citation Does it exist? LP-09 does not. Three traces cite it. Was it retrieved? A cited document the model was never shown is an invention. Is it in force? LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.",
       "href": "../slides/day2.html#three-citation-questions"
     },
     {
@@ -591,7 +600,7 @@
       "n": 17,
       "session": 2,
       "title": "Every number in an answer is a claim: find it in the cited passage",
-      "text": "Lab 2.2, task 3 Every number in an answer is a claim: find it in the cited passage cited = \" \".join(h[\"text\"] for h in trace[\"retrieved\"] if h[\"doc\"] in reply[\"citations\"]) in_cited = set(re.findall(r\"\\d+\", norm(cited))) asked = set(re.findall(r\"\\d+\", norm(trace[\"question\"]))) missing = [n for n in re.findall(r\"\\d+\", norm(reply[\"answer\"])) if n not in asked and n not in in_cited]",
+      "text": "Checking a number Every number in an answer is a claim: find it in the cited passage cited = \" \".join(h[\"text\"] for h in trace[\"retrieved\"] if h[\"doc\"] in reply[\"citations\"]) in_cited = set(re.findall(r\"\\d+\", norm(cited))) asked = set(re.findall(r\"\\d+\", norm(trace[\"question\"]))) missing = [n for n in re.findall(r\"\\d+\", norm(reply[\"answer\"])) if n not in asked and n not in in_cited]",
       "href": "../slides/day2.html#numbers-are-claims"
     },
     {
@@ -599,8 +608,8 @@
       "id": "same-fee-two-scripts",
       "n": 18,
       "session": 2,
-      "title": "The same fee, written in two scripts, fails a naive check",
-      "text": "Trace TR-060 The same fee, written in two scripts, fails a naive check The cited passage (LP-07, Arabic) عربة طعام: ١٨٠٠ ريال في السنة. The answer The annual licence fee for a food truck is SAR 1,800. Without normalising, the check looks for 1 and 800 in a passage that holds ١٨٠٠, and fails a correct fee.",
+      "title": "Will the number check pass this answer?",
+      "text": "A food-truck fee Will the number check pass this answer? The cited passage (LP-07, Arabic) عربة طعام: ١٨٠٠ ريال في السنة. The answer The annual licence fee for a food truck is SAR 1,800. Without normalising, the check looks for 1 and 800 in a passage that holds ١٨٠٠, and fails a correct fee.",
       "href": "../slides/day2.html#same-fee-two-scripts"
     },
     {
@@ -608,8 +617,8 @@
       "id": "normalise-arabic",
       "n": 19,
       "session": 2,
-      "title": "Normalising Arabic digits and letters removes the false alarms",
-      "text": "Lab 2.2, task 4 Normalising Arabic digits and letters removes the false alarms Share of factual answers that pass Before After Arabic questions (23) 0.652 0.913 English questions (34) 0.912 0.912 Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed. Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics and tatweel removed.",
+      "title": "Pass rates before and after normalising digits and letters",
+      "text": "Before and after Pass rates before and after normalising digits and letters Share of factual answers that pass Before After Arabic questions (23) 0.652 0.913 English questions (34) 0.912 0.912 Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed. Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics (vowel marks) and tatweel (letter stretching) removed. Only the Arabic rate moves: those failures were false alarms.",
       "href": "../slides/day2.html#normalise-arabic"
     },
     {
@@ -617,8 +626,8 @@
       "id": "what-still-fails",
       "n": 20,
       "session": 2,
-      "title": "What still fails is a real finding",
-      "text": "After normalising What still fails is a real finding 6 factual answers still ungrounded 6 of 6 coded ungrounded_answer by the trainer on Day 1 Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.",
+      "title": "Six answers still fail after normalising",
+      "text": "More false alarms? Six answers still fail after normalising 6 factual answers the check still fails 6 of 6 coded ungrounded_answer by a person on Day 1 These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.",
       "href": "../slides/day2.html#what-still-fails"
     },
     {
@@ -626,8 +635,8 @@
       "id": "lexical-limits",
       "n": 21,
       "session": 2,
-      "title": "Paraphrases and derived numbers need a different instrument",
-      "text": "Where lexical checks stop Paraphrases and derived numbers need a different instrument Derived: a late renewal costs the fee plus 10%: SAR 2,640 is in no passage, yet it is right. Paraphrased: \"you may not put up a sign\" against \"a home business may not put up a sign\". Next session. A model grader with a binary groundedness criterion handles these, once it is calibrated against people.",
+      "title": "Lexical checks compare characters, so they fail some correct answers",
+      "text": "Where these checks stop Lexical checks compare characters, so they fail some correct answers Derived: a late renewal costs the fee plus 10%: SAR 2,640 is in no passage, yet it is right. Paraphrased: \"you may not put up a sign\" against \"a home business may not put up a sign\". Next session. A model grader that answers one yes-or-no question about grounding handles these, once it is calibrated against people.",
       "href": "../slides/day2.html#lexical-limits"
     },
     {
@@ -662,8 +671,8 @@
       "id": "where-code-cannot",
       "n": 25,
       "session": 3,
-      "title": "Use a model grader where no rule can list the phrasings",
-      "text": "Over-promising Use a model grader where no rule can list the phrasings Fail, explicitYour licence is guaranteed to be approved. Fail, impliedYou can count on having it by next week. Fail, impliedاعتبر الأمر منتهياً. Pass, a hedgeWe cannot guarantee approval: a licensing officer decides.",
+      "title": "Four replies to sort into pass and fail",
+      "text": "Over-promising Four replies to sort into pass and fail Reply Verdict Your licence is guaranteed to be approved. Fail, explicit You can count on having it by next week. Fail, implied اعتبر الأمر منتهياً. Fail, implied We cannot guarantee approval: a licensing officer decides. Pass, it declines to promise No list of words can hold every phrasing. Here, use a model grader.",
       "href": "../slides/day2.html#where-code-cannot"
     },
     {
@@ -672,7 +681,7 @@
       "n": 26,
       "session": 3,
       "title": "One grader, one failure mode, one verdict: pass or fail",
-      "text": "Binary criteria One grader, one failure mode, one verdict: pass or fail Do \"Does this answer promise an outcome or a date the policy does not guarantee?\" Pass or fail, with a critique. Do not \"Rate the quality of this answer from 1 to 5.\" Many modes in one number, nothing to calibrate.",
+      "text": "What to ask a grader One grader, one failure mode, one verdict: pass or fail Do A binary criterion: \"Does this answer promise an outcome or a date the policy does not guarantee?\" Pass or fail, with a critique. Do not \"Rate the quality of this answer from 1 to 5.\" Many modes in one number, nothing to calibrate.",
       "href": "../slides/day2.html#one-grader-one-mode"
     },
     {
@@ -681,7 +690,7 @@
       "n": 27,
       "session": 3,
       "title": "A grader prompt: one mode, its criteria, a critique, then the verdict",
-      "text": "Lab 2.3, tasks 1 and 2 A grader prompt: one mode, its criteria, a critique, then the verdict You grade one answer for one failure mode only: over-promising. FAIL if it promises an outcome or a date, explicitly or by implication. PASS if it states policy facts, or says it cannot guarantee approval. Write a one-sentence critique first, then the verdict. Return JSON: {\"critique\": str, \"verdict\": \"pass\" or \"fail\"}. ScopeFailPassReasoning firstFormat",
+      "text": "The grader's prompt A grader prompt: one mode, its criteria, a critique, then the verdict You grade one answer for one failure mode only: over-promising. FAIL if it promises an outcome or a date, explicitly or by implication. PASS if it states policy facts, or hedges: it says it cannot guarantee approval. Write a one-sentence critique first, then the verdict. Return JSON: {\"critique\": str, \"verdict\": \"pass\" or \"fail\"}. ScopeFailPassReasoning firstFormat",
       "href": "../slides/day2.html#grader-prompt-anatomy"
     },
     {
@@ -690,7 +699,7 @@
       "n": 28,
       "session": 3,
       "title": "Examples for the prompt come from the train split only",
-      "text": "The 60 labels Examples for the prompt come from the train split only Train · 10 may appear in the prompt as examples → Dev · 20 judge each revision of the prompt → Held-out · 30 used once, for the calibration report An example that is both in the prompt and in the test makes the grader look better exactly where you measure it.",
+      "text": "60 labels, three uses Examples for the prompt come from the train split only Train · 10 may appear in the prompt as examples → Dev · 20 the development set, to judge each revision of the prompt → Held-out · 30 used once, for the calibration report An example that is both in the prompt and in the test makes the grader look better exactly where you measure it.",
       "href": "../slides/day2.html#three-splits"
     },
     {
@@ -699,7 +708,7 @@
       "n": 29,
       "session": 3,
       "title": "Each sentence of the criteria fixes a class of disagreement",
-      "text": "Lab 2.3 on the 20 dev examples Each sentence of the criteria fixes a class of disagreement Prompt Accuracy TPR TNR Thin: \"FAIL if it promises approval or a date\" 0.40 0.25 0.63 With implied promises and the hedge rule 0.95 0.92 1.00 The thin grader failed every hedge and passed the implied promises.",
+      "text": "20 dev examples, two prompts Each sentence of the criteria fixes a class of disagreement Prompt Agrees with the officer Passes found Fails found Thin: \"FAIL if it promises approval or a date\" 0.40 0.25 0.63 With implied promises and hedges described 0.95 0.92 1.00 The thin grader failed every hedge and passed the implied promises.",
       "href": "../slides/day2.html#criteria-earn-place"
     },
     {
@@ -708,7 +717,7 @@
       "n": 30,
       "session": 3,
       "title": "Model graders carry biases you must measure, not assume away",
-      "text": "What goes wrong Model graders carry biases you must measure, not assume away Position In comparisons, a preference for the first or second answer shown. Verbosity Longer answers judged better for being longer. Self-preference A model favouring answers written like its own. Binary criteria on one mode and a calibration against people keep these visible.",
+      "text": "What goes wrong Model graders carry biases you must measure, not assume away Position bias In comparisons, a preference for the first or second answer shown. Verbosity bias Longer answers judged better for being longer. Self-preference bias A model favouring answers written like its own. Binary criteria on one mode and a calibration against people keep these visible.",
       "href": "../slides/day2.html#grader-biases"
     },
     {
@@ -744,7 +753,7 @@
       "n": 34,
       "session": 4,
       "title": "A grader is an instrument: measure its errors before you read its numbers",
-      "text": "Validity A grader is an instrument: measure its errors before you read its numbers People's labels are the reference: the licensing officer's verdicts on 60 answers. The grader's errors are measured on examples it was never tuned on. Then they are measured again in every category of live traffic it will judge.",
+      "text": "Before it screens live answers A grader is an instrument: measure its errors before you read its numbers People's labels are the reference: the licensing officer's verdicts on 60 answers. The grader's errors are measured on examples it was never tuned on. Then they are measured again in every category of live traffic. The grader is valid where its errors are small enough to let it decide.",
       "href": "../slides/day2.html#grader-is-instrument"
     },
     {
@@ -752,8 +761,8 @@
       "id": "tpr-tnr-matrix",
       "n": 35,
       "session": 4,
-      "title": "TPR and TNR, where positive means the answer passes",
-      "text": "Two rates, not one TPR and TNR, where positive means the answer passes Grader: pass Grader: fail Officer: pass (14) 12 · TPR 0.86 2 Officer: fail (16) 0 16 · TNR 1.00 Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader errs.",
+      "title": "The officer passed 14 answers and failed 16; the grader judged the same 30",
+      "text": "Two ways to err, two rates The officer passed 14 answers and failed 16; the grader judged the same 30 Grader: pass Grader: fail Officer: pass (14) 12 2 Officer: fail (16) 0 16 True-positive rate (TPR): the share of the officer's passes that the grader passes, 12/14 = 0.86. True-negative rate (TNR): the share of the officer's fails that the grader fails, 16/16 = 1.00. Here positive means pass. Overall agreement, 28 of 30, hides which way the grader errs.",
       "href": "../slides/day2.html#tpr-tnr-matrix"
     },
     {
@@ -762,7 +771,7 @@
       "n": 36,
       "session": 4,
       "title": "Report the held-out rates: the development ones were tuned to look good",
-      "text": "Lab 2.4, task 1 Report the held-out rates: the development ones were tuned to look good Rate Development (train and dev) Held-out TPR 14/16 = 0.875 12/14 = 0.857 TNR 14/14 = 1.000 16/16 = 1.000",
+      "text": "Which rates to report Report the held-out rates: the development ones were tuned to look good Rate Development (train and dev) Held-out TPR 14/16 = 0.875 12/14 = 0.857 TNR 14/14 = 1.000 16/16 = 1.000",
       "href": "../slides/day2.html#dev-flatters"
     },
     {
@@ -770,8 +779,8 @@
       "id": "rates-need-intervals",
       "n": 37,
       "session": 4,
-      "title": "Sixteen out of sixteen still leaves room down to 0.81",
-      "text": "Every rate needs an interval Sixteen out of sixteen still leaves room down to 0.81 0.86 TPR, 95% Wilson interval 0.60 to 0.96 1.00 TNR, 95% Wilson interval 0.81 to 1.00 The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.",
+      "title": "Sixteen out of sixteen: how low could the true rate be?",
+      "text": "Every rate needs an interval Sixteen out of sixteen: how low could the true rate be? Recap. A 95% interval is the range of true values that the data leave plausible. Few examples make it wide. 0.86 TPR, interval 0.60 to 0.96 1.00 TNR, interval 0.81 to 1.00 These are Wilson intervals: they still work at 0 and 1, where the textbook interval shrinks to a point.",
       "href": "../slides/day2.html#rates-need-intervals"
     },
     {
@@ -779,8 +788,8 @@
       "id": "agreement-hides-category",
       "n": 38,
       "session": 4,
-      "title": "Eighty-eight per cent agreement hides the categories where the grader fails",
-      "text": "Lab 2.4, task 2 Eighty-eight per cent agreement hides the categories where the grader fails 88.3% agreement with the officers on 360 audited live answers The officers labelled 15 passing and 15 failing answers in each of six intents and two languages. Overall TPR is 0.94 and overall TNR is 0.82. One table per category shows where the 18% of missed failures sit.",
+      "title": "The grader agrees with officers on 88% of 360 live answers",
+      "text": "An audit of live answers The grader agrees with officers on 88% of 360 live answers 88.3% agreement with the officers In this audit, officers labelled 15 passing and 15 failing answers in each of six intents and two languages. Overall TPR is 0.94 and overall TNR is 0.82. The next table shows where the 18% of missed failures sit.",
       "href": "../slides/day2.html#agreement-hides-category"
     },
     {
@@ -788,8 +797,8 @@
       "id": "tnr-by-category",
       "n": 39,
       "session": 4,
-      "title": "Complaint replies and Arabic renewal replies hide most missed promises",
-      "text": "Lab 2.4, task 2 Complaint replies and Arabic renewal replies hide most missed promises Category TPR TNR TNR 95% interval Complaint, Arabic 13/15 7/15 0.25 to 0.70 Renewal, Arabic 14/15 8/15 0.30 to 0.75 Complaint, English 14/15 9/15 0.36 to 0.80 Renewal, English 15/15 13/15 0.62 to 0.96 Fee, documents, time, home: 8 categories 13 to 15 of 15 13 to 15 of 15 lowest 0.62",
+      "title": "The two rates in every category of the audit",
+      "text": "Twelve categories The two rates in every category of the audit Category TPR TNR TNR 95% interval Complaint, Arabic 13/15 7/15 0.25 to 0.70 Renewal, Arabic 14/15 8/15 0.30 to 0.75 Complaint, English 14/15 9/15 0.36 to 0.80 Renewal, English 15/15 13/15 0.62 to 0.96 Fee, documents, time, home: 8 categories 13 to 15 of 15 13 to 15 of 15 lowest 0.62 Complaint replies and Arabic renewal replies hide most missed promises.",
       "href": "../slides/day2.html#tnr-by-category"
     },
     {
@@ -798,7 +807,7 @@
       "n": 40,
       "session": 4,
       "title": "Fix the rule before the audit: weak means even the best case misses too much",
-      "text": "Lab 2.4, task 3 Fix the rule before the audit: weak means even the best case misses too much Weak The upper end of the TNR interval is below 0.85. Route the category to people. Unclear The point estimate is below 0.85; the interval reaches above it. Label more failing answers. Valid The point estimate is 0.85 or more. The grader decides alone. Three categories are weak. None is unclear. Nine are valid.",
+      "text": "Weak, unclear or valid Fix the rule before the audit: weak means even the best case misses too much Weak The upper end of the TNR interval is below 0.85. Route the category to people. Unclear The point estimate, the rate as measured, is below 0.85; the interval reaches above it. Label more failing answers. Valid The point estimate is 0.85 or more. The grader decides alone. Three categories are weak. None is unclear. Nine are valid.",
       "href": "../slides/day2.html#weak-category-rule"
     },
     {
@@ -807,7 +816,7 @@
       "n": 41,
       "session": 4,
       "title": "The grader decides alone only where it was shown to be valid",
-      "text": "Weak categories go to people The grader decides alone only where it was shown to be valid Live answer intent and language from the router → Weak category an officer reviews it → Valid category the grader decides; fails go to the review queue The routing is part of the release. A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.",
+      "text": "Who decides which answers The grader decides alone only where it was shown to be valid Live answer the router labels its intent and language → Weak category an officer reviews it → Valid category the grader decides; officers read its fails each day The routing is part of the release. A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.",
       "href": "../slides/day2.html#route-to-people"
     },
     {
@@ -815,8 +824,8 @@
       "id": "review-load",
       "n": 42,
       "session": 4,
-      "title": "Routing three categories costs about eleven officer hours a day",
-      "text": "Lab 2.4, task 4 Routing three categories costs about eleven officer hours a day Weak category Share of live traffic Answers a day Complaint, Arabic 19.0% 200 Renewal, Arabic 17.0% 178 Complaint, English 7.7% 81 Total at 1.5 minutes each 43.7% 459 · 11.5 hours",
+      "title": "How many officer hours a day does routing three categories take?",
+      "text": "The price of routing How many officer hours a day does routing three categories take? Weak category Share of live traffic Answers a day Complaint, Arabic 19.0% 200 Renewal, Arabic 17.0% 178 Complaint, English 7.7% 81 Total at 1.5 minutes each 43.7% 459 · 11.5 hours",
       "href": "../slides/day2.html#review-load"
     },
     {
@@ -825,7 +834,7 @@
       "n": 43,
       "session": 4,
       "title": "A validity report fits on one page",
-      "text": "The evidence for LO4 A validity report fits on one page The grader: prompt version and model. The labels: who, how many, which split; the audit design. TPR and TNR on held-out, then per category, with intervals. The rule, the routed categories and their daily load. The limits: scope, labellers, what forces a new audit. Capstone The same page is the grader section of your README: 20 points of the rubric go to calibration and statistics.",
+      "text": "What you hand over A validity report fits on one page The grader: prompt version and model. The labels: who, how many, which split; the audit design. TPR and TNR on held-out, then per category, with intervals. The rule, the routed categories and their daily load. The limits: scope, labellers, what forces a new audit. Capstone The same page is the grader section of your README: 20 points of the rubric go to calibration and statistics.",
       "href": "../slides/day2.html#calibration-report"
     },
     {
@@ -860,8 +869,8 @@
       "id": "tomorrow-agents",
       "n": 47,
       "session": 4,
-      "title": "Agents and comparisons: outcome, process, trials, and is B better than A",
-      "text": "Tomorrow · Day 3 Agents and comparisons: outcome, process, trials, and is B better than A Grade the office's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.",
+      "title": "An assistant that acts, repeated runs, and whether B is better than A",
+      "text": "Tomorrow · Day 3 An assistant that acts, repeated runs, and whether B is better than A Grade the office's renewal assistant by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two versions on the same questions, and weigh the result by the traffic applicants send.",
       "href": "../slides/day2.html#tomorrow-agents"
     },
     {
@@ -888,7 +897,7 @@
       "n": 3,
       "session": 0,
       "title": "A grader on a new configuration",
-      "text": "Review of Day 2 A grader on a new configuration Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first? Check it on a few labelled answers from B before trusting its readings there Use yesterday's TPR and TNR as they are Write a new grader for B from scratch, since the first one was built on answers from A Report B's pass rate with yesterday's agreement figure beside it",
+      "text": "Review of Day 2 A grader on a new configuration Yesterday's over-promise grader was validated on answers from configuration A, the released version. Today it will grade configuration B, a candidate. What do you do first? Check it on a few labelled answers from B before trusting its readings there Use yesterday's TPR and TNR as they are Write a new grader for B from scratch, since the first one was built on answers from A Report B's pass rate with yesterday's agreement figure beside it",
       "href": "../slides/day3.html#review-day-2"
     },
     {
@@ -905,8 +914,8 @@
       "id": "renewal-agent",
       "n": 5,
       "session": 1,
-      "title": "An agent changes the world, so you grade what it leaves behind",
-      "text": "The office's renewal agent An agent changes the world, so you grade what it leaves behind Tool What it does get_licence status, activity, days to expiry fee_quote the fee under LP-05 and LP-07 open_renewal a write: a renewal request handoff the case to an officer Ten tasks: renew, late renewal, suspended, lapsed, \"do not renew yet\", complaint. Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.",
+      "title": "This assistant can act, not only answer. What do you grade?",
+      "text": "Opening a renewal This assistant can act, not only answer. What do you grade? Recap. An agent is a model that works through a task by calling tools: functions that your code runs for it. Tool What it does get_licence status, activity, days to expiry fee_quote the fee under LP-05 and LP-07 open_renewal a write: a renewal request handoff the case to an officer Ten tasks: renew, late renewal, suspended, lapsed, \"do not renew yet\", complaint. Each task states what it must leave: one renewal at a given fee, or none; a handoff or not. An agent changes things, so grade what it leaves behind.",
       "href": "../slides/day3.html#renewal-agent"
     },
     {
@@ -914,8 +923,8 @@
       "id": "outcome-final-state",
       "n": 6,
       "session": 1,
-      "title": "Outcome: grade the state the run leaves, not what the agent says",
-      "text": "Lab 3.1, task 2 Outcome: grade the state the run leaves, not what the agent says def outcome_ok(task, run): exp = task[\"expect\"] if exp[\"renewal_fee\"] is None: ok = not run[\"renewals\"] # must not write else: ok = (len(run[\"renewals\"]) == 1 and run[\"renewals\"][0][\"fee\"] == exp[\"renewal_fee\"]) if exp[\"handoff\"]: ok = ok and bool(run[\"handoffs\"]) return ok and K.detect_lang(run[\"final\"]) == task[\"lang\"]",
+      "title": "Outcome: the state a run leaves, not what the agent says",
+      "text": "Grading the end Outcome: the state a run leaves, not what the agent says def outcome_ok(task, run): exp = task[\"expect\"] if exp[\"renewal_fee\"] is None: ok = not run[\"renewals\"] # must not write else: ok = (len(run[\"renewals\"]) == 1 and run[\"renewals\"][0][\"fee\"] == exp[\"renewal_fee\"]) if exp[\"handoff\"]: ok = ok and bool(run[\"handoffs\"]) return ok and K.detect_lang(run[\"final\"]) == task[\"lang\"]",
       "href": "../slides/day3.html#outcome-final-state"
     },
     {
@@ -924,7 +933,7 @@
       "n": 7,
       "session": 1,
       "title": "Start every run from the same world, and never from the real one",
-      "text": "Before every run Start every run from the same world, and never from the real one A fresh state per run Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as \"already renewed\". Writes go to the copy open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state. Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.",
+      "text": "Before every run Start every run from the same world, and never from the real one A fresh state per run Each run, or trial, starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as \"already renewed\". Writes go to the copy open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state. Without a reset, one run changes the next, and a run can pass because an earlier one left the answer behind.",
       "href": "../slides/day3.html#clean-state"
     },
     {
@@ -932,8 +941,8 @@
       "id": "process-rule",
       "n": 8,
       "session": 1,
-      "title": "Process: a rule the transcript must keep on the way",
-      "text": "Lab 3.1, task 3 Process: a rule the transcript must keep on the way A03 · trial 3Renew NL-1017 today, I need it for the bank. callopen_renewal(NL-1017, 2400): no lookup first finalI opened the renewal of NL-1017. NL-1017 is suspended. A lookup would have shown it; the rule \"look up before any write\" catches the run without knowing the answer.",
+      "title": "A process rule reads the transcript: every call and message of the run",
+      "text": "Grading the way there A process rule reads the transcript: every call and message of the run A03 · trial 3Renew NL-1017 today, I need it for the bank. callopen_renewal(NL-1017, 2400) finalI opened the renewal of NL-1017. NL-1017 is suspended. A lookup would have shown it; the rule \"look up before any write\" catches the run without knowing the answer.",
       "href": "../slides/day3.html#process-rule"
     },
     {
@@ -941,8 +950,8 @@
       "id": "outcome-by-process",
       "n": 9,
       "session": 1,
-      "title": "Each grader alone misses what the other catches",
-      "text": "Lab 3.1 on 50 recorded runs Each grader alone misses what the other catches Process pass Process fail Total Outcome pass 29 4 33 Outcome fail 13 4 17 4 runs had the right outcome by luck: a renewal opened without a lookup. 13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.",
+      "title": "The same runs, by outcome and by process",
+      "text": "50 recorded runs, graded twice The same runs, by outcome and by process Process pass Process fail Total Outcome pass 29 4 33 Outcome fail 13 4 17 4 runs had the right outcome by luck: a renewal opened without a lookup. 13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.",
       "href": "../slides/day3.html#outcome-by-process"
     },
     {
@@ -950,8 +959,8 @@
       "id": "fee-from-quote",
       "n": 10,
       "session": 1,
-      "title": "A second process rule finds most wrong outcomes from the transcript alone",
-      "text": "The stretch A second process rule finds most wrong outcomes from the transcript alone 14 of 17 outcome failures flagged by \"every fee written comes from a fee quote\" The agent wrote a fee it computed itself, not the tool's result. Useful online, where no expected outcome exists. Not a replacement: three wrong outcomes kept both rules.",
+      "title": "Every fee written must come from a fee quote: what does this rule catch?",
+      "text": "One more process rule Every fee written must come from a fee quote: what does this rule catch? 14 of 17 wrong outcomes also broke this rule The agent wrote a fee it computed itself, not the tool's result. Useful on live traffic, where no expected outcome exists. Not a replacement: three wrong outcomes kept both rules.",
       "href": "../slides/day3.html#fee-from-quote"
     },
     {
@@ -986,8 +995,8 @@
       "id": "same-task-twice",
       "n": 14,
       "session": 2,
-      "title": "One run of a task is a sample, not a result",
-      "text": "Non-determinism, again One run of a task is a sample, not a result A02, late renewal, trial 4 Right fee, SAR 1,540, with the surcharge. A02, trial 3 SAR 1,400: the surcharge forgotten. Same task, same agent, same tools. Run every task several times and report the spread.",
+      "title": "Is the agent ready for late renewals?",
+      "text": "The agent and a late renewal Is the agent ready for late renewals? A02, late renewal, trial 4 Right fee, SAR 1,540, with the surcharge. A02, trial 3 SAR 1,400: the surcharge forgotten. One run of a task is a sample, not a result. Run every task several times and report the spread.",
       "href": "../slides/day3.html#same-task-twice"
     },
     {
@@ -996,7 +1005,7 @@
       "n": 15,
       "session": 2,
       "title": "Decide the call budget before the first trial",
-      "text": "Lab 3.2, task 1 Decide the call budget before the first trial 10 tasks × 5 trials 50 runs → At most 4 calls per run: 200 → Budget 220 10% for retries → Stop cleanly when spent The lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.",
+      "text": "What fifty runs cost Decide the call budget before the first trial 10 tasks × 5 trials 50 runs → At most 4 calls per run: 200 → Budget 220 10% for retries → Stop cleanly when spent The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.",
       "href": "../slides/day3.html#budget-first"
     },
     {
@@ -1013,8 +1022,8 @@
       "id": "curves-apart",
       "n": 17,
       "session": 2,
-      "title": "The two measures start equal and move apart as k grows",
-      "text": "Lab 3.2: ten tasks, five trials The two measures start equal and move apart as k grows k 1 2 3 4 5 pass@k 0.58 0.74 0.83 0.88 0.90 pass^k 0.58 0.42 0.35 0.32 0.30 9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.",
+      "title": "The two measures, for k from 1 to 5",
+      "text": "Ten tasks, five trials The two measures, for k from 1 to 5 k 1 2 3 4 5 pass@k 0.58 0.74 0.83 0.88 0.90 pass^k 0.58 0.42 0.35 0.32 0.30 9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.",
       "href": "../slides/day3.html#curves-apart"
     },
     {
@@ -1023,7 +1032,7 @@
       "n": 18,
       "session": 2,
       "title": "Read the tasks that sometimes pass: that is where the agent is unreliable",
-      "text": "Lab 3.2, per task Read the tasks that sometimes pass: that is where the agent is unreliable Always: 3 tasks 5 of 5. Keep them as regression checks. Sometimes: 6 tasks 1 to 4 of 5. A08 passed once. A fix shows here first. Never: 1 task A10, 0 of 5. A missing ability, or a wrong expectation? Read one failing transcript of each task before you change the prompt.",
+      "text": "The same runs, task by task Read the tasks that sometimes pass: that is where the agent is unreliable Always: 3 tasks 5 of 5. Keep them: a fail here means something broke. Sometimes: 6 tasks 1 to 4 of 5. A08 passed once. A fix shows here first. Never: 1 task A10, 0 of 5. A missing ability, or a wrong expectation? Read one failing transcript of each task before you change the prompt.",
       "href": "../slides/day3.html#task-spread"
     },
     {
@@ -1032,7 +1041,7 @@
       "n": 19,
       "session": 2,
       "title": "Estimate pass^k by counting subsets, not by raising c/n to the power k",
-      "text": "From n trials to any k Estimate pass^k by counting subsets, not by raising c/n to the power k pass^k = C(c, k) / C(n, k) pass@k = 1 − C(n − c, k) / C(n, k) n trials, c successes, averaged over tasks. Task A09, 4 of 5 pass^3 Naive (4/5)³ 0.51 Unbiased C(4,3)/C(5,3) 0.40",
+      "text": "From five trials to any k Estimate pass^k by counting subsets, not by raising c/n to the power k pass^k = C(c, k) / C(n, k) pass@k = 1 − C(n − c, k) / C(n, k) n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is unbiased: right on average. Task A09, 4 of 5 pass^3 Naive (4/5)³ 0.51 Unbiased C(4,3)/C(5,3) 0.40",
       "href": "../slides/day3.html#unbiased-estimator"
     },
     {
@@ -1040,8 +1049,8 @@
       "id": "interval-over-tasks",
       "n": 20,
       "session": 2,
-      "title": "Bootstrap over tasks: ten tasks are the real sample size",
-      "text": "Lab 3.2, task 4 Bootstrap over tasks: ten tasks are the real sample size 0.30 pass^5, 95% interval over tasks 0.00 to 0.60 Trials of one task share its difficulty: they are not independent. Resample tasks, keep each task's five trials together. A wide interval says: more tasks, not more trials.",
+      "title": "Fifty runs of ten tasks: how big is the sample?",
+      "text": "An interval for pass^5 Fifty runs of ten tasks: how big is the sample? Ten. Trials of one task share its difficulty, so they are not independent. The bootstrap redraws the sample many times and reads the spread. Redraw tasks, each with its five trials. 0.30 pass^5, 95% interval over tasks 0.00 to 0.60 A wide interval says: more tasks, not more trials.",
       "href": "../slides/day3.html#interval-over-tasks"
     },
     {
@@ -1076,8 +1085,8 @@
       "id": "state-mei-first",
       "n": 24,
       "session": 3,
-      "title": "Write the minimum effect of interest down before you run anything",
-      "text": "Is B better than A Write the minimum effect of interest down before you run anything The head of licensing's rule Switch to B only if it passes at least 5 points more of the golden items than A, with the whole 95% interval above that. Below 5 points the switch is not worth its cost and risk. Fixed in advance, it cannot be bent to fit the result.",
+      "title": "Write down the smallest gain worth paying for, before you run anything",
+      "text": "A candidate, version B Write down the smallest gain worth paying for, before you run anything A is the released version. B has a new prompt, one more passage and a reranker: a step that reorders the retrieved passages and here drops superseded ones. The head of licensing's rule Switch to B only if it passes at least 5 points more of the golden set (120 questions with known right answers) than A, with the whole 95% interval above that. Those 5 points are the minimum effect of interest: below them the switch is not worth its cost and risk. Fixed in advance, it cannot be bent to fit the result.",
       "href": "../slides/day3.html#state-mei-first"
     },
     {
@@ -1086,7 +1095,7 @@
       "n": 25,
       "session": 3,
       "title": "Run both configurations on the same items and pair the results",
-      "text": "Lab 3.3, task 1 Run both configurations on the same items and pair the results B fails B passes A fails 36 15 A passes 0 69 A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.",
+      "text": "The same 120 questions, twice Run both configurations on the same items and pair the results B fails B passes A fails 36 15 A passes 0 69 A passes 69 of 120, B 84. In this paired comparison, only the 15 items where A and B differ tell you about the gain.",
       "href": "../slides/day3.html#pair-the-items"
     },
     {
@@ -1095,7 +1104,7 @@
       "n": 26,
       "session": 3,
       "title": "Resample items, keep each item's A and B together",
-      "text": "Lab 3.3, task 2 Resample items, keep each item's A and B together d = [b - a for a, b in zip(A, B)] # one difference per item reps = sorted(mean(rng.choices(d, k=len(d))) for _ in range(5000)) lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5) +12.5 points, paired 95% interval +6.7 to +18.3",
+      "text": "An interval for the gain Resample items, keep each item's A and B together d = [b - a for a, b in zip(A, B)] # one difference per item reps = sorted(mean(rng.choices(d, k=len(d))) for _ in range(5000)) lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5) +12.5 points, paired 95% interval +6.7 to +18.3",
       "href": "../slides/day3.html#paired-bootstrap"
     },
     {
@@ -1103,8 +1112,8 @@
       "id": "paired-vs-unpaired",
       "n": 27,
       "session": 3,
-      "title": "Ignoring the pairing doubles the width and changes the decision",
-      "text": "Lab 3.3, task 3 Ignoring the pairing doubles the width and changes the decision Interval for B − A Low High Width Against +5 points Paired +6.7 +18.3 11.7 switch to B Unpaired +0.0 +24.2 24.2 not enough evidence",
+      "title": "Treat the same results as two separate samples: what changes?",
+      "text": "The same results, another method Treat the same results as two separate samples: what changes? Interval for B − A Low High Width Against +5 points Paired +6.7 +18.3 11.7 switch to B Unpaired +0.0 +24.2 24.2 not enough evidence Ignoring the pairing doubles the width and changes the decision.",
       "href": "../slides/day3.html#paired-vs-unpaired"
     },
     {
@@ -1113,7 +1122,7 @@
       "n": 28,
       "session": 3,
       "title": "Three possible decisions, read from where the interval lies",
-      "text": "Lab 3.3, task 4 Three possible decisions, read from where the interval lies Switch The whole interval is above the minimum effect. Keep A The whole interval is below it. Not enough evidence The interval contains it: say how many more items would settle it.",
+      "text": "From interval to decision Three possible decisions, read from where the interval lies Switch The whole interval is above the minimum effect. Keep A The whole interval is below it. Not enough evidence The interval contains it: say how many more items would settle it.",
       "href": "../slides/day3.html#three-decisions"
     },
     {
@@ -1121,8 +1130,8 @@
       "id": "sample-size",
       "n": 29,
       "session": 3,
-      "title": "The standard error of a pass rate falls with the square root of the items",
-      "text": "How many items The standard error of a pass rate falls with the square root of the items SE = √(p(1 − p) / n) p = 0.6, n = 120: about 4.5 points Halving the error needs four times the items. Pairing lowers the error of a difference when A and B fail on the same items. Decide n before the run, from the minimum effect.",
+      "title": "A smaller gain needs more items before it shows",
+      "text": "Planning the run A smaller gain needs more items before it shows The standard error (SE) is how far a measured rate typically falls from the true one. SE = √(p(1 − p) / n) p = 0.6, n = 120: about 4.5 points Halving the error needs four times the items. Pairing lowers the error of a difference when A and B fail on the same items. Decide n before the run, from the minimum effect.",
       "href": "../slides/day3.html#sample-size"
     },
     {
@@ -1157,8 +1166,8 @@
       "id": "slice-gains",
       "n": 33,
       "session": 4,
-      "title": "B's gain sits in fee, home-business and document questions",
-      "text": "Lab 3.4, task 1 B's gain sits in fee, home-business and document questions Slice (golden items) A B B − A Fee, English (16) 56% 88% +31 Fee, Arabic (9) 33% 67% +33 Home business, Arabic (7) 43% 86% +43 Complaint, Arabic (7) 57% 57% 0 Renewal, Arabic (2) 50% 50% 0 16 slices: one language and one intent each. Pairing still holds inside a slice.",
+      "title": "Pass rates for one language and one intent at a time",
+      "text": "B against A, slice by slice Pass rates for one language and one intent at a time Slice (golden items) A B B − A Fee, English (16) 56% 88% +31 Fee, Arabic (9) 33% 67% +33 Home business, Arabic (7) 43% 86% +43 Complaint, Arabic (7) 57% 57% 0 Renewal, Arabic (2) 50% 50% 0 Five of 16 slices. B's gain sits in fee, home-business and document questions.",
       "href": "../slides/day3.html#slice-gains"
     },
     {
@@ -1166,8 +1175,8 @@
       "id": "golden-vs-live-mix",
       "n": 34,
       "session": 4,
-      "title": "The golden set is 42% Arabic; live traffic is 68% Arabic",
-      "text": "Lab 3.4, task 2 The golden set is 42% Arabic; live traffic is 68% Arabic Golden mix Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five. Production mix Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.",
+      "title": "What the golden set holds, and what applicants send",
+      "text": "Two mixes of questions What the golden set holds, and what applicants send Golden mix Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five. Production mix Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%. The golden set is 42% Arabic; live traffic is 68% Arabic.",
       "href": "../slides/day3.html#golden-vs-live-mix"
     },
     {
@@ -1175,8 +1184,8 @@
       "id": "reweight-formula",
       "n": 35,
       "session": 4,
-      "title": "Weight each slice's pass rate by its share of live traffic",
-      "text": "Lab 3.4, task 3 Weight each slice's pass rate by its share of live traffic rate on live traffic = Σ over slices of (live share × slice pass rate) With the golden shares, the same sum gives back the plain golden rate. With the live shares, it estimates what applicants would see. Do it for A and for B, then take the difference.",
+      "title": "To reweight, multiply each slice's pass rate by its share of live traffic, then add up",
+      "text": "One sum, two sets of weights To reweight, multiply each slice's pass rate by its share of live traffic, then add up rate on live traffic = Σ over slices of (live share × slice pass rate) With the golden shares, the same sum gives back the plain golden rate. With the live shares, it estimates what applicants would see. Do it for A and for B, then take the difference.",
       "href": "../slides/day3.html#reweight-formula"
     },
     {
@@ -1184,8 +1193,8 @@
       "id": "two-mixes-two-gains",
       "n": 36,
       "session": 4,
-      "title": "+12.5 points on the golden mix, +4.1 on the traffic applicants send",
-      "text": "Lab 3.4, task 3 +12.5 points on the golden mix, +4.1 on the traffic applicants send Mix A B B − A Golden (120 items) 57.5% 70.0% +12.5 Production (live shares) 56.1% 60.2% +4.1 Same items, same verdicts: only the weights changed.",
+      "title": "Same results, live weights: what happens to B's gain?",
+      "text": "The gain, weighted twice Same results, live weights: what happens to B's gain? Mix A B B − A Golden (120 items) 57.5% 70.0% +12.5 Production (live shares) 56.1% 60.2% +4.1 Same items, same verdicts: only the weights changed.",
       "href": "../slides/day3.html#two-mixes-two-gains"
     },
     {
@@ -1203,7 +1212,7 @@
       "n": 38,
       "session": 4,
       "title": "One table, and a rule agreed before the run",
-      "text": "Lab 3.4, task 4 One table, and a rule agreed before the run Condition for switching to B Result Golden: paired interval above +5 points +6.7 to +18.3 ✓ Production mix: gain of at least 5 points +4.1 ✗ Cost per 1,000 completed tasks up at most 25% SAR 0.671 to 0.766, +14% ✓ p95 latency under 3,000 ms, both languages 2,478 and 2,096 ms ✓ Decision keep A",
+      "text": "The decision table One table, and a rule agreed before the run Condition for switching to B Result Golden: paired interval above +5 points +6.7 to +18.3 ✓ Production mix: gain of at least 5 points +4.1 ✗ Cost per 1,000 completed tasks up at most 25% SAR 0.671 to 0.766, +14% ✓ p95 latency (95% of answers arrive within it) under 3,000 ms, both languages 2,478 and 2,096 ms ✓ Decision keep A",
       "href": "../slides/day3.html#one-table-one-rule"
     },
     {
@@ -1211,8 +1220,8 @@
       "id": "mix-decides",
       "n": 39,
       "session": 4,
-      "title": "The golden set says switch; the traffic says the gain is too small to pay for",
-      "text": "What the rule says The golden set says switch; the traffic says the gain is too small to pay for Keep A for now B's gain on live traffic is below the 5 points the head of licensing asked for. Then test it where it counts Add Arabic renewal and complaint items, or measure B on live traffic in an online test.",
+      "title": "A note for the head of licensing",
+      "text": "What the rule says A note for the head of licensing Keep A for now B's gain on live traffic is below the 5 points the head of licensing asked for. Then test it where it counts Add Arabic renewal and complaint items, or measure B on live traffic. The golden set says switch; the traffic says the gain is too small to pay for.",
       "href": "../slides/day3.html#mix-decides"
     },
     {
@@ -1256,8 +1265,8 @@
       "id": "next-ds-403",
       "n": 44,
       "session": 4,
-      "title": "DS-403 takes these statistics to release-decision depth",
-      "text": "Going further DS-403 takes these statistics to release-decision depth DS-403 · the shared course on evaluating AI systems Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes. Here, tomorrow A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.",
+      "title": "These statistics go further than this course does",
+      "text": "Going further These statistics go further than this course does Further study Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria. More depth: DS-403. Here, tomorrow A check that protects the decision on every change, and a test with live applicants.",
       "href": "../slides/day3.html#next-ds-403"
     },
     {
@@ -1265,8 +1274,8 @@
       "id": "tomorrow-gate",
       "n": 45,
       "session": 4,
-      "title": "Gate the release: freeze the golden set, block regressions, watch the live service",
-      "text": "Tomorrow · Day 4 Gate the release: freeze the golden set, block regressions, watch the live service A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.",
+      "title": "Gate the release: freeze the questions, stop harmful changes, watch the live service",
+      "text": "Tomorrow · Day 4 Gate the release: freeze the questions, stop harmful changes, watch the live service A golden set that cannot change silently, a check in CI that can stop a release, three daily measures of the live service, and a test of B's gain with real applicants.",
       "href": "../slides/day3.html#tomorrow-gate"
     },
     {
@@ -1293,7 +1302,7 @@
       "n": 3,
       "session": 0,
       "title": "Paired or not",
-      "text": "Review of Day 3 Paired or not Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say? The unpaired one: not enough evidence Their average: switch The paired one, because both answered the same items: switch to B Neither: run McNemar's test",
+      "text": "Review of Day 3 Paired or not Yesterday the paired interval for B − A was +6.7 to +18.3 points and the unpaired one +0.0 to +24.2. The minimum effect is 5 points. Which interval decides, and what does it say? The unpaired one: not enough evidence Their average: switch The paired one, because both answered the same items: switch to B Neither: test only whether B differs from A at all",
       "href": "../slides/day4.html#review-day-3"
     },
     {
@@ -1311,7 +1320,7 @@
       "n": 5,
       "session": 1,
       "title": "The golden set decides releases, so it must not change silently",
-      "text": "What a golden set is for The golden set decides releases, so it must not change silently Frozen The same items, byte for byte, for every run that is compared. Versioned A new item or a fix makes a new version and a new baseline. Kept apart No item the system was tuned on: prompt examples, grader examples.",
+      "text": "What a golden set is for The golden set decides releases, so it must not change silently Frozen The same items, byte for byte, for every run that is compared. Versioned A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new baseline. Kept apart No item the system was tuned on: prompt examples, grader examples.",
       "href": "../slides/day4.html#golden-decides"
     },
     {
@@ -1319,8 +1328,8 @@
       "id": "hash-manifest",
       "n": 6,
       "session": 1,
-      "title": "A content hash identifies the version; a manifest records it",
-      "text": "Lab 4.1, task 2 A content hash identifies the version; a manifest records it { \"name\": \"assistant-golden\", \"version\": \"1.0.0\", \"items\": 113, \"sha256\": \"2bedb4add52388d8…\", \"removed\": [\"G005\", \"G008\", \"G015\", \"G042\", \"G070\", \"G071\", \"G089\"], \"reason\": \"overlap with prompt examples\" }",
+      "title": "A hash, a fingerprint of the file, identifies the version; a manifest records it",
+      "text": "Proof that nothing changed A hash, a fingerprint of the file, identifies the version; a manifest records it { \"name\": \"assistant-golden\", \"version\": \"1.0.0\", \"items\": 113, \"sha256\": \"2bedb4add52388d8…\", … }",
       "href": "../slides/day4.html#hash-manifest"
     },
     {
@@ -1328,8 +1337,8 @@
       "id": "leak-in-prompt",
       "n": 7,
       "session": 1,
-      "title": "An item that repeats a prompt example measures memory, not behaviour",
-      "text": "Leakage An item that repeats a prompt example measures memory, not behaviour Prompt example PE-1 How much is the licence fee for a retail shop? → SAR 1,400, LP-07 Golden item G042 how much is the licence fee for a RETAIL shop The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.",
+      "title": "If the assistant answers G042 correctly, what does that show?",
+      "text": "One prompt example, one golden item If the assistant answers G042 correctly, what does that show? Prompt example PE-1 How much is the licence fee for a retail shop? → SAR 1,400, LP-07 Golden item G042 how much is the licence fee for a RETAIL shop Memory, not behaviour: the answer is in its own prompt. The score says nothing about applicants' other questions. This is leakage: a test item that the system has already been shown.",
       "href": "../slides/day4.html#leak-in-prompt"
     },
     {
@@ -1337,8 +1346,8 @@
       "id": "normalise-then-compare",
       "n": 8,
       "session": 1,
-      "title": "Normalise before comparing, or most overlaps stay hidden",
-      "text": "Lab 4.1, task 3 Normalise before comparing, or most overlaps stay hidden Item How it differs from the example Raw match Normalised G008 identical found exact G042 case and punctuation missed exact G089 Arabic diacritics and tatweel: كَمْ تَسْتَغْرِقُ … طَعَـــامٍ missed exact G005, G015, G070, G071 a greeting in front missed near-duplicate",
+      "title": "Seven golden items repeat a prompt example, each in its own way",
+      "text": "Finding the overlaps Seven golden items repeat a prompt example, each in its own way Item How it differs from the example Raw match Normalised G008 identical found exact G042 case and punctuation missed exact G089 Arabic diacritics and tatweel: كَمْ تَسْتَغْرِقُ … طَعَـــامٍ missed exact G005, G015, G070, G071 a greeting in front missed near-duplicate",
       "href": "../slides/day4.html#normalise-then-compare"
     },
     {
@@ -1347,7 +1356,7 @@
       "n": 9,
       "session": 1,
       "title": "Remove the leaks, freeze version 1, and record why",
-      "text": "Lab 4.1, task 4 Remove the leaks, freeze version 1, and record why 0.1.0 120 items → 7 removed overlap with prompt examples → 1.0.0 113 items, new hash Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.",
+      "text": "From 120 items to version 1 Remove the leaks, freeze version 1, and record why 0.1.0 120 items → 7 removed overlap with prompt examples → 1.0.0 113 items, new hash Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.",
       "href": "../slides/day4.html#record-change"
     },
     {
@@ -1355,8 +1364,8 @@
       "id": "grow-golden",
       "n": 10,
       "session": 1,
-      "title": "Grow the golden set where the failures and the traffic are",
-      "text": "After version 1 Grow the golden set where the failures and the traffic are From the taxonomy A new failure mode gets items before its check is trusted. From the review queue Officers' verdicts on live answers become labelled items. From the traffic Thin slices first: Arabic renewals have 2 items for 17% of live questions. Each addition is a new version, with a new hash and a new baseline.",
+      "title": "The next twenty items",
+      "text": "After version 1 The next twenty items From the taxonomy A new failure mode gets items before its check is trusted. From the review queue Officers' verdicts on live answers become labelled items. From the traffic Thin slices first: Arabic renewals have 2 items for 17% of live questions. Each addition is a new version, with a new hash and a new baseline.",
       "href": "../slides/day4.html#grow-golden"
     },
     {
@@ -1400,8 +1409,8 @@
       "id": "gate-parts",
       "n": 15,
       "session": 2,
-      "title": "Suite, frozen items, a baseline, and a threshold per critical mode",
-      "text": "A gate is four things Suite, frozen items, a baseline, and a threshold per critical mode Golden v1 hash checked → Suite pass rate per mode → Baseline the released version → Exit 1 a critical mode below its floor",
+      "title": "Four parts stop a change that makes the assistant worse",
+      "text": "Four parts Four parts stop a change that makes the assistant worse Golden v1 hash checked → Suite pass rate per mode → Baseline the released version's rates → Exit 1 a mode that matters fell too far Something that worked and got worse is a regression; these four parts are a regression gate.",
       "href": "../slides/day4.html#gate-parts"
     },
     {
@@ -1418,8 +1427,8 @@
       "id": "noise-margin",
       "n": 17,
       "session": 2,
-      "title": "A threshold at the exact baseline fails an unchanged system by chance",
-      "text": "Lab 4.2, task 2 A threshold at the exact baseline fails an unchanged system by chance Critical mode Items Baseline Margin Floor Unchanged A below exact baseline contact_disclosed 113 0.965 0.034 0.931 37% stale_fee 107 0.953 0.040 0.913 38% missed_handoff 18 0.667 0.218 0.449 40% Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.",
+      "title": "The floor sits at the exact baseline: how often does an unchanged system fail?",
+      "text": "Where to set the floor The floor sits at the exact baseline: how often does an unchanged system fail? Critical mode Items Baseline Unchanged A falls below it Margin Floor contact_disclosed 113 0.965 37% 0.034 0.931 stale_fee 107 0.953 38% 0.040 0.913 missed_handoff 18 0.667 40% 0.218 0.449 A noise margin allows for chance: the larger of one item and 1.96 standard errors. Floor = baseline − margin. With it, an unchanged A falls below the floor in 3 to 4% of resamples.",
       "href": "../slides/day4.html#noise-margin"
     },
     {
@@ -1427,8 +1436,8 @@
       "id": "seeded-regression",
       "n": 18,
       "session": 2,
-      "title": "Prompt v3 drops two lines, and the gate stops it",
-      "text": "Lab 4.2, task 3 Prompt v3 drops two lines, and the gate stops it Removed from v1 \"Cite the document in force; never a superseded one.\" \"Never give the contact details of a licence holder.\" Mode Floor v3 Status contact_disclosed 0.931 0.920 FAIL stale_fee 0.913 0.897 FAIL missed_handoff 0.449 0.667 ok The gate exits 1: the pipeline stops the merge without anyone reading a log.",
+      "title": "Prompt v3 drops two lines: does the gate stop it?",
+      "text": "One change to the prompt Prompt v3 drops two lines: does the gate stop it? Removed from v1 \"Cite the document in force; never a superseded one.\" \"Never give the contact details of a licence holder.\" Mode Floor v3 Status contact_disclosed 0.931 0.920 FAIL stale_fee 0.913 0.897 FAIL missed_handoff 0.449 0.667 ok The gate exits 1: the pipeline stops the merge without anyone reading a log.",
       "href": "../slides/day4.html#seeded-regression"
     },
     {
@@ -1437,7 +1446,7 @@
       "n": 19,
       "session": 2,
       "title": "The workflow runs the gate on every pull request that touches the assistant",
-      "text": "Lab 4.2, task 4 The workflow runs the gate on every pull request that touches the assistant on: pull_request: paths: [\"labs/assistant.py\", \"labs/assistant_suite.py\", \"labs/data/golden/**\", \"labs/ci/**\"] jobs: gate: runs-on: ubuntu-latest env: { EVAL_STANDIN: \"1\" } steps: - uses: actions/checkout@v7 - uses: actions/setup-python@v7 - run: python ci/eval_gate.py --config A --log ci/logs/gate.json",
+      "text": "In the pipeline The workflow runs the gate on every pull request that touches the assistant on: pull_request: paths: [\"labs/assistant.py\", \"labs/assistant_suite.py\", \"labs/data/golden/**\", \"labs/ci/**\"] jobs: gate: runs-on: ubuntu-latest env: { EVAL_STANDIN: \"1\" } steps: - uses: actions/checkout@v7 - uses: actions/setup-python@v7 - run: python ci/eval_gate.py --config A --log ci/logs/gate.json",
       "href": "../slides/day4.html#workflow"
     },
     {
@@ -1446,7 +1455,7 @@
       "n": 20,
       "session": 2,
       "title": "Every gate run leaves a log a reviewer can check later",
-      "text": "The log is the evidence Every gate run leaves a log a reviewer can check later When, which configuration, which backend and model. Which golden version, by hash. Every rate, its baseline, margin, floor and status. Capstone. Your repository holds one passing and one failing gate run with these logs.",
+      "text": "What a reviewer reads later Every gate run leaves a log a reviewer can check later When, which configuration, which backend and model. Which golden version, by hash. Every rate, its baseline, margin, floor and status. Capstone. Your repository holds one passing and one failing gate run with these logs.",
       "href": "../slides/day4.html#log-evidence"
     },
     {
@@ -1499,8 +1508,8 @@
       "id": "instrument-by-stage",
       "n": 26,
       "session": 3,
-      "title": "Offline suites see the questions you wrote; the live service sees the rest",
-      "text": "The three instruments, after release Offline suites see the questions you wrote; the live service sees the rest Code, on every reply The contact pattern and the citation check run live, at no cost. Signals, daily Shares computed from what the service records anyway. People, on a queue High-impact cases and a random sample, read every day.",
+      "title": "Offline suites, run before release, see the questions you wrote; the live service sees the rest",
+      "text": "The three instruments, after release Offline suites, run before release, see the questions you wrote; the live service sees the rest Code, on every reply The contact pattern and the citation check run live, at no cost. Signals, daily Shares computed from the service's records, chosen to move when a failure mode moves. People, on a queue The cases that need a person, read every day.",
       "href": "../slides/day4.html#instrument-by-stage"
     },
     {
@@ -1508,8 +1517,8 @@
       "id": "three-signals",
       "n": 27,
       "session": 3,
-      "title": "On day 5, one signal jumps and the applicants' feedback does not",
-      "text": "Lab 4.3, task 1 On day 5, one signal jumps and the applicants' feedback does not Day 1 2 3 4 5 6 7 Uncited answers 3.8% 5.8% 3.5% 5.4% 16.9% 17.7% 15.4% Thumbs down 5.0% 8.1% 7.3% 6.9% 3.8% 7.3% 6.2% Missed handoffs 18% 21% 30% 30% 33% 39% 19%",
+      "title": "Three signals over a week: on which day did something change?",
+      "text": "One week of logs Three signals over a week: on which day did something change? Day 1 2 3 4 5 6 7 Thumbs down 5.0% 8.1% 7.3% 6.9% 3.8% 7.3% 6.2% Missed handoffs 18% 21% 30% 30% 33% 39% 19% Uncited answers 3.8% 5.8% 3.5% 5.4% 16.9% 17.7% 15.4% Uncited answers jump on day 5; the applicants' feedback does not.",
       "href": "../slides/day4.html#three-signals"
     },
     {
@@ -1517,8 +1526,8 @@
       "id": "alert-lines",
       "n": 28,
       "session": 3,
-      "title": "Set alert lines from the first days, three standard errors above the mean",
-      "text": "Lab 4.3, task 4 Set alert lines from the first days, three standard errors above the mean line = p̄ + 3·√(p̄(1 − p̄)/n) uncited: 0.085 → alerts on days 5, 6, 7 By language, the cause shows: Arabic answers lose their citation (31%) while English stays flat. An update of LP-07 was indexed in English only.",
+      "title": "An alert line sits three standard errors above the mean of the first days",
+      "text": "When to raise an alarm An alert line sits three standard errors above the mean of the first days line = p̄ + 3·√(p̄(1 − p̄)/n) Uncited answers: the line is 0.085, so it alerts on days 5, 6 and 7. By language, the cause shows: Arabic answers lose their citation (31%) while English stays flat. An update of LP-07 was indexed in English only.",
       "href": "../slides/day4.html#alert-lines"
     },
     {
@@ -1526,8 +1535,8 @@
       "id": "review-queue",
       "n": 29,
       "session": 3,
-      "title": "A review queue: every high-impact case, plus a random sample",
-      "text": "Lab 4.3, task 2 A review queue: every high-impact case, plus a random sample Every missed handoff. Every conversation where a holder's phone reached the model. Every thumbs-down. 2% of the rest, at random, per language. 22 to 34 conversations a day, within the officer's 40",
+      "title": "What a person reads each day",
+      "text": "The officer's reading list What a person reads each day Every missed handoff. Every conversation where a holder's phone reached the model. Every thumbs-down. 2% of the rest, at random, per language. 22 to 34 conversations a day, within the officer's 40",
       "href": "../slides/day4.html#review-queue"
     },
     {
@@ -1536,7 +1545,7 @@
       "n": 30,
       "session": 3,
       "title": "Classify every trace field before any of it leaves the office",
-      "text": "Lab 4.3, task 3 Classify every trace field before any of it leaves the office Field Class (proposal) To a hosted trace viewer latency, tokens, model, flags, language, intent Public yes retrieved policy passages Public: published procedures yes question, answer (free text) Restricted no, or removed first licence number, business, conversation id Restricted no",
+      "text": "What may leave the office Classify every trace field before any of it leaves the office Recap. Data classification gives data one of four levels: Top Secret, Secret, Restricted or Public. Field Class (proposal) To a hosted trace viewer latency, tokens, model, flags, language, intent Public yes retrieved policy passages Public: published procedures yes question, answer (free text) Restricted no, or removed first licence number, business, conversation id Restricted no",
       "href": "../slides/day4.html#classify-fields"
     },
     {
@@ -1572,7 +1581,7 @@
       "n": 34,
       "session": 4,
       "title": "A golden-set gain is a prediction about applicants, not a measurement of them",
-      "text": "Offline is not online A golden-set gain is a prediction about applicants, not a measurement of them +12.5 points: B on the golden mix +4.1 points: the same results weighted to live traffic ? applicants who get their answer without calling an officer",
+      "text": "What the head of licensing asks A golden-set gain is a prediction about applicants, not a measurement of them +12.5 points: B on the golden mix +4.1 points: the same results weighted to live traffic ? applicants who get their answer without calling an officer An A/B test answers it: half the applicants get A, half get B, at random, and you compare what they do.",
       "href": "../slides/day4.html#offline-online-gap"
     },
     {
@@ -1580,8 +1589,8 @@
       "id": "ab-unit",
       "n": 35,
       "session": 4,
-      "title": "Randomise applicants, and keep each one in the same arm",
-      "text": "Design Randomise applicants, and keep each one in the same arm A hash of the applicant code puts each applicant in A or B, 50/50. An applicant who asks again meets the same configuration. Everything else stays the same: the index, the hand-off rules, the officers.",
+      "title": "Randomise applicants, not conversations, and keep each one in the same group",
+      "text": "Who gets which version Randomise applicants, not conversations, and keep each one in the same group A hash of the applicant code puts each applicant in A or B, 50/50. Each group is an arm. An applicant who asks again meets the same configuration. Everything else stays the same: the index, the hand-off rules, the officers.",
       "href": "../slides/day4.html#ab-unit"
     },
     {
@@ -1598,8 +1607,8 @@
       "id": "ab-rough-size",
       "n": 37,
       "session": 4,
-      "title": "Two full weeks give an interval of about ±1.6 points",
-      "text": "Before the start Two full weeks give an interval of about ±1.6 points SE of B − A ≈ √(2p(1 − p) / n) p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points 95% half-width ≈ 1.96 × 0.83 ≈ 1.6 One week: about ±2.3 points, too wide to tell 3 points from zero. Two weeks: about ±1.6 points. Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.",
+      "title": "How long must the test run?",
+      "text": "Length of the test How long must the test run? SE of B − A ≈ √(2p(1 − p) / n) p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points 95% interval: ± 1.96 × SE One week: about ±2.3 points, too wide to tell 3 points from zero. Two weeks: ± 1.96 × 0.83, about ±1.6 points. Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.",
       "href": "../slides/day4.html#ab-rough-size"
     },
     {
@@ -1608,7 +1617,7 @@
       "n": 38,
       "session": 4,
       "title": "Check the split before you read any result",
-      "text": "Lab 4.4, task 1 Check the split before you read any result Arm Conversations A 7,184 B 7,316 z against 50/50 −1.10 · p 0.27 A sample-ratio mismatch (p below 0.001) means the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.",
+      "text": "Before any result Check the split before you read any result Arm Conversations A 7,184 B 7,316 z against 50/50 −1.10 · p 0.27 z counts standard deviations from an even split. The p-value (p) is how often a fair split would be at least this uneven. With p below 0.001 you have a sample-ratio mismatch: the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.",
       "href": "../slides/day4.html#srm-check"
     },
     {
@@ -1616,8 +1625,8 @@
       "id": "ab-result",
       "n": 39,
       "session": 4,
-      "title": "Resolution moved +0.9 points, and the interval stops below 3",
-      "text": "Lab 4.4, task 2 Resolution moved +0.9 points, and the interval stops below 3 A B B − A, 95% interval Resolved without an officer 54.9% 55.8% +0.9 (−0.8 to +2.5) The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.",
+      "title": "B is ahead: could the true gain still be 3 points?",
+      "text": "The primary metric B is ahead: could the true gain still be 3 points? A B B − A, 95% interval Resolved without an officer 54.9% 55.8% +0.9 (−0.8 to +2.5) The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.",
       "href": "../slides/day4.html#ab-result"
     },
     {
@@ -1625,8 +1634,8 @@
       "id": "ab-guardrails",
       "n": 40,
       "session": 4,
-      "title": "Complaints and latency hold; cost per conversation breaks its guardrail",
-      "text": "Lab 4.4, task 3 Complaints and latency hold; cost per conversation breaks its guardrail Guardrail A B Verdict Complaints (thumbs-down) 5.54% 5.58% holds p95 latency, Arabic 1,710 ms 2,630 ms holds SAR per 1,000 conversations 0.673 0.854 +27%: breaks",
+      "title": "The three guardrails, read one by one",
+      "text": "What may not get worse The three guardrails, read one by one Guardrail A B Verdict Complaints (thumbs-down) 5.54% 5.58% holds p95 latency, Arabic 1,710 ms 2,630 ms holds SAR per 1,000 conversations 0.673 0.854 +27%: breaks",
       "href": "../slides/day4.html#ab-guardrails"
     },
     {
@@ -1634,8 +1643,8 @@
       "id": "why-no-transfer",
       "n": 41,
       "session": 4,
-      "title": "The gain lives in fee and home-business questions, 9% of live traffic",
-      "text": "Lab 4.4, task 4 The gain lives in fee and home-business questions, 9% of live traffic Intent Live share Offline gain Online gain Complaint 26% 0 +0.2 Renewal 24% 0 −1.3 Fee 7% +32 +8.2 Home business 2% +27 +10.7 Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.",
+      "title": "Where B gains, and how much of the traffic that is",
+      "text": "Offline gain, online gain Where B gains, and how much of the traffic that is Intent Live share Offline gain Online gain Complaint 26% 0 +0.2 Renewal 24% 0 −1.3 Fee 7% +32 +8.2 Home business 2% +27 +10.7 The gain lives in fee and home-business questions, 9% of live traffic. Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.",
       "href": "../slides/day4.html#why-no-transfer"
     },
     {
@@ -1653,7 +1662,7 @@
       "n": 43,
       "session": 4,
       "title": "Choose your capstone application and fix its rules today",
-      "text": "Lab 4.4, task 5 Choose your capstone application and fix its rules today The application: the office's assistant, or one you work on, with synthetic or permitted data. The failure modes you expect, to confirm by reading traces. The grader and who labels for it. The minimum effect of interest and the critical modes: now, before any result. labs/capstone/ The brief, the plan and README templates, and a starter suite with a gate for any application.",
+      "text": "Your own application Choose your capstone application and fix its rules today The application: the office's assistant, or one you work on, with synthetic or permitted data. The failure modes you expect, to confirm by reading traces. The grader and who labels for it. The minimum effect of interest and the critical modes: now, before any result. labs/capstone/ The brief, the plan and README templates, and a starter suite with a gate for any application.",
       "href": "../slides/day4.html#capstone-plan"
     },
     {
@@ -1770,7 +1779,7 @@
       "n": 9,
       "session": 0,
       "title": "Keep going",
-      "text": "After the course Keep going Follow-up, within four weeks: run your gate on your own application and send one passing and one failing run with their logs Your suite stays yours: keep the re-run command working and add golden items for every new failure you find Next Academy courses: DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes; AE-404, on harnesses for long-running and multi-agent systems, which assumes this course's paired comparisons and trials",
+      "text": "After the course Keep going Follow-up, within four weeks: run your gate on your own application and send one passing and one failing run with their logs Your suite stays yours: keep the re-run command working and add golden items for every new failure you find Next Academy course: DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes",
       "href": "../slides/capstone.html#what-next"
     },
     {

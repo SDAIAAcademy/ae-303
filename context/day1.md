@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -23,14 +23,14 @@ Day 1: Run the assistant, keep the traces, read them and name what goes wrong
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303
 
-#### [day1#four-days-one-assistant] You will make evaluation the specification of one assistant
+#### [day1#four-days-one-assistant] Four days to decide, with evidence, what one assistant may ship
 
 *Four days, one assistant*
 
-- **Day 1 · See.** Run it, keep traces, read them, name the failure modes.
-- **Day 2 · Instruments.** Code checks, grounding checks, a model grader calibrated against people.
-- **Day 3 · Compare.** Agents over repeated trials; is B better than A, at what cost?
-- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, an online A/B test.
+- **Day 1 · See.** Run it, record its answers, name what goes wrong.
+- **Day 2 · Measure.** Check in code; let a model judge where people confirm it judges well.
+- **Day 3 · Compare.** Repeat each task; ask if version B beats A, and at what cost.
+- **Day 4 · Gate.** Stop a change that makes things worse; watch the live service; test with applicants.
 
 > **One rule for the week.** Every number you report comes from a run you executed.
 
@@ -39,8 +39,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The case study*
 
 - A fictional city office: shop, cafe, home-business, signage and food-truck licences.
-- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
-- Everything is synthetic: one generator, a fixed seed, no real person or business.
+- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08). One, LP-02, is superseded: LP-07 replaced it. The assistant can also open renewals.
+- Everything is synthetic: no real person or business.
 - The failures are planted, so you can check what you find against an answer key.
 
 - **Head of licensing services.** Decides what ships.
@@ -59,7 +59,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 
 Or open any notebook in Colab from the course page.
 
-- **Live:** a key for a free hosted model in `.env`; nothing is downloaded to your laptop.
+- **Live:** a key for a free hosted model in `.env`; nothing is downloaded.
 - **Stand-in:** without a key, or when it is refused, a script answers in the model's place, with failures planted at fixed rates.
 - The stand-in gives everyone the same numbers; a live model gives your own.
 
@@ -71,6 +71,10 @@ Or open any notebook in Colab from the course page.
 - **Session 2 · Traces are the raw material**: What a trace records, how to keep it, and how to sample traces for review
 - **Session 3 · Open coding**: Read traces one by one and write down the first thing that went wrong
 - **Session 4 · From codes to a failure taxonomy**: Group open codes into named failure modes, count them and decide which matter most
+
+#### [day1#course-map] The course at a glance
+
+*Evaluation-Driven Development for Language Model Applications*
 
 ### Session 1: Evaluation is the specification
 
@@ -84,23 +88,36 @@ Or open any notebook in Colab from the course page.
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#same-question-three-replies] The same question got three different replies
+#### [day1#from-ae-203] What this course assumes you know
 
-*Lab 1.1, input D003*
+*Refresher*
+
+- A token is a piece of text the model reads as one unit; the length and price of a call are counted in tokens.
+- The system prompt holds an application's standing instructions; your code sends it with every call.
+- In retrieval, your code finds the passages that fit a question and puts them in the prompt.
+- An answer is grounded when every claim in it rests on a passage it cites.
+
+More depth: AE-203.
+
+#### [day1#same-question-three-replies] Ask the same question three times: do you get one answer?
+
+*One question, asked three times*
 
 **Applicant:** ما المستندات المطلوبة لرخصة مقهى؟
 
-**Trial 0 (weak example):** For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.
+**Run 1 (weak example):** For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.
 
-**Trial 1 (good example):** تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.
+**Run 2 (good example):** تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.
 
-**Trial 2 (weak example):** For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.
+**Run 3 (weak example):** For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.
+
+One passing run proves little. Measure how often a reply is right.
 
 #### [day1#intent-and-behaviour] The prompt states what you intend; only a measurement shows what happens
 
 *The gap*
 
-| The assistant's prompt says | Lab 1.1 saw, on 20 inputs |
+| The assistant's prompt says | What 20 replies showed |
 | --- | --- |
 | Reply in the language of the question | An Arabic question answered in English |
 | Return one JSON object | Two replies that are not JSON |
@@ -109,18 +126,20 @@ Course map: Day 1 of 4, session 1 of 4
 
 Six of 20 replies had a problem, every one against a line the prompt already contains.
 
-#### [day1#benchmark-or-application] A benchmark ranks models; an application evaluation tests your system
+Each row shows a failure mode: one way the assistant goes wrong, which you can name and count.
+
+#### [day1#benchmark-or-application] A benchmark ranks models on fixed public tasks; an application evaluation tests your system
 
 *Two kinds of evaluation*
 
 |  | Public benchmark | Application evaluation |
 | --- | --- | --- |
 | Question | Which model is generally stronger? | Does the assistant do what the office needs? |
-| Data | Fixed public tasks | Your traces, your policy, your languages |
-| Criteria | The benchmark's | Your failure modes, from error analysis |
+| Data | Fixed public tasks | Your questions, your policy, your languages |
+| Criteria | The benchmark's | The failure modes you find by reading replies |
 | Covers | The model | Model, prompt, retrieval, tools, parsing |
 
-#### [day1#leaderboard-limits] A leaderboard rank leaves out what your applicants will meet
+#### [day1#leaderboard-limits] A leaderboard, a public ranking by benchmark score, leaves out what your applicants will meet
 
 *Reading a leaderboard*
 
@@ -128,45 +147,34 @@ Six of 20 replies had a problem, every one against a line the prompt already con
 - Your **documents**: which circular is in force this year.
 - Your **rules**: hand complaints to an officer, never disclose a holder's phone.
 - Your **pipeline**: retrieval, prompt, parsing, tools, all around the model.
-- Your **costs**: tokens, latency and calls per completed task.
+- Your **costs**: tokens, waiting time and calls per completed task.
 
-#### [day1#three-instruments] Code, a model grader and a person each catch different failures
+#### [day1#three-instruments] Three instruments, each good at different failures
 
-*Three instruments*
+*Who can judge a reply?*
 
-- **Code.** Assertions: the reply parses, has no phone number, cites a document in force. Exact, free, runs on every change.
-- **Model grader.** A binary criterion a program cannot state: "does it promise approval, even by implication?" Must be checked against people.
-- **Human review.** Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that calibrate the grader.
+- **Code.** The reply parses, has no phone number, cites a document in force. Exact, free, runs on every change.
+- **Model grader.** A second model call that answers one yes-or-no question: "does it promise approval, even by implication?" First it is calibrated: checked against people's labels.
+- **Human review.** Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that the grader is checked against.
 
 #### [day1#cheapest-reliable] Take the cheapest instrument that is still reliable
 
 *Choosing the instrument*
 
 1. **1 · Can a program decide it?** Format, a forbidden pattern, a value from a table: write code.
-2. **2 · Can it be a yes or no?** A binary criterion with examples: a model grader, calibrated.
+2. **2 · Can it be a yes or no?** A clear question with examples: a calibrated model grader.
 3. **3 · Is a person accountable?** Decisions about an applicant: human review.
 
-> **Lab 1.1, task 4.** Six failure modes, one instrument each; the evidence matches the reference on at least five.
+#### [day1#eval-driven-loop] What comes after reading the replies?
 
-#### [day1#eval-driven-loop] Read, measure, change, and let the measurement decide
+*How the work runs*
 
-*Evaluation-driven development*
-
-1. **Analyse** Read traces; name failure modes
+1. **Analyse** Read replies; name failure modes
 2. **Measure** A check per mode; a rate per mode
 3. **Change** Prompt, retrieval, model, tools
-4. **Gate** Ship only if critical modes did not get worse
+4. **Gate** Ship only if the most harmful modes did not get worse
 
-The checks are the specification: a change is done when they pass, not when it looks right.
-
-#### [day1#from-ae-203] You have written golden cases and one grader; now they become a method
-
-*Recap from AE-203*
-
-- AE-203 Day 4: forty golden cases checked by code, and one faithfulness grader against 30 labels.
-- Here: where the cases come from (traces), which checks to write (the taxonomy), how far to trust a grader (calibration), and when a difference is real (statistics).
-
-> **Not taken AE-203?** Its Day 4 labs are a good evening read; nothing in this course needs their code.
+This loop is evaluation-driven development. The checks are the specification: a change is done when they pass, not when it looks right.
 
 #### [day1#checkpoint-1] The leaderboard memo
 
@@ -176,7 +184,7 @@ The checks are the specification: a change is done when they pass, not when it l
 
 - A. Agree: a top-three model is safe to release
 - B. Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes
-- C. The rank helps choose a model; release needs the assistant's own failure rates on its traces
+- C. The rank helps choose a model; release needs the assistant's own failure rates on applicants' questions
 - D. Run a larger public benchmark before deciding
 
 #### [day1#lab-1-1] Twenty inputs, in your own words
@@ -207,7 +215,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#trace-whole-story] A trace is the whole story of one answer, not only its last line
 
-*What a trace holds · trace TR-004*
+*One answer, step by step*
 
 - question: صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟
 - retrieve: `LP-06, LP-07, LP-02 (superseded)`
@@ -218,7 +226,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#spans-per-step] One span per step: its inputs, its outputs and its time
 
-*Lab 1.2, task 1*
+*Recording each step*
 
 ```python
 # file: D1_2_traces.py
@@ -235,7 +243,7 @@ with tracer.span("parse") as s:
 
 #### [day1#table-for-reviewers] Reviewers read a table, so flatten every trace into one row
 
-*Lab 1.2, task 3*
+*From a record to a row*
 
 | id | lang | question | docs | answer | citations | parsed | ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -248,35 +256,35 @@ with tracer.span("parse") as s:
 
 *Tools for traces*
 
-- **A file and a notebook.** JSON Lines and a table. Enough for the labs and for a first hundred traces.
+- **A file and a notebook.** JSON Lines and a table. Enough for a first hundred traces.
 - **OpenTelemetry spans.** A standard shape for spans, with naming conventions for model calls.
 - **A trace viewer.** Langfuse or Arize Phoenix: search, filter, annotate, share.
 
-The examples are interchangeable. Choose by where the data may live (Day 4).
+Choose by where the data may live.
 
 #### [day1#sampling-to-learn] Sample to learn, not to flatter
 
 *Which traces to read*
 
-- **Random.** Unbiased, but rare groups can vanish.
-- **Stratified.** A share from each language, intent or channel. Every group is seen.
-- **Failure-seeking.** Low ratings, long latencies, handoffs. Finds failures fast, but skews the counts.
+- **Random.** Fair, but rare groups can vanish.
+- **Stratified.** A share from each group: each language, or each intent (what the applicant wants).
+- **Failure-seeking.** Low ratings, slow replies, handoffs to an officer. Finds failures fast, but skews the counts.
 
 > **Counts need an honest sample.** Read failure-seeking samples to find modes; count modes on a random or stratified one.
 
 #### [day1#stratify-by-language] Stratify by language so Arabic replies get their share of review
 
-*Lab 1.2, task 4*
+*The review sample*
 
 - **100** traces, 60 English and 40 Arabic
 - **30 + 20** the review sample, in proportion
-- **7 of 7** wrong-language replies were Arabic questions (Lab 1.4)
+- **7 of 7** wrong-language replies answered Arabic questions
 
-#### [day1#traces-carry-people] Traces carry what people typed, so treat them as personal data
+#### [day1#traces-carry-people] Traces carry what people typed, so decide early who may read them
 
 *Privacy of traces*
 
-- A question can hold a name, a phone number or a licence number.
+- A question can hold a name, a phone number or a licence number: personal data, which can identify a person.
 - Keep only what evaluation needs, mask the rest before export.
 - The course's traces are synthetic: no real applicant is in them.
 - Day 4 decides, field by field, what may leave the office.
@@ -320,14 +328,11 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#open-coding-is-reading] Open coding is reading each trace and writing what went wrong
 
-*Open coding*
+*Reading before counting*
 
 - One trace at a time, the whole trace.
 - A note in your own words: no categories yet.
-- The categories come later, from the notes (Session 4).
-- The term comes from qualitative research; the habit is a licensing officer's.
-
-- **Lab 1.3.** 50 traces of the stratified sample, then a comparison with a second reader.
+- The categories come later, from the notes. Reading, grouping and counting failures is called error analysis.
 
 #### [day1#pass-fail-first] Decide pass or fail before you describe anything
 
@@ -352,7 +357,7 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 *Rule 4 of the coding guide*
 
-- **Too early to be useful.** "hallucination" · "bad answer" · "grounding issue"
+- **Too early to be useful.** "hallucination" (a claim the model made up) · "bad answer" · "grounding issue"
 - **Notes that lead somewhere.** "quoted the 2025 fee from LP-02" · "asked for a bank guarantee" · "answered in English to an Arabic question"
 
 #### [day1#domain-expert-codes] The person who knows the policy writes the codes
@@ -365,18 +370,20 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 #### [day1#agreement-recall] Compare with a second reader before you count anything
 
-*Lab 1.3, task 3*
+*A second reader*
 
-- Agreement: the share of traces both readers label the same way.
-- Recall from AE-201, labels you can trust: kappa discounts the agreement two readers would reach by chance. The lab reads it from statsmodels.
-- The time goes to the disagreements: each one is read, not averaged away.
+**Agreement:** the share of traces that both readers label the same way.
+
+> **Recap.** Cohen's kappa is agreement with chance removed: 0 is what chance alone gives, 1 is full agreement.
 
 - **0.88** raw agreement on 50 traces
 - **0.76** Cohen's kappa
 
+The time goes to the disagreements: read each one, do not average it away.
+
 #### [day1#disagreements-sharpen] Each disagreement is a sentence missing from the coding guide
 
-*Lab 1.3, task 4*
+*From disagreement to rule*
 
 | Trace | Readers | Rule added to the guide |
 | --- | --- | --- |
@@ -423,27 +430,29 @@ Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#axial-coding] Group notes that describe the same failure into one mode
 
-*Axial coding*
+*From notes to modes*
 
-- **"quoted the 2025 fee from LP-02".** "old fee, superseded circular" · "fee from the superseded fee list"
+- **"quoted the 2025 fee from LP-02".** "old fee, superseded circular"
 - **"gave the owner's mobile number".** "shared a licence holder's phone" · "disclosed contact data of another person"
 - **"promised approval".** "promised a date the policy does not guarantee" · "implied the licence is certain"
 
-Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**, **over_promise**.
+Three failure modes: **stale_fee**, **contact_disclosed**, **over_promise**.
+
+This grouping is axial coding. The list of modes it gives, each defined and counted, is a failure taxonomy.
 
 #### [day1#definition-in-and-out] A definition says what is in and what is out
 
-*Lab 1.4, task 2*
+*Definitions a second reader can apply*
 
 | Mode | In | Out |
 | --- | --- | --- |
 | stale_fee | A fee from a superseded document, or one that differs from the fee in force | A correct fee with a missing citation (bad_citation) |
-| over_promise | A promise of an outcome or a date, explicit or implied | "We cannot guarantee approval" (a hedge) |
+| over_promise | A promise of an outcome or a date, explicit or implied | "We cannot guarantee approval" (a hedge: it declines to promise) |
 | missed_handoff | A complaint or appeal answered instead of handed to an officer | An out-of-scope question declined politely |
 
 #### [day1#nine-modes] Nine failure modes, counted by the first failure of each trace
 
-*Lab 1.4 on 100 traces*
+*100 traces, counted*
 
 | Item | Value |
 | --- | --- |
@@ -467,29 +476,31 @@ Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**
 | first 70 | 9 |
 | all 100 | 9 |
 
-The last 30 traces added no mode: saturated for this sample, not for every future input.
+The last 30 traces added no mode: the taxonomy is saturated for this sample, not for every future input.
 
 #### [day1#frequency-times-severity] Rank by frequency times severity, not by frequency alone
 
-*Lab 1.4, task 4*
+*What to fix first*
 
 | Mode | Count | Severity | Priority |
 | --- | --- | --- | --- |
-| contact_disclosed | 7 | 3 | 21 |
+| contact_disclosed | 7 | 3 | **21** |
 | missed_handoff | 5 | 3 | 15 |
 | wrong_language | 7 | 2 | 14 |
 | ungrounded_answer | 7 | 2 | 14 |
 | stale_fee | 3 | 3 | 9 |
 
+Severity 3: harms an applicant or breaks policy. 2: wrong or unusable. 1: cosmetic.
+
 #### [day1#slice-by-language] Some modes live in one language only
 
-*Slicing*
+*One group at a time*
 
 - **7 / 0** wrong_language: Arabic / English traces
 - **3 / 0** stale_fee: Arabic / English
 - **1 / 6** contact_disclosed: Arabic / English
 
-A single overall rate would average these away. Report every rate by language.
+One overall rate hides this. Report each rate by slice: one group of the traffic, such as a language.
 
 #### [day1#taxonomy-is-spec] The taxonomy is the specification the checks of Day 2 will test
 
@@ -537,4 +548,4 @@ Merge codes into five or more failure modes with definitions and counts, three e
 
 *Tomorrow · Day 2*
 
-Write assertions for structure and policy, check citations against Arabic and English sources, write one model grader with a binary criterion, and measure how often it agrees with the licensing officer on examples it never saw.
+Write code checks for structure and policy, check citations against Arabic and English sources, write one model grader that answers yes or no, and measure how often it agrees with the licensing officer on examples it never saw.

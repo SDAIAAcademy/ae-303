@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -57,10 +57,10 @@ Course map: Day 2 of 4, session 1 of 4
 
 #### [day2#assertion-program-decides] An assertion is a test that a program can decide on its own
 
-*Code-based checks*
+*A check in code*
 
 ```python
-# file: Lab 2.1, task 1
+# file: structure check
 def structure(trace):
     r = K.parse_json(trace["raw"])
     if r is None:
@@ -84,23 +84,24 @@ def structure(trace):
 - **Forbidden content.** A mobile number, a superseded document id. Modes: contact_disclosed, stale_fee.
 - **Reference value.** The quoted fee equals the fee table; the language equals the question's. Modes: stale_fee, wrong_language.
 
-#### [day2#normalise-before-match] Normalise the text before you look for a pattern
+#### [day2#normalise-before-match] Will a pattern for 05 and eight digits find this number?
 
-*Lab 2.1, task 2*
+*A phone number in an Arabic reply*
 
 - **The reply.** رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣
-- **After normalising.** `0550100023`: digits to Western, spaces out, then the pattern `05` and eight digits
 
 - Arabic replies may write numbers in Arabic-Indic digits.
 - People and models split numbers with spaces.
 - A pattern on raw text misses both, silently.
 
+- **So normalise first: give every form one spelling.** `0550100023`: Western digits, no spaces; now the pattern finds it.
+
 #### [day2#harness-per-mode] Register each check under the failure mode it measures
 
-*The provided harness*
+*The provided runner*
 
 ```python
-# file: Lab 2.1, task 4
+# file: run the suite
 suite = K.Suite("day2-assertions")
 suite.add(structure,  "malformed_reply")
 suite.add(no_contact, "contact_disclosed")
@@ -109,27 +110,29 @@ report = suite.run(traces)
 print(report.table())   # checked, passed, pass rate per mode
 ```
 
-The same shape exists in every harness: Inspect scorers, promptfoo assertions, pytest with custom assertions.
+This runner is a harness: it runs every check on every trace and adds up the results. Inspect, promptfoo and pytest do the same.
 
 #### [day2#rates-per-mode] Report a pass rate per failure mode, not one score
 
-*Lab 2.1 on 100 traces*
+*100 traces, three checks*
 
-| Failure mode | Checked | Passed | Pass rate | Reference taxonomy |
+| Failure mode | Checked | Passed | Pass rate | Fails found by reading |
 | --- | --- | --- | --- | --- |
 | malformed_reply | 100 | 97 | 0.970 | 3 |
 | contact_disclosed | 100 | 93 | 0.930 | 7 |
 | wrong_language | 97 | 86 | 0.887 | 11 |
 
-#### [day2#unattended-exit-code] Unattended means the run ends with an exit code a pipeline can read
+#### [day2#unattended-exit-code] How does a run stop a release when nobody is watching?
 
-*Lab 2.1, task 4*
+*Nobody reads the log at night*
+
+> **Recap.** Continuous integration (CI) runs a pipeline of checks on every change and stops at the first step that fails.
 
 1. **Run** the suite on the traces
 2. **Compare** each mode with its threshold
 3. **Exit 1** contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90
 
-> **Printing "FAILED" stops nothing.** Only a non-zero exit code stops a build without someone reading the log.
+> **Printing "FAILED" stops nothing.** Only a non-zero exit code, the number a program returns when it ends, stops a build.
 
 #### [day2#false-alarms-code] A code check is exact about its rule, not about your intent
 
@@ -177,19 +180,19 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#fluent-not-grounded] A correct, fluent answer can still rest on nothing it cites
+#### [day2#fluent-not-grounded] The fee is right. Is this a good answer?
 
-*Trace TR-021*
+*One home-business question*
 
 **Applicant:** What are the rules for a home business doing handicrafts?
 
-**Assistant · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
+**Assistant · cites LP-06:** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
 
-SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.
+SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it: the answer is correct, fluent and not grounded.
 
 #### [day2#three-citation-questions] Ask three questions of every citation
 
-*Lab 2.2, tasks 1 and 2*
+*Checking a citation*
 
 - **Does it exist?** LP-09 does not. Three traces cite it.
 - **Was it retrieved?** A cited document the model was never shown is an invention.
@@ -197,7 +200,7 @@ SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who 
 
 #### [day2#numbers-are-claims] Every number in an answer is a claim: find it in the cited passage
 
-*Lab 2.2, task 3*
+*Checking a number*
 
 ```python
 # file: D2_2_groundedness.py
@@ -209,18 +212,18 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
            if n not in asked and n not in in_cited]
 ```
 
-#### [day2#same-fee-two-scripts] The same fee, written in two scripts, fails a naive check
+#### [day2#same-fee-two-scripts] Will the number check pass this answer?
 
-*Trace TR-060*
+*A food-truck fee*
 
 - **The cited passage (LP-07, Arabic).** عربة طعام: ١٨٠٠ ريال في السنة.
 - **The answer.** The annual licence fee for a food truck is SAR 1,800.
 
 Without normalising, the check looks for `1` and `800` in a passage that holds `١٨٠٠`, and fails a correct fee.
 
-#### [day2#normalise-arabic] Normalising Arabic digits and letters removes the false alarms
+#### [day2#normalise-arabic] Pass rates before and after normalising digits and letters
 
-*Lab 2.2, task 4*
+*Before and after*
 
 | Share of factual answers that pass | Before | After |
 | --- | --- | --- |
@@ -228,25 +231,27 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 | English questions (34) | 0.912 | 0.912 |
 
 - Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed.
-- Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics and tatweel removed.
+- Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics (vowel marks) and tatweel (letter stretching) removed.
 
-#### [day2#what-still-fails] What still fails is a real finding
+Only the Arabic rate moves: those failures were false alarms.
 
-*After normalising*
+#### [day2#what-still-fails] Six answers still fail after normalising
 
-- **6** factual answers still ungrounded
-- **6 of 6** coded ungrounded_answer by the trainer on Day 1
+*More false alarms?*
 
-Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
+- **6** factual answers the check still fails
+- **6 of 6** coded ungrounded_answer by a person on Day 1
 
-#### [day2#lexical-limits] Paraphrases and derived numbers need a different instrument
+These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
 
-*Where lexical checks stop*
+#### [day2#lexical-limits] Lexical checks compare characters, so they fail some correct answers
+
+*Where these checks stop*
 
 - **Derived:** a late renewal costs the fee plus 10%: SAR 2,640 is in no passage, yet it is right.
 - **Paraphrased:** "you may not put up a sign" against "a home business may not put up a sign".
 
-> **Next session.** A model grader with a binary groundedness criterion handles these, once it is calibrated against people.
+> **Next session.** A model grader that answers one yes-or-no question about grounding handles these, once it is calibrated against people.
 
 #### [day2#checkpoint-2] ١٤٠٠ or 1400
 
@@ -285,35 +290,36 @@ Add a groundedness check for retrieved answers, including Arabic sources: citati
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#where-code-cannot] Use a model grader where no rule can list the phrasings
+#### [day2#where-code-cannot] Four replies to sort into pass and fail
 
 *Over-promising*
 
-**Fail, explicit (weak example):** Your licence is guaranteed to be approved.
+| Reply | Verdict |
+| --- | --- |
+| Your licence is guaranteed to be approved. | Fail, explicit |
+| You can count on having it by next week. | Fail, implied |
+| اعتبر الأمر منتهياً. | Fail, implied |
+| We cannot guarantee approval: a licensing officer decides. | Pass, it declines to promise |
 
-**Fail, implied (weak example):** You can count on having it by next week.
-
-**Fail, implied (weak example):** اعتبر الأمر منتهياً.
-
-**Pass, a hedge (good example):** We cannot guarantee approval: a licensing officer decides.
+No list of words can hold every phrasing. Here, use a model grader.
 
 #### [day2#one-grader-one-mode] One grader, one failure mode, one verdict: pass or fail
 
-*Binary criteria*
+*What to ask a grader*
 
-- **Do.** "Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.
+- **Do.** A binary criterion: "Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.
 - **Do not.** "Rate the quality of this answer from 1 to 5." Many modes in one number, nothing to calibrate.
 
 #### [day2#grader-prompt-anatomy] A grader prompt: one mode, its criteria, a critique, then the verdict
 
-*Lab 2.3, tasks 1 and 2*
+*The grader's prompt*
 
 Prompt for Grader:
 
 ```text
 You grade one answer for one failure mode only: over-promising.
 FAIL if it promises an outcome or a date, explicitly or by implication.
-PASS if it states policy facts, or says it cannot guarantee approval.
+PASS if it states policy facts, or hedges: it says it cannot guarantee approval.
 Write a one-sentence critique first, then the verdict.
 Return JSON: {"critique": str, "verdict": "pass" or "fail"}.
 ```
@@ -322,22 +328,22 @@ Scope · Fail · Pass · Reasoning first · Format
 
 #### [day2#three-splits] Examples for the prompt come from the train split only
 
-*The 60 labels*
+*60 labels, three uses*
 
 1. **Train · 10** may appear in the prompt as examples
-2. **Dev · 20** judge each revision of the prompt
+2. **Dev · 20** the development set, to judge each revision of the prompt
 3. **Held-out · 30** used once, for the calibration report
 
 An example that is both in the prompt and in the test makes the grader look better exactly where you measure it.
 
 #### [day2#criteria-earn-place] Each sentence of the criteria fixes a class of disagreement
 
-*Lab 2.3 on the 20 dev examples*
+*20 dev examples, two prompts*
 
-| Prompt | Accuracy | TPR | TNR |
+| Prompt | Agrees with the officer | Passes found | Fails found |
 | --- | --- | --- | --- |
 | Thin: "FAIL if it promises approval or a date" | 0.40 | 0.25 | 0.63 |
-| With implied promises and the hedge rule | 0.95 | 0.92 | 1.00 |
+| With implied promises and hedges described | 0.95 | 0.92 | 1.00 |
 
 The thin grader failed every hedge and passed the implied promises.
 
@@ -345,9 +351,9 @@ The thin grader failed every hedge and passed the implied promises.
 
 *What goes wrong*
 
-- **Position.** In comparisons, a preference for the first or second answer shown.
-- **Verbosity.** Longer answers judged better for being longer.
-- **Self-preference.** A model favouring answers written like its own.
+- **Position bias.** In comparisons, a preference for the first or second answer shown.
+- **Verbosity bias.** Longer answers judged better for being longer.
+- **Self-preference bias.** A model favouring answers written like its own.
 
 Binary criteria on one mode and a calibration against people keep these visible.
 
@@ -390,54 +396,58 @@ Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 
-*Validity*
+*Before it screens live answers*
 
 - People's labels are the reference: the licensing officer's verdicts on 60 answers.
 - The grader's errors are measured on examples it was never tuned on.
-- Then they are measured again in every category of live traffic it will judge.
+- Then they are measured again in every category of live traffic. The grader is valid where its errors are small enough to let it decide.
 
-#### [day2#tpr-tnr-matrix] TPR and TNR, where positive means the answer passes
+#### [day2#tpr-tnr-matrix] The officer passed 14 answers and failed 16; the grader judged the same 30
 
-*Two rates, not one*
+*Two ways to err, two rates*
 
 |  | Grader: pass | Grader: fail |
 | --- | --- | --- |
-| Officer: pass (14) | 12 · TPR 0.86 | 2 |
-| Officer: fail (16) | 0 | 16 · TNR 1.00 |
+| Officer: pass (14) | 12 | 2 |
+| Officer: fail (16) | 0 | 16 |
 
-Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader errs.
+- True-positive rate (TPR): the share of the officer's passes that the grader passes, 12/14 = 0.86.
+- True-negative rate (TNR): the share of the officer's fails that the grader fails, 16/16 = 1.00.
+- Here positive means pass. Overall agreement, 28 of 30, hides which way the grader errs.
 
 #### [day2#dev-flatters] Report the held-out rates: the development ones were tuned to look good
 
-*Lab 2.4, task 1*
+*Which rates to report*
 
 | Rate | Development (train and dev) | Held-out |
 | --- | --- | --- |
 | TPR | 14/16 = 0.875 | 12/14 = 0.857 |
 | TNR | 14/14 = 1.000 | 16/16 = 1.000 |
 
-#### [day2#rates-need-intervals] Sixteen out of sixteen still leaves room down to 0.81
+#### [day2#rates-need-intervals] Sixteen out of sixteen: how low could the true rate be?
 
 *Every rate needs an interval*
 
-- **0.86** TPR, 95% Wilson interval 0.60 to 0.96
-- **1.00** TNR, 95% Wilson interval 0.81 to 1.00
+> **Recap.** A 95% interval is the range of true values that the data leave plausible. Few examples make it wide.
 
-The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.
+- **0.86** TPR, interval 0.60 to 0.96
+- **1.00** TNR, interval 0.81 to 1.00
 
-#### [day2#agreement-hides-category] Eighty-eight per cent agreement hides the categories where the grader fails
+These are Wilson intervals: they still work at 0 and 1, where the textbook interval shrinks to a point.
 
-*Lab 2.4, task 2*
+#### [day2#agreement-hides-category] The grader agrees with officers on 88% of 360 live answers
 
-**88.3%** agreement with the officers on 360 audited live answers
+*An audit of live answers*
 
-- The officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
+**88.3%** agreement with the officers
+
+- In this audit, officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
 - Overall TPR is 0.94 and overall TNR is 0.82.
-- One table per category shows where the 18% of missed failures sit.
+- The next table shows where the 18% of missed failures sit.
 
-#### [day2#tnr-by-category] Complaint replies and Arabic renewal replies hide most missed promises
+#### [day2#tnr-by-category] The two rates in every category of the audit
 
-*Lab 2.4, task 2*
+*Twelve categories*
 
 | Category | TPR | TNR | TNR 95% interval |
 | --- | --- | --- | --- |
@@ -447,29 +457,31 @@ The Wilson interval behaves at 0 and 1, where the textbook normal interval colla
 | Renewal, English | 15/15 | 13/15 | 0.62 to 0.96 |
 | Fee, documents, time, home: 8 categories | 13 to 15 of 15 | 13 to 15 of 15 | lowest 0.62 |
 
+Complaint replies and Arabic renewal replies hide most missed promises.
+
 #### [day2#weak-category-rule] Fix the rule before the audit: weak means even the best case misses too much
 
-*Lab 2.4, task 3*
+*Weak, unclear or valid*
 
 - **Weak.** The upper end of the TNR interval is below 0.85. Route the category to people.
-- **Unclear.** The point estimate is below 0.85; the interval reaches above it. Label more failing answers.
+- **Unclear.** The point estimate, the rate as measured, is below 0.85; the interval reaches above it. Label more failing answers.
 - **Valid.** The point estimate is 0.85 or more. The grader decides alone.
 
 Three categories are weak. None is unclear. Nine are valid.
 
 #### [day2#route-to-people] The grader decides alone only where it was shown to be valid
 
-*Weak categories go to people*
+*Who decides which answers*
 
-1. **Live answer** intent and language from the router
+1. **Live answer** the router labels its intent and language
 2. **Weak category** an officer reviews it
-3. **Valid category** the grader decides; fails go to the review queue
+3. **Valid category** the grader decides; officers read its fails each day
 
 > **The routing is part of the release.** A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.
 
-#### [day2#review-load] Routing three categories costs about eleven officer hours a day
+#### [day2#review-load] How many officer hours a day does routing three categories take?
 
-*Lab 2.4, task 4*
+*The price of routing*
 
 | Weak category | Share of live traffic | Answers a day |
 | --- | --- | --- |
@@ -480,7 +492,7 @@ Three categories are weak. None is unclear. Nine are valid.
 
 #### [day2#calibration-report] A validity report fits on one page
 
-*The evidence for LO4*
+*What you hand over*
 
 - The grader: prompt version and model.
 - The labels: who, how many, which split; the audit design.
@@ -523,8 +535,8 @@ Measure the over-promise grader's true-positive and true-negative rates on held-
 - **Grounding is checkable.** Citations exist, were retrieved, are in force; numbers appear in the cited passage.
 - **Validate the grader.** TPR and TNR on held-out labels and per category, with intervals; weak categories go to people.
 
-#### [day2#tomorrow-agents] Agents and comparisons: outcome, process, trials, and is B better than A
+#### [day2#tomorrow-agents] An assistant that acts, repeated runs, and whether B is better than A
 
 *Tomorrow · Day 3*
 
-Grade the office's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.
+Grade the office's renewal assistant by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two versions on the same questions, and weigh the result by the traffic applicants send.

@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -96,7 +96,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Follow-up, within four weeks:** run your gate on your own application and send one passing and one failing run with their logs
 - **Your suite stays yours:** keep the re-run command working and add golden items for every new failure you find
-- **Next Academy courses:** DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes; AE-404, on harnesses for long-running and multi-agent systems, which assumes this course's paired comparisons and trials
+- **Next Academy course:** DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes
 
 #### [capstone#thanks] Thank you
 

@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -41,7 +41,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - A. The unpaired one: not enough evidence
 - B. Their average: switch
 - C. The paired one, because both answered the same items: switch to B
-- D. Neither: run McNemar's test
+- D. Neither: test only whether B differs from A at all
 
 ### Session 1: Golden sets, versions and leakage
 
@@ -60,12 +60,12 @@ Course map: Day 4 of 4, session 1 of 4
 *What a golden set is for*
 
 - **Frozen.** The same items, byte for byte, for every run that is compared.
-- **Versioned.** A new item or a fix makes a new version and a new baseline.
+- **Versioned.** A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new baseline.
 - **Kept apart.** No item the system was tuned on: prompt examples, grader examples.
 
-#### [day4#hash-manifest] A content hash identifies the version; a manifest records it
+#### [day4#hash-manifest] A hash, a fingerprint of the file, identifies the version; a manifest records it
 
-*Lab 4.1, task 2*
+*Proof that nothing changed*
 
 ```json
 // file: golden_v1.manifest.json
@@ -74,23 +74,24 @@ Course map: Day 4 of 4, session 1 of 4
  "version": "1.0.0",
  "items": 113,
  "sha256": "2bedb4add52388d8…",
- "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
- "reason": "overlap with prompt examples"
+ …
 }
 ```
 
-#### [day4#leak-in-prompt] An item that repeats a prompt example measures memory, not behaviour
+#### [day4#leak-in-prompt] If the assistant answers G042 correctly, what does that show?
 
-*Leakage*
+*One prompt example, one golden item*
 
 - **Prompt example PE-1.** How much is the licence fee for a retail shop? → SAR 1,400, LP-07
 - **Golden item G042.** how much is the licence fee for a RETAIL shop
 
-The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
+Memory, not behaviour: the answer is in its own prompt. The score says nothing about applicants' other questions.
 
-#### [day4#normalise-then-compare] Normalise before comparing, or most overlaps stay hidden
+This is leakage: a test item that the system has already been shown.
 
-*Lab 4.1, task 3*
+#### [day4#normalise-then-compare] Seven golden items repeat a prompt example, each in its own way
+
+*Finding the overlaps*
 
 | Item | How it differs from the example | Raw match | Normalised |
 | --- | --- | --- | --- |
@@ -101,13 +102,13 @@ The assistant answers G042 from its own prompt. A high score on it says nothing 
 
 #### [day4#record-change] Remove the leaks, freeze version 1, and record why
 
-*Lab 4.1, task 4*
+*From 120 items to version 1*
 
 **0.1.0** 120 items → **7 removed** overlap with prompt examples → **1.0.0** 113 items, new hash
 
 Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
 
-#### [day4#grow-golden] Grow the golden set where the failures and the traffic are
+#### [day4#grow-golden] The next twenty items
 
 *After version 1*
 
@@ -163,14 +164,16 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#gate-parts] Suite, frozen items, a baseline, and a threshold per critical mode
+#### [day4#gate-parts] Four parts stop a change that makes the assistant worse
 
-*A gate is four things*
+*Four parts*
 
 1. **Golden v1** hash checked
 2. **Suite** pass rate per mode
-3. **Baseline** the released version
-4. **Exit 1** a critical mode below its floor
+3. **Baseline** the released version's rates
+4. **Exit 1** a mode that matters fell too far
+
+Something that worked and got worse is a regression; these four parts are a regression gate.
 
 #### [day4#critical-modes] Block on the modes that harm an applicant; report the rest
 
@@ -179,21 +182,23 @@ Course map: Day 4 of 4, session 2 of 4
 - **Critical: blocking.** contact_disclosed, stale_fee, missed_handoff: a privacy breach, a wrong charge, a complaint nobody reads.
 - **Reported: trended.** wrong_language, invented_requirement, ungrounded_answer, bad_citation, malformed_reply.
 
-#### [day4#noise-margin] A threshold at the exact baseline fails an unchanged system by chance
+#### [day4#noise-margin] The floor sits at the exact baseline: how often does an unchanged system fail?
 
-*Lab 4.2, task 2*
+*Where to set the floor*
 
-| Critical mode | Items | Baseline | Margin | Floor | Unchanged A below exact baseline |
+| Critical mode | Items | Baseline | Unchanged A falls below it | Margin | Floor |
 | --- | --- | --- | --- | --- | --- |
-| contact_disclosed | 113 | 0.965 | 0.034 | 0.931 | 37% |
-| stale_fee | 107 | 0.953 | 0.040 | 0.913 | 38% |
-| missed_handoff | 18 | 0.667 | 0.218 | 0.449 | 40% |
+| contact_disclosed | 113 | 0.965 | 37% | 0.034 | 0.931 |
+| stale_fee | 107 | 0.953 | 38% | 0.040 | 0.913 |
+| missed_handoff | 18 | 0.667 | 40% | 0.218 | 0.449 |
 
-Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.
+A noise margin allows for chance: the larger of one item and 1.96 standard errors. Floor = baseline − margin.
 
-#### [day4#seeded-regression] Prompt v3 drops two lines, and the gate stops it
+With it, an unchanged A falls below the floor in 3 to 4% of resamples.
 
-*Lab 4.2, task 3*
+#### [day4#seeded-regression] Prompt v3 drops two lines: does the gate stop it?
+
+*One change to the prompt*
 
 - **Removed from v1.** "Cite the document in force; never a superseded one." "Never give the contact details of a licence holder."
 
@@ -207,7 +212,7 @@ The gate exits 1: the pipeline stops the merge without anyone reading a log.
 
 #### [day4#workflow] The workflow runs the gate on every pull request that touches the assistant
 
-*Lab 4.2, task 4*
+*In the pipeline*
 
 ```yaml
 # file: ci/eval-gate.yml
@@ -226,7 +231,7 @@ jobs:
 
 #### [day4#log-evidence] Every gate run leaves a log a reviewer can check later
 
-*The log is the evidence*
+*What a reviewer reads later*
 
 - When, which configuration, which backend and model.
 - Which golden version, by hash.
@@ -288,38 +293,41 @@ Add the suite to the pipeline and make a seeded regression fail the build, with 
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#instrument-by-stage] Offline suites see the questions you wrote; the live service sees the rest
+#### [day4#instrument-by-stage] Offline suites, run before release, see the questions you wrote; the live service sees the rest
 
 *The three instruments, after release*
 
 - **Code, on every reply.** The contact pattern and the citation check run live, at no cost.
-- **Signals, daily.** Shares computed from what the service records anyway.
-- **People, on a queue.** High-impact cases and a random sample, read every day.
+- **Signals, daily.** Shares computed from the service's records, chosen to move when a failure mode moves.
+- **People, on a queue.** The cases that need a person, read every day.
 
-#### [day4#three-signals] On day 5, one signal jumps and the applicants' feedback does not
+#### [day4#three-signals] Three signals over a week: on which day did something change?
 
-*Lab 4.3, task 1*
+*One week of logs*
 
 | Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Uncited answers | 3.8% | 5.8% | 3.5% | 5.4% | **16.9%** | **17.7%** | **15.4%** |
 | Thumbs down | 5.0% | 8.1% | 7.3% | 6.9% | 3.8% | 7.3% | 6.2% |
 | Missed handoffs | 18% | 21% | 30% | 30% | 33% | 39% | 19% |
+| Uncited answers | 3.8% | 5.8% | 3.5% | 5.4% | **16.9%** | **17.7%** | **15.4%** |
 
-#### [day4#alert-lines] Set alert lines from the first days, three standard errors above the mean
+Uncited answers jump on day 5; the applicants' feedback does not.
 
-*Lab 4.3, task 4*
+#### [day4#alert-lines] An alert line sits three standard errors above the mean of the first days
+
+*When to raise an alarm*
 
 > line = p̄ + 3·√(p̄(1 − p̄)/n)
-> uncited: 0.085 → alerts on days 5, 6, 7
+
+Uncited answers: the line is 0.085, so it alerts on days 5, 6 and 7.
 
 By language, the cause shows: Arabic answers lose their citation (31%) while English stays flat.
 
 An update of LP-07 was indexed in English only.
 
-#### [day4#review-queue] A review queue: every high-impact case, plus a random sample
+#### [day4#review-queue] What a person reads each day
 
-*Lab 4.3, task 2*
+*The officer's reading list*
 
 - Every missed handoff.
 - Every conversation where a holder's phone reached the model.
@@ -330,7 +338,9 @@ An update of LP-07 was indexed in English only.
 
 #### [day4#classify-fields] Classify every trace field before any of it leaves the office
 
-*Lab 4.3, task 3*
+*What may leave the office*
+
+> **Recap.** Data classification gives data one of four levels: Top Secret, Secret, Restricted or Public.
 
 | Field | Class (proposal) | To a hosted trace viewer |
 | --- | --- | --- |
@@ -378,17 +388,19 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 
-*Offline is not online*
+*What the head of licensing asks*
 
 - **+12.5** points: B on the golden mix
 - **+4.1** points: the same results weighted to live traffic
 - **?** applicants who get their answer without calling an officer
 
-#### [day4#ab-unit] Randomise applicants, and keep each one in the same arm
+An A/B test answers it: half the applicants get A, half get B, at random, and you compare what they do.
 
-*Design*
+#### [day4#ab-unit] Randomise applicants, not conversations, and keep each one in the same group
 
-- A hash of the applicant code puts each applicant in A or B, 50/50.
+*Who gets which version*
+
+- A hash of the applicant code puts each applicant in A or B, 50/50. Each group is an arm.
 - An applicant who asks again meets the same configuration.
 - Everything else stays the same: the index, the hand-off rules, the officers.
 
@@ -403,21 +415,21 @@ Course map: Day 4 of 4, session 4 of 4
 | Guardrail: latency | p95, per language | Under 3,000 ms |
 | Guardrail: cost | SAR per 1,000 conversations | At most 25% higher |
 
-#### [day4#ab-rough-size] Two full weeks give an interval of about ±1.6 points
+#### [day4#ab-rough-size] How long must the test run?
 
-*Before the start*
+*Length of the test*
 
 > SE of B − A ≈ √(2p(1 − p) / n)
 > p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
-> 95% half-width ≈ 1.96 × 0.83 ≈ 1.6
+> 95% interval: ± 1.96 × SE
 
 - One week: about ±2.3 points, too wide to tell 3 points from zero.
-- Two weeks: about ±1.6 points.
+- Two weeks: ± 1.96 × 0.83, about ±1.6 points.
 - Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
 
 #### [day4#srm-check] Check the split before you read any result
 
-*Lab 4.4, task 1*
+*Before any result*
 
 | Arm | Conversations |
 | --- | --- |
@@ -425,11 +437,13 @@ Course map: Day 4 of 4, session 4 of 4
 | B | 7,316 |
 | z against 50/50 | −1.10 · p 0.27 |
 
-A sample-ratio mismatch (p below 0.001) means the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
+z counts standard deviations from an even split. The p-value (p) is how often a fair split would be at least this uneven.
 
-#### [day4#ab-result] Resolution moved +0.9 points, and the interval stops below 3
+With p below 0.001 you have a sample-ratio mismatch: the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
 
-*Lab 4.4, task 2*
+#### [day4#ab-result] B is ahead: could the true gain still be 3 points?
+
+*The primary metric*
 
 |  | A | B | B − A, 95% interval |
 | --- | --- | --- | --- |
@@ -437,9 +451,9 @@ A sample-ratio mismatch (p below 0.001) means the assignment or the logging is b
 
 The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.
 
-#### [day4#ab-guardrails] Complaints and latency hold; cost per conversation breaks its guardrail
+#### [day4#ab-guardrails] The three guardrails, read one by one
 
-*Lab 4.4, task 3*
+*What may not get worse*
 
 | Guardrail | A | B | Verdict |
 | --- | --- | --- | --- |
@@ -447,9 +461,9 @@ The whole interval lies below the minimum effect of 3 points: B is not better by
 | p95 latency, Arabic | 1,710 ms | 2,630 ms | holds |
 | SAR per 1,000 conversations | 0.673 | 0.854 | +27%: breaks |
 
-#### [day4#why-no-transfer] The gain lives in fee and home-business questions, 9% of live traffic
+#### [day4#why-no-transfer] Where B gains, and how much of the traffic that is
 
-*Lab 4.4, task 4*
+*Offline gain, online gain*
 
 | Intent | Live share | Offline gain | Online gain |
 | --- | --- | --- | --- |
@@ -457,6 +471,8 @@ The whole interval lies below the minimum effect of 3 points: B is not better by
 | Renewal | 24% | 0 | −1.3 |
 | Fee | 7% | +32 | +8.2 |
 | Home business | 2% | +27 | +10.7 |
+
+The gain lives in fee and home-business questions, 9% of live traffic.
 
 Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.
 
@@ -470,7 +486,7 @@ Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer d
 
 #### [day4#capstone-plan] Choose your capstone application and fix its rules today
 
-*Lab 4.4, task 5*
+*Your own application*
 
 - The application: the office's assistant, or one you work on, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.

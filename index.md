@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-303/index.html"
@@ -216,4 +216,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.2.0 · engine 1.1.1 · built 2026-12-16 · commit 33c3eee
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-19 · commit 2a6923f

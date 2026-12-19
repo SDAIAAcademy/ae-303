@@ -46,7 +46,7 @@
       "options": [
         "Agree: a top-three model is safe to release",
         "Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes",
-        "The rank helps choose a model; release needs the assistant's own failure rates on its traces",
+        "The rank helps choose a model; release needs the assistant's own failure rates on applicants' questions",
         "Run a larger public benchmark before deciding"
       ],
       "key": {
@@ -71,9 +71,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 15
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 16
     },
     {
       "id": "checkpoint-2-q1",
@@ -107,9 +107,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 25
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 26
     },
     {
       "id": "checkpoint-3-q1",
@@ -136,16 +136,16 @@
       "explanation": "The guide orders failures from upstream: the superseded source comes before the delivery language. One code per trace keeps the counts of Session 4 honest.",
       "misconceptions": [
         "Codes the most visible failure rather than the first one in the pipeline",
-        "Uses a category before axial coding, which hides which failure it was",
-        "Codes every failure, which double-counts one root cause in the taxonomy",
+        "Uses a category too early, which hides which failure it was",
+        "Codes every failure, which counts one root cause twice",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 35
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 36
     },
     {
       "id": "checkpoint-4-q1",
@@ -179,9 +179,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 45
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 46
     },
     {
       "id": "review-day-1-q1",
@@ -215,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 3
     },
     {
@@ -251,8 +251,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 12
     },
     {
@@ -287,8 +287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 22
     },
     {
@@ -323,8 +323,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 31
     },
     {
@@ -359,14 +359,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 44
     },
     {
       "id": "review-day-2-q1",
       "type": "single",
-      "prompt": "Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?",
+      "prompt": "Yesterday's over-promise grader was validated on answers from configuration A, the released version. Today it will grade configuration B, a candidate. What do you do first?",
       "options": [
         "Check it on a few labelled answers from B before trusting its readings there",
         "Use yesterday's TPR and TNR as they are",
@@ -395,8 +395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 3
     },
     {
@@ -431,8 +431,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 11
     },
     {
@@ -467,8 +467,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 21
     },
     {
@@ -503,8 +503,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 30
     },
     {
@@ -539,8 +539,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 41
     },
     {
@@ -551,7 +551,7 @@
         "The unpaired one: not enough evidence",
         "Their average: switch",
         "The paired one, because both answered the same items: switch to B",
-        "Neither: run McNemar's test"
+        "Neither: test only whether B differs from A at all"
       ],
       "key": {
         "indices": [
@@ -570,13 +570,13 @@
         "The unpaired interval ignores that both configurations answered the same items",
         "Averages two intervals that answer the same question with different designs",
         "",
-        "McNemar's test says whether B differs from A at all, not whether the gain reaches 5 points"
+        "Whether B differs from A at all does not say whether the gain reaches 5 points"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 3
     },
     {
@@ -611,8 +611,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 12
     },
     {
@@ -647,8 +647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 23
     },
     {
@@ -683,8 +683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 31
     },
     {
@@ -709,7 +709,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "2,100 against 1,650 of 3,750 is z ≈ 7.3: a sample-ratio mismatch. The arms are not comparable until the cause is found.",
+      "explanation": "2,100 against 1,650 is about 7.3 standard deviations from an even split: a sample-ratio mismatch. The arms are not comparable until the cause is found.",
       "misconceptions": [
         "Reads a result before checking that the assignment works",
         "More days do not repair a broken assignment",
@@ -719,8 +719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 44
     },
     {
@@ -755,9 +755,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 12
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 14
     },
     {
       "id": "q-instrument-appeal",
@@ -791,9 +791,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 11
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 13
     },
     {
       "id": "q-leaderboard",
@@ -827,9 +827,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 9
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 11
     },
     {
       "id": "q-instrument-budget",
@@ -863,9 +863,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 12
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 14
     },
     {
       "id": "q-trace-span",
@@ -874,7 +874,7 @@
       "options": [
         "The fee table in LP-07 is wrong, so the circular must be corrected before anything else",
         "Retrieval missed the fee in force, so the search index must be rebuilt and tested again",
-        "The model saw both circulars and chose the old one, so the prompt or a reranker must change",
+        "The model saw both circulars and chose the old one, so the prompt or the ranking step must change",
         "The parser dropped the right fee from the reply, so the parse step must be fixed first"
       ],
       "key": {
@@ -889,7 +889,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Both circulars reached the model, and the reply cites the superseded one. Retrieval and parsing did their part; the fault is in how the model chose between the two passages, which a prompt rule or a reranker that drops superseded circulars can fix.",
+      "explanation": "Both circulars reached the model, and the reply cites the superseded one. Retrieval and parsing did their part; the fault is in how the model chose between the two passages, which a prompt rule or a ranking step that drops superseded circulars can fix.",
       "misconceptions": [
         "Blames the source document without evidence",
         "Ignores that the retrieve span returned LP-07",
@@ -899,9 +899,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 19
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 20
     },
     {
       "id": "q-stratify-week",
@@ -935,9 +935,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 23
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 24
     },
     {
       "id": "q-first-failure",
@@ -971,9 +971,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 30
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 31
     },
     {
       "id": "q-disagreements-first",
@@ -1007,9 +1007,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 34
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 35
     },
     {
       "id": "q-axial",
@@ -1043,9 +1043,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 38
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 39
     },
     {
       "id": "q-rank-modes",
@@ -1079,14 +1079,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
-      "slide": 42
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
+      "slide": 43
     },
     {
       "id": "q-exit-code",
       "type": "single",
-      "prompt": "The nightly suite runs 120 golden items and prints one line per failure mode. Last night it printed 'contact_disclosed: 0.93 FAILED (threshold 1.00)', yet the deployment pipeline went ahead and released the change. The log was complete and correct. The pipeline has three steps: build, run the suite, deploy. Nobody reads the log at night. What is missing for the suite to stop a release without anyone watching?",
+      "prompt": "The nightly suite runs 120 test items and prints one line per failure mode. Last night it printed 'contact_disclosed: 0.93 FAILED (threshold 1.00)', yet the deployment pipeline went ahead and released the change. The log was complete and correct. The pipeline has three steps: build, run the suite, deploy. Nobody reads the log at night. What is missing for the suite to stop a release without anyone watching?",
       "options": [
         "A model grader for contact details, since a pattern check is easy to miss in a long log",
         "More traces in the suite, so that a failure becomes too large for anyone to overlook",
@@ -1115,8 +1115,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 10
     },
     {
@@ -1151,8 +1151,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 9
     },
     {
@@ -1187,8 +1187,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 18
     },
     {
@@ -1223,8 +1223,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 16
     },
     {
@@ -1259,8 +1259,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 21
     },
     {
@@ -1295,8 +1295,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 17
     },
     {
@@ -1331,8 +1331,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 26
     },
     {
@@ -1367,8 +1367,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 28
     },
     {
@@ -1403,8 +1403,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 35
     },
     {
@@ -1439,8 +1439,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 36
     },
     {
@@ -1475,8 +1475,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 40
     },
     {
@@ -1511,8 +1511,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 42
     },
     {
@@ -1521,7 +1521,7 @@
       "prompt": "On live traffic, the office's renewal agent handles about 300 requests a day. Nobody knows the expected fee or final state of each live request in advance. Offline, the agent passes 8 of 10 renewal tasks with known expected states. The office wants an early warning if the agent's behaviour changes after release. The team wants one grader that can run on every live conversation without labels. Which grader can still run on every conversation?",
       "options": [
         "pass^5 (success in all five) over five repeated trials of each live conversation, compared at the end of the day",
-        "A paired bootstrap of every live conversation against configuration A, run in the background",
+        "A comparison of every live conversation with the earlier version's reply, run in the background",
         "The outcome grader, which compares each request's final state with its expected fee",
         "A process rule such as 'every write comes after a lookup of the same licence'"
       ],
@@ -1547,8 +1547,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 8
     },
     {
@@ -1583,8 +1583,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 9
     },
     {
@@ -1619,8 +1619,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 16
     },
     {
@@ -1655,8 +1655,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 20
     },
     {
@@ -1691,8 +1691,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 19
     },
     {
@@ -1727,8 +1727,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 28
     },
     {
@@ -1764,8 +1764,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 27
     },
     {
@@ -1800,8 +1800,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 35
     },
     {
@@ -1836,8 +1836,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 37
     },
     {
@@ -1872,8 +1872,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 7
     },
     {
@@ -1908,8 +1908,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 9
     },
     {
@@ -1944,8 +1944,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 17
     },
     {
@@ -1980,8 +1980,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 19
     },
     {
@@ -2016,8 +2016,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 17
     },
     {
@@ -2052,8 +2052,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 30
     },
     {
@@ -2088,8 +2088,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 28
     },
     {
@@ -2124,8 +2124,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 38
     },
     {
@@ -2160,8 +2160,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 39
     },
     {
@@ -2196,8 +2196,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 41
     },
     {
@@ -2233,8 +2233,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 35
     },
     {
@@ -2269,8 +2269,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 36
     },
     {
@@ -2305,8 +2305,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797425942000,
-      "updatedAt": 1797425942000,
+      "createdAt": 1797713533000,
+      "updatedAt": 1797713533000,
       "slide": 37
     }
   ]

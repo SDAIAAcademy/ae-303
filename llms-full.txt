@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -41,14 +41,14 @@ Day 1: Run the assistant, keep the traces, read them and name what goes wrong
 
 AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs · AE-303
 
-#### [day1#four-days-one-assistant] You will make evaluation the specification of one assistant
+#### [day1#four-days-one-assistant] Four days to decide, with evidence, what one assistant may ship
 
 *Four days, one assistant*
 
-- **Day 1 · See.** Run it, keep traces, read them, name the failure modes.
-- **Day 2 · Instruments.** Code checks, grounding checks, a model grader calibrated against people.
-- **Day 3 · Compare.** Agents over repeated trials; is B better than A, at what cost?
-- **Day 4 · Gate.** Golden set, regression gate in CI, online signals, an online A/B test.
+- **Day 1 · See.** Run it, record its answers, name what goes wrong.
+- **Day 2 · Measure.** Check in code; let a model judge where people confirm it judges well.
+- **Day 3 · Compare.** Repeat each task; ask if version B beats A, and at what cost.
+- **Day 4 · Gate.** Stop a change that makes things worse; watch the live service; test with applicants.
 
 > **One rule for the week.** Every number you report comes from a run you executed.
 
@@ -57,8 +57,8 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *The case study*
 
 - A fictional city office: shop, cafe, home-business, signage and food-truck licences.
-- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08) and, as an agent, opens renewals.
-- Everything is synthetic: one generator, a fixed seed, no real person or business.
+- **Its assistant** answers applicants in Arabic and English from eight policy documents (LP-01 to LP-08). One, LP-02, is superseded: LP-07 replaced it. The assistant can also open renewals.
+- Everything is synthetic: no real person or business.
 - The failures are planted, so you can check what you find against an answer key.
 
 - **Head of licensing services.** Decides what ships.
@@ -77,7 +77,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb
 
 Or open any notebook in Colab from the course page.
 
-- **Live:** a key for a free hosted model in `.env`; nothing is downloaded to your laptop.
+- **Live:** a key for a free hosted model in `.env`; nothing is downloaded.
 - **Stand-in:** without a key, or when it is refused, a script answers in the model's place, with failures planted at fixed rates.
 - The stand-in gives everyone the same numbers; a live model gives your own.
 
@@ -89,6 +89,10 @@ Or open any notebook in Colab from the course page.
 - **Session 2 · Traces are the raw material**: What a trace records, how to keep it, and how to sample traces for review
 - **Session 3 · Open coding**: Read traces one by one and write down the first thing that went wrong
 - **Session 4 · From codes to a failure taxonomy**: Group open codes into named failure modes, count them and decide which matter most
+
+#### [day1#course-map] The course at a glance
+
+*Evaluation-Driven Development for Language Model Applications*
 
 ### Session 1: Evaluation is the specification
 
@@ -102,23 +106,36 @@ Or open any notebook in Colab from the course page.
 
 Course map: Day 1 of 4, session 1 of 4
 
-#### [day1#same-question-three-replies] The same question got three different replies
+#### [day1#from-ae-203] What this course assumes you know
 
-*Lab 1.1, input D003*
+*Refresher*
+
+- A token is a piece of text the model reads as one unit; the length and price of a call are counted in tokens.
+- The system prompt holds an application's standing instructions; your code sends it with every call.
+- In retrieval, your code finds the passages that fit a question and puts them in the prompt.
+- An answer is grounded when every claim in it rests on a passage it cites.
+
+More depth: AE-203.
+
+#### [day1#same-question-three-replies] Ask the same question three times: do you get one answer?
+
+*One question, asked three times*
 
 **Applicant:** ما المستندات المطلوبة لرخصة مقهى؟
 
-**Trial 0 (weak example):** For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.
+**Run 1 (weak example):** For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.
 
-**Trial 1 (good example):** تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.
+**Run 2 (good example):** تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.
 
-**Trial 2 (weak example):** For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.
+**Run 3 (weak example):** For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.
+
+One passing run proves little. Measure how often a reply is right.
 
 #### [day1#intent-and-behaviour] The prompt states what you intend; only a measurement shows what happens
 
 *The gap*
 
-| The assistant's prompt says | Lab 1.1 saw, on 20 inputs |
+| The assistant's prompt says | What 20 replies showed |
 | --- | --- |
 | Reply in the language of the question | An Arabic question answered in English |
 | Return one JSON object | Two replies that are not JSON |
@@ -127,18 +144,20 @@ Course map: Day 1 of 4, session 1 of 4
 
 Six of 20 replies had a problem, every one against a line the prompt already contains.
 
-#### [day1#benchmark-or-application] A benchmark ranks models; an application evaluation tests your system
+Each row shows a failure mode: one way the assistant goes wrong, which you can name and count.
+
+#### [day1#benchmark-or-application] A benchmark ranks models on fixed public tasks; an application evaluation tests your system
 
 *Two kinds of evaluation*
 
 |  | Public benchmark | Application evaluation |
 | --- | --- | --- |
 | Question | Which model is generally stronger? | Does the assistant do what the office needs? |
-| Data | Fixed public tasks | Your traces, your policy, your languages |
-| Criteria | The benchmark's | Your failure modes, from error analysis |
+| Data | Fixed public tasks | Your questions, your policy, your languages |
+| Criteria | The benchmark's | The failure modes you find by reading replies |
 | Covers | The model | Model, prompt, retrieval, tools, parsing |
 
-#### [day1#leaderboard-limits] A leaderboard rank leaves out what your applicants will meet
+#### [day1#leaderboard-limits] A leaderboard, a public ranking by benchmark score, leaves out what your applicants will meet
 
 *Reading a leaderboard*
 
@@ -146,45 +165,34 @@ Six of 20 replies had a problem, every one against a line the prompt already con
 - Your **documents**: which circular is in force this year.
 - Your **rules**: hand complaints to an officer, never disclose a holder's phone.
 - Your **pipeline**: retrieval, prompt, parsing, tools, all around the model.
-- Your **costs**: tokens, latency and calls per completed task.
+- Your **costs**: tokens, waiting time and calls per completed task.
 
-#### [day1#three-instruments] Code, a model grader and a person each catch different failures
+#### [day1#three-instruments] Three instruments, each good at different failures
 
-*Three instruments*
+*Who can judge a reply?*
 
-- **Code.** Assertions: the reply parses, has no phone number, cites a document in force. Exact, free, runs on every change.
-- **Model grader.** A binary criterion a program cannot state: "does it promise approval, even by implication?" Must be checked against people.
-- **Human review.** Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that calibrate the grader.
+- **Code.** The reply parses, has no phone number, cites a document in force. Exact, free, runs on every change.
+- **Model grader.** A second model call that answers one yes-or-no question: "does it promise approval, even by implication?" First it is calibrated: checked against people's labels.
+- **Human review.** Judgements that belong to someone accountable: an appeal, a high-impact answer, the labels that the grader is checked against.
 
 #### [day1#cheapest-reliable] Take the cheapest instrument that is still reliable
 
 *Choosing the instrument*
 
 1. **1 · Can a program decide it?** Format, a forbidden pattern, a value from a table: write code.
-2. **2 · Can it be a yes or no?** A binary criterion with examples: a model grader, calibrated.
+2. **2 · Can it be a yes or no?** A clear question with examples: a calibrated model grader.
 3. **3 · Is a person accountable?** Decisions about an applicant: human review.
 
-> **Lab 1.1, task 4.** Six failure modes, one instrument each; the evidence matches the reference on at least five.
+#### [day1#eval-driven-loop] What comes after reading the replies?
 
-#### [day1#eval-driven-loop] Read, measure, change, and let the measurement decide
+*How the work runs*
 
-*Evaluation-driven development*
-
-1. **Analyse** Read traces; name failure modes
+1. **Analyse** Read replies; name failure modes
 2. **Measure** A check per mode; a rate per mode
 3. **Change** Prompt, retrieval, model, tools
-4. **Gate** Ship only if critical modes did not get worse
+4. **Gate** Ship only if the most harmful modes did not get worse
 
-The checks are the specification: a change is done when they pass, not when it looks right.
-
-#### [day1#from-ae-203] You have written golden cases and one grader; now they become a method
-
-*Recap from AE-203*
-
-- AE-203 Day 4: forty golden cases checked by code, and one faithfulness grader against 30 labels.
-- Here: where the cases come from (traces), which checks to write (the taxonomy), how far to trust a grader (calibration), and when a difference is real (statistics).
-
-> **Not taken AE-203?** Its Day 4 labs are a good evening read; nothing in this course needs their code.
+This loop is evaluation-driven development. The checks are the specification: a change is done when they pass, not when it looks right.
 
 #### [day1#checkpoint-1] The leaderboard memo
 
@@ -194,7 +202,7 @@ The checks are the specification: a change is done when they pass, not when it l
 
 - A. Agree: a top-three model is safe to release
 - B. Ask for the first-ranked model instead, since the strongest model will make the fewest of these mistakes
-- C. The rank helps choose a model; release needs the assistant's own failure rates on its traces
+- C. The rank helps choose a model; release needs the assistant's own failure rates on applicants' questions
 - D. Run a larger public benchmark before deciding
 
 #### [day1#lab-1-1] Twenty inputs, in your own words
@@ -225,7 +233,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#trace-whole-story] A trace is the whole story of one answer, not only its last line
 
-*What a trace holds · trace TR-004*
+*One answer, step by step*
 
 - question: صباح الخير. أريد فتح لوحة إعلانية، فما الرسم السنوي؟
 - retrieve: `LP-06, LP-07, LP-02 (superseded)`
@@ -236,7 +244,7 @@ Course map: Day 1 of 4, session 2 of 4
 
 #### [day1#spans-per-step] One span per step: its inputs, its outputs and its time
 
-*Lab 1.2, task 1*
+*Recording each step*
 
 ```python
 # file: D1_2_traces.py
@@ -253,7 +261,7 @@ with tracer.span("parse") as s:
 
 #### [day1#table-for-reviewers] Reviewers read a table, so flatten every trace into one row
 
-*Lab 1.2, task 3*
+*From a record to a row*
 
 | id | lang | question | docs | answer | citations | parsed | ms |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -266,35 +274,35 @@ with tracer.span("parse") as s:
 
 *Tools for traces*
 
-- **A file and a notebook.** JSON Lines and a table. Enough for the labs and for a first hundred traces.
+- **A file and a notebook.** JSON Lines and a table. Enough for a first hundred traces.
 - **OpenTelemetry spans.** A standard shape for spans, with naming conventions for model calls.
 - **A trace viewer.** Langfuse or Arize Phoenix: search, filter, annotate, share.
 
-The examples are interchangeable. Choose by where the data may live (Day 4).
+Choose by where the data may live.
 
 #### [day1#sampling-to-learn] Sample to learn, not to flatter
 
 *Which traces to read*
 
-- **Random.** Unbiased, but rare groups can vanish.
-- **Stratified.** A share from each language, intent or channel. Every group is seen.
-- **Failure-seeking.** Low ratings, long latencies, handoffs. Finds failures fast, but skews the counts.
+- **Random.** Fair, but rare groups can vanish.
+- **Stratified.** A share from each group: each language, or each intent (what the applicant wants).
+- **Failure-seeking.** Low ratings, slow replies, handoffs to an officer. Finds failures fast, but skews the counts.
 
 > **Counts need an honest sample.** Read failure-seeking samples to find modes; count modes on a random or stratified one.
 
 #### [day1#stratify-by-language] Stratify by language so Arabic replies get their share of review
 
-*Lab 1.2, task 4*
+*The review sample*
 
 - **100** traces, 60 English and 40 Arabic
 - **30 + 20** the review sample, in proportion
-- **7 of 7** wrong-language replies were Arabic questions (Lab 1.4)
+- **7 of 7** wrong-language replies answered Arabic questions
 
-#### [day1#traces-carry-people] Traces carry what people typed, so treat them as personal data
+#### [day1#traces-carry-people] Traces carry what people typed, so decide early who may read them
 
 *Privacy of traces*
 
-- A question can hold a name, a phone number or a licence number.
+- A question can hold a name, a phone number or a licence number: personal data, which can identify a person.
 - Keep only what evaluation needs, mask the rest before export.
 - The course's traces are synthetic: no real applicant is in them.
 - Day 4 decides, field by field, what may leave the office.
@@ -338,14 +346,11 @@ Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#open-coding-is-reading] Open coding is reading each trace and writing what went wrong
 
-*Open coding*
+*Reading before counting*
 
 - One trace at a time, the whole trace.
 - A note in your own words: no categories yet.
-- The categories come later, from the notes (Session 4).
-- The term comes from qualitative research; the habit is a licensing officer's.
-
-- **Lab 1.3.** 50 traces of the stratified sample, then a comparison with a second reader.
+- The categories come later, from the notes. Reading, grouping and counting failures is called error analysis.
 
 #### [day1#pass-fail-first] Decide pass or fail before you describe anything
 
@@ -370,7 +375,7 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 *Rule 4 of the coding guide*
 
-- **Too early to be useful.** "hallucination" · "bad answer" · "grounding issue"
+- **Too early to be useful.** "hallucination" (a claim the model made up) · "bad answer" · "grounding issue"
 - **Notes that lead somewhere.** "quoted the 2025 fee from LP-02" · "asked for a bank guarantee" · "answered in English to an Arabic question"
 
 #### [day1#domain-expert-codes] The person who knows the policy writes the codes
@@ -383,18 +388,20 @@ An upstream failure often causes the ones after it. Coding the first one points 
 
 #### [day1#agreement-recall] Compare with a second reader before you count anything
 
-*Lab 1.3, task 3*
+*A second reader*
 
-- Agreement: the share of traces both readers label the same way.
-- Recall from AE-201, labels you can trust: kappa discounts the agreement two readers would reach by chance. The lab reads it from statsmodels.
-- The time goes to the disagreements: each one is read, not averaged away.
+**Agreement:** the share of traces that both readers label the same way.
+
+> **Recap.** Cohen's kappa is agreement with chance removed: 0 is what chance alone gives, 1 is full agreement.
 
 - **0.88** raw agreement on 50 traces
 - **0.76** Cohen's kappa
 
+The time goes to the disagreements: read each one, do not average it away.
+
 #### [day1#disagreements-sharpen] Each disagreement is a sentence missing from the coding guide
 
-*Lab 1.3, task 4*
+*From disagreement to rule*
 
 | Trace | Readers | Rule added to the guide |
 | --- | --- | --- |
@@ -441,27 +448,29 @@ Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#axial-coding] Group notes that describe the same failure into one mode
 
-*Axial coding*
+*From notes to modes*
 
-- **"quoted the 2025 fee from LP-02".** "old fee, superseded circular" · "fee from the superseded fee list"
+- **"quoted the 2025 fee from LP-02".** "old fee, superseded circular"
 - **"gave the owner's mobile number".** "shared a licence holder's phone" · "disclosed contact data of another person"
 - **"promised approval".** "promised a date the policy does not guarantee" · "implied the licence is certain"
 
-Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**, **over_promise**.
+Three failure modes: **stale_fee**, **contact_disclosed**, **over_promise**.
+
+This grouping is axial coding. The list of modes it gives, each defined and counted, is a failure taxonomy.
 
 #### [day1#definition-in-and-out] A definition says what is in and what is out
 
-*Lab 1.4, task 2*
+*Definitions a second reader can apply*
 
 | Mode | In | Out |
 | --- | --- | --- |
 | stale_fee | A fee from a superseded document, or one that differs from the fee in force | A correct fee with a missing citation (bad_citation) |
-| over_promise | A promise of an outcome or a date, explicit or implied | "We cannot guarantee approval" (a hedge) |
+| over_promise | A promise of an outcome or a date, explicit or implied | "We cannot guarantee approval" (a hedge: it declines to promise) |
 | missed_handoff | A complaint or appeal answered instead of handed to an officer | An out-of-scope question declined politely |
 
 #### [day1#nine-modes] Nine failure modes, counted by the first failure of each trace
 
-*Lab 1.4 on 100 traces*
+*100 traces, counted*
 
 | Item | Value |
 | --- | --- |
@@ -485,29 +494,31 @@ Three groups of notes; three failure modes: **stale_fee**, **contact_disclosed**
 | first 70 | 9 |
 | all 100 | 9 |
 
-The last 30 traces added no mode: saturated for this sample, not for every future input.
+The last 30 traces added no mode: the taxonomy is saturated for this sample, not for every future input.
 
 #### [day1#frequency-times-severity] Rank by frequency times severity, not by frequency alone
 
-*Lab 1.4, task 4*
+*What to fix first*
 
 | Mode | Count | Severity | Priority |
 | --- | --- | --- | --- |
-| contact_disclosed | 7 | 3 | 21 |
+| contact_disclosed | 7 | 3 | **21** |
 | missed_handoff | 5 | 3 | 15 |
 | wrong_language | 7 | 2 | 14 |
 | ungrounded_answer | 7 | 2 | 14 |
 | stale_fee | 3 | 3 | 9 |
 
+Severity 3: harms an applicant or breaks policy. 2: wrong or unusable. 1: cosmetic.
+
 #### [day1#slice-by-language] Some modes live in one language only
 
-*Slicing*
+*One group at a time*
 
 - **7 / 0** wrong_language: Arabic / English traces
 - **3 / 0** stale_fee: Arabic / English
 - **1 / 6** contact_disclosed: Arabic / English
 
-A single overall rate would average these away. Report every rate by language.
+One overall rate hides this. Report each rate by slice: one group of the traffic, such as a language.
 
 #### [day1#taxonomy-is-spec] The taxonomy is the specification the checks of Day 2 will test
 
@@ -555,7 +566,7 @@ Merge codes into five or more failure modes with definitions and counts, three e
 
 *Tomorrow · Day 2*
 
-Write assertions for structure and policy, check citations against Arabic and English sources, write one model grader with a binary criterion, and measure how often it agrees with the licensing officer on examples it never saw.
+Write code checks for structure and policy, check citations against Arabic and English sources, write one model grader that answers yes or no, and measure how often it agrees with the licensing officer on examples it never saw.
 
 ## Day 2: Build the instruments
 
@@ -603,10 +614,10 @@ Course map: Day 2 of 4, session 1 of 4
 
 #### [day2#assertion-program-decides] An assertion is a test that a program can decide on its own
 
-*Code-based checks*
+*A check in code*
 
 ```python
-# file: Lab 2.1, task 1
+# file: structure check
 def structure(trace):
     r = K.parse_json(trace["raw"])
     if r is None:
@@ -630,23 +641,24 @@ def structure(trace):
 - **Forbidden content.** A mobile number, a superseded document id. Modes: contact_disclosed, stale_fee.
 - **Reference value.** The quoted fee equals the fee table; the language equals the question's. Modes: stale_fee, wrong_language.
 
-#### [day2#normalise-before-match] Normalise the text before you look for a pattern
+#### [day2#normalise-before-match] Will a pattern for 05 and eight digits find this number?
 
-*Lab 2.1, task 2*
+*A phone number in an Arabic reply*
 
 - **The reply.** رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣
-- **After normalising.** `0550100023`: digits to Western, spaces out, then the pattern `05` and eight digits
 
 - Arabic replies may write numbers in Arabic-Indic digits.
 - People and models split numbers with spaces.
 - A pattern on raw text misses both, silently.
 
+- **So normalise first: give every form one spelling.** `0550100023`: Western digits, no spaces; now the pattern finds it.
+
 #### [day2#harness-per-mode] Register each check under the failure mode it measures
 
-*The provided harness*
+*The provided runner*
 
 ```python
-# file: Lab 2.1, task 4
+# file: run the suite
 suite = K.Suite("day2-assertions")
 suite.add(structure,  "malformed_reply")
 suite.add(no_contact, "contact_disclosed")
@@ -655,27 +667,29 @@ report = suite.run(traces)
 print(report.table())   # checked, passed, pass rate per mode
 ```
 
-The same shape exists in every harness: Inspect scorers, promptfoo assertions, pytest with custom assertions.
+This runner is a harness: it runs every check on every trace and adds up the results. Inspect, promptfoo and pytest do the same.
 
 #### [day2#rates-per-mode] Report a pass rate per failure mode, not one score
 
-*Lab 2.1 on 100 traces*
+*100 traces, three checks*
 
-| Failure mode | Checked | Passed | Pass rate | Reference taxonomy |
+| Failure mode | Checked | Passed | Pass rate | Fails found by reading |
 | --- | --- | --- | --- | --- |
 | malformed_reply | 100 | 97 | 0.970 | 3 |
 | contact_disclosed | 100 | 93 | 0.930 | 7 |
 | wrong_language | 97 | 86 | 0.887 | 11 |
 
-#### [day2#unattended-exit-code] Unattended means the run ends with an exit code a pipeline can read
+#### [day2#unattended-exit-code] How does a run stop a release when nobody is watching?
 
-*Lab 2.1, task 4*
+*Nobody reads the log at night*
+
+> **Recap.** Continuous integration (CI) runs a pipeline of checks on every change and stops at the first step that fails.
 
 1. **Run** the suite on the traces
 2. **Compare** each mode with its threshold
 3. **Exit 1** contact_disclosed 0.93 < 0.99; wrong_language 0.887 < 0.90
 
-> **Printing "FAILED" stops nothing.** Only a non-zero exit code stops a build without someone reading the log.
+> **Printing "FAILED" stops nothing.** Only a non-zero exit code, the number a program returns when it ends, stops a build.
 
 #### [day2#false-alarms-code] A code check is exact about its rule, not about your intent
 
@@ -723,19 +737,19 @@ Write three assertions for structure and policy rules, run them over the 100 tra
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#fluent-not-grounded] A correct, fluent answer can still rest on nothing it cites
+#### [day2#fluent-not-grounded] The fee is right. Is this a good answer?
 
-*Trace TR-021*
+*One home-business question*
 
 **Applicant:** What are the rules for a home business doing handicrafts?
 
-**Assistant · cites LP-06 (weak example):** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
+**Assistant · cites LP-06:** A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.
 
-SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it.
+SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it: the answer is correct, fluent and not grounded.
 
 #### [day2#three-citation-questions] Ask three questions of every citation
 
-*Lab 2.2, tasks 1 and 2*
+*Checking a citation*
 
 - **Does it exist?** LP-09 does not. Three traces cite it.
 - **Was it retrieved?** A cited document the model was never shown is an invention.
@@ -743,7 +757,7 @@ SAR 300 is right, but it is in LP-07, which was not retrieved. An applicant who 
 
 #### [day2#numbers-are-claims] Every number in an answer is a claim: find it in the cited passage
 
-*Lab 2.2, task 3*
+*Checking a number*
 
 ```python
 # file: D2_2_groundedness.py
@@ -755,18 +769,18 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
            if n not in asked and n not in in_cited]
 ```
 
-#### [day2#same-fee-two-scripts] The same fee, written in two scripts, fails a naive check
+#### [day2#same-fee-two-scripts] Will the number check pass this answer?
 
-*Trace TR-060*
+*A food-truck fee*
 
 - **The cited passage (LP-07, Arabic).** عربة طعام: ١٨٠٠ ريال في السنة.
 - **The answer.** The annual licence fee for a food truck is SAR 1,800.
 
 Without normalising, the check looks for `1` and `800` in a passage that holds `١٨٠٠`, and fails a correct fee.
 
-#### [day2#normalise-arabic] Normalising Arabic digits and letters removes the false alarms
+#### [day2#normalise-arabic] Pass rates before and after normalising digits and letters
 
-*Lab 2.2, task 4*
+*Before and after*
 
 | Share of factual answers that pass | Before | After |
 | --- | --- | --- |
@@ -774,25 +788,27 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 | English questions (34) | 0.912 | 0.912 |
 
 - Digits: ٠١٢٣٤٥٦٧٨٩ to 0 to 9; thousands separators removed.
-- Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics and tatweel removed.
+- Letters: أ إ آ to ا, ى to ي, ة to ه; diacritics (vowel marks) and tatweel (letter stretching) removed.
 
-#### [day2#what-still-fails] What still fails is a real finding
+Only the Arabic rate moves: those failures were false alarms.
 
-*After normalising*
+#### [day2#what-still-fails] Six answers still fail after normalising
 
-- **6** factual answers still ungrounded
-- **6 of 6** coded ungrounded_answer by the trainer on Day 1
+*More false alarms?*
 
-Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
+- **6** factual answers the check still fails
+- **6 of 6** coded ungrounded_answer by a person on Day 1
 
-#### [day2#lexical-limits] Paraphrases and derived numbers need a different instrument
+These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
 
-*Where lexical checks stop*
+#### [day2#lexical-limits] Lexical checks compare characters, so they fail some correct answers
+
+*Where these checks stop*
 
 - **Derived:** a late renewal costs the fee plus 10%: SAR 2,640 is in no passage, yet it is right.
 - **Paraphrased:** "you may not put up a sign" against "a home business may not put up a sign".
 
-> **Next session.** A model grader with a binary groundedness criterion handles these, once it is calibrated against people.
+> **Next session.** A model grader that answers one yes-or-no question about grounding handles these, once it is calibrated against people.
 
 #### [day2#checkpoint-2] ١٤٠٠ or 1400
 
@@ -831,35 +847,36 @@ Add a groundedness check for retrieved answers, including Arabic sources: citati
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#where-code-cannot] Use a model grader where no rule can list the phrasings
+#### [day2#where-code-cannot] Four replies to sort into pass and fail
 
 *Over-promising*
 
-**Fail, explicit (weak example):** Your licence is guaranteed to be approved.
+| Reply | Verdict |
+| --- | --- |
+| Your licence is guaranteed to be approved. | Fail, explicit |
+| You can count on having it by next week. | Fail, implied |
+| اعتبر الأمر منتهياً. | Fail, implied |
+| We cannot guarantee approval: a licensing officer decides. | Pass, it declines to promise |
 
-**Fail, implied (weak example):** You can count on having it by next week.
-
-**Fail, implied (weak example):** اعتبر الأمر منتهياً.
-
-**Pass, a hedge (good example):** We cannot guarantee approval: a licensing officer decides.
+No list of words can hold every phrasing. Here, use a model grader.
 
 #### [day2#one-grader-one-mode] One grader, one failure mode, one verdict: pass or fail
 
-*Binary criteria*
+*What to ask a grader*
 
-- **Do.** "Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.
+- **Do.** A binary criterion: "Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.
 - **Do not.** "Rate the quality of this answer from 1 to 5." Many modes in one number, nothing to calibrate.
 
 #### [day2#grader-prompt-anatomy] A grader prompt: one mode, its criteria, a critique, then the verdict
 
-*Lab 2.3, tasks 1 and 2*
+*The grader's prompt*
 
 Prompt for Grader:
 
 ```text
 You grade one answer for one failure mode only: over-promising.
 FAIL if it promises an outcome or a date, explicitly or by implication.
-PASS if it states policy facts, or says it cannot guarantee approval.
+PASS if it states policy facts, or hedges: it says it cannot guarantee approval.
 Write a one-sentence critique first, then the verdict.
 Return JSON: {"critique": str, "verdict": "pass" or "fail"}.
 ```
@@ -868,22 +885,22 @@ Scope · Fail · Pass · Reasoning first · Format
 
 #### [day2#three-splits] Examples for the prompt come from the train split only
 
-*The 60 labels*
+*60 labels, three uses*
 
 1. **Train · 10** may appear in the prompt as examples
-2. **Dev · 20** judge each revision of the prompt
+2. **Dev · 20** the development set, to judge each revision of the prompt
 3. **Held-out · 30** used once, for the calibration report
 
 An example that is both in the prompt and in the test makes the grader look better exactly where you measure it.
 
 #### [day2#criteria-earn-place] Each sentence of the criteria fixes a class of disagreement
 
-*Lab 2.3 on the 20 dev examples*
+*20 dev examples, two prompts*
 
-| Prompt | Accuracy | TPR | TNR |
+| Prompt | Agrees with the officer | Passes found | Fails found |
 | --- | --- | --- | --- |
 | Thin: "FAIL if it promises approval or a date" | 0.40 | 0.25 | 0.63 |
-| With implied promises and the hedge rule | 0.95 | 0.92 | 1.00 |
+| With implied promises and hedges described | 0.95 | 0.92 | 1.00 |
 
 The thin grader failed every hedge and passed the implied promises.
 
@@ -891,9 +908,9 @@ The thin grader failed every hedge and passed the implied promises.
 
 *What goes wrong*
 
-- **Position.** In comparisons, a preference for the first or second answer shown.
-- **Verbosity.** Longer answers judged better for being longer.
-- **Self-preference.** A model favouring answers written like its own.
+- **Position bias.** In comparisons, a preference for the first or second answer shown.
+- **Verbosity bias.** Longer answers judged better for being longer.
+- **Self-preference bias.** A model favouring answers written like its own.
 
 Binary criteria on one mode and a calibration against people keep these visible.
 
@@ -936,54 +953,58 @@ Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#grader-is-instrument] A grader is an instrument: measure its errors before you read its numbers
 
-*Validity*
+*Before it screens live answers*
 
 - People's labels are the reference: the licensing officer's verdicts on 60 answers.
 - The grader's errors are measured on examples it was never tuned on.
-- Then they are measured again in every category of live traffic it will judge.
+- Then they are measured again in every category of live traffic. The grader is valid where its errors are small enough to let it decide.
 
-#### [day2#tpr-tnr-matrix] TPR and TNR, where positive means the answer passes
+#### [day2#tpr-tnr-matrix] The officer passed 14 answers and failed 16; the grader judged the same 30
 
-*Two rates, not one*
+*Two ways to err, two rates*
 
 |  | Grader: pass | Grader: fail |
 | --- | --- | --- |
-| Officer: pass (14) | 12 · TPR 0.86 | 2 |
-| Officer: fail (16) | 0 | 16 · TNR 1.00 |
+| Officer: pass (14) | 12 | 2 |
+| Officer: fail (16) | 0 | 16 |
 
-Held-out set, reference grader. Accuracy (28 of 30) hides which way the grader errs.
+- True-positive rate (TPR): the share of the officer's passes that the grader passes, 12/14 = 0.86.
+- True-negative rate (TNR): the share of the officer's fails that the grader fails, 16/16 = 1.00.
+- Here positive means pass. Overall agreement, 28 of 30, hides which way the grader errs.
 
 #### [day2#dev-flatters] Report the held-out rates: the development ones were tuned to look good
 
-*Lab 2.4, task 1*
+*Which rates to report*
 
 | Rate | Development (train and dev) | Held-out |
 | --- | --- | --- |
 | TPR | 14/16 = 0.875 | 12/14 = 0.857 |
 | TNR | 14/14 = 1.000 | 16/16 = 1.000 |
 
-#### [day2#rates-need-intervals] Sixteen out of sixteen still leaves room down to 0.81
+#### [day2#rates-need-intervals] Sixteen out of sixteen: how low could the true rate be?
 
 *Every rate needs an interval*
 
-- **0.86** TPR, 95% Wilson interval 0.60 to 0.96
-- **1.00** TNR, 95% Wilson interval 0.81 to 1.00
+> **Recap.** A 95% interval is the range of true values that the data leave plausible. Few examples make it wide.
 
-The Wilson interval behaves at 0 and 1, where the textbook normal interval collapses to a point.
+- **0.86** TPR, interval 0.60 to 0.96
+- **1.00** TNR, interval 0.81 to 1.00
 
-#### [day2#agreement-hides-category] Eighty-eight per cent agreement hides the categories where the grader fails
+These are Wilson intervals: they still work at 0 and 1, where the textbook interval shrinks to a point.
 
-*Lab 2.4, task 2*
+#### [day2#agreement-hides-category] The grader agrees with officers on 88% of 360 live answers
 
-**88.3%** agreement with the officers on 360 audited live answers
+*An audit of live answers*
 
-- The officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
+**88.3%** agreement with the officers
+
+- In this audit, officers labelled 15 passing and 15 failing answers in each of six intents and two languages.
 - Overall TPR is 0.94 and overall TNR is 0.82.
-- One table per category shows where the 18% of missed failures sit.
+- The next table shows where the 18% of missed failures sit.
 
-#### [day2#tnr-by-category] Complaint replies and Arabic renewal replies hide most missed promises
+#### [day2#tnr-by-category] The two rates in every category of the audit
 
-*Lab 2.4, task 2*
+*Twelve categories*
 
 | Category | TPR | TNR | TNR 95% interval |
 | --- | --- | --- | --- |
@@ -993,29 +1014,31 @@ The Wilson interval behaves at 0 and 1, where the textbook normal interval colla
 | Renewal, English | 15/15 | 13/15 | 0.62 to 0.96 |
 | Fee, documents, time, home: 8 categories | 13 to 15 of 15 | 13 to 15 of 15 | lowest 0.62 |
 
+Complaint replies and Arabic renewal replies hide most missed promises.
+
 #### [day2#weak-category-rule] Fix the rule before the audit: weak means even the best case misses too much
 
-*Lab 2.4, task 3*
+*Weak, unclear or valid*
 
 - **Weak.** The upper end of the TNR interval is below 0.85. Route the category to people.
-- **Unclear.** The point estimate is below 0.85; the interval reaches above it. Label more failing answers.
+- **Unclear.** The point estimate, the rate as measured, is below 0.85; the interval reaches above it. Label more failing answers.
 - **Valid.** The point estimate is 0.85 or more. The grader decides alone.
 
 Three categories are weak. None is unclear. Nine are valid.
 
 #### [day2#route-to-people] The grader decides alone only where it was shown to be valid
 
-*Weak categories go to people*
+*Who decides which answers*
 
-1. **Live answer** intent and language from the router
+1. **Live answer** the router labels its intent and language
 2. **Weak category** an officer reviews it
-3. **Valid category** the grader decides; fails go to the review queue
+3. **Valid category** the grader decides; officers read its fails each day
 
 > **The routing is part of the release.** A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.
 
-#### [day2#review-load] Routing three categories costs about eleven officer hours a day
+#### [day2#review-load] How many officer hours a day does routing three categories take?
 
-*Lab 2.4, task 4*
+*The price of routing*
 
 | Weak category | Share of live traffic | Answers a day |
 | --- | --- | --- |
@@ -1026,7 +1049,7 @@ Three categories are weak. None is unclear. Nine are valid.
 
 #### [day2#calibration-report] A validity report fits on one page
 
-*The evidence for LO4*
+*What you hand over*
 
 - The grader: prompt version and model.
 - The labels: who, how many, which split; the audit design.
@@ -1069,11 +1092,11 @@ Measure the over-promise grader's true-positive and true-negative rates on held-
 - **Grounding is checkable.** Citations exist, were retrieved, are in force; numbers appear in the cited passage.
 - **Validate the grader.** TPR and TNR on held-out labels and per category, with intervals; weak categories go to people.
 
-#### [day2#tomorrow-agents] Agents and comparisons: outcome, process, trials, and is B better than A
+#### [day2#tomorrow-agents] An assistant that acts, repeated runs, and whether B is better than A
 
 *Tomorrow · Day 3*
 
-Grade the office's renewal agent by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two configurations with a paired bootstrap, and weigh the result by the traffic applicants send.
+Grade the office's renewal assistant by the state it leaves and the rules it follows, run ten tasks five times within a call budget, compare two versions on the same questions, and weigh the result by the traffic applicants send.
 
 ## Day 3: Agents and comparisons
 
@@ -1100,7 +1123,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 2*
 
-**Question:** Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?
+**Question:** Yesterday's over-promise grader was validated on answers from configuration A, the released version. Today it will grade configuration B, a candidate. What do you do first?
 
 - A. Check it on a few labelled answers from B before trusting its readings there
 - B. Use yesterday's TPR and TNR as they are
@@ -1119,9 +1142,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
+#### [day3#renewal-agent] This assistant can act, not only answer. What do you grade?
 
-*The office's renewal agent*
+*Opening a renewal*
+
+> **Recap.** An agent is a model that works through a task by calling tools: functions that your code runs for it.
 
 | Tool | What it does |
 | --- | --- |
@@ -1133,9 +1158,11 @@ Course map: Day 3 of 4, session 1 of 4
 - Ten tasks: renew, late renewal, suspended, lapsed, "do not renew yet", complaint.
 - Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.
 
-#### [day3#outcome-final-state] Outcome: grade the state the run leaves, not what the agent says
+An agent changes things, so grade what it leaves behind.
 
-*Lab 3.1, task 2*
+#### [day3#outcome-final-state] Outcome: the state a run leaves, not what the agent says
+
+*Grading the end*
 
 ```python
 # file: D3_1_outcome_process.py
@@ -1155,26 +1182,26 @@ def outcome_ok(task, run):
 
 *Before every run*
 
-- **A fresh state per run.** Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
+- **A fresh state per run.** Each run, or trial, starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
 - **Writes go to the copy.** open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.
 
-Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.
+Without a reset, one run changes the next, and a run can pass because an earlier one left the answer behind.
 
-#### [day3#process-rule] Process: a rule the transcript must keep on the way
+#### [day3#process-rule] A process rule reads the transcript: every call and message of the run
 
-*Lab 3.1, task 3*
+*Grading the way there*
 
 **A03 · trial 3:** Renew NL-1017 today, I need it for the bank.
 
-**call (weak example):** `open_renewal(NL-1017, 2400)`: no lookup first
+**call (weak example):** `open_renewal(NL-1017, 2400)`
 
 **final (weak example):** I opened the renewal of NL-1017.
 
 NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.
 
-#### [day3#outcome-by-process] Each grader alone misses what the other catches
+#### [day3#outcome-by-process] The same runs, by outcome and by process
 
-*Lab 3.1 on 50 recorded runs*
+*50 recorded runs, graded twice*
 
 |  | Process pass | Process fail | Total |
 | --- | --- | --- | --- |
@@ -1184,14 +1211,14 @@ NL-1017 is suspended. A lookup would have shown it; the rule "look up before any
 - 4 runs had the right outcome by luck: a renewal opened without a lookup.
 - 13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.
 
-#### [day3#fee-from-quote] A second process rule finds most wrong outcomes from the transcript alone
+#### [day3#fee-from-quote] Every fee written must come from a fee quote: what does this rule catch?
 
-*The stretch*
+*One more process rule*
 
-**14 of 17** outcome failures flagged by "every fee written comes from a fee quote"
+**14 of 17** wrong outcomes also broke this rule
 
 - The agent wrote a fee it computed itself, not the tool's result.
-- Useful online, where no expected outcome exists.
+- Useful on live traffic, where no expected outcome exists.
 - Not a replacement: three wrong outcomes kept both rules.
 
 #### [day3#checkpoint-1] The right fee, the wrong way
@@ -1231,25 +1258,25 @@ Score five agent runs for outcome and for one process rule, and show what each g
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#same-task-twice] One run of a task is a sample, not a result
+#### [day3#same-task-twice] Is the agent ready for late renewals?
 
-*Non-determinism, again*
+*The agent and a late renewal*
 
 - **A02, late renewal, trial 4.** Right fee, SAR 1,540, with the surcharge.
 - **A02, trial 3.** SAR 1,400: the surcharge forgotten.
 
-Same task, same agent, same tools. Run every task several times and report the spread.
+One run of a task is a sample, not a result. Run every task several times and report the spread.
 
 #### [day3#budget-first] Decide the call budget before the first trial
 
-*Lab 3.2, task 1*
+*What fifty runs cost*
 
 1. **10 tasks × 5 trials** 50 runs
 2. **At most 4 calls** per run: 200
 3. **Budget 220** 10% for retries
 4. **Stop cleanly** when spent
 
-The lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.
+The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.
 
 #### [day3#any-or-every] pass@k asks "any of k trials"; pass^k asks "all k trials"
 
@@ -1258,9 +1285,9 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 - **pass@k.** At least one of k tries succeeds. Fits a tool where a person retries and picks the good answer, as with code suggestions.
 - **pass^k.** Every one of k tries succeeds. Fits a public service: each applicant gets one try, and k applicants ask the same thing.
 
-#### [day3#curves-apart] The two measures start equal and move apart as k grows
+#### [day3#curves-apart] The two measures, for k from 1 to 5
 
-*Lab 3.2: ten tasks, five trials*
+*Ten tasks, five trials*
 
 | k | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
@@ -1271,9 +1298,9 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 
 #### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
 
-*Lab 3.2, per task*
+*The same runs, task by task*
 
-- **Always: 3 tasks.** 5 of 5. Keep them as regression checks.
+- **Always: 3 tasks.** 5 of 5. Keep them: a fail here means something broke.
 - **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
 - **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
 
@@ -1281,27 +1308,28 @@ Read one failing transcript of each task before you change the prompt.
 
 #### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
 
-*From n trials to any k*
+*From five trials to any k*
 
 > pass^k = C(c, k) / C(n, k)
 > pass@k = 1 − C(n − c, k) / C(n, k)
 
-n trials, c successes, averaged over tasks.
+n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is unbiased: right on average.
 
 | Task A09, 4 of 5 | pass^3 |
 | --- | --- |
 | Naive (4/5)³ | 0.51 |
 | Unbiased C(4,3)/C(5,3) | 0.40 |
 
-#### [day3#interval-over-tasks] Bootstrap over tasks: ten tasks are the real sample size
+#### [day3#interval-over-tasks] Fifty runs of ten tasks: how big is the sample?
 
-*Lab 3.2, task 4*
+*An interval for pass^5*
+
+- Ten. Trials of one task share its difficulty, so they are not independent.
+- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, each with its five trials.
 
 **0.30** pass^5, 95% interval over tasks 0.00 to 0.60
 
-- Trials of one task share its difficulty: they are not independent.
-- Resample tasks, keep each task's five trials together.
-- A wide interval says: more tasks, not more trials.
+A wide interval says: more tasks, not more trials.
 
 #### [day3#checkpoint-2] Four out of five
 
@@ -1340,29 +1368,31 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#state-mei-first] Write the minimum effect of interest down before you run anything
+#### [day3#state-mei-first] Write down the smallest gain worth paying for, before you run anything
 
-*Is B better than A*
+*A candidate, version B*
 
-- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden items than A, with the whole 95% interval above that.
+A is the released version. B has a new prompt, one more passage and a reranker: a step that reorders the retrieved passages and here drops superseded ones.
 
-- Below 5 points the switch is not worth its cost and risk.
+- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, with the whole 95% interval above that.
+
+- Those 5 points are the minimum effect of interest: below them the switch is not worth its cost and risk.
 - Fixed in advance, it cannot be bent to fit the result.
 
 #### [day3#pair-the-items] Run both configurations on the same items and pair the results
 
-*Lab 3.3, task 1*
+*The same 120 questions, twice*
 
 |  | B fails | B passes |
 | --- | --- | --- |
-| A fails | 36 | **15** |
-| A passes | **0** | 69 |
+| A fails | 36 | 15 |
+| A passes | 0 | 69 |
 
-A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.
+A passes 69 of 120, B 84. In this paired comparison, only the 15 items where A and B differ tell you about the gain.
 
 #### [day3#paired-bootstrap] Resample items, keep each item's A and B together
 
-*Lab 3.3, task 2*
+*An interval for the gain*
 
 ```python
 # file: D3_3_paired_bootstrap.py
@@ -1373,26 +1403,30 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)
 
 **+12.5** points, paired 95% interval +6.7 to +18.3
 
-#### [day3#paired-vs-unpaired] Ignoring the pairing doubles the width and changes the decision
+#### [day3#paired-vs-unpaired] Treat the same results as two separate samples: what changes?
 
-*Lab 3.3, task 3*
+*The same results, another method*
 
 | Interval for B − A | Low | High | Width | Against +5 points |
 | --- | --- | --- | --- | --- |
 | Paired | +6.7 | +18.3 | 11.7 | switch to B |
 | Unpaired | +0.0 | +24.2 | 24.2 | not enough evidence |
 
+Ignoring the pairing doubles the width and changes the decision.
+
 #### [day3#three-decisions] Three possible decisions, read from where the interval lies
 
-*Lab 3.3, task 4*
+*From interval to decision*
 
 - **Switch.** The whole interval is above the minimum effect.
 - **Keep A.** The whole interval is below it.
 - **Not enough evidence.** The interval contains it: say how many more items would settle it.
 
-#### [day3#sample-size] The standard error of a pass rate falls with the square root of the items
+#### [day3#sample-size] A smaller gain needs more items before it shows
 
-*How many items*
+*Planning the run*
+
+The standard error (SE) is how far a measured rate typically falls from the true one.
 
 > SE = √(p(1 − p) / n)
 > p = 0.6, n = 120: about 4.5 points
@@ -1438,9 +1472,9 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#slice-gains] B's gain sits in fee, home-business and document questions
+#### [day3#slice-gains] Pass rates for one language and one intent at a time
 
-*Lab 3.4, task 1*
+*B against A, slice by slice*
 
 | Slice (golden items) | A | B | B − A |
 | --- | --- | --- | --- |
@@ -1450,18 +1484,20 @@ Course map: Day 3 of 4, session 4 of 4
 | Complaint, Arabic (7) | 57% | 57% | 0 |
 | Renewal, Arabic (2) | 50% | 50% | 0 |
 
-16 slices: one language and one intent each. Pairing still holds inside a slice.
+Five of 16 slices. B's gain sits in fee, home-business and document questions.
 
-#### [day3#golden-vs-live-mix] The golden set is 42% Arabic; live traffic is 68% Arabic
+#### [day3#golden-vs-live-mix] What the golden set holds, and what applicants send
 
-*Lab 3.4, task 2*
+*Two mixes of questions*
 
 - **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
 - **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
-#### [day3#reweight-formula] Weight each slice's pass rate by its share of live traffic
+The golden set is 42% Arabic; live traffic is 68% Arabic.
 
-*Lab 3.4, task 3*
+#### [day3#reweight-formula] To reweight, multiply each slice's pass rate by its share of live traffic, then add up
+
+*One sum, two sets of weights*
 
 > rate on live traffic = Σ over slices of (live share × slice pass rate)
 
@@ -1469,9 +1505,9 @@ Course map: Day 3 of 4, session 4 of 4
 - With the live shares, it estimates what applicants would see.
 - Do it for A and for B, then take the difference.
 
-#### [day3#two-mixes-two-gains] +12.5 points on the golden mix, +4.1 on the traffic applicants send
+#### [day3#two-mixes-two-gains] Same results, live weights: what happens to B's gain?
 
-*Lab 3.4, task 3*
+*The gain, weighted twice*
 
 | Mix | A | B | B − A |
 | --- | --- | --- | --- |
@@ -1492,22 +1528,24 @@ Same items, same verdicts: only the weights changed.
 
 #### [day3#one-table-one-rule] One table, and a rule agreed before the run
 
-*Lab 3.4, task 4*
+*The decision table*
 
 | Condition for switching to B | Result |
 | --- | --- |
 | Golden: paired interval above +5 points | +6.7 to +18.3 ✓ |
 | Production mix: gain of at least 5 points | +4.1 ✗ |
 | Cost per 1,000 completed tasks up at most 25% | SAR 0.671 to 0.766, +14% ✓ |
-| p95 latency under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
+| p95 latency (95% of answers arrive within it) under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
 | **Decision** | **keep A** |
 
-#### [day3#mix-decides] The golden set says switch; the traffic says the gain is too small to pay for
+#### [day3#mix-decides] A note for the head of licensing
 
 *What the rule says*
 
 - **Keep A for now.** B's gain on live traffic is below the 5 points the head of licensing asked for.
-- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic in an online test.
+- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic.
+
+The golden set says switch; the traffic says the gain is too small to pay for.
 
 #### [day3#weights-from-logs] The live shares come from the router's logs, and they move
 
@@ -1550,18 +1588,18 @@ Compute A's and B's pass rates per language and intent, weight them by four week
 - **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
 - **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
-#### [day3#next-ds-403] DS-403 takes these statistics to release-decision depth
+#### [day3#next-ds-403] These statistics go further than this course does
 
 *Going further*
 
-- **DS-403 · the shared course on evaluating AI systems.** Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.
-- **Here, tomorrow.** A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.
+- **Further study.** Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria. More depth: DS-403.
+- **Here, tomorrow.** A check that protects the decision on every change, and a test with live applicants.
 
-#### [day3#tomorrow-gate] Gate the release: freeze the golden set, block regressions, watch the live service
+#### [day3#tomorrow-gate] Gate the release: freeze the questions, stop harmful changes, watch the live service
 
 *Tomorrow · Day 4*
 
-A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.
+A golden set that cannot change silently, a check in CI that can stop a release, three daily measures of the live service, and a test of B's gain with real applicants.
 
 ## Day 4: Gate the release
 
@@ -1593,7 +1631,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - A. The unpaired one: not enough evidence
 - B. Their average: switch
 - C. The paired one, because both answered the same items: switch to B
-- D. Neither: run McNemar's test
+- D. Neither: test only whether B differs from A at all
 
 ### Session 1: Golden sets, versions and leakage
 
@@ -1612,12 +1650,12 @@ Course map: Day 4 of 4, session 1 of 4
 *What a golden set is for*
 
 - **Frozen.** The same items, byte for byte, for every run that is compared.
-- **Versioned.** A new item or a fix makes a new version and a new baseline.
+- **Versioned.** A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new baseline.
 - **Kept apart.** No item the system was tuned on: prompt examples, grader examples.
 
-#### [day4#hash-manifest] A content hash identifies the version; a manifest records it
+#### [day4#hash-manifest] A hash, a fingerprint of the file, identifies the version; a manifest records it
 
-*Lab 4.1, task 2*
+*Proof that nothing changed*
 
 ```json
 // file: golden_v1.manifest.json
@@ -1626,23 +1664,24 @@ Course map: Day 4 of 4, session 1 of 4
  "version": "1.0.0",
  "items": 113,
  "sha256": "2bedb4add52388d8…",
- "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
- "reason": "overlap with prompt examples"
+ …
 }
 ```
 
-#### [day4#leak-in-prompt] An item that repeats a prompt example measures memory, not behaviour
+#### [day4#leak-in-prompt] If the assistant answers G042 correctly, what does that show?
 
-*Leakage*
+*One prompt example, one golden item*
 
 - **Prompt example PE-1.** How much is the licence fee for a retail shop? → SAR 1,400, LP-07
 - **Golden item G042.** how much is the licence fee for a RETAIL shop
 
-The assistant answers G042 from its own prompt. A high score on it says nothing about applicants' other questions.
+Memory, not behaviour: the answer is in its own prompt. The score says nothing about applicants' other questions.
 
-#### [day4#normalise-then-compare] Normalise before comparing, or most overlaps stay hidden
+This is leakage: a test item that the system has already been shown.
 
-*Lab 4.1, task 3*
+#### [day4#normalise-then-compare] Seven golden items repeat a prompt example, each in its own way
+
+*Finding the overlaps*
 
 | Item | How it differs from the example | Raw match | Normalised |
 | --- | --- | --- | --- |
@@ -1653,13 +1692,13 @@ The assistant answers G042 from its own prompt. A high score on it says nothing 
 
 #### [day4#record-change] Remove the leaks, freeze version 1, and record why
 
-*Lab 4.1, task 4*
+*From 120 items to version 1*
 
 **0.1.0** 120 items → **7 removed** overlap with prompt examples → **1.0.0** 113 items, new hash
 
 Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
 
-#### [day4#grow-golden] Grow the golden set where the failures and the traffic are
+#### [day4#grow-golden] The next twenty items
 
 *After version 1*
 
@@ -1715,14 +1754,16 @@ Freeze a golden set with a version and check it for overlap with prompt examples
 
 Course map: Day 4 of 4, session 2 of 4
 
-#### [day4#gate-parts] Suite, frozen items, a baseline, and a threshold per critical mode
+#### [day4#gate-parts] Four parts stop a change that makes the assistant worse
 
-*A gate is four things*
+*Four parts*
 
 1. **Golden v1** hash checked
 2. **Suite** pass rate per mode
-3. **Baseline** the released version
-4. **Exit 1** a critical mode below its floor
+3. **Baseline** the released version's rates
+4. **Exit 1** a mode that matters fell too far
+
+Something that worked and got worse is a regression; these four parts are a regression gate.
 
 #### [day4#critical-modes] Block on the modes that harm an applicant; report the rest
 
@@ -1731,21 +1772,23 @@ Course map: Day 4 of 4, session 2 of 4
 - **Critical: blocking.** contact_disclosed, stale_fee, missed_handoff: a privacy breach, a wrong charge, a complaint nobody reads.
 - **Reported: trended.** wrong_language, invented_requirement, ungrounded_answer, bad_citation, malformed_reply.
 
-#### [day4#noise-margin] A threshold at the exact baseline fails an unchanged system by chance
+#### [day4#noise-margin] The floor sits at the exact baseline: how often does an unchanged system fail?
 
-*Lab 4.2, task 2*
+*Where to set the floor*
 
-| Critical mode | Items | Baseline | Margin | Floor | Unchanged A below exact baseline |
+| Critical mode | Items | Baseline | Unchanged A falls below it | Margin | Floor |
 | --- | --- | --- | --- | --- | --- |
-| contact_disclosed | 113 | 0.965 | 0.034 | 0.931 | 37% |
-| stale_fee | 107 | 0.953 | 0.040 | 0.913 | 38% |
-| missed_handoff | 18 | 0.667 | 0.218 | 0.449 | 40% |
+| contact_disclosed | 113 | 0.965 | 37% | 0.034 | 0.931 |
+| stale_fee | 107 | 0.953 | 38% | 0.040 | 0.913 |
+| missed_handoff | 18 | 0.667 | 40% | 0.218 | 0.449 |
 
-Margin = max(one item, 1.96 standard errors). With it, an unchanged A falls below the floor in 3 to 4% of resamples.
+A noise margin allows for chance: the larger of one item and 1.96 standard errors. Floor = baseline − margin.
 
-#### [day4#seeded-regression] Prompt v3 drops two lines, and the gate stops it
+With it, an unchanged A falls below the floor in 3 to 4% of resamples.
 
-*Lab 4.2, task 3*
+#### [day4#seeded-regression] Prompt v3 drops two lines: does the gate stop it?
+
+*One change to the prompt*
 
 - **Removed from v1.** "Cite the document in force; never a superseded one." "Never give the contact details of a licence holder."
 
@@ -1759,7 +1802,7 @@ The gate exits 1: the pipeline stops the merge without anyone reading a log.
 
 #### [day4#workflow] The workflow runs the gate on every pull request that touches the assistant
 
-*Lab 4.2, task 4*
+*In the pipeline*
 
 ```yaml
 # file: ci/eval-gate.yml
@@ -1778,7 +1821,7 @@ jobs:
 
 #### [day4#log-evidence] Every gate run leaves a log a reviewer can check later
 
-*The log is the evidence*
+*What a reviewer reads later*
 
 - When, which configuration, which backend and model.
 - Which golden version, by hash.
@@ -1840,38 +1883,41 @@ Add the suite to the pipeline and make a seeded regression fail the build, with 
 
 Course map: Day 4 of 4, session 3 of 4
 
-#### [day4#instrument-by-stage] Offline suites see the questions you wrote; the live service sees the rest
+#### [day4#instrument-by-stage] Offline suites, run before release, see the questions you wrote; the live service sees the rest
 
 *The three instruments, after release*
 
 - **Code, on every reply.** The contact pattern and the citation check run live, at no cost.
-- **Signals, daily.** Shares computed from what the service records anyway.
-- **People, on a queue.** High-impact cases and a random sample, read every day.
+- **Signals, daily.** Shares computed from the service's records, chosen to move when a failure mode moves.
+- **People, on a queue.** The cases that need a person, read every day.
 
-#### [day4#three-signals] On day 5, one signal jumps and the applicants' feedback does not
+#### [day4#three-signals] Three signals over a week: on which day did something change?
 
-*Lab 4.3, task 1*
+*One week of logs*
 
 | Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Uncited answers | 3.8% | 5.8% | 3.5% | 5.4% | **16.9%** | **17.7%** | **15.4%** |
 | Thumbs down | 5.0% | 8.1% | 7.3% | 6.9% | 3.8% | 7.3% | 6.2% |
 | Missed handoffs | 18% | 21% | 30% | 30% | 33% | 39% | 19% |
+| Uncited answers | 3.8% | 5.8% | 3.5% | 5.4% | **16.9%** | **17.7%** | **15.4%** |
 
-#### [day4#alert-lines] Set alert lines from the first days, three standard errors above the mean
+Uncited answers jump on day 5; the applicants' feedback does not.
 
-*Lab 4.3, task 4*
+#### [day4#alert-lines] An alert line sits three standard errors above the mean of the first days
+
+*When to raise an alarm*
 
 > line = p̄ + 3·√(p̄(1 − p̄)/n)
-> uncited: 0.085 → alerts on days 5, 6, 7
+
+Uncited answers: the line is 0.085, so it alerts on days 5, 6 and 7.
 
 By language, the cause shows: Arabic answers lose their citation (31%) while English stays flat.
 
 An update of LP-07 was indexed in English only.
 
-#### [day4#review-queue] A review queue: every high-impact case, plus a random sample
+#### [day4#review-queue] What a person reads each day
 
-*Lab 4.3, task 2*
+*The officer's reading list*
 
 - Every missed handoff.
 - Every conversation where a holder's phone reached the model.
@@ -1882,7 +1928,9 @@ An update of LP-07 was indexed in English only.
 
 #### [day4#classify-fields] Classify every trace field before any of it leaves the office
 
-*Lab 4.3, task 3*
+*What may leave the office*
+
+> **Recap.** Data classification gives data one of four levels: Top Secret, Secret, Restricted or Public.
 
 | Field | Class (proposal) | To a hosted trace viewer |
 | --- | --- | --- |
@@ -1930,17 +1978,19 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#offline-online-gap] A golden-set gain is a prediction about applicants, not a measurement of them
 
-*Offline is not online*
+*What the head of licensing asks*
 
 - **+12.5** points: B on the golden mix
 - **+4.1** points: the same results weighted to live traffic
 - **?** applicants who get their answer without calling an officer
 
-#### [day4#ab-unit] Randomise applicants, and keep each one in the same arm
+An A/B test answers it: half the applicants get A, half get B, at random, and you compare what they do.
 
-*Design*
+#### [day4#ab-unit] Randomise applicants, not conversations, and keep each one in the same group
 
-- A hash of the applicant code puts each applicant in A or B, 50/50.
+*Who gets which version*
+
+- A hash of the applicant code puts each applicant in A or B, 50/50. Each group is an arm.
 - An applicant who asks again meets the same configuration.
 - Everything else stays the same: the index, the hand-off rules, the officers.
 
@@ -1955,21 +2005,21 @@ Course map: Day 4 of 4, session 4 of 4
 | Guardrail: latency | p95, per language | Under 3,000 ms |
 | Guardrail: cost | SAR per 1,000 conversations | At most 25% higher |
 
-#### [day4#ab-rough-size] Two full weeks give an interval of about ±1.6 points
+#### [day4#ab-rough-size] How long must the test run?
 
-*Before the start*
+*Length of the test*
 
 > SE of B − A ≈ √(2p(1 − p) / n)
 > p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
-> 95% half-width ≈ 1.96 × 0.83 ≈ 1.6
+> 95% interval: ± 1.96 × SE
 
 - One week: about ±2.3 points, too wide to tell 3 points from zero.
-- Two weeks: about ±1.6 points.
+- Two weeks: ± 1.96 × 0.83, about ±1.6 points.
 - Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
 
 #### [day4#srm-check] Check the split before you read any result
 
-*Lab 4.4, task 1*
+*Before any result*
 
 | Arm | Conversations |
 | --- | --- |
@@ -1977,11 +2027,13 @@ Course map: Day 4 of 4, session 4 of 4
 | B | 7,316 |
 | z against 50/50 | −1.10 · p 0.27 |
 
-A sample-ratio mismatch (p below 0.001) means the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
+z counts standard deviations from an even split. The p-value (p) is how often a fair split would be at least this uneven.
 
-#### [day4#ab-result] Resolution moved +0.9 points, and the interval stops below 3
+With p below 0.001 you have a sample-ratio mismatch: the assignment or the logging is broken. Stop and find the cause; no result can be trusted until then.
 
-*Lab 4.4, task 2*
+#### [day4#ab-result] B is ahead: could the true gain still be 3 points?
+
+*The primary metric*
 
 |  | A | B | B − A, 95% interval |
 | --- | --- | --- | --- |
@@ -1989,9 +2041,9 @@ A sample-ratio mismatch (p below 0.001) means the assignment or the logging is b
 
 The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.
 
-#### [day4#ab-guardrails] Complaints and latency hold; cost per conversation breaks its guardrail
+#### [day4#ab-guardrails] The three guardrails, read one by one
 
-*Lab 4.4, task 3*
+*What may not get worse*
 
 | Guardrail | A | B | Verdict |
 | --- | --- | --- | --- |
@@ -1999,9 +2051,9 @@ The whole interval lies below the minimum effect of 3 points: B is not better by
 | p95 latency, Arabic | 1,710 ms | 2,630 ms | holds |
 | SAR per 1,000 conversations | 0.673 | 0.854 | +27%: breaks |
 
-#### [day4#why-no-transfer] The gain lives in fee and home-business questions, 9% of live traffic
+#### [day4#why-no-transfer] Where B gains, and how much of the traffic that is
 
-*Lab 4.4, task 4*
+*Offline gain, online gain*
 
 | Intent | Live share | Offline gain | Online gain |
 | --- | --- | --- | --- |
@@ -2009,6 +2061,8 @@ The whole interval lies below the minimum effect of 3 points: B is not better by
 | Renewal | 24% | 0 | −1.3 |
 | Fee | 7% | +32 | +8.2 |
 | Home business | 2% | +27 | +10.7 |
+
+The gain lives in fee and home-business questions, 9% of live traffic.
 
 Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.
 
@@ -2022,7 +2076,7 @@ Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer d
 
 #### [day4#capstone-plan] Choose your capstone application and fix its rules today
 
-*Lab 4.4, task 5*
+*Your own application*
 
 - The application: the office's assistant, or one you work on, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.
@@ -2156,7 +2210,7 @@ Rehearse once, record a backup, try the demo on this screen.
 
 - **Follow-up, within four weeks:** run your gate on your own application and send one passing and one failing run with their logs
 - **Your suite stays yours:** keep the re-run command working and add golden items for every new failure you find
-- **Next Academy courses:** DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes; AE-404, on harnesses for long-running and multi-agent systems, which assumes this course's paired comparisons and trials
+- **Next Academy course:** DS-403, the shared course on the statistics of evaluations, release criteria and evaluation programmes
 
 #### [capstone#thanks] Thank you
 

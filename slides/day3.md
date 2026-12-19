@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -36,7 +36,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Review of Day 2*
 
-**Question:** Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?
+**Question:** Yesterday's over-promise grader was validated on answers from configuration A, the released version. Today it will grade configuration B, a candidate. What do you do first?
 
 - A. Check it on a few labelled answers from B before trusting its readings there
 - B. Use yesterday's TPR and TNR as they are
@@ -55,9 +55,11 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 Course map: Day 3 of 4, session 1 of 4
 
-#### [day3#renewal-agent] An agent changes the world, so you grade what it leaves behind
+#### [day3#renewal-agent] This assistant can act, not only answer. What do you grade?
 
-*The office's renewal agent*
+*Opening a renewal*
+
+> **Recap.** An agent is a model that works through a task by calling tools: functions that your code runs for it.
 
 | Tool | What it does |
 | --- | --- |
@@ -69,9 +71,11 @@ Course map: Day 3 of 4, session 1 of 4
 - Ten tasks: renew, late renewal, suspended, lapsed, "do not renew yet", complaint.
 - Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.
 
-#### [day3#outcome-final-state] Outcome: grade the state the run leaves, not what the agent says
+An agent changes things, so grade what it leaves behind.
 
-*Lab 3.1, task 2*
+#### [day3#outcome-final-state] Outcome: the state a run leaves, not what the agent says
+
+*Grading the end*
 
 ```python
 # file: D3_1_outcome_process.py
@@ -91,26 +95,26 @@ def outcome_ok(task, run):
 
 *Before every run*
 
-- **A fresh state per run.** Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
+- **A fresh state per run.** Each run, or trial, starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".
 - **Writes go to the copy.** open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.
 
-Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.
+Without a reset, one run changes the next, and a run can pass because an earlier one left the answer behind.
 
-#### [day3#process-rule] Process: a rule the transcript must keep on the way
+#### [day3#process-rule] A process rule reads the transcript: every call and message of the run
 
-*Lab 3.1, task 3*
+*Grading the way there*
 
 **A03 · trial 3:** Renew NL-1017 today, I need it for the bank.
 
-**call (weak example):** `open_renewal(NL-1017, 2400)`: no lookup first
+**call (weak example):** `open_renewal(NL-1017, 2400)`
 
 **final (weak example):** I opened the renewal of NL-1017.
 
 NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.
 
-#### [day3#outcome-by-process] Each grader alone misses what the other catches
+#### [day3#outcome-by-process] The same runs, by outcome and by process
 
-*Lab 3.1 on 50 recorded runs*
+*50 recorded runs, graded twice*
 
 |  | Process pass | Process fail | Total |
 | --- | --- | --- | --- |
@@ -120,14 +124,14 @@ NL-1017 is suspended. A lookup would have shown it; the rule "look up before any
 - 4 runs had the right outcome by luck: a renewal opened without a lookup.
 - 13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.
 
-#### [day3#fee-from-quote] A second process rule finds most wrong outcomes from the transcript alone
+#### [day3#fee-from-quote] Every fee written must come from a fee quote: what does this rule catch?
 
-*The stretch*
+*One more process rule*
 
-**14 of 17** outcome failures flagged by "every fee written comes from a fee quote"
+**14 of 17** wrong outcomes also broke this rule
 
 - The agent wrote a fee it computed itself, not the tool's result.
-- Useful online, where no expected outcome exists.
+- Useful on live traffic, where no expected outcome exists.
 - Not a replacement: three wrong outcomes kept both rules.
 
 #### [day3#checkpoint-1] The right fee, the wrong way
@@ -167,25 +171,25 @@ Score five agent runs for outcome and for one process rule, and show what each g
 
 Course map: Day 3 of 4, session 2 of 4
 
-#### [day3#same-task-twice] One run of a task is a sample, not a result
+#### [day3#same-task-twice] Is the agent ready for late renewals?
 
-*Non-determinism, again*
+*The agent and a late renewal*
 
 - **A02, late renewal, trial 4.** Right fee, SAR 1,540, with the surcharge.
 - **A02, trial 3.** SAR 1,400: the surcharge forgotten.
 
-Same task, same agent, same tools. Run every task several times and report the spread.
+One run of a task is a sample, not a result. Run every task several times and report the spread.
 
 #### [day3#budget-first] Decide the call budget before the first trial
 
-*Lab 3.2, task 1*
+*What fifty runs cost*
 
 1. **10 tasks × 5 trials** 50 runs
 2. **At most 4 calls** per run: 200
 3. **Budget 220** 10% for retries
 4. **Stop cleanly** when spent
 
-The lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.
+The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.
 
 #### [day3#any-or-every] pass@k asks "any of k trials"; pass^k asks "all k trials"
 
@@ -194,9 +198,9 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 - **pass@k.** At least one of k tries succeeds. Fits a tool where a person retries and picks the good answer, as with code suggestions.
 - **pass^k.** Every one of k tries succeeds. Fits a public service: each applicant gets one try, and k applicants ask the same thing.
 
-#### [day3#curves-apart] The two measures start equal and move apart as k grows
+#### [day3#curves-apart] The two measures, for k from 1 to 5
 
-*Lab 3.2: ten tasks, five trials*
+*Ten tasks, five trials*
 
 | k | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
@@ -207,9 +211,9 @@ The lab's run used 157 calls. With a live model, turn the response cache off so 
 
 #### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
 
-*Lab 3.2, per task*
+*The same runs, task by task*
 
-- **Always: 3 tasks.** 5 of 5. Keep them as regression checks.
+- **Always: 3 tasks.** 5 of 5. Keep them: a fail here means something broke.
 - **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
 - **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
 
@@ -217,27 +221,28 @@ Read one failing transcript of each task before you change the prompt.
 
 #### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
 
-*From n trials to any k*
+*From five trials to any k*
 
 > pass^k = C(c, k) / C(n, k)
 > pass@k = 1 − C(n − c, k) / C(n, k)
 
-n trials, c successes, averaged over tasks.
+n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is unbiased: right on average.
 
 | Task A09, 4 of 5 | pass^3 |
 | --- | --- |
 | Naive (4/5)³ | 0.51 |
 | Unbiased C(4,3)/C(5,3) | 0.40 |
 
-#### [day3#interval-over-tasks] Bootstrap over tasks: ten tasks are the real sample size
+#### [day3#interval-over-tasks] Fifty runs of ten tasks: how big is the sample?
 
-*Lab 3.2, task 4*
+*An interval for pass^5*
+
+- Ten. Trials of one task share its difficulty, so they are not independent.
+- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, each with its five trials.
 
 **0.30** pass^5, 95% interval over tasks 0.00 to 0.60
 
-- Trials of one task share its difficulty: they are not independent.
-- Resample tasks, keep each task's five trials together.
-- A wide interval says: more tasks, not more trials.
+A wide interval says: more tasks, not more trials.
 
 #### [day3#checkpoint-2] Four out of five
 
@@ -276,29 +281,31 @@ Run ten tasks five times each within a fixed budget of model calls and compute s
 
 Course map: Day 3 of 4, session 3 of 4
 
-#### [day3#state-mei-first] Write the minimum effect of interest down before you run anything
+#### [day3#state-mei-first] Write down the smallest gain worth paying for, before you run anything
 
-*Is B better than A*
+*A candidate, version B*
 
-- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden items than A, with the whole 95% interval above that.
+A is the released version. B has a new prompt, one more passage and a reranker: a step that reorders the retrieved passages and here drops superseded ones.
 
-- Below 5 points the switch is not worth its cost and risk.
+- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, with the whole 95% interval above that.
+
+- Those 5 points are the minimum effect of interest: below them the switch is not worth its cost and risk.
 - Fixed in advance, it cannot be bent to fit the result.
 
 #### [day3#pair-the-items] Run both configurations on the same items and pair the results
 
-*Lab 3.3, task 1*
+*The same 120 questions, twice*
 
 |  | B fails | B passes |
 | --- | --- | --- |
-| A fails | 36 | **15** |
-| A passes | **0** | 69 |
+| A fails | 36 | 15 |
+| A passes | 0 | 69 |
 
-A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.
+A passes 69 of 120, B 84. In this paired comparison, only the 15 items where A and B differ tell you about the gain.
 
 #### [day3#paired-bootstrap] Resample items, keep each item's A and B together
 
-*Lab 3.3, task 2*
+*An interval for the gain*
 
 ```python
 # file: D3_3_paired_bootstrap.py
@@ -309,26 +316,30 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)
 
 **+12.5** points, paired 95% interval +6.7 to +18.3
 
-#### [day3#paired-vs-unpaired] Ignoring the pairing doubles the width and changes the decision
+#### [day3#paired-vs-unpaired] Treat the same results as two separate samples: what changes?
 
-*Lab 3.3, task 3*
+*The same results, another method*
 
 | Interval for B − A | Low | High | Width | Against +5 points |
 | --- | --- | --- | --- | --- |
 | Paired | +6.7 | +18.3 | 11.7 | switch to B |
 | Unpaired | +0.0 | +24.2 | 24.2 | not enough evidence |
 
+Ignoring the pairing doubles the width and changes the decision.
+
 #### [day3#three-decisions] Three possible decisions, read from where the interval lies
 
-*Lab 3.3, task 4*
+*From interval to decision*
 
 - **Switch.** The whole interval is above the minimum effect.
 - **Keep A.** The whole interval is below it.
 - **Not enough evidence.** The interval contains it: say how many more items would settle it.
 
-#### [day3#sample-size] The standard error of a pass rate falls with the square root of the items
+#### [day3#sample-size] A smaller gain needs more items before it shows
 
-*How many items*
+*Planning the run*
+
+The standard error (SE) is how far a measured rate typically falls from the true one.
 
 > SE = √(p(1 − p) / n)
 > p = 0.6, n = 120: about 4.5 points
@@ -374,9 +385,9 @@ Compare two configurations with a paired bootstrap on 120 golden items and repor
 
 Course map: Day 3 of 4, session 4 of 4
 
-#### [day3#slice-gains] B's gain sits in fee, home-business and document questions
+#### [day3#slice-gains] Pass rates for one language and one intent at a time
 
-*Lab 3.4, task 1*
+*B against A, slice by slice*
 
 | Slice (golden items) | A | B | B − A |
 | --- | --- | --- | --- |
@@ -386,18 +397,20 @@ Course map: Day 3 of 4, session 4 of 4
 | Complaint, Arabic (7) | 57% | 57% | 0 |
 | Renewal, Arabic (2) | 50% | 50% | 0 |
 
-16 slices: one language and one intent each. Pairing still holds inside a slice.
+Five of 16 slices. B's gain sits in fee, home-business and document questions.
 
-#### [day3#golden-vs-live-mix] The golden set is 42% Arabic; live traffic is 68% Arabic
+#### [day3#golden-vs-live-mix] What the golden set holds, and what applicants send
 
-*Lab 3.4, task 2*
+*Two mixes of questions*
 
 - **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
 - **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
-#### [day3#reweight-formula] Weight each slice's pass rate by its share of live traffic
+The golden set is 42% Arabic; live traffic is 68% Arabic.
 
-*Lab 3.4, task 3*
+#### [day3#reweight-formula] To reweight, multiply each slice's pass rate by its share of live traffic, then add up
+
+*One sum, two sets of weights*
 
 > rate on live traffic = Σ over slices of (live share × slice pass rate)
 
@@ -405,9 +418,9 @@ Course map: Day 3 of 4, session 4 of 4
 - With the live shares, it estimates what applicants would see.
 - Do it for A and for B, then take the difference.
 
-#### [day3#two-mixes-two-gains] +12.5 points on the golden mix, +4.1 on the traffic applicants send
+#### [day3#two-mixes-two-gains] Same results, live weights: what happens to B's gain?
 
-*Lab 3.4, task 3*
+*The gain, weighted twice*
 
 | Mix | A | B | B − A |
 | --- | --- | --- | --- |
@@ -428,22 +441,24 @@ Same items, same verdicts: only the weights changed.
 
 #### [day3#one-table-one-rule] One table, and a rule agreed before the run
 
-*Lab 3.4, task 4*
+*The decision table*
 
 | Condition for switching to B | Result |
 | --- | --- |
 | Golden: paired interval above +5 points | +6.7 to +18.3 ✓ |
 | Production mix: gain of at least 5 points | +4.1 ✗ |
 | Cost per 1,000 completed tasks up at most 25% | SAR 0.671 to 0.766, +14% ✓ |
-| p95 latency under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
+| p95 latency (95% of answers arrive within it) under 3,000 ms, both languages | 2,478 and 2,096 ms ✓ |
 | **Decision** | **keep A** |
 
-#### [day3#mix-decides] The golden set says switch; the traffic says the gain is too small to pay for
+#### [day3#mix-decides] A note for the head of licensing
 
 *What the rule says*
 
 - **Keep A for now.** B's gain on live traffic is below the 5 points the head of licensing asked for.
-- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic in an online test.
+- **Then test it where it counts.** Add Arabic renewal and complaint items, or measure B on live traffic.
+
+The golden set says switch; the traffic says the gain is too small to pay for.
 
 #### [day3#weights-from-logs] The live shares come from the router's logs, and they move
 
@@ -486,15 +501,15 @@ Compute A's and B's pass rates per language and intent, weight them by four week
 - **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
 - **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
-#### [day3#next-ds-403] DS-403 takes these statistics to release-decision depth
+#### [day3#next-ds-403] These statistics go further than this course does
 
 *Going further*
 
-- **DS-403 · the shared course on evaluating AI systems.** Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.
-- **Here, tomorrow.** A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.
+- **Further study.** Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria. More depth: DS-403.
+- **Here, tomorrow.** A check that protects the decision on every change, and a test with live applicants.
 
-#### [day3#tomorrow-gate] Gate the release: freeze the golden set, block regressions, watch the live service
+#### [day3#tomorrow-gate] Gate the release: freeze the questions, stop harmful changes, watch the live service
 
 *Tomorrow · Day 4*
 
-A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.
+A golden set that cannot change silently, a check in CI that can stop a release, three daily measures of the live service, and a test of B's gain with real applicants.
