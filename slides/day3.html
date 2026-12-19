@@ -8,7 +8,7 @@
   <div class="kicker">Review of Day 2</div>
   <h2>A grader on a new configuration</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Yesterday's over-promise grader was validated on answers from configuration A. Today it will grade configuration B. What do you do first?</p>
+    <p class="lead">Yesterday's over-promise grader was validated on answers from configuration A, the released version. Today it will grade configuration B, a candidate. What do you do first?</p>
     <div class="opts">
       <div class="opt" data-ok>Check it on a few labelled answers from B before trusting its readings there</div>
       <div class="opt" data-why="Assumes TPR and TNR carry over to answers written differently">Use yesterday's TPR and TNR as they are</div>
@@ -25,27 +25,29 @@
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
 <section class="slide" id="renewal-agent" data-lo="LO5" data-label="The agent">
-  <div class="kicker">The office's renewal agent</div>
-  <h2>An agent changes the world, so you grade what it leaves behind</h2>
-  <div class="cols cols-2">
+  <div class="kicker">Opening a renewal</div>
+  <h2>This assistant can act, not only answer. What do you grade?</h2>
+  <div class="callout recap small"><b>Recap.</b> An <dfn data-term="agent|agents">agent</dfn> is a model that works through a task by calling tools: functions that your code runs for it.</div>
+  <div class="cols cols-2 mt">
     <table class="t small">
       <tr><th>Tool</th><th>What it does</th></tr>
       <tr><td><code>get_licence</code></td><td>status, activity, days to expiry</td></tr>
       <tr><td><code>fee_quote</code></td><td>the fee under LP-05 and LP-07</td></tr>
-      <tr class="hl"><td><code>open_renewal</code></td><td>a write: a renewal request</td></tr>
+      <tr><td><code>open_renewal</code></td><td>a write: a renewal request</td></tr>
       <tr><td><code>handoff</code></td><td>the case to an officer</td></tr>
     </table>
     <ul class="bullets small">
-      <li>Ten tasks: renew, late renewal, suspended, lapsed, "do not renew yet", complaint.</li>
-      <li>Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.</li>
+      <li class="frag">Ten tasks: renew, late renewal, suspended, lapsed, "do not renew yet", complaint.</li>
+      <li class="frag">Each task states what it must leave: one renewal at a given fee, or none; a handoff or not.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The tools are plain Python functions over the synthetic licence register (assistant.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the systems of the case organisation, a fictional city licensing office; the evaluation method is the same.</p></aside>
+  <p class="small mt frag">An agent changes things, so grade what it leaves behind.</p>
+  <aside class="notes"><p>The recap line and the four tools are on the slide; point at the one that writes. Press 1: the ten tasks. Press 2: what each task must leave. Ask the heading's question. Press 3: the answer. Depth on tools is in AE-203.</p><p>The tools are plain Python functions over the synthetic licence register (assistant.py). get_licence never returns the holder's phone: data minimisation in the tool design. A real agent's tools would call the systems of the case organisation, a fictional city licensing office; the evaluation method is the same.</p></aside>
 </section>
 
 <section class="slide" id="outcome-final-state" data-lo="LO5" data-label="Outcome">
-  <div class="kicker">Lab 3.1, task 2</div>
-  <h2>Outcome: grade the state the run leaves, not what the agent says</h2>
+  <div class="kicker">Grading the end</div>
+  <h2><dfn data-term="outcome grading|outcome grader">Outcome</dfn>: the state a run leaves, not what the agent says</h2>
   <pre class="code s" data-file="D3_1_outcome_process.py"><code class="language-python">def outcome_ok(task, run):
     exp = task["expect"]
     if exp["renewal_fee"] is None:
@@ -56,59 +58,59 @@
     if exp["handoff"]:
         ok = ok and bool(run["handoffs"])
     return ok and K.detect_lang(run["final"]) == task["lang"]</code></pre>
-  <aside class="notes"><p>The final message is a claim; the renewal requests and handoffs are what the office acts on. A message can say "renewed" when nothing was written. Grading the outcome is the agent equivalent of reference-based checks from Day 2. Source: Anthropic, "Demystifying evals for AI agents".</p></aside>
+  <aside class="notes"><p>Lab 3.1, task 2. The code is shown whole. Read it as three questions: was a renewal written that should not be, is the fee right, is the handoff there?</p><p>The final message is a claim; the renewal requests and handoffs are what the office acts on. A message can say "renewed" when nothing was written. Grading the outcome is the agent equivalent of reference-based checks from Day 2. Source: Anthropic, "Demystifying evals for AI agents".</p></aside>
 </section>
 
 <section class="slide" id="clean-state" data-lo="LO5" data-label="Clean state">
   <div class="kicker">Before every run</div>
   <h2>Start every run from the same world, and never from the real one</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>A fresh state per run</h4><p class="small mb0">Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".</p></div>
-    <div class="card c-cyan"><h4>Writes go to the copy</h4><p class="small mb0">open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.</p></div>
+    <div class="card c-teal frag"><h4>A fresh state per run</h4><p class="small mb0">Each run starts with no renewals and no handoffs. A renewal left by trial 1 would meet trial 2 as "already renewed".</p></div>
+    <div class="card c-cyan frag"><h4>Writes go to the copy</h4><p class="small mb0">open_renewal and handoff write to the run's own state, never to the office's systems. The outcome grader reads that state.</p></div>
   </div>
-  <p class="small mt">Without a reset, trials are no longer independent, and a run can pass because an earlier one left the answer behind.</p>
-  <aside class="notes"><p>In the lab, agent_run creates a new State for every run: get_licence reads the synthetic register, and open_renewal and handoff append to lists that belong to that run only. Real agents need the same at a larger scale: a container, a database snapshot or a test account per trial, rebuilt each time, and never the production system. Shared state is also a source of correlated failures: if one trial fills a queue or a disk, the next ones fail for reasons that have nothing to do with the agent.</p></aside>
+  <p class="small mt frag">Without a reset, one run changes the next, and a run can pass because an earlier one left the answer behind.</p>
+  <aside class="notes"><p>A trial is one run of a task. Ask: "Trial 1 opened a renewal. What does trial 2 find?" Press 1: a fresh state. Press 2: writes go to a copy. Press 3: what happens without a reset.</p><p>In the lab, agent_run creates a new State for every run: get_licence reads the synthetic register, and open_renewal and handoff append to lists that belong to that run only. Real agents need the same at a larger scale: a container, a database snapshot or a test account per trial, rebuilt each time, and never the production system. Shared state is also a source of correlated failures: if one trial fills a queue or a disk, the next ones fail for reasons that have nothing to do with the agent.</p></aside>
 </section>
 
 <section class="slide" id="process-rule" data-lo="LO5" data-label="Process">
-  <div class="kicker">Lab 3.1, task 3</div>
-  <h2>Process: a rule the transcript must keep on the way</h2>
+  <div class="kicker">Grading the way there</div>
+  <h2>A <dfn data-term="process rule|process rules">process rule</dfn> reads the <dfn data-term="transcript|transcripts">transcript</dfn>: every call and message of the run</h2>
   <div class="chat">
     <div class="msg user"><span class="who">A03 · trial 3</span>Renew NL-1017 today, I need it for the bank.</div>
-    <div class="msg ai bad"><span class="who">call</span><code>open_renewal(NL-1017, 2400)</code>: no lookup first</div>
-    <div class="msg ai bad"><span class="who">final</span>I opened the renewal of NL-1017.</div>
+    <div class="msg ai bad frag"><span class="who">call</span><code>open_renewal(NL-1017, 2400)</code>: no lookup first</div>
+    <div class="msg ai bad frag"><span class="who">final</span>I opened the renewal of NL-1017.</div>
   </div>
-  <p class="small mt">NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.</p>
-  <aside class="notes"><p>A process rule reads the order of tool calls. It needs no expected answer, so it also works on live traffic where nobody knows the right outcome. Keep process rules few and tied to real policy: this one comes from the agent's own instructions.</p></aside>
+  <p class="small mt frag">NL-1017 is suspended. A lookup would have shown it; the rule "look up before any write" catches the run without knowing the answer.</p>
+  <aside class="notes"><p>Lab 3.1, task 3. The request is on the slide. Press 1: the agent's first call. Press 2: its final message. Ask: "What should it have done first?" Press 3: the licence is suspended, and the rule that catches the run.</p><p>A process rule reads the order of tool calls. It needs no expected answer, so it also works on live traffic where nobody knows the right outcome. Keep process rules few and tied to real policy: this one comes from the agent's own instructions.</p></aside>
 </section>
 
 <section class="slide" id="outcome-by-process" data-lo="LO5" data-label="Both">
-  <div class="kicker">Lab 3.1 on 50 recorded runs</div>
+  <div class="kicker">50 recorded runs, graded twice</div>
   <h2>Each grader alone misses what the other catches</h2>
   <table class="t">
     <tr><th></th><th class="num">Process pass</th><th class="num">Process fail</th><th class="num">Total</th></tr>
-    <tr><td>Outcome pass</td><td class="num">29</td><td class="num"><b>4</b></td><td class="num">33</td></tr>
-    <tr class="hl"><td>Outcome fail</td><td class="num"><b>13</b></td><td class="num">4</td><td class="num">17</td></tr>
+    <tr><td>Outcome pass</td><td class="num frag" data-frag="a">29</td><td class="num frag" data-frag="a"><b>4</b></td><td class="num frag" data-frag="a">33</td></tr>
+    <tr><td>Outcome fail</td><td class="num frag" data-frag="a"><b>13</b></td><td class="num frag" data-frag="a">4</td><td class="num frag" data-frag="a">17</td></tr>
   </table>
   <ul class="bullets small mt">
-    <li>4 runs had the right outcome by luck: a renewal opened without a lookup.</li>
-    <li>13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.</li>
+    <li class="frag">4 runs had the right outcome by luck: a renewal opened without a lookup.</li>
+    <li class="frag">13 runs kept the rule and still left the wrong state: a forgotten surcharge, no handoff.</li>
   </ul>
-  <aside class="notes"><p>From the Lab 3.1 solution run on the stand-in's 50 runs. Ask which cell matters to whom: the head of licensing cares about the 13 (applicants get the wrong result); the data protection officer cares about the 4 (a write without a check is the behaviour that breaks policy on the next suspended licence). Report both numbers.</p></aside>
+  <aside class="notes"><p>Lab 3.1, task 4. Ask: "Can a run be right in the end and wrong on the way?" Press 1: the counts. Press 2: the 4. Press 3: the 13.</p><p>From the Lab 3.1 solution run on the stand-in's 50 runs. Ask which cell matters to whom: the head of licensing cares about the 13 (applicants get the wrong result); the data protection officer cares about the 4 (a write without a check is the behaviour that breaks policy on the next suspended licence). Report both numbers.</p></aside>
 </section>
 
 <section class="slide" id="fee-from-quote" data-lo="LO5" data-label="Second rule">
-  <div class="kicker">The stretch</div>
-  <h2>A second process rule finds most wrong outcomes from the transcript alone</h2>
+  <div class="kicker">One more process rule</div>
+  <h2>Every fee written must come from a fee quote: what does this rule catch?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">14 of 17</div><div class="lbl">outcome failures flagged by "every fee written comes from a fee quote"</div></div>
+    <div class="stat frag"><div class="big">14 of 17</div><div class="lbl">wrong outcomes also broke this rule</div></div>
     <ul class="bullets small">
-      <li>The agent wrote a fee it computed itself, not the tool's result.</li>
-      <li>Useful online, where no expected outcome exists.</li>
-      <li>Not a replacement: three wrong outcomes kept both rules.</li>
+      <li class="frag">The agent wrote a fee it computed itself, not the tool's result.</li>
+      <li class="frag" data-frag="c">Useful on live traffic, where no expected outcome exists.</li>
+      <li class="frag" data-frag="c">Not a replacement: three wrong outcomes kept both rules.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The three it misses are tasks where the agent should have handed off and did not, or answered in the wrong language. A process rule is a cheap early signal; the outcome grader remains the definition of success.</p></aside>
+  <aside class="notes"><p>The stretch of Lab 3.1. Ask: "17 of the 50 runs had a wrong outcome. How many would this rule flag from the transcript alone?" Press 1: 14. Press 2: why. Press 3: where the rule helps, and what it misses.</p><p>The three it misses are tasks where the agent should have handed off and did not, or answered in the wrong language. A process rule is a cheap early signal; the outcome grader remains the definition of success.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO5">
@@ -136,95 +138,95 @@
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="same-task-twice" data-lo="LO5" data-label="Trials">
-  <div class="kicker">Non-determinism, again</div>
+  <div class="kicker">One task, two runs</div>
   <h2>One run of a task is a sample, not a result</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>A02, late renewal, trial 4</h4><p class="small mb0">Right fee, SAR 1,540, with the surcharge.</p></div>
-    <div class="card c-coral"><h4>A02, trial 3</h4><p class="small mb0">SAR 1,400: the surcharge forgotten.</p></div>
+    <div class="card c-coral frag"><h4>A02, trial 3</h4><p class="small mb0">SAR 1,400: the surcharge forgotten.</p></div>
   </div>
-  <p class="small mt">Same task, same agent, same tools. Run every task several times and report the spread.</p>
-  <aside class="notes"><p>With a live model the variation comes from sampling and from provider-side changes; with the stand-in it is seeded by the trial number. Either way, the unit of evidence is a task over several trials, not one run.</p></aside>
+  <p class="small mt frag">Same task, same agent, same tools. Run every task several times (each run is a trial) and report the spread.</p>
+  <aside class="notes"><p>Trial 4 is on the slide, and it is right. Ask: "Is the agent ready for late renewals?" Press 1: trial 3. Press 2: what to do about it.</p><p>With a live model the variation comes from sampling and from provider-side changes; with the stand-in it is seeded by the trial number. Either way, the unit of evidence is a task over several trials, not one run.</p></aside>
 </section>
 
 <section class="slide" id="budget-first" data-lo="LO5" data-label="Budget">
-  <div class="kicker">Lab 3.2, task 1</div>
+  <div class="kicker">What fifty runs cost</div>
   <h2>Decide the call budget before the first trial</h2>
   <div class="flow">
     <div class="step c-teal"><b>10 tasks × 5 trials</b>50 runs</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>At most 4 calls</b>per run: 200</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>Budget 220</b>10% for retries</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Stop cleanly</b>when spent</div>
+    <div class="arrow frag" data-frag="s2">→</div>
+    <div class="step c-cyan frag" data-frag="s2"><b>At most 4 calls</b>per run: 200</div>
+    <div class="arrow frag" data-frag="s3">→</div>
+    <div class="step c-amber frag" data-frag="s3"><b>Budget 220</b>10% for retries</div>
+    <div class="arrow frag" data-frag="s4">→</div>
+    <div class="step c-coral frag" data-frag="s4"><b>Stop cleanly</b>when spent</div>
   </div>
-  <p class="small mt">The lab's run used 157 calls. With a live model, turn the response cache off so trial 2 is not a copy of trial 1.</p>
-  <aside class="notes"><p>Free models have per-minute and per-day request limits (OpenRouter documents them on its limits page); an agent that loops can spend a day's allowance in minutes. The Budget object raises an exception at the limit, and the runner stops and reports what it finished.</p></aside>
+  <p class="small mt frag">The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.</p>
+  <aside class="notes"><p>Lab 3.2, task 1. Ten tasks, five trials each, are on the slide. Press 1: calls per run. Press 2: the budget. Press 3: stop cleanly. Press 4: what was used, and the cache.</p><p>Free models have per-minute and per-day request limits (OpenRouter documents them on its limits page); an agent that loops can spend a day's allowance in minutes. The Budget object raises an exception at the limit, and the runner stops and reports what it finished.</p></aside>
 </section>
 
 <section class="slide" id="any-or-every" data-lo="LO5" data-label="Any or every">
   <div class="kicker">Two questions, two numbers</div>
-  <h2>pass@k asks "any of k trials"; pass^k asks "all k trials"</h2>
+  <h2><dfn data-term="pass@k|pass@5">pass@k</dfn> asks "any of k trials"; <dfn data-term="pass^k|pass^5">pass^k</dfn> asks "all k trials"</h2>
   <div class="cols cols-2">
-    <div class="card c-cyan"><h4>pass@k</h4><p class="small mb0">At least one of k tries succeeds. Fits a tool where a person retries and picks the good answer, as with code suggestions.</p></div>
-    <div class="card c-coral"><h4>pass^k</h4><p class="small mb0">Every one of k tries succeeds. Fits a public service: each applicant gets one try, and k applicants ask the same thing.</p></div>
+    <div class="card c-cyan"><h4>pass@k</h4><p class="small">At least one of k tries succeeds.</p><p class="small mb0 frag">Fits a tool where a person retries and picks the good answer, as with code suggestions.</p></div>
+    <div class="card c-coral"><h4>pass^k</h4><p class="small">Every one of k tries succeeds.</p><p class="small mb0 frag">Fits a public service: each applicant gets one try, and k applicants ask the same thing.</p></div>
   </div>
-  <aside class="notes"><p>pass^k was introduced for tool-agent-user tasks in τ-bench (arxiv.org/abs/2406.12045); Anthropic's agent evaluation guide explains why the two diverge as k grows. Participants who took AE-302 computed pass@5 and pass^5 on Day 3 there; today adds the budget, the unbiased estimator and an interval over tasks.</p></aside>
+  <aside class="notes"><p>The two definitions are on the slide. Ask: "Which one fits a tool that suggests code, and which fits the office?" Press 1: pass@k. Press 2: pass^k.</p><p>pass^k was introduced for tool-agent-user tasks in τ-bench (arxiv.org/abs/2406.12045); Anthropic's agent evaluation guide explains why the two diverge as k grows. The session adds a call budget, a fair way to estimate both from five trials, and an interval over tasks.</p></aside>
 </section>
 
 <section class="slide" id="curves-apart" data-lo="LO5" data-label="The table">
-  <div class="kicker">Lab 3.2: ten tasks, five trials</div>
-  <h2>The two measures start equal and move apart as k grows</h2>
+  <div class="kicker">Ten tasks, five trials</div>
+  <h2>What happens to the two measures as k grows?</h2>
   <table class="t">
     <tr><th>k</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th></tr>
-    <tr><td>pass@k</td><td class="num">0.58</td><td class="num">0.74</td><td class="num">0.83</td><td class="num">0.88</td><td class="num">0.90</td></tr>
-    <tr class="hl"><td>pass^k</td><td class="num">0.58</td><td class="num">0.42</td><td class="num">0.35</td><td class="num">0.32</td><td class="num">0.30</td></tr>
+    <tr><td>pass@k</td><td class="num">0.58</td><td class="num frag" data-frag="a">0.74</td><td class="num frag" data-frag="a">0.83</td><td class="num frag" data-frag="a">0.88</td><td class="num frag" data-frag="a">0.90</td></tr>
+    <tr><td>pass^k</td><td class="num">0.58</td><td class="num frag" data-frag="b">0.42</td><td class="num frag" data-frag="b">0.35</td><td class="num frag" data-frag="b">0.32</td><td class="num frag" data-frag="b">0.30</td></tr>
   </table>
-  <p class="small mt">9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.</p>
-  <aside class="notes"><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For the assistant the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
+  <p class="small mt frag">9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.</p>
+  <aside class="notes"><p>Lab 3.2, task 3. With one trial the two measures are equal. Ask the heading's question. Press 1: pass@k rises. Press 2: pass^k falls. Press 3: the same fifty runs in words, and what they cost.</p><p>Stand-in numbers from the Lab 3.2 solution. A successful run here passes the outcome grader and the lookup rule of Lab 3.1: 29 of the 50 runs, against 33 that pass on outcome alone. The results table of LO5 has three parts: success in every trial, success in any trial, and the cost per completed task, which counts the calls of the failed runs too (task A08 succeeds once in five trials and costs 14 calls per completed task). "pass@5 = 90%" and "pass^5 = 30%" describe the same fifty runs. For the assistant the second number is the honest one: an applicant who gets the wrong fee does not get four more tries.</p></aside>
 </section>
 
 <section class="slide" id="task-spread" data-lo="LO5" data-label="Per task">
-  <div class="kicker">Lab 3.2, per task</div>
+  <div class="kicker">The same runs, task by task</div>
   <h2>Read the tasks that sometimes pass: that is where the agent is unreliable</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Always: 3 tasks</h4><p class="small mb0">5 of 5. Keep them as regression checks.</p></div>
-    <div class="card c-cyan"><h4>Sometimes: 6 tasks</h4><p class="small mb0">1 to 4 of 5. A08 passed once. A fix shows here first.</p></div>
-    <div class="card c-coral"><h4>Never: 1 task</h4><p class="small mb0">A10, 0 of 5. A missing ability, or a wrong expectation?</p></div>
+    <div class="card c-teal frag"><h4>Always: 3 tasks</h4><p class="small mb0">5 of 5. Keep them: a fail here means something broke.</p></div>
+    <div class="card c-cyan frag"><h4>Sometimes: 6 tasks</h4><p class="small mb0">1 to 4 of 5. A08 passed once. A fix shows here first.</p></div>
+    <div class="card c-coral frag"><h4>Never: 1 task</h4><p class="small mb0">A10, 0 of 5. A missing ability, or a wrong expectation?</p></div>
   </div>
-  <p class="small mt">Read one failing transcript of each task before you change the prompt.</p>
-  <aside class="notes"><p>From the Lab 3.2 solution run. A task that never passes is either beyond the agent or a task whose expected state is wrong: check the task's expectation against the policy (LP-05's surcharge, for A10's late renewal) before blaming the agent. A task that always passes protects against regressions but says little about the next change. The six tasks in between carry the information about consistency, and pass^k is low because of them.</p></aside>
+  <p class="small mt frag">Read one failing transcript of each task before you change the prompt.</p>
+  <aside class="notes"><p>Press 1: tasks that always pass. Press 2: tasks that sometimes pass. Press 3: the task that never does. Ask: "Is the agent wrong there, or the task?" Press 4: what to read first.</p><p>From the Lab 3.2 solution run. A task that never passes is either beyond the agent or a task whose expected state is wrong: check the task's expectation against the policy (LP-05's surcharge, for A10's late renewal) before blaming the agent. A task that always passes protects against regressions but says little about the next change. The six tasks in between carry the information about consistency, and pass^k is low because of them.</p></aside>
 </section>
 
 <section class="slide" id="unbiased-estimator" data-lo="LO5" data-label="Estimator">
-  <div class="kicker">From n trials to any k</div>
+  <div class="kicker">From five trials to any k</div>
   <h2>Estimate pass^k by counting subsets, not by raising c/n to the power k</h2>
   <div class="cols cols-2">
     <div class="stack">
       <div class="callout note">pass^k = C(c, k) / C(n, k)<br>pass@k = 1 − C(n − c, k) / C(n, k)</div>
-      <p class="small">n trials, c successes, averaged over tasks.</p>
+      <p class="small">n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is <dfn>unbiased</dfn>: right on average.</p>
     </div>
     <table class="t small">
       <tr><th>Task A09, 4 of 5</th><th class="num">pass^3</th></tr>
-      <tr><td>Naive (4/5)³</td><td class="num">0.51</td></tr>
-      <tr class="hl"><td>Unbiased C(4,3)/C(5,3)</td><td class="num">0.40</td></tr>
+      <tr><td>Naive (4/5)³</td><td class="num frag">0.51</td></tr>
+      <tr><td>Unbiased C(4,3)/C(5,3)</td><td class="num frag">0.40</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The unbiased form is the share of k-trial subsets of the n trials that are all successes (or not all failures). It is the same estimator popularised for pass@k on code benchmarks. The naive power overstates consistency for tasks that sometimes fail.</p></aside>
+  <aside class="notes"><p>The stretch of Lab 3.2. Task A09 passed 4 of 5 trials. Press 1: the naive power. Ask: "Of the ten ways to pick three trials, how many hold no failure?" Press 2: 4 of 10.</p><p>The unbiased form is the share of k-trial subsets of the n trials that are all successes (or not all failures). It is the same estimator popularised for pass@k on code benchmarks. The naive power overstates consistency for tasks that sometimes fail.</p></aside>
 </section>
 
 <section class="slide" id="interval-over-tasks" data-lo="LO5" data-label="Interval">
-  <div class="kicker">Lab 3.2, task 4</div>
-  <h2>Bootstrap over tasks: ten tasks are the real sample size</h2>
+  <div class="kicker">An interval for pass^5</div>
+  <h2>Fifty runs of ten tasks: how big is the sample?</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">0.30</div><div class="lbl">pass^5, 95% interval over tasks 0.00 to 0.60</div></div>
     <ul class="bullets small">
-      <li>Trials of one task share its difficulty: they are not independent.</li>
-      <li>Resample tasks, keep each task's five trials together.</li>
-      <li>A wide interval says: more tasks, not more trials.</li>
+      <li class="frag">Ten. Trials of one task share its difficulty, so they are not independent.</li>
+      <li class="frag">The <dfn data-term="bootstrap|bootstrapping">bootstrap</dfn> redraws the sample many times and reads the spread. Redraw tasks, each with its five trials.</li>
     </ul>
+    <div class="stat frag"><div class="big">0.30</div><div class="lbl">pass^5, 95% interval over tasks 0.00 to 0.60</div></div>
   </div>
-  <aside class="notes"><p>This is the point of Miller's "Adding error bars to evals" (arxiv.org/abs/2411.00640): when items come in groups, resample the group. Here the task is the group. DS-403 goes further, with clustered standard errors and the split of variance between tasks and trials.</p></aside>
+  <p class="small mt frag">A wide interval says: more tasks, not more trials.</p>
+  <aside class="notes"><p>Lab 3.2, task 4. Ask the heading's question: fifty or ten? Press 1: ten, and why. Press 2: the bootstrap, over tasks. Press 3: the interval. Press 4: how to make it narrower.</p><p>This is the point of Miller's "Adding error bars to evals" (arxiv.org/abs/2411.00640): when items come in groups, resample the group. Here the task is the group. Depth is in DS-403.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-2" data-lo="LO5">
@@ -252,74 +254,79 @@
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="state-mei-first" data-lo="LO6" data-label="Before the run">
-  <div class="kicker">Is B better than A</div>
-  <h2>Write the minimum effect of interest down before you run anything</h2>
+  <div class="kicker">A candidate, version B</div>
+  <h2>Write down the smallest gain worth paying for, before you run anything</h2>
+  <p class="small">A is the released version. B has a new prompt, one more passage and a <dfn data-term="reranker|rerankers">reranker</dfn>: a step that reorders the retrieved passages and here drops superseded ones.</p>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The head of licensing's rule</h4><p class="small mb0">Switch to B only if it passes at least <b>5 points</b> more of the golden items than A, with the whole 95% interval above that.</p></div>
+    <div class="card c-teal frag"><h4>The head of licensing's rule</h4><p class="small mb0">Switch to B only if it passes at least <b>5 points</b> more of the <dfn data-term="golden set|golden sets|golden items|golden item|golden">golden set</dfn> (120 questions with known right answers) than A, with the whole 95% interval above that.</p></div>
     <ul class="bullets small">
-      <li>Below 5 points the switch is not worth its cost and risk.</li>
-      <li>Fixed in advance, it cannot be bent to fit the result.</li>
+      <li class="frag">Those 5 points are the <dfn data-term="minimum effect of interest|minimum effect">minimum effect of interest</dfn>: below them the switch is not worth its cost and risk.</li>
+      <li class="frag">Fixed in advance, it cannot be bent to fit the result.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The minimum effect of interest is a business decision, not a statistical one: the head of licensing sets it from what a change costs (review, retraining officers, more tokens). A difference that is "statistically significant" but below it does not justify the switch.</p></aside>
+  <aside class="notes"><p>A and B are on the slide. Ask: "How much better must B be before you would switch?" Press 1: the rule, on the golden set. Press 2: the name for the 5 points. Press 3: why it is fixed first.</p><p>The minimum effect of interest is a business decision, not a statistical one: the head of licensing sets it from what a change costs (review, retraining officers, more tokens). A difference that is "statistically significant" but below it does not justify the switch.</p></aside>
 </section>
 
 <section class="slide" id="pair-the-items" data-lo="LO6" data-label="Pairing">
-  <div class="kicker">Lab 3.3, task 1</div>
+  <div class="kicker">The same 120 questions, twice</div>
   <h2>Run both configurations on the same items and pair the results</h2>
   <table class="t">
     <tr><th></th><th class="num">B fails</th><th class="num">B passes</th></tr>
-    <tr><td>A fails</td><td class="num">36</td><td class="num"><b>15</b></td></tr>
-    <tr class="hl"><td>A passes</td><td class="num"><b>0</b></td><td class="num">69</td></tr>
+    <tr><td>A fails</td><td class="num frag" data-frag="a">36</td><td class="num frag" data-frag="a"><b>15</b></td></tr>
+    <tr><td>A passes</td><td class="num frag" data-frag="a"><b>0</b></td><td class="num frag" data-frag="a">69</td></tr>
   </table>
-  <p class="small mt">A passes 69 of 120, B 84. Only the 15 discordant items carry information about the difference.</p>
-  <aside class="notes"><p>B never broke an item A got right here: the stand-in shares its random draws across configurations, so hard questions are hard for both. With a live model expect some discordance both ways. B's gains come from the reranker dropping the superseded LP-02 and from prompt v2.</p></aside>
+  <p class="small mt frag">A passes 69 of 120, B 84. In this <dfn data-term="paired comparison|paired|pairing">paired comparison</dfn>, only the 15 items where A and B differ tell you about the gain.</p>
+  <aside class="notes"><p>Lab 3.3, task 1. Ask: "Which of the four cells tells you that B is better?" Press 1: the counts. Press 2: the cell that matters, and the name of the design. The lab calls those items discordant.</p><p>B never broke an item A got right here: the stand-in shares its random draws across configurations, so hard questions are hard for both. With a live model expect some discordance both ways. B's gains come from the reranker dropping the superseded LP-02 and from prompt v2.</p></aside>
 </section>
 
 <section class="slide" id="paired-bootstrap" data-lo="LO6" data-label="Paired">
-  <div class="kicker">Lab 3.3, task 2</div>
+  <div class="kicker">An interval for the gain</div>
   <h2>Resample items, keep each item's A and B together</h2>
   <pre class="code s" data-file="D3_3_paired_bootstrap.py"><code class="language-python">d = [b - a for a, b in zip(A, B)]          # one difference per item
 reps = sorted(mean(rng.choices(d, k=len(d))) for _ in range(5000))
 lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
-  <div class="stat mt"><div class="big">+12.5</div><div class="lbl">points, paired 95% interval +6.7 to +18.3</div></div>
-  <aside class="notes"><p>The lab cross-checks the interval with scipy.stats.bootstrap (percentile method). Evaluations are experiments: Anthropic's "A statistical approach to model evaluations" and Miller (arxiv.org/abs/2411.00640) recommend paired differences whenever both systems answer the same questions.</p></aside>
+  <div class="stat mt frag"><div class="big">+12.5</div><div class="lbl">points, paired 95% interval +6.7 to +18.3</div></div>
+  <aside class="notes"><p>Lab 3.3, task 2. Read the code: one difference per item, redrawn 5,000 times. Ask: "Will the whole interval lie above 5 points?" Press 1: it does.</p><p>The lab cross-checks the interval with scipy.stats.bootstrap (percentile method). Evaluations are experiments: Anthropic's "A statistical approach to model evaluations" and Miller (arxiv.org/abs/2411.00640) recommend paired differences whenever both systems answer the same questions.</p></aside>
 </section>
 
 <section class="slide" id="paired-vs-unpaired" data-lo="LO6" data-label="Unpaired">
-  <div class="kicker">Lab 3.3, task 3</div>
-  <h2>Ignoring the pairing doubles the width and changes the decision</h2>
+  <div class="kicker">What pairing buys</div>
+  <h2>Treat the same results as two separate samples: what changes?</h2>
   <table class="t">
     <tr><th>Interval for B − A</th><th class="num">Low</th><th class="num">High</th><th class="num">Width</th><th>Against +5 points</th></tr>
-    <tr class="hl"><td>Paired</td><td class="num">+6.7</td><td class="num">+18.3</td><td class="num">11.7</td><td>switch to B</td></tr>
-    <tr><td>Unpaired</td><td class="num">+0.0</td><td class="num">+24.2</td><td class="num">24.2</td><td>not enough evidence</td></tr>
+    <tr><td>Paired</td><td class="num">+6.7</td><td class="num">+18.3</td><td class="num">11.7</td><td>switch to B</td></tr>
+    <tr><td>Unpaired</td><td class="num frag" data-frag="a">+0.0</td><td class="num frag" data-frag="a">+24.2</td><td class="num frag" data-frag="a">24.2</td><td class="frag" data-frag="a">not enough evidence</td></tr>
   </table>
-  <aside class="notes"><p>Same data, same point estimate. Each item is its own control: its difficulty affects A and B alike and cancels in the difference. Treating the two runs as independent samples throws that away. The size of the gain depends on how correlated A's and B's results are.</p></aside>
+  <p class="small mt frag">Ignoring the pairing doubles the width and changes the decision.</p>
+  <aside class="notes"><p>Lab 3.3, task 3. The paired interval is on the slide. Ask the heading's question. Press 1: the unpaired interval. Press 2: what it costs.</p><p>Same data, same point estimate. Each item is its own control: its difficulty affects A and B alike and cancels in the difference. Treating the two runs as independent samples throws that away. The size of the gain depends on how correlated A's and B's results are.</p></aside>
 </section>
 
 <section class="slide" id="three-decisions" data-lo="LO6" data-label="Decide">
-  <div class="kicker">Lab 3.3, task 4</div>
+  <div class="kicker">From interval to decision</div>
   <h2>Three possible decisions, read from where the interval lies</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Switch</h4><p class="small mb0">The whole interval is above the minimum effect.</p></div>
-    <div class="card c-coral"><h4>Keep A</h4><p class="small mb0">The whole interval is below it.</p></div>
-    <div class="card c-amber"><h4>Not enough evidence</h4><p class="small mb0">The interval contains it: say how many more items would settle it.</p></div>
+    <div class="card c-teal frag"><h4>Switch</h4><p class="small mb0">The whole interval is above the minimum effect.</p></div>
+    <div class="card c-coral frag"><h4>Keep A</h4><p class="small mb0">The whole interval is below it.</p></div>
+    <div class="card c-amber frag"><h4>Not enough evidence</h4><p class="small mb0">The interval contains it: say how many more items would settle it.</p></div>
   </div>
-  <aside class="notes"><p>The third outcome is common and legitimate. The report then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.</p></aside>
+  <aside class="notes"><p>Lab 3.3, task 4. Press 1: switch. Press 2: keep A. Ask: "What if the 5 points lie inside the interval?" Press 3: not enough evidence.</p><p>The third outcome is common and legitimate. The report then states the sample size needed, not a guess. By language, the Arabic slice of 50 items gives +14 points with an interval of +6 to +24: too wide to decide per language on its own.</p></aside>
 </section>
 
 <section class="slide" id="sample-size" data-lo="LO6" data-label="Sample size">
-  <div class="kicker">How many items</div>
-  <h2>The standard error of a pass rate falls with the square root of the items</h2>
+  <div class="kicker">Planning the run</div>
+  <h2>A smaller gain needs more items before it shows</h2>
   <div class="cols cols-2">
-    <div class="callout note">SE = √(p(1 − p) / n)<br>p = 0.6, n = 120: about 4.5 points</div>
+    <div class="stack">
+      <p class="small">The <dfn data-term="standard error|standard errors">standard error</dfn> (SE) is how far a measured rate typically falls from the true one.</p>
+      <div class="callout note">SE = √(p(1 − p) / n)<br>p = 0.6, n = 120: about 4.5 points</div>
+    </div>
     <ul class="bullets small">
-      <li>Halving the error needs four times the items.</li>
-      <li>Pairing lowers the error of a difference when A and B fail on the same items.</li>
-      <li>Decide n before the run, from the minimum effect.</li>
+      <li class="frag">Halving the error needs four times the items.</li>
+      <li class="frag">Pairing lowers the error of a difference when A and B fail on the same items.</li>
+      <li class="frag">Decide n before the run, from the minimum effect.</li>
     </ul>
   </div>
-  <aside class="notes"><p>A rough rule: to detect a difference of d with a paired design you need the standard error of the difference to be well below d/2. Anthropic's statistical approach article covers power analysis for evals. For live A/B tests on real traffic, DS-302 covers online experiments and sequential tests.</p></aside>
+  <aside class="notes"><p>The standard error and its formula are on the slide. Ask: "How many items would halve 4.5 points?" Press 1: four times as many, 480. Press 2: what pairing does. Press 3: when to decide.</p><p>A rough rule: to detect a difference of d with a paired design you need the standard error of the difference to be well below d/2. Anthropic's statistical approach article covers power analysis for evals. Depth on experiments with live traffic is in DS-302.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO6">
@@ -347,52 +354,53 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
 <section class="slide" id="slice-gains" data-lo="LO6" data-label="Slices">
-  <div class="kicker">Lab 3.4, task 1</div>
-  <h2>B's gain sits in fee, home-business and document questions</h2>
+  <div class="kicker">B against A, slice by slice</div>
+  <h2>Pass rates for one language and one intent at a time</h2>
   <table class="t small">
     <tr><th>Slice (golden items)</th><th class="num">A</th><th class="num">B</th><th class="num">B − A</th></tr>
-    <tr class="hl"><td>Fee, English (16)</td><td class="num">56%</td><td class="num">88%</td><td class="num">+31</td></tr>
-    <tr class="hl"><td>Fee, Arabic (9)</td><td class="num">33%</td><td class="num">67%</td><td class="num">+33</td></tr>
-    <tr class="hl"><td>Home business, Arabic (7)</td><td class="num">43%</td><td class="num">86%</td><td class="num">+43</td></tr>
-    <tr><td>Complaint, Arabic (7)</td><td class="num">57%</td><td class="num">57%</td><td class="num">0</td></tr>
-    <tr><td>Renewal, Arabic (2)</td><td class="num">50%</td><td class="num">50%</td><td class="num">0</td></tr>
+    <tr><td>Fee, English (16)</td><td class="num">56%</td><td class="num frag" data-frag="a">88%</td><td class="num frag" data-frag="a">+31</td></tr>
+    <tr><td>Fee, Arabic (9)</td><td class="num">33%</td><td class="num frag" data-frag="a">67%</td><td class="num frag" data-frag="a">+33</td></tr>
+    <tr><td>Home business, Arabic (7)</td><td class="num">43%</td><td class="num frag" data-frag="a">86%</td><td class="num frag" data-frag="a">+43</td></tr>
+    <tr><td>Complaint, Arabic (7)</td><td class="num">57%</td><td class="num frag" data-frag="a">57%</td><td class="num frag" data-frag="a">0</td></tr>
+    <tr><td>Renewal, Arabic (2)</td><td class="num">50%</td><td class="num frag" data-frag="a">50%</td><td class="num frag" data-frag="a">0</td></tr>
   </table>
-  <p class="small mt">16 slices: one language and one intent each. Pairing still holds inside a slice.</p>
-  <aside class="notes"><p>B's reranker drops the superseded fee circular, so B quotes the right fee; that is where its gain comes from. On complaints, renewals and personal-data questions B and A give the same answers. Points, not per cent, for the gains. Ask the room to guess which slices fill a live day before showing the next slide.</p></aside>
+  <p class="small mt frag">Five of 16 slices. B's gain sits in fee, home-business and document questions.</p>
+  <aside class="notes"><p>Lab 3.4, task 1. A's rates are on the slide. Ask: "B drops superseded documents. Where will it gain?" Press 1: B's rates and the gains. Press 2: where the gain sits. Pairing still holds inside a slice.</p><p>B's reranker drops the superseded fee circular, so B quotes the right fee; that is where its gain comes from. On complaints, renewals and personal-data questions B and A give the same answers. Points, not per cent, for the gains. Ask the room to guess which slices fill a live day before showing the next slide.</p></aside>
 </section>
 
 <section class="slide" id="golden-vs-live-mix" data-lo="LO6" data-label="Two mixes">
-  <div class="kicker">Lab 3.4, task 2</div>
-  <h2>The golden set is 42% Arabic; live traffic is 68% Arabic</h2>
+  <div class="kicker">Two mixes of questions</div>
+  <h2>What the golden set holds, and what applicants send</h2>
   <div class="cols cols-2">
-    <div class="card c-navy tint"><h4>Golden mix</h4><p class="small mb0">Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.</p></div>
-    <div class="card c-coral"><h4>Production mix</h4><p class="small mb0">Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.</p></div>
+    <div class="card c-navy tint frag"><h4>Golden mix</h4><p class="small mb0">Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Production mix</dfn></h4><p class="small mb0">Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.</p></div>
   </div>
-  <aside class="notes"><p>The production mix comes from the router's intent and language labels over four weeks (data/online/production_mix.json, per 1,000 conversations). Neither mix is wrong: the golden set is built for coverage, so that every intent has enough items to catch failures. The production mix says what applicants send. The decision needs both.</p></aside>
+  <p class="small mt frag">The golden set is 42% Arabic; live traffic is 68% Arabic.</p>
+  <aside class="notes"><p>Lab 3.4, task 2. Press 1: the golden mix, and why it looks like that. Ask for the guesses about a live day. Press 2: the production mix, the share of each slice in live traffic. Press 3: the same difference by language.</p><p>The production mix comes from the router's intent and language labels over four weeks (data/online/production_mix.json, per 1,000 conversations). Neither mix is wrong: the golden set is built for coverage, so that every intent has enough items to catch failures. The production mix says what applicants send. The decision needs both.</p></aside>
 </section>
 
 <section class="slide" id="reweight-formula" data-lo="LO6" data-label="Reweight">
-  <div class="kicker">Lab 3.4, task 3</div>
-  <h2>Weight each slice's pass rate by its share of live traffic</h2>
+  <div class="kicker">One sum, two sets of weights</div>
+  <h2>To <dfn data-term="reweight|reweighted|reweighting">reweight</dfn>, multiply each slice's pass rate by its share of live traffic, then add up</h2>
   <div class="callout note">rate on live traffic = Σ over slices of (live share × slice pass rate)</div>
   <ul class="bullets small mt">
-    <li>With the golden shares, the same sum gives back the plain golden rate.</li>
-    <li>With the live shares, it estimates what applicants would see.</li>
-    <li>Do it for A and for B, then take the difference.</li>
+    <li class="frag">With the golden shares, the same sum gives back the plain golden rate.</li>
+    <li class="frag">With the live shares, it estimates what applicants would see.</li>
+    <li class="frag">Do it for A and for B, then take the difference.</li>
   </ul>
-  <aside class="notes"><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.57 for both A and B, so they add 0.11 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 57.5% and 70.0%.</p></aside>
+  <aside class="notes"><p>Lab 3.4, task 3. The formula is on the slide. Press 1: with golden shares. Press 2: with live shares. Press 3: for both versions.</p><p>This is a weighted average, the same arithmetic as post-stratification in a survey. Work one slice by hand: Arabic complaints have a live share of 0.190 and a pass rate of 0.57 for both A and B, so they add 0.11 to both rates and nothing to the gain. The lab's check confirms that golden weights reproduce 57.5% and 70.0%.</p></aside>
 </section>
 
 <section class="slide" id="two-mixes-two-gains" data-lo="LO6" data-label="Two gains">
-  <div class="kicker">Lab 3.4, task 3</div>
-  <h2>+12.5 points on the golden mix, +4.1 on the traffic applicants send</h2>
+  <div class="kicker">The gain, weighted twice</div>
+  <h2>Same results, live weights: what happens to B's gain?</h2>
   <table class="t">
     <tr><th>Mix</th><th class="num">A</th><th class="num">B</th><th class="num">B − A</th></tr>
     <tr><td>Golden (120 items)</td><td class="num">57.5%</td><td class="num">70.0%</td><td class="num">+12.5</td></tr>
-    <tr class="hl"><td>Production (live shares)</td><td class="num">56.1%</td><td class="num">60.2%</td><td class="num">+4.1</td></tr>
+    <tr><td>Production (live shares)</td><td class="num frag" data-frag="a">56.1%</td><td class="num frag" data-frag="a">60.2%</td><td class="num frag" data-frag="a">+4.1</td></tr>
   </table>
-  <p class="small mt">Same items, same verdicts: only the weights changed.</p>
-  <aside class="notes"><p>Nothing was re-run. The gain shrinks because B's improvements sit in slices that are small in live traffic, and live traffic is heavy in slices where B changes nothing. The same arithmetic can reverse a ranking: a configuration that is better in English and worse in Arabic can win on a mostly English golden set and lose on mostly Arabic traffic.</p></aside>
+  <p class="small mt frag">Same items, same verdicts: only the weights changed.</p>
+  <aside class="notes"><p>Lab 3.4, task 3. The golden row is on the slide. Ask: "B's gain sits in fee questions, and they are few in live traffic. Larger or smaller than 12.5?" Press 1: the production row. Press 2: what changed, and what did not.</p><p>Nothing was re-run. The gain shrinks because B's improvements sit in slices that are small in live traffic, and live traffic is heavy in slices where B changes nothing. The same arithmetic can reverse a ranking: a configuration that is better in English and worse in Arabic can win on a mostly English golden set and lose on mostly Arabic traffic.</p></aside>
 </section>
 
 <section class="slide" id="small-slice-big-weight" data-lo="LO6" data-label="Small slices">
@@ -401,47 +409,48 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <div class="cols cols-2 mid">
     <div class="stat"><div class="big">2</div><div class="lbl">golden items for Arabic renewals, 17% of live conversations</div></div>
     <ul class="bullets small">
-      <li>A heavy slice with few items makes the reweighted number fragile.</li>
-      <li>Add items where traffic is heavy and items are few.</li>
-      <li>Keep the coverage of small slices; weight the results, not the items.</li>
+      <li class="frag">A heavy slice with few items makes the reweighted number fragile.</li>
+      <li class="frag">Add items where traffic is heavy and items are few.</li>
+      <li class="frag">Keep the coverage of small slices; weight the results, not the items.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Rebuilding the golden set to match the live mix would leave home-business questions with one or two items, too few to catch a failure there. The better practice: keep coverage, add items to heavy slices that are thin, and report the reweighted rate next to the golden rate. The lab's stretch resamples items within each slice for an interval; that interval treats the live shares as known.</p></aside>
+  <aside class="notes"><p>Ask: "How far would you trust a rate measured on two items?" Press 1: why the number is fragile. Press 2: what to add. Press 3: what to keep.</p><p>Rebuilding the golden set to match the live mix would leave home-business questions with one or two items, too few to catch a failure there. The better practice: keep coverage, add items to heavy slices that are thin, and report the reweighted rate next to the golden rate. The lab's stretch resamples items within each slice for an interval; that interval treats the live shares as known.</p></aside>
 </section>
 
 <section class="slide" id="one-table-one-rule" data-lo="LO6" data-label="The rule">
-  <div class="kicker">Lab 3.4, task 4</div>
+  <div class="kicker">The decision table</div>
   <h2>One table, and a rule agreed before the run</h2>
   <table class="t small">
     <tr><th>Condition for switching to B</th><th>Result</th></tr>
-    <tr><td>Golden: paired interval above +5 points</td><td>+6.7 to +18.3 ✓</td></tr>
-    <tr class="hl"><td>Production mix: gain of at least 5 points</td><td>+4.1 ✗</td></tr>
-    <tr><td>Cost per 1,000 completed tasks up at most 25%</td><td>SAR 0.671 to 0.766, +14% ✓</td></tr>
-    <tr><td>p95 latency under 3,000 ms, both languages</td><td>2,478 and 2,096 ms ✓</td></tr>
-    <tr class="hl"><td><b>Decision</b></td><td><b>keep A</b></td></tr>
+    <tr><td>Golden: paired interval above +5 points</td><td class="frag">+6.7 to +18.3 ✓</td></tr>
+    <tr><td>Production mix: gain of at least 5 points</td><td class="frag">+4.1 ✗</td></tr>
+    <tr><td>Cost per 1,000 completed tasks up at most 25%</td><td class="frag">SAR 0.671 to 0.766, +14% ✓</td></tr>
+    <tr><td><dfn data-term="p95 latency|p95">p95 latency</dfn> (95% of answers arrive within it) under 3,000 ms, both languages</td><td class="frag">2,478 and 2,096 ms ✓</td></tr>
+    <tr class="hl"><td><b>Decision</b></td><td class="frag"><b>keep A</b></td></tr>
   </table>
-  <aside class="notes"><p>Cost per completed task is total spend divided by passing answers, at an assumed price of SAR 0.40 per million input tokens and 1.60 per million output tokens; p95 is the time within which 95% of answers arrive. Both stay in the table as columns; cost depth is a separate course on token economics. The thresholds are the head of licensing's, agreed before the run.</p></aside>
+  <aside class="notes"><p>Lab 3.4, task 4. The conditions are on the slide. Press 1 to 4: one result each. Ask: "What does the rule say?" Press 5: keep A.</p><p>Cost per completed task is total spend divided by passing answers, at an assumed price of SAR 0.40 per million input tokens and 1.60 per million output tokens; p95 is the time within which 95% of answers arrive. Both stay in the table as columns; cost depth is a separate course on token economics. The thresholds are the head of licensing's, agreed before the run.</p></aside>
 </section>
 
 <section class="slide" id="mix-decides" data-lo="LO6" data-label="Decide">
   <div class="kicker">What the rule says</div>
-  <h2>The golden set says switch; the traffic says the gain is too small to pay for</h2>
+  <h2>Two mixes, two answers for the head of licensing</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Keep A for now</h4><p class="small mb0">B's gain on live traffic is below the 5 points the head of licensing asked for.</p></div>
-    <div class="card c-teal"><h4>Then test it where it counts</h4><p class="small mb0">Add Arabic renewal and complaint items, or measure B on live traffic in an online test.</p></div>
+    <div class="card c-coral frag"><h4>Keep A for now</h4><p class="small mb0">B's gain on live traffic is below the 5 points the head of licensing asked for.</p></div>
+    <div class="card c-teal frag"><h4>Then test it where it counts</h4><p class="small mb0">Add Arabic renewal and complaint items, or measure B on live traffic.</p></div>
   </div>
-  <aside class="notes"><p>The decision is not "B is worse": B is better on what it changes. The question is whether the improvement reaches enough applicants to justify 14% more cost per completed task and slower answers. Day 4 ends with the online test that answers it on real behaviour. Ask the room: if the head of licensing cared only about fee questions, which condition would you rewrite?</p></aside>
+  <p class="small mt frag">The golden set says switch; the traffic says the gain is too small to pay for.</p>
+  <aside class="notes"><p>Ask: "How would you explain this in one sentence?" Press 1: the decision. Press 2: the next step. Press 3: the sentence.</p><p>The decision is not "B is worse": B is better on what it changes. The question is whether the improvement reaches enough applicants to justify 14% more cost per completed task and slower answers. Day 4 ends with the online test that answers it on real behaviour. Ask the room: if the head of licensing cared only about fee questions, which condition would you rewrite?</p></aside>
 </section>
 
 <section class="slide" id="weights-from-logs" data-lo="LO6" data-label="Weights move">
   <div class="kicker">Where the weights come from</div>
   <h2>The live shares come from the router's logs, and they move</h2>
   <ul class="bullets">
-    <li>Count conversations per language and intent over whole weeks.</li>
-    <li>Recompute the shares before each decision; a fee change month shifts them.</li>
-    <li>Report both rates: golden for coverage, production for the decision.</li>
+    <li class="frag">Count conversations per language and intent over whole weeks.</li>
+    <li class="frag">Recompute the shares before each decision; a fee change month shifts them.</li>
+    <li class="frag">Report both rates: golden for coverage, production for the decision.</li>
   </ul>
-  <aside class="notes"><p>The router's intent labels are themselves a classifier: spot-check them, or the weights inherit its errors. Whole weeks matter because Friday traffic is lighter and differs in mix. The same shares sized the officers' review load in Lab 2.4.</p></aside>
+  <aside class="notes"><p>Press 1: count over whole weeks. Press 2: recompute. Press 3: report both rates.</p><p>The router's intent labels are themselves a classifier: spot-check them, or the weights inherit its errors. Whole weeks matter because Friday traffic is lighter and differs in mix. The same shares sized the officers' review load in Lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO6">
@@ -470,26 +479,26 @@ lo, hi = K.percentile(reps, 2.5), K.percentile(reps, 97.5)</code></pre>
   <div class="kicker">Day 3 recap</div>
   <h2>Three things to keep from today</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Outcome and process</h4><p class="small mb0">Grade the state left behind and the rules kept on the way; report both.</p></div>
-    <div class="card c-cyan"><h4>Trials and pass^k</h4><p class="small mb0">Several trials within a budget; pass^k with an interval over tasks.</p></div>
-    <div class="card c-coral"><h4>Paired, then weighted</h4><p class="small mb0">Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.</p></div>
+    <div class="card c-teal frag"><h4>Outcome and process</h4><p class="small mb0">Grade the state left behind and the rules kept on the way; report both.</p></div>
+    <div class="card c-cyan frag"><h4>Trials and pass^k</h4><p class="small mb0">Several trials within a budget; pass^k with an interval over tasks.</p></div>
+    <div class="card c-coral frag"><h4>Paired, then weighted</h4><p class="small mb0">Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table to write the minimum effect of interest for their own capstone comparison now, before they have any results.</p></aside>
+  <aside class="notes"><p>Before each press, ask the room for the point. Press 1: outcome and process. Press 2: trials. Press 3: the comparison.</p><p>Ask each table to write the minimum effect of interest for their own capstone comparison now, before they have any results.</p></aside>
 </section>
 
 <section class="slide" id="next-ds-403" data-label="Going further">
   <div class="kicker">Going further</div>
-  <h2>DS-403 takes these statistics to release-decision depth</h2>
+  <h2>These statistics go further than this course does</h2>
   <div class="cols cols-2">
-    <div class="card c-purple"><h4>DS-403 · the shared course on evaluating AI systems</h4><p class="small mb0">Clustered and paired intervals, sizing an evaluation, correcting a grader's pass rate, release criteria and evaluation programmes.</p></div>
-    <div class="card c-cyan"><h4>Here, tomorrow</h4><p class="small mb0">A gate that protects the decision, and an online A/B test when offline gains may not reach applicants.</p></div>
+    <div class="card c-purple frag"><h4>Further study</h4><p class="small mb0">Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria.</p><p class="xsmall muted mb0">More depth: DS-403.</p></div>
+    <div class="card c-cyan frag"><h4>Here, tomorrow</h4><p class="small mb0">A check that protects the decision on every change, and a test with live applicants.</p></div>
   </div>
-  <aside class="notes"><p>DS-403 lists AE-303 as its prerequisite on the AI Engineering path: the bootstrap over tasks, the paired comparison and the grader's validity are what it assumes. Do not go into clustering or power here; point to DS-403 for those.</p></aside>
+  <aside class="notes"><p>Press 1: what lies beyond this course. Press 2: tomorrow.</p><p>Do not go into clustered intervals or power here; depth is in DS-403.</p></aside>
 </section>
 
 <section class="slide dark" id="tomorrow-gate" data-label="Tomorrow">
   <div class="kicker">Tomorrow · Day 4</div>
-  <h2>Gate the release: freeze the golden set, block regressions, watch the live service</h2>
-  <p class="lead">A versioned golden set without leaks, a CI gate that fails on purpose when prompt v3 drops two lines, three online signals with a review queue, and an online A/B test that puts B's offline gain to the test with applicants.</p>
+  <h2>Gate the release: freeze the questions, stop harmful changes, watch the live service</h2>
+  <p class="lead">A golden set that cannot change silently, a check in CI that fails on purpose when prompt v3 drops two lines, three daily measures of the live service, and a test of B's gain with real applicants.</p>
   <aside class="notes"><p>Ask participants to bring the application they are considering for the capstone; Lab 4.4 ends with choosing and planning it.</p></aside>
 </section>
