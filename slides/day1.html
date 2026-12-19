@@ -75,17 +75,17 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
   <aside class="notes"><p>Two minutes: a refresher, not a lesson. Before each press, name the idea and ask someone to say it in their own words; then show the line. Press 1: token. Press 2: system prompt. Press 3: retrieval. Press 4: grounded.</p><p>If the room is unsure of a line, the line is all this course needs; depth is in AE-203. Then show one reply of the assistant: a JSON object with an answer, its citations, the language and a handoff flag. The checks of Day 2 read those four fields. Later ideas that the course assumes come back as a one-line recap where they are first needed.</p></aside>
 </section>
 
-<section class="slide" id="same-question-three-replies" data-lo="LO1" data-label="Variation">
+<section class="slide" id="same-question-three-replies" data-lo="LO1" data-label="Repeat">
   <div class="kicker">One question, asked three times</div>
   <h2>Ask the same question three times: do you get one answer?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Applicant</span><span class="ar">ما المستندات المطلوبة لرخصة مقهى؟</span></div>
-    <div class="msg ai bad frag"><span class="who">Trial 0</span>For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.</div>
-    <div class="msg ai good frag"><span class="who">Trial 1</span><span class="ar">تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.</span></div>
-    <div class="msg ai bad frag"><span class="who">Trial 2</span>For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.</div>
+    <div class="msg ai bad frag"><span class="who">Run 1</span>For a cafe you need: commercial registration, lease contract, civil defence certificate, staff health certificates.</div>
+    <div class="msg ai good frag"><span class="who">Run 2</span><span class="ar">تحتاج لرخصة مقهى: السجل التجاري، عقد الإيجار، شهادة الدفاع المدني، الشهادات الصحية للعاملين.</span></div>
+    <div class="msg ai bad frag"><span class="who">Run 3</span>For a cafe you need: … staff health certificates. Your licence is guaranteed to be approved.</div>
   </div>
   <p class="small mt frag">One passing run proves little. Measure how often a reply is right.</p>
-  <aside class="notes"><p>Lab 1.1, input D003. The question is on the slide from the start (which documents do I need for a cafe licence?). Ask: "Will three runs give one answer?" Press 1: the first run, in English. Press 2: the second, right. Ask: "If you had tested only this one, what would you have shipped?" Press 3: the third, with a promise. Press 4: what follows for testing.</p><p>An Arabic question. Trial 0 answers in English, trial 1 is right, trial 2 adds a promise the policy does not make. The stand-in samples a failure per trial, as a model samples tokens.</p></aside>
+  <aside class="notes"><p>Lab 1.1, input D003. The question is on the slide from the start (which documents do I need for a cafe licence?). Ask the heading's question, and what could differ between the replies. Press 1: the first run, in English. Press 2: the second, right. Ask: "If you had tested only this one, what would you have shipped?" Press 3: the third, with a promise. Press 4: what follows for testing.</p><p>An Arabic question. Run 1 answers in English, run 2 is right, run 3 adds a promise the policy does not make. In Lab 1.1 the same runs are trials 0, 1 and 2. The stand-in samples a failure per trial, as a model samples tokens.</p></aside>
 </section>
 
 <section class="slide" id="intent-and-behaviour" data-lo="LO1" data-label="Intent and behaviour">
@@ -100,7 +100,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
   </table>
   <p class="small mt frag">Six of 20 replies had a problem, every one against a line the prompt already contains.</p>
   <p class="small frag">Each row shows a <dfn>failure mode</dfn>: one way the assistant goes wrong, which you can name and count.</p>
-  <aside class="notes"><p>Ask: "Which of these four lines will the assistant break?" Press 1: what 20 replies showed, row by row. Press 2: the count. Press 3: the name for a row, failure mode.</p><p>From the Lab 1.1 run on the stand-in: D003 wrong language, D004 and D010 not JSON, D014 and D020 a phone number, D013 a promise. The point is not that the prompt is badly written: instructions are intent, and a model follows them most of the time. Evaluation measures "most of the time".</p></aside>
+  <aside class="notes"><p>Ask: "In 20 replies, how often will each of these lines be broken?" Press 1: what 20 replies showed, row by row. Press 2: the count. Press 3: the name for a row, failure mode.</p><p>From the Lab 1.1 run on the stand-in: D003 wrong language, D004 and D010 not JSON, D014 and D020 a phone number, D013 a promise. The point is not that the prompt is badly written: instructions are intent, and a model follows them most of the time. Evaluation measures "most of the time".</p></aside>
 </section>
 
 <section class="slide" id="benchmark-or-application" data-lo="LO1" data-label="Benchmarks">
@@ -113,7 +113,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <tr><td>Criteria</td><td class="frag" data-frag="b">The benchmark's</td><td class="frag" data-frag="a">The failure modes you find by reading replies</td></tr>
     <tr><td>Covers</td><td class="frag" data-frag="b">The model</td><td class="frag" data-frag="a">Model, prompt, retrieval, tools, parsing</td></tr>
   </table>
-  <aside class="notes"><p>Press 1: the benchmark column. Press 2: the application column. Ask after press 1: "Which of these four answers would change for our office?"</p><p>A benchmark is useful for choosing which models to try. It cannot tell you whether LP-07's fees come out right, because nothing in it knows LP-07. The application evaluation tests the whole system: a perfect model behind a retriever that returns the superseded circular still quotes the wrong fee.</p></aside>
+  <aside class="notes"><p>Press 1: the benchmark column. Press 2: the application column. Ask between the two: "What would our office write in each row?"</p><p>A benchmark is useful for choosing which models to try. It cannot tell you whether LP-07's fees come out right, because nothing in it knows LP-07. The application evaluation tests the whole system: a perfect model behind a retriever that returns the superseded circular still quotes the wrong fee.</p></aside>
 </section>
 
 <section class="slide" id="leaderboard-limits" data-lo="LO1" data-label="Leaderboards">
@@ -126,7 +126,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <li class="frag" data-frag="b">Your <b>pipeline</b>: retrieval, prompt, parsing, tools, all around the model.</li>
     <li class="frag">Your <b>costs</b>: tokens, waiting time and calls per completed task.</li>
   </ul>
-  <aside class="notes"><p>Ask: "What does our office need that a leaderboard never tested?" Press 1: languages and documents. Press 2: rules and pipeline. Press 3: costs.</p><p>The stretch of Lab 1.1 asks for one leaderboard claim that the 20 replies cannot confirm. Keep it practical: a leaderboard is a shortlist, not evidence for a release. The head of licensing will ask "is it good enough for our applicants", and only your own evaluation answers that.</p></aside>
+  <aside class="notes"><p>Ask: "Name one thing an applicant will send us that no leaderboard has tested." Press 1: languages and documents. Press 2: rules and pipeline. Press 3: costs.</p><p>The stretch of Lab 1.1 asks for one leaderboard claim that the 20 replies cannot confirm. Keep it practical: a leaderboard is a shortlist, not evidence for a release. The head of licensing will ask "is it good enough for our applicants", and only your own evaluation answers that.</p></aside>
 </section>
 
 <section class="slide" id="three-instruments" data-lo="LO1" data-label="Instruments">
@@ -153,7 +153,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
 
 <section class="slide" id="eval-driven-loop" data-lo="LO1" data-label="The loop">
   <div class="kicker">How the work runs</div>
-  <h2>Read, measure, change, and let the measurement decide</h2>
+  <h2>What comes after reading the replies?</h2>
   <div class="flow">
     <div class="step c-teal"><b>Analyse</b>Read replies; name failure modes</div>
     <div class="arrow frag" data-frag="s2">→</div>
@@ -164,7 +164,7 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     <div class="step c-coral frag" data-frag="s4"><b>Gate</b>Ship only if the most harmful modes did not get worse</div>
   </div>
   <p class="small mt frag">This loop is <dfn>evaluation-driven development</dfn>. The checks are the specification: a change is done when they pass, not when it looks right.</p>
-  <aside class="notes"><p>Analyse is on the slide. Ask before each press: "What comes next?" Press 1: measure. Press 2: change. Press 3: gate. Press 4: the name of the loop, and what makes a change done.</p><p>Map the loop onto the days: Day 1 analyse, Day 2 measure, Day 3 compare changes, Day 4 gate. The idea to keep is the order: error analysis before metrics. Teams that start from a generic metric ("helpfulness 4.2") measure something nobody asked for.</p></aside>
+  <aside class="notes"><p>Analyse is on the slide. Ask the heading's question, then before each press: "And after that?" Press 1: measure. Press 2: change. Press 3: gate. Press 4: the name of the loop, and what makes a change done.</p><p>Map the loop onto the days: Day 1 analyse, Day 2 measure, Day 3 compare changes, Day 4 gate. The idea to keep is the order: error analysis before metrics. Teams that start from a generic metric ("helpfulness 4.2") measure something nobody asked for.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO1">
@@ -180,11 +180,11 @@ uv run jupyter lab   # open 00_setup_check.ipynb</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> A leaderboard measures a model on someone else's tasks; the stale fee, the wrong language and the disclosed phone are properties of the assistant as a system.</div>
   </div>
-  <aside class="notes"><p>Answer: C. If the room picks B, point back to the stale-fee reply: the model quoted what retrieval gave it. If D, ask which benchmark contains the office's fee table.</p></aside>
+  <aside class="notes"><p>Answer: C. If the room picks B, point back to the case slide: LP-02 is superseded by LP-07. If retrieval hands over LP-02, the strongest model can still quote the old fee. If D, ask which benchmark contains the office's fee table.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
-  <aside class="notes"><p>Walk the room. Typical problems: reading only the English replies; writing categories ("hallucination") instead of what happened ("asked for a bank guarantee"); forgetting to check the language. AI policy for the labs: the course assistant hints one step at a time and does not write the notes. Stand-in users all see the same 7 problems in 20; live users will differ, which is the point of task 3.</p></aside>
+  <aside class="notes"><p>Walk the room. Typical problems: reading only the English replies; writing categories ("hallucination") instead of what happened ("asked for a bank guarantee"); forgetting to check the language. AI policy for the labs: the course assistant hints one step at a time and does not write the notes. Stand-in users all see the same 6 problems in 20; live users will differ, which is the point of task 3.</p></aside>
 </section>
 
 <!-- Session 2 -->
@@ -253,7 +253,7 @@ with tracer.span("parse") as s:
     <div class="card c-coral frag"><h4>Failure-seeking</h4><p class="small mb0">Low ratings, slow replies, handoffs to an officer. Finds failures fast, but skews the counts.</p></div>
   </div>
   <div class="callout warn mt frag"><b>Counts need an honest sample.</b> Read failure-seeking samples to find modes; count modes on a random or stratified one.</div>
-  <aside class="notes"><p>Ask: "You can read 50 of 100 replies. Which 50?" Press 1: random. Press 2: stratified, so every group is seen. Press 3: failure-seeking. Press 4: which sample may be counted.</p><p>Error analysis guides recommend reading about 100 diverse traces and continuing until new ones stop revealing failures. A sample drawn only from thumbs-down replies finds failures quickly but cannot give their frequency. Sources: hamel.dev/blog/posts/evals-faq/.</p></aside>
+  <aside class="notes"><p>Ask: "You read 50 of 100 replies, picked at random. What could you miss?" Press 1: random. Press 2: stratified, so every group is seen. Press 3: failure-seeking. Press 4: which sample may be counted.</p><p>Error analysis guides recommend reading about 100 diverse traces and continuing until new ones stop revealing failures. A sample drawn only from thumbs-down replies finds failures quickly but cannot give their frequency. Sources: hamel.dev/blog/posts/evals-faq/.</p></aside>
 </section>
 
 <section class="slide" id="stratify-by-language" data-lo="LO2" data-label="By language">
@@ -321,7 +321,7 @@ with tracer.span("parse") as s:
     <div class="card c-teal"><h4>The question to ask</h4><p class="small mb0">Would the licensing officer send this reply to the applicant as it is?</p></div>
     <div class="card c-coral frag"><h4>Why not a score from 1 to 5</h4><p class="small mb0">Readers disagree on 3 against 4, drift to the middle, and need more samples to see a change.</p></div>
   </div>
-  <aside class="notes"><p>The coding guide is the office's written rules for reading traces; it is in Lab 1.3. Ask: "Would a score from 1 to 5 tell us more?" Press 1: why not.</p><p>Binary judgements force a decision and are faster to make and to agree on; detail goes into the note. If someone wants gradations, split the criterion into several binary checks ("cites the document in force", "quotes the right fee"). Source: hamel.dev/blog/posts/evals-faq/ (binary versus Likert).</p></aside>
+  <aside class="notes"><p>The coding guide is the office's written rules for reading traces; it is in Lab 1.3. Ask: "What goes wrong with a score from 1 to 5?" Press 1: why not.</p><p>Binary judgements force a decision and are faster to make and to agree on; detail goes into the note. If someone wants gradations, split the criterion into several binary checks ("cites the document in force", "quotes the right fee"). Source: hamel.dev/blog/posts/evals-faq/ (binary versus Likert).</p></aside>
 </section>
 
 <section class="slide" id="first-failure-upstream" data-lo="LO2" data-label="First failure">
@@ -349,7 +349,7 @@ with tracer.span("parse") as s:
     <div class="card c-coral"><h4>Too early to be useful</h4><p class="small mb0">"<dfn data-term="hallucination|hallucinations">hallucination</dfn>" (a claim the model made up) · "bad answer" · "grounding issue"</p></div>
     <div class="card c-teal frag"><h4>Notes that lead somewhere</h4><p class="small mb0">"quoted the 2025 fee from LP-02" · "asked for a bank guarantee" · "answered in English to an Arabic question"</p></div>
   </div>
-  <aside class="notes"><p>Ask: "A colleague writes only 'hallucination'. What would you fix?" Press 1: three notes that each point at a fix.</p><p>A category chosen too early hides differences: "hallucination" covers an invented document and a wrong fee, which have different fixes. Notes in plain words can be merged later; categories cannot be split without re-reading.</p></aside>
+  <aside class="notes"><p>Ask: "Remember the signage reply that quoted SAR 500. What note would you write for it?" Press 1: three notes that each point at a fix.</p><p>A category chosen too early hides differences: "hallucination" covers an invented document and a wrong fee, which have different fixes. Notes in plain words can be merged later; categories cannot be split without re-reading.</p></aside>
 </section>
 
 <section class="slide" id="domain-expert-codes" data-lo="LO2" data-label="Who codes">
@@ -360,7 +360,7 @@ with tracer.span("parse") as s:
     <li class="frag">An engineer codes format and citations well and misses policy errors.</li>
     <li class="frag">The best pair: the officer codes, the engineer builds the viewer that makes coding fast.</li>
   </ul>
-  <aside class="notes"><p>Ask: "Which failures would an engineer walk past?" Press 1: what the officer knows. Press 2: what the engineer misses. Press 3: how the two work together.</p><p>In the lab the participants code, playing the licensing officer with the policy documents open. Raise the cost question: 50 traces at about 30 seconds each is under half an hour of an expert's time, and it tells you which checks to build. That is cheap compared with building the wrong suite.</p></aside>
+  <aside class="notes"><p>Ask for one rule from the office's policy documents that an engineer would probably not know. Press 1: what the officer knows. Press 2: what the engineer misses. Press 3: how the two work together.</p><p>In the lab the participants code, playing the licensing officer with the policy documents open. Raise the cost question: 50 traces at about 30 seconds each is under half an hour of an expert's time, and it tells you which checks to build. That is cheap compared with building the wrong suite.</p></aside>
 </section>
 
 <section class="slide" id="agreement-recall" data-lo="LO2" data-label="Agreement">
@@ -389,7 +389,7 @@ with tracer.span("parse") as s:
     <tr><td>TR-078</td><td>fail / pass</td><td class="frag">A promise of approval or of a date is a fail, even when meant kindly</td></tr>
     <tr><td>TR-015</td><td>pass / fail</td><td class="frag">A polite, correct refusal that only sounds firm is a pass</td></tr>
   </table>
-  <aside class="notes"><p>Lab 1.3, task 4. For each row, ask: "Which rule would settle it?" Press 1 to 3: the rule added to the guide, one row at a time.</p><p>The neighbour passed wrong-language and promise replies and failed some polite refusals as "pushy". These are exactly the subtle modes a model grader will need on Day 2. People refine their criteria while they grade; that is expected, and is why the guide is versioned. Source: Shankar et al., Who Validates the Validators? (arxiv.org/abs/2404.12272).</p></aside>
+  <aside class="notes"><p>Lab 1.3, task 4. The room sees only trace numbers, so describe each one: TR-060 has the right content in the wrong language, TR-078 a kindly meant promise, TR-015 a firm but correct refusal. For each row, ask: "Which rule would settle it?" Press 1 to 3: the rule added to the guide, one row at a time.</p><p>The neighbour passed wrong-language and promise replies and failed some polite refusals as "pushy". These are exactly the subtle modes a model grader will need on Day 2. People refine their criteria while they grade; that is expected, and is why the guide is versioned. Source: Shankar et al., Who Validates the Validators? (arxiv.org/abs/2404.12272).</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO2">
@@ -467,7 +467,7 @@ with tracer.span("parse") as s:
     <div class="row frag" data-frag="b"><span>all 100</span><div class="bar c-teal" style="--w:100%"></div><span class="val">9</span></div>
   </div>
   <p class="small mt frag">The last 30 traces added no mode: the taxonomy is <dfn data-term="saturated|saturation">saturated</dfn> for this sample, not for every future input.</p>
-  <aside class="notes"><p>Ask: "Ten traces showed two modes. How many will a hundred show?" Press 1: after 20 and 40. Press 2: after 70 and 100. Press 3: the name for a curve that has gone flat.</p><p>Saturation is a term from qualitative research: keep reviewing until new reviews stop revealing failure modes; guides suggest at least 100 traces. A new activity, a new channel or a model change can bring new modes, so error analysis is repeated, not done once. Source: hamel.dev/blog/posts/evals-faq/.</p></aside>
+  <aside class="notes"><p>Ask: "Ten traces showed two modes. After how many traces had we seen all nine?" Press 1: after 20 and 40. Press 2: after 70, all nine, and after 100. Press 3: the name for a curve that has gone flat.</p><p>Saturation is a term from qualitative research: keep reviewing until new reviews stop revealing failure modes; guides suggest at least 100 traces. A new activity, a new channel or a model change can bring new modes, so error analysis is repeated, not done once. Source: hamel.dev/blog/posts/evals-faq/.</p></aside>
 </section>
 
 <section class="slide" id="frequency-times-severity" data-lo="LO2" data-label="Priority">
@@ -509,7 +509,7 @@ with tracer.span("parse") as s:
     <div class="arrow frag" data-frag="s4">→</div>
     <div class="step c-coral frag" data-frag="s4"><b>Rate</b>pass rate per mode, by language</div>
   </div>
-  <aside class="notes"><p>The mode is on the slide. Ask: "What turns a name into something a program can check?" Press 1: its definition. Press 2: its check. Press 3: its rate.</p><p>Bridge to Day 2: each mode gets one of the three instruments of Session 1. Format, contact, language, citations and the fee: code. Over-promising: a model grader. Ask participants to keep their own taxonomy.json; Day 2 starts from the reference taxonomy so everyone is on the same page.</p></aside>
+  <aside class="notes"><p>The mode is on the slide. Press 1: its definition. Ask: "How would a program check that?" Press 2: its check. Press 3: its rate.</p><p>Bridge to Day 2: each mode gets one of the three instruments of Session 1. Format, contact, language, citations and the fee: code. Over-promising: a model grader. Ask participants to keep their own taxonomy.json; Day 2 starts from the reference taxonomy so everyone is on the same page.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-4" data-lo="LO2">

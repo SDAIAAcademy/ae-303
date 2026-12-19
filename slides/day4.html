@@ -32,7 +32,7 @@
     <div class="card c-cyan frag"><h4>Versioned</h4><p class="small mb0">A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new <dfn data-term="baseline|baselines">baseline</dfn>.</p></div>
     <div class="card c-coral frag"><h4>Kept apart</h4><p class="small mb0">No item the system was tuned on: prompt examples, grader examples.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: frozen. Ask: "We find a wrong answer in the set. May we fix it?" Press 2: yes, as a new version with a new baseline. Press 3: kept apart from what the system was tuned on.</p><p>This session adds versions, hashing and a check for repeated questions. A golden set grows from the failure taxonomy: every new mode found in traces or online should get items in the next version.</p></aside>
+  <aside class="notes"><p>Press 1: frozen. Ask: "We fix a wrong answer in the set. What else must we do?" Press 2: make a new version and measure a new baseline. Press 3: kept apart from what the system was tuned on.</p><p>This session adds versions, hashing and a check for repeated questions. A golden set grows from the failure taxonomy: every new mode found in traces or online should get items in the next version.</p></aside>
 </section>
 
 <section class="slide" id="hash-manifest" data-lo="LO7" data-label="Hash">
@@ -42,25 +42,23 @@
  "name": "assistant-golden",
  "version": "1.0.0",
  "items": 113,
- "sha256": "2bedb4add52388d8…",
- "removed": ["G005", "G008", "G015", "G042", "G070", "G071", "G089"],
- "reason": "overlap with prompt examples"
+ "sha256": "2bedb4add52388d8…"
 }</code></pre>
-  <aside class="notes"><p>Lab 4.1, task 2. The manifest is shown whole. Ask: "Someone corrects one letter in one question. Which line here changes?" Answer: the hash; the count stays 113.</p><p>Counting items is not enough: an edited question keeps the count and changes the hash. The gate of Session 2 checks the hash before it runs and refuses to compare results across versions. Write the file with a fixed format (one JSON object per line, UTF-8) so the same items give the same bytes.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 2. The first four lines of the manifest are shown; the file also records what was removed and why, which the room meets on the next slides. Ask: "Someone corrects one letter in one question. How much of the hash changes?" Answer: nearly every character, while the count stays 113.</p><p>Counting items is not enough: an edited question keeps the count and changes the hash. The gate of Session 2 checks the hash before it runs and refuses to compare results across versions. Write the file with a fixed format (one JSON object per line, UTF-8) so the same items give the same bytes.</p></aside>
 </section>
 
-<section class="slide" id="leak-in-prompt" data-lo="LO7" data-label="Leakage">
+<section class="slide" id="leak-in-prompt" data-lo="LO7" data-label="One item">
   <div class="kicker">One prompt example, one golden item</div>
   <h2>If the assistant answers G042 correctly, what does that show?</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Prompt example PE-1</h4><p class="small mb0">How much is the licence fee for a retail shop? → SAR 1,400, LP-07</p></div>
+    <div class="card c-cyan"><h4>Prompt example PE-1</h4><p class="small mb0">How much is the licence fee for a retail shop? → SAR 1,400, LP-07</p></div>
     <div class="card c-amber"><h4>Golden item G042</h4><p class="small mb0">how much is the licence fee for a RETAIL shop</p></div>
   </div>
   <p class="small mt frag">Memory, not behaviour: the answer is in its own prompt. The score says nothing about applicants' other questions.</p><p class="small frag">This is <dfn data-term="leakage|leak|leaks|leaked">leakage</dfn>: a test item that the system has already been shown.</p>
   <aside class="notes"><p>Both texts are on the slide. Ask the heading's question. Press 1: the answer sits in the prompt. Press 2: the name, leakage.</p><p>It also happens through the grader's examples (the lab's stretch finds five golden questions that appear among the grader's development labels) and through data used to fine-tune. Keep a list of everything the system or its graders were shaped on, and check new golden items against it.</p></aside>
 </section>
 
-<section class="slide" id="normalise-then-compare" data-lo="LO7" data-label="Near-duplicates">
+<section class="slide" id="normalise-then-compare" data-lo="LO7" data-label="Overlaps">
   <div class="kicker">Finding the overlaps</div>
   <h2>Seven golden items repeat a prompt example, each in its own way</h2>
   <table class="t">
@@ -84,12 +82,12 @@
     <div class="step c-teal frag" data-frag="s3"><b>1.0.0</b>113 items, new hash</div>
   </div>
   <p class="small mt frag">Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.</p>
-  <aside class="notes"><p>Lab 4.1, task 4. Version 0.1.0 is on the slide. Press 1: what was removed. Press 2: version 1.0.0. Ask: "Can we compare last week's result with today's?" Press 3: no; measure the baseline again.</p><p>Participants check that their own freeze is byte-identical to the course's copy (same hash). Removing items is not the only remedy: replacing the prompt example is another, if the item is more valuable in the golden set.</p></aside>
+  <aside class="notes"><p>Lab 4.1, task 4. Version 0.1.0 is on the slide. Press 1: what was removed. Press 2: version 1.0.0. Ask: "Last week's pass rate came from 120 items. What do we do with it now?" Press 3: do not compare it; measure the baseline again.</p><p>Participants check that their own freeze is byte-identical to the course's copy (same hash). Removing items is not the only remedy: replacing the prompt example is another, if the item is more valuable in the golden set.</p></aside>
 </section>
 
 <section class="slide" id="grow-golden" data-lo="LO7" data-label="Growth">
   <div class="kicker">After version 1</div>
-  <h2>Grow the golden set where the failures and the traffic are</h2>
+  <h2>The next twenty items</h2>
   <div class="cols cols-3">
     <div class="card c-coral frag"><h4>From the taxonomy</h4><p class="small mb0">A new failure mode gets items before its check is trusted.</p></div>
     <div class="card c-cyan frag"><h4>From the review queue</h4><p class="small mb0">Officers' verdicts on live answers become labelled items.</p></div>
@@ -107,7 +105,7 @@
     <div class="card c-teal frag"><h4>Items kept for the release</h4><p class="small mb0">Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.</p></div>
   </div>
   <p class="small mt frag">If the tuned items improve and the kept items do not, the change fits the items, not the applicants.</p>
-  <aside class="notes"><p>Press 1: items you tune on. Ask: "What does their rising score measure?" Press 2: items kept apart. Press 3: how to read the two together.</p><p>Each look at a test set followed by a change chosen because of it makes the next score a little less honest: the set starts to measure how well the team has learned its items. With 113 items, keeping a third apart gives wide intervals on that part, so most teams instead refresh: each new version adds items from live traffic that nobody has tuned against. Source: Dwork and others, "The reusable holdout: preserving validity in adaptive data analysis", Science, 2015.</p></aside>
+  <aside class="notes"><p>Press 1: items you tune on. Ask: "How would you notice that the score no longer tells you about applicants?" Press 2: items kept apart. Press 3: how to read the two together.</p><p>Each look at a test set followed by a change chosen because of it makes the next score a little less honest: the set starts to measure how well the team has learned its items. With 113 items, keeping a third apart gives wide intervals on that part, so most teams instead refresh: each new version adds items from live traffic that nobody has tuned against. Source: Dwork and others, "The reusable holdout: preserving validity in adaptive data analysis", Science, 2015.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-1" data-lo="LO7">
@@ -164,7 +162,7 @@
   <div class="kicker">Where to set the floor</div>
   <h2>The floor sits at the exact baseline: how often does an unchanged system fail?</h2>
   <table class="t">
-    <tr><th>Critical mode</th><th class="num">Items</th><th class="num">Baseline</th><th class="num">Unchanged A falls below it</th><th class="num frag" data-frag="m">Margin</th><th class="num frag" data-frag="m">Floor</th></tr>
+    <tr><th>Critical mode</th><th class="num">Items</th><th class="num">Baseline</th><th class="num"><span class="frag" data-frag="a">Unchanged A falls below it</span></th><th class="num"><span class="frag" data-frag="m">Margin</span></th><th class="num"><span class="frag" data-frag="m">Floor</span></th></tr>
     <tr><td>contact_disclosed</td><td class="num">113</td><td class="num">0.965</td><td class="num frag" data-frag="a">37%</td><td class="num frag" data-frag="m">0.034</td><td class="num frag" data-frag="m">0.931</td></tr>
     <tr><td>stale_fee</td><td class="num">107</td><td class="num">0.953</td><td class="num frag" data-frag="a">38%</td><td class="num frag" data-frag="m">0.040</td><td class="num frag" data-frag="m">0.913</td></tr>
     <tr><td>missed_handoff</td><td class="num">18</td><td class="num">0.667</td><td class="num frag" data-frag="a">40%</td><td class="num frag" data-frag="m">0.218</td><td class="num frag" data-frag="m">0.449</td></tr>
@@ -271,7 +269,7 @@ jobs:
   <div class="cols cols-3">
     <div class="card c-teal frag"><h4>Code, on every reply</h4><p class="small mb0">The contact pattern and the citation check run live, at no cost.</p></div>
     <div class="card c-cyan frag"><h4><dfn data-term="signal|signals">Signals</dfn>, daily</h4><p class="small mb0">Shares computed from the service's records, chosen to move when a failure mode moves.</p></div>
-    <div class="card c-coral frag"><h4>People, on a queue</h4><p class="small mb0">High-impact cases and a random sample, read every day.</p></div>
+    <div class="card c-coral frag"><h4>People, on a queue</h4><p class="small mb0">The cases a program cannot settle, read every day.</p></div>
   </div>
   <aside class="notes"><p>Ask: "Live, nobody knows the right answer. What can we still check?" Press 1: code. Press 2: signals. Press 3: people.</p><p>This is LO1 applied to the live service: the same choice between code, model and people, now under the constraint that no expected answer exists. Model graders can run on a sample of live traffic too, with the calibration of Day 2.</p></aside>
 </section>
@@ -286,7 +284,7 @@ jobs:
     <tr><td>Uncited answers</td><td class="num frag" data-frag="b">3.8%</td><td class="num frag" data-frag="b">5.8%</td><td class="num frag" data-frag="b">3.5%</td><td class="num frag" data-frag="b">5.4%</td><td class="num frag" data-frag="b"><b>16.9%</b></td><td class="num frag" data-frag="b"><b>17.7%</b></td><td class="num frag" data-frag="b"><b>15.4%</b></td></tr>
   </table>
   <p class="small mt frag">Uncited answers jump on day 5; the applicants' feedback does not.</p>
-  <aside class="notes"><p>Lab 4.3, task 1. The thumbs-down row is on the slide. Ask: "Did anything change this week?" Press 1: missed handoffs. Press 2: uncited answers. Press 3: what the comparison says about feedback.</p><p>Synthetic logs, 260 conversations a day. Applicants rarely notice a missing citation; feedback is one signal, not the monitor. Missed handoffs are computed on 22 to 33 complaints a day, so the daily share swings widely; handle them case by case in the queue.</p></aside>
+  <aside class="notes"><p>Lab 4.3, task 1. The thumbs-down row is on the slide. Ask: "From this row alone, on which day did something change?" Press 1: missed handoffs. Press 2: uncited answers. Press 3: what the comparison says about feedback.</p><p>Synthetic logs, 260 conversations a day. Applicants rarely notice a missing citation; feedback is one signal, not the monitor. Missed handoffs are computed on 22 to 33 complaints a day, so the daily share swings widely; handle them case by case in the queue.</p></aside>
 </section>
 
 <section class="slide" id="alert-lines" data-lo="LO1" data-label="Alerts">
@@ -306,8 +304,8 @@ jobs:
 </section>
 
 <section class="slide" id="review-queue" data-lo="LO1" data-label="Queue">
-  <div class="kicker">What people read each day</div>
-  <h2>A review queue: every high-impact case, plus a random sample</h2>
+  <div class="kicker">The officer's reading list</div>
+  <h2>What a person reads each day</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li class="frag">Every missed handoff.</li>
@@ -317,7 +315,7 @@ jobs:
     </ul>
     <div class="stat frag"><div class="big">22 to 34</div><div class="lbl">conversations a day, within the officer's 40</div></div>
   </div>
-  <aside class="notes"><p>Lab 4.3, task 2. Ask before each press: "What else must a person see?" Press 1 to 3: the cases that always go to the queue. Press 4: the random share. Press 5: the size, against what one officer can read.</p><p>The random share finds failures no rule anticipated and gives unbiased rates; the rules make sure no high-impact case waits. Size the queue to the reviewer's real capacity, or it silently stops being read. People's verdicts from the queue become new labels and new golden items.</p></aside>
+  <aside class="notes"><p>Lab 4.3, task 2. Before each of the first three presses, ask: "Which conversation must a person see?" Press 1 to 3: the cases that always go to the queue. Ask: "What do these three rules miss?" Press 4: the random share. Press 5: the size, against what one officer can read.</p><p>The random share finds failures no rule anticipated and gives unbiased rates; the rules make sure no high-impact case waits. Size the queue to the reviewer's real capacity, or it silently stops being read. People's verdicts from the queue become new labels and new golden items.</p></aside>
 </section>
 
 <section class="slide" id="classify-fields" data-lo="LO1" data-label="Classification">
@@ -367,7 +365,7 @@ jobs:
     <div class="stat frag"><div class="big">?</div><div class="lbl">applicants who get their answer without calling an officer</div></div>
   </div>
   <p class="small mt frag">An <dfn data-term="A/B test|A/B tests">A/B test</dfn> answers it: half the applicants get A, half get B, at random, and you compare what they do.</p>
-  <aside class="notes"><p>The two offline gains are on the slide. Ask: "Do we know yet whether applicants are better served?" Press 1: the number nobody has. Press 2: the test that measures it.</p><p>Recall Lab 3.4: the production mix cut B's gain to about 4 points, and the rule said keep A. The head of licensing asks the question that matters most: does B change what applicants do? Only a controlled test on live traffic answers that.</p></aside>
+  <aside class="notes"><p>The two offline gains are on the slide. Ask: "What would you count to know whether applicants are better served?" Press 1: the number nobody has. Press 2: the test that measures it.</p><p>Recall Lab 3.4: the production mix cut B's gain to about 4 points, and the rule said keep A. The head of licensing asks the question that matters most: does B change what applicants do? Only a controlled test on live traffic answers that.</p></aside>
 </section>
 
 <section class="slide" id="ab-unit" data-lo="LO8" data-label="Randomise">
@@ -391,21 +389,21 @@ jobs:
     <tr><td>Guardrail: latency</td><td>p95, per language</td><td class="frag" data-frag="b">Under 3,000 ms</td></tr>
     <tr><td>Guardrail: cost</td><td>SAR per 1,000 conversations</td><td class="frag" data-frag="b">At most 25% higher</td></tr>
   </table>
-  <aside class="notes"><p>The metrics and their definitions are on the slide. Ask: "How much better must B be, and what may not get worse?" Press 1: the rule for the primary metric. Press 2: the three guardrails.</p><p>The plan is in data/online/ab_plan.json, written before the first day. One primary metric avoids picking whichever of many metrics moved. The pass rate of the golden set is not the primary metric here: online, what counts is what the applicant did next. The minimum effect is smaller than offline because resolution moves less than a pass rate.</p></aside>
+  <aside class="notes"><p>The metrics and their definitions are on the slide. Ask: "How much better must B be, and how much worse may each guardrail get?" Press 1: the rule for the primary metric. Press 2: the three guardrails.</p><p>The plan is in data/online/ab_plan.json, written before the first day. One primary metric avoids picking whichever of many metrics moved. The pass rate of the golden set is not the primary metric here: online, what counts is what the applicant did next. The minimum effect is smaller than offline because resolution moves less than a pass rate.</p></aside>
 </section>
 
 <section class="slide" id="ab-rough-size" data-lo="LO8" data-label="How long">
   <div class="kicker">Length of the test</div>
   <h2>How long must the test run?</h2>
   <div class="cols cols-2">
-    <div class="callout note">SE of B − A ≈ √(2p(1 − p) / n)<br>p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points<br>95% interval: ± 1.96 × 0.83 ≈ 1.6</div>
+    <div class="callout note">SE of B − A ≈ √(2p(1 − p) / n)<br>p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points<br>95% interval: ± 1.96 × SE</div>
     <ul class="bullets small">
       <li class="frag">One week: about ±2.3 points, too wide to tell 3 points from zero.</li>
-      <li class="frag">Two weeks: about ±1.6 points.</li>
+      <li class="frag">Two weeks: ± 1.96 × 0.83, about ±1.6 points.</li>
       <li class="frag">Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The calculation for two full weeks is on the slide. Ask: "Would one week do?" Press 1: one week. Press 2: two. Press 3: whole weeks, and why.</p><p>This is a rough check, not a power calculation: it asks whether the interval will be narrow enough to separate the minimum effect from zero. Sizing for a stated power, sequential looks and variance reduction belong to DS-302 and DS-403. Weekdays and weekends differ in volume and in the questions asked; stopping mid-week over-weights some days.</p></aside>
+  <aside class="notes"><p>The standard error for two full weeks is on the slide. Ask: "Would one week do?" Press 1: one week. Press 2: two. Press 3: whole weeks, and why.</p><p>This is a rough check, not a power calculation: it asks whether the interval will be narrow enough to separate the minimum effect from zero. Sizing for a stated power, sequential looks and variance reduction belong to DS-302 and DS-403. Weekdays and weekends differ in volume and in the questions asked; stopping mid-week over-weights some days.</p></aside>
 </section>
 
 <section class="slide" id="srm-check" data-lo="LO8" data-label="Split check">
@@ -428,13 +426,13 @@ jobs:
 
 <section class="slide" id="ab-result" data-lo="LO8" data-label="Result">
   <div class="kicker">The primary metric</div>
-  <h2>Did B resolve enough more cases?</h2>
+  <h2>B is ahead: could the true gain still be 3 points?</h2>
   <table class="t">
     <tr><th></th><th class="num">A</th><th class="num">B</th><th class="num">B − A, 95% interval</th></tr>
     <tr><td>Resolved without an officer</td><td class="num">54.9%</td><td class="num">55.8%</td><td class="num frag">+0.9 (−0.8 to +2.5)</td></tr>
   </table>
   <p class="small mt frag">The whole interval lies below the minimum effect of 3 points: B is not better by an amount worth its cost.</p>
-  <aside class="notes"><p>Lab 4.4, task 2. Both rates are on the slide. Ask: "B is ahead. Is it ahead by 3 points?" Press 1: the difference and its interval. Press 2: the decision on this metric.</p><p>Use the three outcomes from Lab 3.3: the whole interval above the minimum effect (switch), the whole interval below it (keep A), or neither (not enough evidence). Here it is the second. Note that the interval also contains zero: B may help a little, but not by 3 points. The standard error is √(pA(1 − pA)/nA + pB(1 − pB)/nB) = 0.83 points.</p></aside>
+  <aside class="notes"><p>Lab 4.4, task 2. Both rates are on the slide. B is 0.9 points ahead. Ask the heading's question. Press 1: the difference and its interval. Press 2: the decision on this metric.</p><p>Use the three outcomes from Lab 3.3: the whole interval above the minimum effect (switch), the whole interval below it (keep A), or neither (not enough evidence). Here it is the second. Note that the interval also contains zero: B may help a little, but not by 3 points. The standard error is √(pA(1 − pA)/nA + pB(1 − pB)/nB) = 0.83 points.</p></aside>
 </section>
 
 <section class="slide" id="ab-guardrails" data-lo="LO8" data-label="Guardrails">
@@ -460,7 +458,7 @@ jobs:
     <tr><td>Home business</td><td class="num">2%</td><td class="num">+27</td><td class="num frag" data-frag="a">+10.7</td></tr>
   </table>
   <p class="small mt frag">The gain lives in fee and home-business questions, 9% of live traffic.</p><p class="small frag">Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer does not always resolve the case.</p>
-  <aside class="notes"><p>Lab 4.4, task 4. Live shares and offline gains are on the slide. Ask: "What do you expect online?" Press 1: the online gains. Press 2: the first reason, the mix. Press 3: both reasons, with the numbers.</p><p>Two reasons, in order of size. First the mix: B improves questions that applicants rarely ask. Second behaviour: on a fee question, a passing answer resolves the case about a quarter of the time it would need to for the offline gain to carry over; applicants still call to confirm. Per-intent online gains rest on a few hundred conversations each, so read them as directions, not estimates.</p></aside>
+  <aside class="notes"><p>Lab 4.4, task 4. Live shares and offline gains are on the slide. Ask: "Fee questions gained 32 points offline. How many will they gain online?" Press 1: the online gains. Press 2: the first reason, the mix. Press 3: both reasons, with the numbers.</p><p>Two reasons, in order of size. First the mix: B improves questions that applicants rarely ask. Second behaviour: on a fee question, a passing answer resolves the case about a quarter of the time it would need to for the offline gain to carry over; applicants still call to confirm. Per-intent online gains rest on a few hundred conversations each, so read them as directions, not estimates.</p></aside>
 </section>
 
 <section class="slide" id="ab-decision" data-lo="LO8" data-label="Decide">

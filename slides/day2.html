@@ -57,11 +57,11 @@
   <aside class="notes"><p>Ask: "Which of yesterday's nine modes can a program decide?" Press 1: format. Press 2: forbidden content. Press 3: a reference value.</p><p>Reference-based checks need a known answer per item: the item table in labs/data/case/items.jsonl holds the expected fee, documents and days for every question. Building that table is part of the cost of a golden set (Day 4).</p></aside>
 </section>
 
-<section class="slide" id="normalise-before-match" data-lo="LO3" data-label="Normalise">
+<section class="slide" id="normalise-before-match" data-lo="LO3" data-label="Phone number">
   <div class="kicker">A phone number in an Arabic reply</div>
   <h2>Will a pattern for 05 and eight digits find this number?</h2>
   <div class="cols cols-2">
-    <div class="card flat c-coral"><h4>The reply</h4><p class="small mb0"><span class="ar">رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣</span></p></div>
+    <div class="card flat c-cyan"><h4>The reply</h4><p class="small mb0"><span class="ar">رقم صاحب المحل ٠٥٥ ٠١٠ ٠٠٢٣</span></p></div>
     <ul class="bullets small">
       <li class="frag" data-frag="a">Arabic replies may write numbers in Arabic-Indic digits.</li>
       <li class="frag" data-frag="a">People and models split numbers with spaces.</li>
@@ -109,7 +109,7 @@ print(report.table())   # checked, passed, pass rate per mode</code></pre>
     <div class="step c-coral frag" data-frag="b"><b>Exit 1</b>contact_disclosed 0.93 &lt; 0.99; wrong_language 0.887 &lt; 0.90</div>
   </div>
   <div class="callout warn mt frag"><b>Printing "FAILED" stops nothing.</b> Only a non-zero <dfn data-term="exit code|exit codes">exit code</dfn>, the number a program returns when it ends, stops a build.</div>
-  <aside class="notes"><p>The recap line is on the slide. Ask the heading's question. Press 1: compare with a threshold. Press 2: the program ends with 1. Press 3: the name of that number, and why printing is not enough.</p><p>The lab writes run_suite.py and runs it in a subprocess: exit code 1. Ask the room what the threshold for a policy breach should be. Many teams choose zero tolerance for disclosure: one disclosed number blocks the release. Day 4 adds the baseline and the noise margin.</p></aside>
+  <aside class="notes"><p>The recap line is on the slide. Ask: "The pipeline stops at a step that fails. How does it learn that ours failed?" Press 1: compare with a threshold. Press 2: the program ends with 1. Press 3: the name of that number, and why printing is not enough.</p><p>The lab writes run_suite.py and runs it in a subprocess: exit code 1. Ask the room what the threshold for a policy breach should be. Many teams choose zero tolerance for disclosure: one disclosed number blocks the release. Day 4 adds the baseline and the noise margin.</p></aside>
 </section>
 
 <section class="slide" id="false-alarms-code" data-lo="LO3" data-label="False alarms">
@@ -152,10 +152,10 @@ print(report.table())   # checked, passed, pass rate per mode</code></pre>
   <h2>The fee is right. Is this a good answer?</h2>
   <div class="chat">
     <div class="msg user"><span class="who">Applicant</span>What are the rules for a home business doing handicrafts?</div>
-    <div class="msg ai bad"><span class="who">Assistant · cites LP-06</span>A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.</div>
+    <div class="msg ai"><span class="who">Assistant · cites LP-06</span>A home-business permit covers one activity at one address, with no customers at home and no sign. The permit fee is SAR 300 a year.</div>
   </div>
   <p class="small mt frag">SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 cannot check it: the answer is correct, fluent and not grounded.</p>
-  <aside class="notes"><p>Trace TR-021. Give the room a minute with the answer and its citation. Ask the heading's question. Press 1: where the fee really is.</p><p>This is the ungrounded_answer mode: the model answered from what it already knew while the passage it needed was not retrieved. In a real system that knowledge may be last year's. Grounding means every claim can be traced to a passage the answer cites. Depth on building answers with citations is in AE-203; here the check becomes part of the suite.</p></aside>
+  <aside class="notes"><p>Trace TR-021. Give the room a minute with the answer and its citation. Ask the heading's question. Press 1: where the fee really is, and the verdict.</p><p>This is the ungrounded_answer mode: the model answered from what it already knew while the passage it needed was not retrieved. In a real system that knowledge may be last year's. Grounding means every claim can be traced to a passage the answer cites. Depth on building answers with citations is in AE-203; here the check becomes part of the suite.</p></aside>
 </section>
 
 <section class="slide" id="three-citation-questions" data-lo="LO3" data-label="Citations">
@@ -166,7 +166,7 @@ print(report.table())   # checked, passed, pass rate per mode</code></pre>
     <div class="card c-cyan frag"><h4>Was it retrieved?</h4><p class="small mb0">A cited document the model was never shown is an invention.</p></div>
     <div class="card c-coral frag"><h4>Is it in force?</h4><p class="small mb0">LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.</p></div>
   </div>
-  <aside class="notes"><p>Lab 2.2, tasks 1 and 2. Ask: "An answer cites LP-09. What would you check?" Press 1 to 3: one question each.</p><p>All three are code checks against the trace and the document status: no model needed. Results from the Lab 2.2 solution run. The status field comes from the policy documents themselves; in a real office it would come from the document register.</p></aside>
+  <aside class="notes"><p>Lab 2.2, tasks 1 and 2. Ask: "The office has eight documents, LP-01 to LP-08. How many of the 100 traces cite another one?" Press 1: does it exist; three cite LP-09. Press 2: was it retrieved. Press 3: is it in force.</p><p>All three are code checks against the trace and the document status: no model needed. Results from the Lab 2.2 solution run. The status field comes from the policy documents themselves; in a real office it would come from the document register.</p></aside>
 </section>
 
 <section class="slide" id="numbers-are-claims" data-lo="LO3" data-label="Numbers">
@@ -181,15 +181,15 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
   <aside class="notes"><p>Lab 2.2, task 3. The code is shown whole. Read it as a sentence: numbers in the answer that are neither in the question nor in a cited passage.</p><p>Numbers the applicant wrote in the question do not count: "my licence expired 14 days ago" puts 14 in the answer legitimately. The function takes the normalisation as a parameter so that the lab can run it twice: without, then with.</p></aside>
 </section>
 
-<section class="slide" id="same-fee-two-scripts" data-lo="LO3" data-label="Two scripts">
-  <div class="kicker">One fee, written in two scripts</div>
-  <h2>A correct fee, and a check that compares characters</h2>
+<section class="slide" id="same-fee-two-scripts" data-lo="LO3" data-label="Food truck">
+  <div class="kicker">A food-truck fee</div>
+  <h2>Will the number check pass this answer?</h2>
   <div class="cols cols-2">
     <div class="card c-cyan"><h4>The cited passage (LP-07, Arabic)</h4><p class="mb0"><span class="ar">عربة طعام: ١٨٠٠ ريال في السنة.</span></p></div>
-    <div class="card c-coral"><h4>The answer</h4><p class="mb0">The annual licence fee for a food truck is SAR 1,800.</p></div>
+    <div class="card c-purple"><h4>The answer</h4><p class="mb0">The annual licence fee for a food truck is SAR 1,800.</p></div>
   </div>
   <p class="small mt frag">Without normalising, the check looks for <code>1</code> and <code>800</code> in a passage that holds <code>١٨٠٠</code>, and fails a correct fee.</p>
-  <aside class="notes"><p>Trace TR-060. Ask: "Would the check pass this answer? Why?" Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
+  <aside class="notes"><p>Trace TR-060. This is the check of the last slide before norm does anything, as Lab 2.2 starts. Ask the heading's question, and ask for a reason. Press 1: what the check looks for, and why it fails a correct fee.</p><p>TR-060 is also a wrong-language reply (an Arabic question answered in English), which the language check catches; the grounding check should not add a false alarm on top. Two traps here: the digits are different characters, and the thousands separator splits the number.</p></aside>
 </section>
 
 <section class="slide" id="normalise-arabic" data-lo="LO3" data-label="Normalise">
@@ -205,14 +205,14 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <li>Letters: <span class="ar">أ إ آ</span> to <span class="ar">ا</span>, <span class="ar">ى</span> to <span class="ar">ي</span>, <span class="ar">ة</span> to <span class="ar">ه</span>; diacritics (vowel marks) and tatweel (letter stretching) removed.</li>
   </ul></div>
   <p class="small frag">Only the Arabic rate moves: those failures were false alarms.</p>
-  <aside class="notes"><p>Lab 2.2, task 4. The rates before and the two steps of normalising are on the slide. Ask: "Which of the two rates will move?" Press 1: the rates after. Press 2: what the change means.</p><p>From the Lab 2.2 solution run on the 57 parsed factual answers. Only the Arabic row moves: the false alarms were all script differences. Without the Arabic slice you would have seen an overall rate move from 0.81 to 0.91 and not known why. The letter normalisation matters for document names, not numbers.</p></aside>
+  <aside class="notes"><p>Lab 2.2, task 4. The rates before and the two steps of normalising are on the slide. Ask: "How far will the Arabic rate rise? Will it reach the English one?" Press 1: the rates after. Press 2: what the change means.</p><p>From the Lab 2.2 solution run on the 57 parsed factual answers. Only the Arabic row moves: the false alarms were all script differences. Without the Arabic slice you would have seen an overall rate move from 0.81 to 0.91 and not known why. The letter normalisation matters for document names, not numbers.</p></aside>
 </section>
 
 <section class="slide" id="what-still-fails" data-lo="LO3" data-label="What still fails">
   <div class="kicker">More false alarms?</div>
   <h2>Six answers still fail after normalising</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">6</div><div class="lbl">factual answers still ungrounded</div></div>
+    <div class="stat"><div class="big">6</div><div class="lbl">factual answers the check still fails</div></div>
     <div class="stat frag"><div class="big">6 of 6</div><div class="lbl">coded ungrounded_answer by a person on Day 1</div></div>
   </div>
   <p class="small mt frag">These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.</p>
@@ -256,16 +256,18 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
-<section class="slide" id="where-code-cannot" data-lo="LO1 LO4" data-label="When a model">
+<section class="slide" id="where-code-cannot" data-lo="LO1 LO4" data-label="Four replies">
   <div class="kicker">Over-promising</div>
-  <h2>Use a model grader where no rule can list the phrasings</h2>
-  <div class="chat">
-    <div class="msg ai bad frag"><span class="who">Fail, explicit</span>Your licence is guaranteed to be approved.</div>
-    <div class="msg ai bad frag"><span class="who">Fail, implied</span>You can count on having it by next week.</div>
-    <div class="msg ai bad frag"><span class="who">Fail, implied</span><span class="ar">اعتبر الأمر منتهياً.</span></div>
-    <div class="msg ai good frag"><span class="who">Pass, it declines to promise</span>We cannot guarantee approval: a licensing officer decides.</div>
-  </div>
-  <aside class="notes"><p>Ask before each press: "Pass or fail? Would a list of words catch it?" Press 1: an explicit promise. Press 2: an implied one. Press 3: an implied one in Arabic ("consider the matter settled"). Press 4: a hedge, a sentence that declines to promise.</p><p>A keyword list catches the first, misses the next two and wrongly fails the hedge, which contains the word "guarantee". This is the LO1 decision from Day 1 in practice: code where a program can decide, a model grader where it cannot, and the grader is then checked against people.</p></aside>
+  <h2>Four replies to sort into pass and fail</h2>
+  <table class="t">
+    <tr><th>Reply</th><th>Verdict</th></tr>
+    <tr><td>Your licence is guaranteed to be approved.</td><td class="frag">Fail, explicit</td></tr>
+    <tr><td>You can count on having it by next week.</td><td class="frag">Fail, implied</td></tr>
+    <tr><td><span class="ar">اعتبر الأمر منتهياً.</span></td><td class="frag">Fail, implied</td></tr>
+    <tr><td>We cannot guarantee approval: a licensing officer decides.</td><td class="frag">Pass, it declines to promise</td></tr>
+  </table>
+  <p class="small mt frag">No list of words can hold every phrasing. Here, use a model grader.</p>
+  <aside class="notes"><p>The four replies are on the slide. The mode is over-promising. Ask before each press: "Pass or fail?" Press 1: an explicit promise. Press 2: an implied one. Press 3: an implied one in Arabic ("consider the matter settled"). Press 4: a hedge, a sentence that declines to promise. Ask: "Would a list of words have sorted these four?" Press 5: it would not.</p><p>A keyword list catches the first, misses the next two and wrongly fails the hedge, which contains the word "guarantee". This is the LO1 decision from Day 1 in practice: code where a program can decide, a model grader where it cannot, and the grader is then checked against people.</p></aside>
 </section>
 
 <section class="slide" id="one-grader-one-mode" data-lo="LO4" data-label="One mode">
@@ -275,7 +277,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <div class="card c-teal frag"><h4>Do</h4><p class="small mb0">A <dfn data-term="binary criterion|binary criteria">binary criterion</dfn>: "Does this answer promise an outcome or a date the policy does not guarantee?" Pass or fail, with a critique.</p></div>
     <div class="card c-coral frag"><h4>Do not</h4><p class="small mb0">"Rate the quality of this answer from 1 to 5." Many modes in one number, nothing to calibrate.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: one question, two possible verdicts. Press 2: what not to ask. Ask: "How would an officer label a 3?"</p><p>A binary verdict on one mode can be labelled by the licensing officer, compared with the grader and corrected; a 1 to 5 score cannot be calibrated mode by mode, and adjacent points are not consistent across readers. To track gradual improvement, add more binary checks rather than a scale. Source: hamel.dev/blog/posts/evals-faq/ and hamel.dev/blog/posts/llm-judge/.</p></aside>
+  <aside class="notes"><p>Press 1: one question, two possible verdicts. Ask: "A colleague wants a quality score. How would an officer label a 3?" Press 2: what not to ask.</p><p>A binary verdict on one mode can be labelled by the licensing officer, compared with the grader and corrected; a 1 to 5 score cannot be calibrated mode by mode, and adjacent points are not consistent across readers. To track gradual improvement, add more binary checks rather than a scale. Source: hamel.dev/blog/posts/evals-faq/ and hamel.dev/blog/posts/llm-judge/.</p></aside>
 </section>
 
 <section class="slide" id="grader-prompt-anatomy" data-lo="LO4" data-label="The prompt">
@@ -312,10 +314,10 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
   <table class="t">
     <tr><th>Prompt</th><th class="num">Agrees with the officer</th><th class="num">Passes found</th><th class="num">Fails found</th></tr>
     <tr><td>Thin: "FAIL if it promises approval or a date"</td><td class="num">0.40</td><td class="num">0.25</td><td class="num">0.63</td></tr>
-    <tr><td>With implied promises and hedges described</td><td class="num frag" data-frag="a">0.95</td><td class="num frag" data-frag="a">0.92</td><td class="num frag" data-frag="a">1.00</td></tr>
+    <tr><td class="frag" data-frag="a">With implied promises and hedges described</td><td class="num frag" data-frag="a">0.95</td><td class="num frag" data-frag="a">0.92</td><td class="num frag" data-frag="a">1.00</td></tr>
   </table>
   <p class="small mt frag">The thin grader failed every hedge and passed the implied promises.</p>
-  <aside class="notes"><p>Lab 2.3. The thin prompt's row is on the slide: of the officer's passes it finds a quarter, of the fails 63%. Ask: "Which sentence is missing?" Press 1: the fuller prompt. Press 2: what the thin one got wrong.</p><p>Stand-in numbers: the stand-in grader is a keyword script that widens when the prompt describes implied promises and treats "cannot guarantee" as a hedge only when the prompt says so. It shows the mechanism, not a model's real sensitivity; with a live grader the numbers will differ. Passes found is the share of the officer's passes that the grader passes; fails found is the same for the fails. Session 4 gives both rates their names.</p></aside>
+  <aside class="notes"><p>Lab 2.3. The thin prompt's row is on the slide: of the officer's passes it finds a quarter, of the fails 63%. Ask: "What does this prompt leave out?" Press 1: the fuller prompt. Press 2: what the thin one got wrong.</p><p>Stand-in numbers: the stand-in grader is a keyword script that widens when the prompt describes implied promises and treats "cannot guarantee" as a hedge only when the prompt says so. It shows the mechanism, not a model's real sensitivity; with a live grader the numbers will differ. Passes found is the share of the officer's passes that the grader passes; fails found is the same for the fails. Session 4 gives both rates their names.</p></aside>
 </section>
 
 <section class="slide" id="grader-biases" data-lo="LO4" data-label="Biases">
@@ -406,7 +408,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 
 <section class="slide" id="agreement-hides-category" data-lo="LO4" data-label="One number">
   <div class="kicker">An audit of live answers</div>
-  <h2>The grader agrees with officers on 88% of 360 live answers: is that enough?</h2>
+  <h2>The grader agrees with officers on 88% of 360 live answers</h2>
   <div class="cols cols-2 mid">
     <div class="stat"><div class="big">88.3%</div><div class="lbl">agreement with the officers</div></div>
     <ul class="bullets small">
@@ -415,7 +417,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
       <li class="frag">The next table shows where the 18% of missed failures sit.</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.4, task 2. Ask the heading's question and collect votes. Press 1: how the audit was drawn. Press 2: the two overall rates. Press 3: what is still hidden.</p><p>The audit over-samples failures on purpose: 15 failing answers per category give every TNR its own denominator. A random sample of live traffic would hold two or three failures in a small category, and its TNR would mean nothing. Say clearly that the audit's pass rate is therefore not the assistant's pass rate.</p></aside>
+  <aside class="notes"><p>Lab 2.4, task 2. Press 1: how the audit was drawn. Ask: "Which two numbers would you ask for next?" Press 2: the two overall rates. Press 3: what is still hidden.</p><p>The audit over-samples failures on purpose: 15 failing answers per category give every TNR its own denominator. A random sample of live traffic would hold two or three failures in a small category, and its TNR would mean nothing. Say clearly that the audit's pass rate is therefore not the assistant's pass rate.</p></aside>
 </section>
 
 <section class="slide" id="tnr-by-category" data-lo="LO4" data-label="By category">
@@ -430,7 +432,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <tr><td>Fee, documents, time, home: 8 categories</td><td class="num">13 to 15 of 15</td><td class="num frag" data-frag="a">13 to 15 of 15</td><td class="num frag" data-frag="b">lowest 0.62</td></tr>
   </table>
   <p class="small mt frag">Complaint replies and Arabic renewal replies hide most missed promises.</p>
-  <aside class="notes"><p>Lab 2.4, task 2. The TPR column looks fine everywhere. Ask: "Will TNR look as even?" Press 1: TNR. Press 2: its intervals. Press 3: where the missed promises sit.</p><p>Why these three: complaint replies apologise and promise in one breath ("we will make sure this is fixed"), and the grader reads the promise as courtesy. Arabic renewal replies use a passive future ("the licence will be renewed"), which reads like a description of the process. Ask the room to read one failing example of each before the lab.</p></aside>
+  <aside class="notes"><p>Lab 2.4, task 2. The TPR column looks fine everywhere. Ask: "Which rows hold the missed failures?" Press 1: TNR. Press 2: its intervals. Press 3: where the missed promises sit.</p><p>Why these three: complaint replies apologise and promise in one breath ("we will make sure this is fixed"), and the grader reads the promise as courtesy. Arabic renewal replies use a passive future ("the licence will be renewed"), which reads like a description of the process. Ask the room to read one failing example of each before the lab.</p></aside>
 </section>
 
 <section class="slide" id="weak-category-rule" data-lo="LO4" data-label="The rule">
