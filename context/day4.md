@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -265,7 +265,7 @@ When a gate fails with no code change, compare the model recorded in its log wit
 - A. The gate will catch only real regressions
 - B. Nothing much changes, because only three of the eight modes are critical and can block a merge
 - C. Drop missed_handoff, since its rate is noisy
-- D. An unchanged system will fail a third of its runs by chance, and the gate will be ignored
+- D. An unchanged system will fail most of its runs by chance, and the gate will be ignored
 
 #### [day4#lab-4-2] A gate that fails on purpose
 
@@ -344,10 +344,10 @@ An update of LP-07 was indexed in English only.
 
 | Field | Class (proposal) | To a hosted trace viewer |
 | --- | --- | --- |
-| latency, tokens, model, flags, language, intent | Public | yes |
+| latency, tokens, model, most flags, language, intent | Public | yes |
 | retrieved policy passages | Public: published procedures | yes |
 | question, answer (free text) | Restricted | no, or removed first |
-| licence number, business, conversation id | Restricted | no |
+| licence number, business, conversation id, holder-phone flag | Restricted | no |
 
 #### [day4#checkpoint-3] Only synthetic data
 
@@ -423,9 +423,9 @@ An A/B test answers it: half the applicants get A, half get B, at random, and yo
 > p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
 > 95% interval: ± 1.96 × SE
 
-- One week: about ±2.3 points, too wide to tell 3 points from zero.
-- Two weeks: ± 1.96 × 0.83, about ±1.6 points.
-- Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
+- One week: about ±2.3 points, so a 3-point gain only just clears zero.
+- Two weeks: ± 1.96 × 0.83, about ±1.6 points: more room.
+- Whole weeks only: Friday has 500 conversations, Sunday 1,200.
 
 #### [day4#srm-check] Check the split before you read any result
 

@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -403,7 +403,7 @@ Five of 16 slices. B's gain sits in fee, home-business and document questions.
 
 *Two mixes of questions*
 
-- **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
+- **Golden mix.** Written to cover every intent: fee and document questions are two in five of the items; complaints and renewals one in five.
 - **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
 The golden set is 42% Arabic; live traffic is 68% Arabic.

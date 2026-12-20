@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day2"
 day: 2
 language: "en"
@@ -194,7 +194,7 @@ SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 canno
 
 *Checking a citation*
 
-- **Does it exist?** LP-09 does not. Three traces cite it.
+- **Does it exist?** LP-09 does not. Two traces cite it.
 - **Was it retrieved?** A cited document the model was never shown is an invention.
 - **Is it in force?** LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.
 
@@ -235,12 +235,12 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 
 Only the Arabic rate moves: those failures were false alarms.
 
-#### [day2#what-still-fails] Six answers still fail after normalising
+#### [day2#what-still-fails] Five answers still fail after normalising
 
 *More false alarms?*
 
-- **6** factual answers the check still fails
-- **6 of 6** coded ungrounded_answer by a person on Day 1
+- **5** factual answers the check still fails
+- **5 of 5** coded ungrounded_answer by a person on Day 1
 
 These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
 
@@ -506,7 +506,7 @@ Three categories are weak. None is unclear. Nine are valid.
 
 *Checkpoint*
 
-**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?
+**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.64. The rule says weak below 0.85. What do you do?
 
 - A. Let the grader decide alone everywhere, since 90% agreement is high
 - B. Route appeal replies to officers and let the grader decide in fee questions

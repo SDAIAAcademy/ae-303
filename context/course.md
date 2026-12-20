@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.3.0"
+version: "2027.3.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -294,7 +294,7 @@ Choose by where the data may live.
 
 *The review sample*
 
-- **100** traces, 60 English and 40 Arabic
+- **100** traces, 59 English and 41 Arabic
 - **30 + 20** the review sample, in proportion
 - **7 of 7** wrong-language replies answered Arabic questions
 
@@ -413,7 +413,7 @@ The time goes to the disagreements: read each one, do not average it away.
 
 *Checkpoint*
 
-**Question:** An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
+**Question:** An Arabic question about a cafe fee. The reply is in English, cites LP-02 and quotes SAR 2,000. Your guide allows one code per trace. What do you write?
 
 - A. "answered in English to an Arabic question"
 - B. "hallucination"
@@ -537,7 +537,7 @@ One overall rate hides this. Report each rate by slice: one group of the traffic
 
 - A. Report 40 failure modes with their counts
 - B. Merge the notes into a few defined modes, then count and rank them
-- C. Code 50 more traces before counting anything
+- C. Code 50 more traces, leaving the notes unmerged
 - D. Use a standard list of failure categories instead
 
 #### [day1#lab-1-4] A failure taxonomy with counts
@@ -751,7 +751,7 @@ SAR 300 is in LP-07, which was not retrieved. An applicant who opens LP-06 canno
 
 *Checking a citation*
 
-- **Does it exist?** LP-09 does not. Three traces cite it.
+- **Does it exist?** LP-09 does not. Two traces cite it.
 - **Was it retrieved?** A cited document the model was never shown is an invention.
 - **Is it in force?** LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.
 
@@ -792,12 +792,12 @@ Without normalising, the check looks for `1` and `800` in a passage that holds `
 
 Only the Arabic rate moves: those failures were false alarms.
 
-#### [day2#what-still-fails] Six answers still fail after normalising
+#### [day2#what-still-fails] Five answers still fail after normalising
 
 *More false alarms?*
 
-- **6** factual answers the check still fails
-- **6 of 6** coded ungrounded_answer by a person on Day 1
+- **5** factual answers the check still fails
+- **5 of 5** coded ungrounded_answer by a person on Day 1
 
 These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.
 
@@ -1063,7 +1063,7 @@ Three categories are weak. None is unclear. Nine are valid.
 
 *Checkpoint*
 
-**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?
+**Question:** A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.64. The rule says weak below 0.85. What do you do?
 
 - A. Let the grader decide alone everywhere, since 90% agreement is high
 - B. Route appeal replies to officers and let the grader decide in fee questions
@@ -1490,7 +1490,7 @@ Five of 16 slices. B's gain sits in fee, home-business and document questions.
 
 *Two mixes of questions*
 
-- **Golden mix.** Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five.
+- **Golden mix.** Written to cover every intent: fee and document questions are two in five of the items; complaints and renewals one in five.
 - **Production mix.** Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%.
 
 The golden set is 42% Arabic; live traffic is 68% Arabic.
@@ -1855,7 +1855,7 @@ When a gate fails with no code change, compare the model recorded in its log wit
 - A. The gate will catch only real regressions
 - B. Nothing much changes, because only three of the eight modes are critical and can block a merge
 - C. Drop missed_handoff, since its rate is noisy
-- D. An unchanged system will fail a third of its runs by chance, and the gate will be ignored
+- D. An unchanged system will fail most of its runs by chance, and the gate will be ignored
 
 #### [day4#lab-4-2] A gate that fails on purpose
 
@@ -1934,10 +1934,10 @@ An update of LP-07 was indexed in English only.
 
 | Field | Class (proposal) | To a hosted trace viewer |
 | --- | --- | --- |
-| latency, tokens, model, flags, language, intent | Public | yes |
+| latency, tokens, model, most flags, language, intent | Public | yes |
 | retrieved policy passages | Public: published procedures | yes |
 | question, answer (free text) | Restricted | no, or removed first |
-| licence number, business, conversation id | Restricted | no |
+| licence number, business, conversation id, holder-phone flag | Restricted | no |
 
 #### [day4#checkpoint-3] Only synthetic data
 
@@ -2013,9 +2013,9 @@ An A/B test answers it: half the applicants get A, half get B, at random, and yo
 > p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points
 > 95% interval: ± 1.96 × SE
 
-- One week: about ±2.3 points, too wide to tell 3 points from zero.
-- Two weeks: ± 1.96 × 0.83, about ±1.6 points.
-- Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.
+- One week: about ±2.3 points, so a 3-point gain only just clears zero.
+- Two weeks: ± 1.96 × 0.83, about ±1.6 points: more room.
+- Whole weeks only: Friday has 500 conversations, Sunday 1,200.
 
 #### [day4#srm-check] Check the split before you read any result
 

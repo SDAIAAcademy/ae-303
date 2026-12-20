@@ -71,8 +71,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 16
     },
     {
@@ -107,14 +107,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 26
     },
     {
       "id": "checkpoint-3-q1",
       "type": "single",
-      "prompt": "An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?",
+      "prompt": "An Arabic question about a cafe fee. The reply is in English, cites LP-02 and quotes SAR 2,000. Your guide allows one code per trace. What do you write?",
       "options": [
         "\"answered in English to an Arabic question\"",
         "\"hallucination\"",
@@ -133,7 +133,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The guide orders failures from upstream: the superseded source comes before the delivery language. One code per trace keeps the counts of Session 4 honest.",
+      "explanation": "The guide starts upstream: the superseded source comes before the reply language.",
       "misconceptions": [
         "Codes the most visible failure rather than the first one in the pipeline",
         "Uses a category too early, which hides which failure it was",
@@ -143,8 +143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 36
     },
     {
@@ -154,7 +154,7 @@
       "options": [
         "Report 40 failure modes with their counts",
         "Merge the notes into a few defined modes, then count and rank them",
-        "Code 50 more traces before counting anything",
+        "Code 50 more traces, leaving the notes unmerged",
         "Use a standard list of failure categories instead"
       ],
       "key": {
@@ -179,8 +179,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 46
     },
     {
@@ -215,8 +215,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 3
     },
     {
@@ -251,8 +251,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 12
     },
     {
@@ -287,8 +287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 22
     },
     {
@@ -323,14 +323,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 31
     },
     {
       "id": "checkpoint-4-q1",
       "type": "single",
-      "prompt": "A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?",
+      "prompt": "A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.64. The rule says weak below 0.85. What do you do?",
       "options": [
         "Let the grader decide alone everywhere, since 90% agreement is high",
         "Route appeal replies to officers and let the grader decide in fee questions",
@@ -349,7 +349,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Even the upper end of the appeal interval, 0.65, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.",
+      "explanation": "Even the upper end of the appeal interval, 0.64, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.",
       "misconceptions": [
         "Lets one overall figure stand for a category where the grader misses most failures",
         "",
@@ -359,8 +359,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 44
     },
     {
@@ -395,8 +395,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 3
     },
     {
@@ -431,8 +431,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 11
     },
     {
@@ -467,8 +467,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 21
     },
     {
@@ -503,8 +503,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 30
     },
     {
@@ -539,8 +539,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 41
     },
     {
@@ -575,8 +575,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 3
     },
     {
@@ -611,8 +611,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 12
     },
     {
@@ -623,7 +623,7 @@
         "The gate will catch only real regressions",
         "Nothing much changes, because only three of the eight modes are critical and can block a merge",
         "Drop missed_handoff, since its rate is noisy",
-        "An unchanged system will fail a third of its runs by chance, and the gate will be ignored"
+        "An unchanged system will fail most of its runs by chance, and the gate will be ignored"
       ],
       "key": {
         "indices": [
@@ -647,8 +647,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 23
     },
     {
@@ -683,8 +683,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 31
     },
     {
@@ -719,8 +719,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 44
     },
     {
@@ -755,8 +755,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 14
     },
     {
@@ -791,8 +791,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 13
     },
     {
@@ -827,8 +827,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 11
     },
     {
@@ -863,8 +863,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 14
     },
     {
@@ -899,8 +899,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 20
     },
     {
@@ -935,8 +935,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 24
     },
     {
@@ -971,8 +971,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 31
     },
     {
@@ -1007,8 +1007,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 35
     },
     {
@@ -1043,8 +1043,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 39
     },
     {
@@ -1079,8 +1079,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 43
     },
     {
@@ -1115,8 +1115,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 10
     },
     {
@@ -1151,8 +1151,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 9
     },
     {
@@ -1187,8 +1187,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 18
     },
     {
@@ -1223,8 +1223,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 16
     },
     {
@@ -1232,7 +1232,7 @@
       "type": "single",
       "prompt": "A late-renewal answer for a café says the applicant must pay SAR 2,640. The café fee of SAR 2,400 is in LP-07, and LP-05 states a 10% surcharge for renewal within 60 days after expiry. The numeric grounding check fails the answer, because 2,640 appears in no retrieved passage. What should the evaluation engineer conclude?",
       "options": [
-        "No grounding check can apply, because a derived total needs a different instrument",
+        "This numeric check does not apply, because a derived total needs a different instrument",
         "The policy should list every derived fee, so that each possible total appears in a passage",
         "The surcharge rule is wrong, because no circular states the total of SAR 2,640",
         "The answer is ungrounded, so the assistant's prompt must forbid totals that no passage quotes"
@@ -1259,8 +1259,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 21
     },
     {
@@ -1295,8 +1295,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 17
     },
     {
@@ -1331,8 +1331,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 26
     },
     {
@@ -1367,8 +1367,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 28
     },
     {
@@ -1403,8 +1403,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 35
     },
     {
@@ -1439,8 +1439,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 36
     },
     {
@@ -1475,8 +1475,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 40
     },
     {
@@ -1511,8 +1511,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 42
     },
     {
@@ -1547,8 +1547,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 8
     },
     {
@@ -1583,8 +1583,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 9
     },
     {
@@ -1619,8 +1619,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 16
     },
     {
@@ -1655,8 +1655,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 20
     },
     {
@@ -1691,8 +1691,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 19
     },
     {
@@ -1727,16 +1727,16 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 28
     },
     {
       "id": "q-paired-two",
       "type": "multi",
-      "prompt": "Configurations A and B answer the same 120 golden items, and the team computes a paired bootstrap interval for B − A. Which TWO statements about this paired comparison are correct? (Choose TWO.)",
+      "prompt": "Configurations A and B answer the same 120 golden items. Items that are hard for A tend to be hard for B. The team computes a paired bootstrap interval for B − A. Which TWO statements about this paired comparison are correct? (Choose TWO.)",
       "options": [
-        "Pairing removes the variation between items, so the interval is narrower than an unpaired one",
+        "Pairing removes the variation between items that A and B share, which narrows the interval",
         "Pairing doubles the independent units from 120 items to 240 results, which narrows the interval",
         "Each resample draws whole items, keeping an item's A and B results together",
         "A paired interval is valid only when A and B pass the same share of the items"
@@ -1764,8 +1764,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 27
     },
     {
@@ -1800,8 +1800,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 35
     },
     {
@@ -1836,8 +1836,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 37
     },
     {
@@ -1872,8 +1872,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 7
     },
     {
@@ -1908,8 +1908,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 9
     },
     {
@@ -1944,8 +1944,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 17
     },
     {
@@ -1980,8 +1980,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 19
     },
     {
@@ -2016,8 +2016,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 17
     },
     {
@@ -2052,8 +2052,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 30
     },
     {
@@ -2088,8 +2088,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 28
     },
     {
@@ -2124,8 +2124,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 38
     },
     {
@@ -2160,8 +2160,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 39
     },
     {
@@ -2196,8 +2196,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 41
     },
     {
@@ -2233,8 +2233,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 35
     },
     {
@@ -2269,8 +2269,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 36
     },
     {
@@ -2305,8 +2305,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797713533000,
-      "updatedAt": 1797713533000,
+      "createdAt": 1797750291000,
+      "updatedAt": 1797750291000,
       "slide": 37
     }
   ]

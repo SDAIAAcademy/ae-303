@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T20:52:13Z",
-    "version": "2027.3.0",
-    "commit": "2a6923f"
+    "at": "2026-12-20T07:04:51Z",
+    "version": "2027.3.1",
+    "commit": "f23ed75"
   },
   "lang": "en",
   "dir": "ltr",
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "Stratify by language so Arabic replies get their share of review",
-      "text": "The review sample Stratify by language so Arabic replies get their share of review 100 traces, 60 English and 40 Arabic 30 + 20 the review sample, in proportion 7 of 7 wrong-language replies answered Arabic questions",
+      "text": "The review sample Stratify by language so Arabic replies get their share of review 100 traces, 59 English and 41 Arabic 30 + 20 the review sample, in proportion 7 of 7 wrong-language replies answered Arabic questions",
       "href": "../slides/day1.html#stratify-by-language"
     },
     {
@@ -330,7 +330,7 @@
       "n": 36,
       "session": 3,
       "title": "Two things wrong at once",
-      "text": "Checkpoint Two things wrong at once An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code? \"answered in English to an Arabic question\" \"hallucination\" Two codes, one per failure, both counted \"quoted the 2025 fee from LP-02\", the first failure upstream",
+      "text": "Checkpoint Two things wrong at once An Arabic question about a cafe fee. The reply is in English, cites LP-02 and quotes SAR 2,000. Your guide allows one code per trace. What do you write? \"answered in English to an Arabic question\" \"hallucination\" Two codes, one per failure, both counted \"quoted the 2025 fee from LP-02\", the first failure upstream",
       "href": "../slides/day1.html#checkpoint-3"
     },
     {
@@ -420,7 +420,7 @@
       "n": 46,
       "session": 4,
       "title": "Forty codes after fifty traces",
-      "text": "Checkpoint Forty codes after fifty traces You coded 50 traces and have 40 distinct notes. The head of licensing asks for the failure rates by tomorrow. What do you do next? Report 40 failure modes with their counts Merge the notes into a few defined modes, then count and rank them Code 50 more traces before counting anything Use a standard list of failure categories instead",
+      "text": "Checkpoint Forty codes after fifty traces You coded 50 traces and have 40 distinct notes. The head of licensing asks for the failure rates by tomorrow. What do you do next? Report 40 failure modes with their counts Merge the notes into a few defined modes, then count and rank them Code 50 more traces, leaving the notes unmerged Use a standard list of failure categories instead",
       "href": "../slides/day1.html#checkpoint-4"
     },
     {
@@ -591,7 +591,7 @@
       "n": 16,
       "session": 2,
       "title": "Ask three questions of every citation",
-      "text": "Checking a citation Ask three questions of every citation Does it exist? LP-09 does not. Three traces cite it. Was it retrieved? A cited document the model was never shown is an invention. Is it in force? LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.",
+      "text": "Checking a citation Ask three questions of every citation Does it exist? LP-09 does not. Two traces cite it. Was it retrieved? A cited document the model was never shown is an invention. Is it in force? LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.",
       "href": "../slides/day2.html#three-citation-questions"
     },
     {
@@ -626,8 +626,8 @@
       "id": "what-still-fails",
       "n": 20,
       "session": 2,
-      "title": "Six answers still fail after normalising",
-      "text": "More false alarms? Six answers still fail after normalising 6 factual answers the check still fails 6 of 6 coded ungrounded_answer by a person on Day 1 These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.",
+      "title": "Five answers still fail after normalising",
+      "text": "More false alarms? Five answers still fail after normalising 5 factual answers the check still fails 5 of 5 coded ungrounded_answer by a person on Day 1 These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.",
       "href": "../slides/day2.html#what-still-fails"
     },
     {
@@ -843,7 +843,7 @@
       "n": 44,
       "session": 4,
       "title": "A grader for every category?",
-      "text": "Checkpoint A grader for every category? A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do? Let the grader decide alone everywhere, since 90% agreement is high Route appeal replies to officers and let the grader decide in fee questions Stop using the grader and send every answer to officers Label 15 more appeal replies before deciding anything about the category",
+      "text": "Checkpoint A grader for every category? A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.64. The rule says weak below 0.85. What do you do? Let the grader decide alone everywhere, since 90% agreement is high Route appeal replies to officers and let the grader decide in fee questions Stop using the grader and send every answer to officers Label 15 more appeal replies before deciding anything about the category",
       "href": "../slides/day2.html#checkpoint-4"
     },
     {
@@ -1176,7 +1176,7 @@
       "n": 34,
       "session": 4,
       "title": "What the golden set holds, and what applicants send",
-      "text": "Two mixes of questions What the golden set holds, and what applicants send Golden mix Written to cover every intent: fee and document questions are a quarter of the items; complaints and renewals one in five. Production mix Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%. The golden set is 42% Arabic; live traffic is 68% Arabic.",
+      "text": "Two mixes of questions What the golden set holds, and what applicants send Golden mix Written to cover every intent: fee and document questions are two in five of the items; complaints and renewals one in five. Production mix Four weeks of live conversations: complaints and renewals are half of the day; fee and home questions are 9%. The golden set is 42% Arabic; live traffic is 68% Arabic.",
       "href": "../slides/day3.html#golden-vs-live-mix"
     },
     {
@@ -1482,7 +1482,7 @@
       "n": 23,
       "session": 2,
       "title": "Zero tolerance for noise",
-      "text": "Checkpoint Zero tolerance for noise The platform engineer sets every critical floor at the exact baseline rate, \"so that nothing gets worse\". What will happen? The gate will catch only real regressions Nothing much changes, because only three of the eight modes are critical and can block a merge Drop missed_handoff, since its rate is noisy An unchanged system will fail a third of its runs by chance, and the gate will be ignored",
+      "text": "Checkpoint Zero tolerance for noise The platform engineer sets every critical floor at the exact baseline rate, \"so that nothing gets worse\". What will happen? The gate will catch only real regressions Nothing much changes, because only three of the eight modes are critical and can block a merge Drop missed_handoff, since its rate is noisy An unchanged system will fail most of its runs by chance, and the gate will be ignored",
       "href": "../slides/day4.html#checkpoint-2"
     },
     {
@@ -1545,7 +1545,7 @@
       "n": 30,
       "session": 3,
       "title": "Classify every trace field before any of it leaves the office",
-      "text": "What may leave the office Classify every trace field before any of it leaves the office Recap. Data classification gives data one of four levels: Top Secret, Secret, Restricted or Public. Field Class (proposal) To a hosted trace viewer latency, tokens, model, flags, language, intent Public yes retrieved policy passages Public: published procedures yes question, answer (free text) Restricted no, or removed first licence number, business, conversation id Restricted no",
+      "text": "What may leave the office Classify every trace field before any of it leaves the office Recap. Data classification gives data one of four levels: Top Secret, Secret, Restricted or Public. Field Class (proposal) To a hosted trace viewer latency, tokens, model, most flags, language, intent Public yes retrieved policy passages Public: published procedures yes question, answer (free text) Restricted no, or removed first licence number, business, conversation id, holder-phone flag Restricted no",
       "href": "../slides/day4.html#classify-fields"
     },
     {
@@ -1608,7 +1608,7 @@
       "n": 37,
       "session": 4,
       "title": "How long must the test run?",
-      "text": "Length of the test How long must the test run? SE of B − A ≈ √(2p(1 − p) / n) p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points 95% interval: ± 1.96 × SE One week: about ±2.3 points, too wide to tell 3 points from zero. Two weeks: ± 1.96 × 0.83, about ±1.6 points. Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.",
+      "text": "Length of the test How long must the test run? SE of B − A ≈ √(2p(1 − p) / n) p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points 95% interval: ± 1.96 × SE One week: about ±2.3 points, so a 3-point gain only just clears zero. Two weeks: ± 1.96 × 0.83, about ±1.6 points: more room. Whole weeks only: Friday has 500 conversations, Sunday 1,200.",
       "href": "../slides/day4.html#ab-rough-size"
     },
     {

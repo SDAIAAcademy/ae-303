@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.3.0"
+version: "2027.3.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -276,7 +276,7 @@ Choose by where the data may live.
 
 *The review sample*
 
-- **100** traces, 60 English and 40 Arabic
+- **100** traces, 59 English and 41 Arabic
 - **30 + 20** the review sample, in proportion
 - **7 of 7** wrong-language replies answered Arabic questions
 
@@ -395,7 +395,7 @@ The time goes to the disagreements: read each one, do not average it away.
 
 *Checkpoint*
 
-**Question:** An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?
+**Question:** An Arabic question about a cafe fee. The reply is in English, cites LP-02 and quotes SAR 2,000. Your guide allows one code per trace. What do you write?
 
 - A. "answered in English to an Arabic question"
 - B. "hallucination"
@@ -519,7 +519,7 @@ One overall rate hides this. Report each rate by slice: one group of the traffic
 
 - A. Report 40 failure modes with their counts
 - B. Merge the notes into a few defined modes, then count and rank them
-- C. Code 50 more traces before counting anything
+- C. Code 50 more traces, leaving the notes unmerged
 - D. Use a standard list of failure categories instead
 
 #### [day1#lab-1-4] A failure taxonomy with counts
