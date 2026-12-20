@@ -217,7 +217,7 @@ print("Arabic answers lose their citations from day 5 while English stays flat: 
 # <details><summary>Answer</summary>Rules only send what someone already thought of; the random share finds failures no rule anticipated, and gives unbiased rates.</details>
 #
 # 3. Which trace fields may go to a hosted viewer outside the office?
-# <details><summary>Answer</summary>Only fields classified Public, such as timings, token counts, flags and the published policy passages; questions, answers and licence numbers stay inside or are removed first.</details>
+# <details><summary>Answer</summary>Only fields classified Public, such as timings, token counts, most flags and the published policy passages; questions, answers and licence numbers stay inside or are removed first.</details>
 #
 # ## Carry forward
 #

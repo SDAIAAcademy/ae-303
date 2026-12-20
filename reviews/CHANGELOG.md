@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+- Corrections, checked against the lab runs on the stand-in:
+  - Day 1: the 100 traces are 59 English and 41 Arabic.
+  - Day 2: two traces cite LP-09, not three. Five answers still fail after normalising, not six, and the notes name the two ungrounded answers the number check misses. The appeal interval in the checkpoint on categories ends at 0.64.
+  - Day 2 and Lab 2.4: officers read the grader's fails each day; these do not join the review queue of Day 4.
+  - Day 3 and Lab 3.4: fee and document questions are two in five of the golden items; complaints, renewals and personal-data questions are about two thirds of live traffic.
+  - Day 4: with every critical floor at its baseline, an unchanged system fails most runs, not a third. Friday has 500 conversations and Sunday 1,200; Lab 4.4 labels its weekday counts as two-week totals. One week of the A/B test would only just separate 3 points from zero. The flag for a holder's phone is Restricted. The notes say that the workflow on the slide is shortened.
+  - Lab 1.3: the first checkpoint names the two failures the neighbour passed.
+  - README: the eight outcomes as in `course.json`; the capstone repository holds the grader's validity by category.
+- Checkpoints and practice: the stem or an option reworded in two Day 1 checkpoints and two practice items, so that only the key is right. Keys unchanged.
+
 ## 2027.3.0 (2026-12-19)
 
 - Pacing: slides open with the question or the case and reveal the answer step by step; the notes say what each press shows. Kickers name ideas, and the lab task numbers moved to the notes.

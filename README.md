@@ -21,10 +21,11 @@ Participants treat evaluation as the specification of a language model applicati
 | LO1 | Distinguish code-based checks, model-graded checks and human review, and state when each is the cheapest reliable instrument, given six described failure modes of the case assistant | Awareness | a decision table that matches the reference on at least five of six rows |
 | LO2 | Carry out open and axial coding of traces to produce a failure taxonomy with counts, given 100 Arabic and English traces from the case assistant | Applied | a taxonomy file with at least five failure modes, each with a definition, three trace ids and a frequency |
 | LO3 | Implement code-based evaluators for structure, grounding and policy rules, given the taxonomy and a provided harness | Applied | a suite that runs unattended and reports pass rates per failure mode |
-| LO4 | Calibrate a model-graded evaluator against human labels and report its agreement with an interval, given 60 labelled examples split into development and held-out sets | Applied | a calibration report with true-positive and true-negative rates on the held-out set |
+| LO4 | Calibrate a model-graded evaluator against human labels on a held-out set and in every category it will judge, and route the categories where it is weak to human review, given 60 labelled examples and a 360-answer audit by intent and language | Applied | a validity report with true-positive and true-negative rates per category, with intervals, and a routing rule with its daily review load |
 | LO5 | Evaluate an agent on multi-step tasks for outcome and consistency over repeated trials, given ten tasks, five trials each, and a fixed budget of model calls | Performance | a results table with success in every trial, success in any trial and cost per completed task |
-| LO6 | Decide between two configurations using a paired comparison with its uncertainty, cost and latency, given the evaluation suite and a stated minimum effect of interest | Performance | a one-page decision memo that a reviewer can re-run |
+| LO6 | Decide between two configurations using a paired comparison weighted by the production mix, with cost and latency, given the evaluation suite, live traffic shares and a stated minimum effect of interest | Performance | a decision table with the gain on the golden and the production mix, cost per completed task and p95 latency, and the rule applied |
 | LO7 | Build a regression gate that blocks a change when a critical failure mode gets worse, given a repository with continuous integration | Performance | a pipeline run that passes on the baseline and fails on a seeded regression, with logs |
+| LO8 | Read an online A/B test of two configurations: check the split, estimate the effect on the primary metric with its interval, apply the guardrails and explain an offline gain that did not transfer, given two weeks of randomised logs | Performance | a decision note with the sample-ratio check, the interval of the difference, the guardrails and the reasons |
 
 <!-- academy:units -->
 ## Units
@@ -99,7 +100,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 An evaluation suite and release gate for an application of the participant's choice, submitted as a public repository whose README reports results from at least two measured runs, followed by an eight-minute defence and four minutes of questions
 
-**Submission:** a public GitHub repository link. The README reports results from at least two measured runs (pass rates per failure mode, with intervals, sliced by language), and the repository holds the suite, the taxonomy, the grader's calibration, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects. `labs/capstone/` holds a README template and a starter.
+**Submission:** a public GitHub repository link. The README reports results from at least two measured runs (pass rates per failure mode, with intervals, sliced by language), and the repository holds the suite, the taxonomy, the grader's validity by category, the gate workflow with one passing and one failing run, and run logs with timestamps. In the defence the participant re-runs one evaluator and explains a failure the assessor selects. `labs/capstone/` holds a README template and a starter.
 
 | Criterion | Weight |
 |---|---|

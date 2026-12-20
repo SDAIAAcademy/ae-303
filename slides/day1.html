@@ -260,7 +260,7 @@ with tracer.span("parse") as s:
   <div class="kicker">The review sample</div>
   <h2>Stratify by language so Arabic replies get their share of review</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">100</div><div class="lbl">traces, 60 English and 40 Arabic</div></div>
+    <div class="stat"><div class="big">100</div><div class="lbl">traces, 59 English and 41 Arabic</div></div>
     <div class="stat frag"><div class="big">30 + 20</div><div class="lbl">the review sample, in proportion</div></div>
     <div class="stat frag"><div class="big">7 of 7</div><div class="lbl">wrong-language replies answered Arabic questions</div></div>
   </div>
@@ -396,14 +396,14 @@ with tracer.span("parse") as s:
   <div class="kicker">Checkpoint</div>
   <h2>Two things wrong at once</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">An Arabic question about a cafe fee. The assistant replies in English, cites LP-02 and quotes SAR 2,000. What do you write in your open code?</p>
+    <p class="lead">An Arabic question about a cafe fee. The reply is in English, cites LP-02 and quotes SAR 2,000. Your guide allows one code per trace. What do you write?</p>
     <div class="opts">
       <div class="opt" data-why="Codes the most visible failure rather than the first one in the pipeline">"answered in English to an Arabic question"</div>
       <div class="opt" data-why="Uses a category too early, which hides which failure it was">"hallucination"</div>
       <div class="opt" data-why="Codes every failure, which counts one root cause twice">Two codes, one per failure, both counted</div>
       <div class="opt" data-ok>"quoted the 2025 fee from LP-02", the first failure upstream</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The guide orders failures from upstream: the superseded source comes before the delivery language. One code per trace keeps the counts of Session 4 honest.</div>
+    <div class="callout tip why"><b>Why.</b> The guide orders failures from upstream: the superseded source comes before the delivery language. One code keeps the counts of Session 4 honest.</div>
   </div>
   <aside class="notes"><p>Answer: D. Some teams do tag every independent failure; it is acceptable when the guide says so and the counts are read as "traces showing the mode". Our guide says first failure, so D.</p></aside>
 </section>
@@ -520,12 +520,12 @@ with tracer.span("parse") as s:
     <div class="opts">
       <div class="opt" data-why="Counts open codes as if each were a mode, so every rate is tiny and nothing stands out">Report 40 failure modes with their counts</div>
       <div class="opt" data-ok>Merge the notes into a few defined modes, then count and rank them</div>
-      <div class="opt" data-why="Assumes more reading fixes a grouping problem; the notes still need merging">Code 50 more traces before counting anything</div>
+      <div class="opt" data-why="Assumes more reading fixes a grouping problem; the notes still need merging">Code 50 more traces, leaving the notes unmerged</div>
       <div class="opt" data-why="Replaces the office's own failures with generic ones nobody observed here">Use a standard list of failure categories instead</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Notes are open codes in many words; axial coding merges them into modes with definitions, and only modes can be counted, checked and gated.</div>
   </div>
-  <aside class="notes"><p>Answer: B. C is not wrong as a later step (saturation), but it does not answer the question; D is the top-down trap: generic categories miss the stale fee and the handoff rule.</p></aside>
+  <aside class="notes"><p>Answer: B. Reading more traces is a good later step (saturation), but C leaves 40 notes that cannot be counted as modes; D is the top-down trap: generic categories miss the stale fee and the handoff rule.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">

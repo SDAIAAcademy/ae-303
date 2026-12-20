@@ -203,7 +203,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
       - run: python ci/eval_gate.py --config A --log ci/logs/gate.json</code></pre>
-  <aside class="notes"><p>Lab 4.2, task 4. The file is shown whole. Read it top down: when it runs, on what, and the one command that matters.</p><p>Shortened from labs/ci/eval-gate.yml, which also uploads the log as an artifact and can be started by hand for configuration A, B or v3: that is how a participant gets the real passing and failing pipeline runs in a fork. On the stand-in the gate needs no secret and never meets a rate limit; it proves the plumbing and catches seeded regressions. Run the same gate against the hosted model before a release, with a key stored as a repository secret. The action versions are the current major releases on the day the course was built; check them when you copy the file. Source: GitHub Actions workflow syntax documentation.</p></aside>
+  <aside class="notes"><p>Lab 4.2, task 4. The file is shortened on the slide. Read it top down: when it runs, on what, and the one command that matters.</p><p>The full file is labs/ci/eval-gate.yml. It sets working-directory to labs; without that line the command does not find ci/eval_gate.py. It also uploads the log as an artifact and can be started by hand for configuration A, B or v3: that is how a participant gets the real passing and failing pipeline runs in a fork. On the stand-in the gate needs no secret and never meets a rate limit; it proves the plumbing and catches seeded regressions. Run the same gate against the hosted model before a release, with a key stored as a repository secret. The action versions are the current major releases on the day the course was built; check them when you copy the file. Source: GitHub Actions workflow syntax documentation.</p></aside>
 </section>
 
 <section class="slide" id="log-evidence" data-lo="LO7" data-label="Logs">
@@ -249,11 +249,11 @@ jobs:
       <div class="opt" data-why="Assumes rates do not move between runs of an unchanged system">The gate will catch only real regressions</div>
       <div class="opt" data-why="The margin is about chance variation, not about how many modes are critical">Nothing much changes, because only three of the eight modes are critical and can block a merge</div>
       <div class="opt" data-why="Removing a mode hides the risk instead of measuring it">Drop missed_handoff, since its rate is noisy</div>
-      <div class="opt" data-ok>An unchanged system will fail a third of its runs by chance, and the gate will be ignored</div>
+      <div class="opt" data-ok>An unchanged system will fail most of its runs by chance, and the gate will be ignored</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A measured rate varies around its true value; a floor without a margin turns that variation into false alarms.</div>
   </div>
-  <aside class="notes"><p>Answer: D. If someone argues for zero tolerance on disclosure, agree that it can be a policy: then say so in writing and accept the false alarms, or add items until the margin is small.</p></aside>
+  <aside class="notes"><p>Answer: D. Each mode alone falls below its baseline in 37 to 40% of resamples; with three critical modes, at least one does so in about four runs in five. If someone argues for zero tolerance on disclosure, agree that it can be a policy: then say so in writing and accept the false alarms, or add items until the margin is small.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
@@ -325,12 +325,12 @@ jobs:
   <div class="callout recap small"><b>Recap.</b> <dfn>Data classification</dfn> gives data one of four levels: Top Secret, Secret, Restricted or Public.</div>
   <table class="t small mt">
     <tr><th>Field</th><th>Class (proposal)</th><th>To a hosted trace viewer</th></tr>
-    <tr><td>latency, tokens, model, flags, language, intent</td><td class="frag" data-frag="a">Public</td><td class="frag" data-frag="a">yes</td></tr>
+    <tr><td>latency, tokens, model, most flags, language, intent</td><td class="frag" data-frag="a">Public</td><td class="frag" data-frag="a">yes</td></tr>
     <tr><td>retrieved policy passages</td><td class="frag" data-frag="b">Public: published procedures</td><td class="frag" data-frag="b">yes</td></tr>
     <tr><td>question, answer (free text)</td><td class="frag" data-frag="c">Restricted</td><td class="frag" data-frag="c">no, or removed first</td></tr>
-    <tr><td>licence number, business, conversation id</td><td class="frag" data-frag="d">Restricted</td><td class="frag" data-frag="d">no</td></tr>
+    <tr><td>licence number, business, conversation id, holder-phone flag</td><td class="frag" data-frag="d">Restricted</td><td class="frag" data-frag="d">no</td></tr>
   </table>
-  <aside class="notes"><p>Lab 4.3, task 3. The levels and the fields are on the slide. For each row, ask: "Which level, and may it go to a viewer outside the office?" Press 1 to 4: one row each.</p><p>The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Its examples of Restricted data include personally identifiable information such as phone numbers and licence numbers; its examples of Public data include government procedures and policies. The data management function of the case organisation, a fictional city licensing office, makes the formal classification, and the PDPL governs personal data; the data protection officer is the person to bring the table to. Source: sdaia.gov.sa, Data Classification Policy.</p></aside>
+  <aside class="notes"><p>Lab 4.3, task 3. The levels and the fields are on the slide. For each row, ask: "Which level, and may it go to a viewer outside the office?" Press 1 to 4: one row each. The holder-phone flag marks a conversation where a holder's phone reached the model, so it stays with the Restricted fields.</p><p>The NDMO Data Classification Policy has four levels: Top Secret, Secret, Restricted, Public. Its examples of Restricted data include personally identifiable information such as phone numbers and licence numbers; its examples of Public data include government procedures and policies. The data management function of the case organisation, a fictional city licensing office, makes the formal classification, and the PDPL governs personal data; the data protection officer is the person to bring the table to. Source: sdaia.gov.sa, Data Classification Policy.</p></aside>
 </section>
 
 <section class="slide" id="checkpoint-3" data-lo="LO1">
@@ -346,7 +346,7 @@ jobs:
     </div>
     <div class="callout tip why"><b>Why.</b> The export is designed once; deciding field by field now means free text and licence numbers never leave by default.</div>
   </div>
-  <aside class="notes"><p>Answer: A. Timings, token counts and flags can go; questions, answers and identifiers stay inside or are removed before export.</p></aside>
+  <aside class="notes"><p>Answer: A. Timings, token counts and most flags can go; questions, answers and identifiers stay inside or are removed before export.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-4-3" data-auto="lab" data-lab="4.3">
@@ -399,9 +399,9 @@ jobs:
   <div class="cols cols-2">
     <div class="callout note">SE of B − A ≈ √(2p(1 − p) / n)<br>p ≈ 0.55, n ≈ 7,250 per arm: 0.83 points<br>95% interval: ± 1.96 × SE</div>
     <ul class="bullets small">
-      <li class="frag">One week: about ±2.3 points, too wide to tell 3 points from zero.</li>
-      <li class="frag">Two weeks: ± 1.96 × 0.83, about ±1.6 points.</li>
-      <li class="frag">Whole weeks only: Friday has 1,000 conversations, Sunday 2,400.</li>
+      <li class="frag">One week: about ±2.3 points, so a 3-point gain only just clears zero.</li>
+      <li class="frag">Two weeks: ± 1.96 × 0.83, about ±1.6 points: more room.</li>
+      <li class="frag">Whole weeks only: Friday has 500 conversations, Sunday 1,200.</li>
     </ul>
   </div>
   <aside class="notes"><p>The standard error for two full weeks is on the slide. Ask: "Would one week do?" Press 1: one week. Press 2: two. Press 3: whole weeks, and why.</p><p>This is a rough check, not a power calculation: it asks whether the interval will be narrow enough to separate the minimum effect from zero. Sizing for a stated power, sequential looks and variance reduction belong to DS-302 and DS-403. Weekdays and weekends differ in volume and in the questions asked; stopping mid-week over-weights some days.</p></aside>

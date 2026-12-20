@@ -207,7 +207,7 @@ print(f"reweighted gain {mixes['live_share']['gain']:+.3f}, 95% interval [{K.per
 # ## Checkpoint
 #
 # 1. B gains 12.5 points on the golden set and about 4 points on the production mix. Which slices explain the gap?
-# <details><summary>Answer</summary>B's gain sits in fee, home-business and document questions; complaints, renewals and personal-data questions, half of live traffic, gain nothing.</details>
+# <details><summary>Answer</summary>B's gain sits in fee, home-business and document questions; complaints, renewals and personal-data questions, about two thirds of live traffic, gain nothing.</details>
 #
 # 2. Why not simply rebuild the golden set with the live mix?
 # <details><summary>Answer</summary>Small but important slices would then get very few items; keep coverage in the golden set and weight the results by the live mix.</details>

@@ -168,8 +168,8 @@ K.check(set(WEAK) == {("complaint", "ar"), ("complaint", "en"), ("renewal", "ar"
 # %% [markdown]
 # ## 4 · Route weak categories to people and size the daily review (7')
 #
-# In a weak category every live answer goes to a licensing officer; elsewhere the grader decides alone and its
-# fails join the review queue of Day 4. The cost of routing is the officers' time: the live volume of the weak
+# In a weak category every live answer goes to a licensing officer; elsewhere the grader decides alone and
+# officers read its fails each day. The cost of routing is the officers' time: the live volume of the weak
 # categories times the minutes one review takes.
 #
 # ✏️ **Exercise** · From `MIX` compute the answers a day in the weak categories and the officer hours they need at

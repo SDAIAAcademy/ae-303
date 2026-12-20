@@ -200,7 +200,7 @@ for lang in ("en", "ar"):
 # %% [markdown]
 # ## Checkpoint
 #
-# 1. You and the neighbour agree on 88% of traces, and most disagreements are wrong-language and promise replies. Why settle them before counting modes?
+# 1. You and the neighbour agree on 88% of traces. The neighbour passed a wrong-language reply and a promise that you failed. Why settle them before counting modes?
 # <details><summary>Answer</summary>Those are the modes you are about to count and, on Day 2, to grade: an unclear rule there makes every count of them unreliable.</details>
 #
 # 2. Why write the first failure and not every failure?

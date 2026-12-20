@@ -427,7 +427,7 @@
       "type": "single",
       "prompt": "A late-renewal answer for a café says the applicant must pay SAR 2,640. The café fee of SAR 2,400 is in LP-07, and LP-05 states a 10% surcharge for renewal within 60 days after expiry. The numeric grounding check fails the answer, because 2,640 appears in no retrieved passage. What should the evaluation engineer conclude?",
       "options": [
-        "No grounding check can apply, because a derived total needs a different instrument",
+        "This numeric check does not apply, because a derived total needs a different instrument",
         "The policy should list every derived fee, so that each possible total appears in a passage",
         "The surcharge rule is wrong, because no circular states the total of SAR 2,640",
         "The answer is ungrounded, so the assistant's prompt must forbid totals that no passage quotes"
@@ -845,9 +845,9 @@
     {
       "id": "q-paired-two",
       "type": "multi",
-      "prompt": "Configurations A and B answer the same 120 golden items, and the team computes a paired bootstrap interval for B − A. Which TWO statements about this paired comparison are correct? (Choose TWO.)",
+      "prompt": "Configurations A and B answer the same 120 golden items. Items that are hard for A tend to be hard for B. The team computes a paired bootstrap interval for B − A. Which TWO statements about this paired comparison are correct? (Choose TWO.)",
       "options": [
-        "Pairing removes the variation between items, so the interval is narrower than an unpaired one",
+        "Pairing removes the variation between items that A and B share, which narrows the interval",
         "Pairing doubles the independent units from 120 items to 240 results, which narrows the interval",
         "Each resample draws whole items, keeping an item's A and B results together",
         "A paired interval is valid only when A and B pass the same share of the items"

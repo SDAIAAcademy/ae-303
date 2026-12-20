@@ -78,7 +78,7 @@ split_ok = p_srm >= 0.001
 if "p_srm" not in globals():
     z = (counts["A"] - N / 2) / math.sqrt(N * 0.25); p_srm = math.erfc(abs(z) / math.sqrt(2)); split_ok = p_srm >= 0.001
 print(f"A {counts['A']:,} | B {counts['B']:,} | z {z:.2f} | p {p_srm:.2f} | split {'passes' if split_ok else 'FAILS: stop and investigate'}")
-print(AB.groupby("weekday", sort=False).size().head(7).to_dict(), "conversations on the first seven days")
+print(AB.groupby("weekday", sort=False).size().head(7).to_dict(), "conversations by weekday, over the two weeks")
 K.check(split_ok, "no sample-ratio mismatch")
 
 # %% [markdown]

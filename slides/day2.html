@@ -162,11 +162,11 @@ print(report.table())   # checked, passed, pass rate per mode</code></pre>
   <div class="kicker">Checking a citation</div>
   <h2>Ask three questions of every citation</h2>
   <div class="cols cols-3">
-    <div class="card c-teal frag"><h4>Does it exist?</h4><p class="small mb0">LP-09 does not. Three traces cite it.</p></div>
+    <div class="card c-teal frag"><h4>Does it exist?</h4><p class="small mb0">LP-09 does not. Two traces cite it.</p></div>
     <div class="card c-cyan frag"><h4>Was it retrieved?</h4><p class="small mb0">A cited document the model was never shown is an invention.</p></div>
     <div class="card c-coral frag"><h4>Is it in force?</h4><p class="small mb0">LP-02 is superseded. Three traces cite it: TR-004, TR-075, TR-090.</p></div>
   </div>
-  <aside class="notes"><p>Lab 2.2, tasks 1 and 2. Ask: "The office has eight documents, LP-01 to LP-08. How many of the 100 traces cite another one?" Press 1: does it exist; three cite LP-09. Press 2: was it retrieved. Press 3: is it in force.</p><p>All three are code checks against the trace and the document status: no model needed. Results from the Lab 2.2 solution run. The status field comes from the policy documents themselves; in a real office it would come from the document register.</p></aside>
+  <aside class="notes"><p>Lab 2.2, tasks 1 and 2. Ask: "The office has eight documents, LP-01 to LP-08. How many of the 100 traces cite another one?" Press 1: does it exist; two cite LP-09, TR-064 and TR-066. Press 2: was it retrieved. Press 3: is it in force.</p><p>All three are code checks against the trace and the document status: no model needed. Results from the Lab 2.2 solution run. The status field comes from the policy documents themselves; in a real office it would come from the document register.</p></aside>
 </section>
 
 <section class="slide" id="numbers-are-claims" data-lo="LO3" data-label="Numbers">
@@ -210,13 +210,13 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
 
 <section class="slide" id="what-still-fails" data-lo="LO3" data-label="What still fails">
   <div class="kicker">More false alarms?</div>
-  <h2>Six answers still fail after normalising</h2>
+  <h2>Five answers still fail after normalising</h2>
   <div class="cols cols-2">
-    <div class="stat"><div class="big">6</div><div class="lbl">factual answers the check still fails</div></div>
-    <div class="stat frag"><div class="big">6 of 6</div><div class="lbl">coded ungrounded_answer by a person on Day 1</div></div>
+    <div class="stat"><div class="big">5</div><div class="lbl">factual answers the check still fails</div></div>
+    <div class="stat frag"><div class="big">5 of 5</div><div class="lbl">coded ungrounded_answer by a person on Day 1</div></div>
   </div>
   <p class="small mt frag">These are real findings. Each states a fact the cited passages do not contain, usually the home-business fee of LP-07 cited to LP-06 alone.</p>
-  <aside class="notes"><p>Ask: "Are these six false alarms too?" Press 1: people found the same six. Press 2: what each one states.</p><p>The check now agrees with the people who read the traces. Fixes differ by cause: a retrieval miss (LP-07 not retrieved for a home-business question) is fixed in retrieval or by retrieving both documents a topic needs; a wrong citation is fixed in the prompt.</p></aside>
+  <aside class="notes"><p>Ask: "Are these five false alarms too?" Press 1: people coded all five as ungrounded. Press 2: what each one states.</p><p>Every answer the check still fails is one that people also failed. The reverse does not hold: people coded seven traces ungrounded, and the number check misses two of them, TR-012 and TR-049. Fixes differ by cause: a retrieval miss (LP-07 not retrieved for a home-business question) is fixed in retrieval or by retrieving both documents a topic needs; a wrong citation is fixed in the prompt.</p></aside>
 </section>
 
 <section class="slide" id="lexical-limits" data-lo="LO3" data-label="Limits">
@@ -458,7 +458,7 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
     <div class="step c-teal frag" data-frag="s3"><b>Valid category</b>the grader decides; officers read its fails each day</div>
   </div>
   <div class="callout warn mt frag"><b>The routing is part of the release.</b> A new grader prompt, a new model or a new traffic mix needs a new audit before the routing changes.</div>
-  <aside class="notes"><p>A live answer arrives; the router is the step that labels each question. Press 1: a weak category. Press 2: a valid one. Press 3: what forces a new audit.</p><p>This is how the grader and the officers share the work: the grader screens where it is valid, and people judge where it is not. The router's intent label is itself a classifier; if it misroutes complaints as fee questions, complaints escape the officers. Mention that the review queue of Day 4 receives the grader's fails from the valid categories.</p></aside>
+  <aside class="notes"><p>A live answer arrives; the router is the step that labels each question. Press 1: a weak category. Press 2: a valid one. Press 3: what forces a new audit.</p><p>This is how the grader and the officers share the work: the grader screens where it is valid, and people judge where it is not. The router's intent label is itself a classifier; if it misroutes complaints as fee questions, complaints escape the officers.</p></aside>
 </section>
 
 <section class="slide" id="review-load" data-lo="LO4" data-label="The load">
@@ -494,14 +494,14 @@ missing = [n for n in re.findall(r"\d+", norm(reply["answer"]))
   <div class="kicker">Checkpoint</div>
   <h2>A grader for every category?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.65. The rule says weak below 0.85. What do you do?</p>
+    <p class="lead">A grader agrees with the officers on 90% of a 300-answer audit. In fee questions its TNR is 14/15; in appeal replies it is 6/15, interval 0.20 to 0.64. The rule says weak below 0.85. What do you do?</p>
     <div class="opts">
       <div class="opt" data-why="Lets one overall figure stand for a category where the grader misses most failures">Let the grader decide alone everywhere, since 90% agreement is high</div>
       <div class="opt" data-ok>Route appeal replies to officers and let the grader decide in fee questions</div>
       <div class="opt" data-why="Throws away a grader that is valid in most categories">Stop using the grader and send every answer to officers</div>
       <div class="opt" data-why="More labels help an unclear category; this one is weak even at the top of its interval">Label 15 more appeal replies before deciding anything about the category</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Even the upper end of the appeal interval, 0.65, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.</div>
+    <div class="callout tip why"><b>Why.</b> Even the upper end of the appeal interval, 0.64, is below 0.85: the grader is weak there, so people judge those replies, while fee questions stay automated.</div>
   </div>
   <aside class="notes"><p>Answer: B. Option D is the tempting one: more labels help only when the interval straddles the threshold. Here it does not.</p></aside>
 </section>
