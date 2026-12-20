@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+The public text promises only what the course has. No lab, data, checkpoint or answer key changed.
+
+- Removed: the supervised entry and exit checks, which had no paper in the course. Their 20% is shared between the other two parts: the capstone repository is now 75% of the result and the live defence 25%. Passing still needs 70% overall and at least 60% on the capstone rubric.
+- Changed: the AI policy in the README names Lab 1.3, whose traces participants code themselves, as the lab without AI.
+
 ## 2027.3.1 (2026-12-20)
 
 - Corrections, checked against the lab runs on the stand-in:
