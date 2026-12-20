@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T07:04:51Z",
-    "version": "2027.3.1",
-    "commit": "f23ed75"
+    "at": "2026-12-20T13:39:31Z",
+    "version": "2027.4.0",
+    "commit": "72fab57"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-303",
     "code": "AE-303",
-    "version": "2027.3.1",
+    "version": "2027.4.0",
     "title": "Evaluation-Driven Development for Language Model Applications",
     "tagline": "Turn the failures of a language model application into checks you trust, and let them decide what ships",
     "description": "Participants treat evaluation as the specification of a language model application. Working on one synthetic case, a bilingual service assistant for a fictional licensing office, they read traces, name the failure modes, turn them into code-based checks and calibrated model-graded checks, evaluate an agent over repeated trials, compare two configurations with a sound statistical test, and wire the suite into a regression gate. Every number a participant reports comes from a run they executed.",
