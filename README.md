@@ -64,7 +64,7 @@ Four teaching days of four sessions, each about 50 minutes: 20 to 25 minutes of 
 
 Passing needs 70% overall and at least 60% on the capstone rubric. The certificate is a completion certificate with assessed work.
 
-AI use: none in Lab 1.3, where you code the traces yourself; in the other labs the course assistant hints one step at a time and does not write the evaluator; in the capstone AI use is open, and the participant defends the work live.
+AI use: none in Lab 1.3, where participants code the traces themselves; in the other labs the course assistant hints one step at a time and does not write the evaluator; in the capstone AI use is open, and the participant defends the work live.
 
 ## Responsible use
 
