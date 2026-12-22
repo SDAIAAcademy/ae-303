@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:31Z",
-    "version": "2027.4.0",
-    "commit": "72fab57"
+    "at": "2026-12-22T12:33:43Z",
+    "version": "2027.5.0",
+    "commit": "59cbf4e"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 5,
     "slides": 198,
-    "words": 12889,
+    "words": 12893,
     "notes": 177,
     "notes_ratio": 0.89,
     "activities": 19,
@@ -674,7 +674,7 @@
       "label": "Day 4",
       "title": "Gate the release",
       "slides": 47,
-      "words": 3084,
+      "words": 3088,
       "notes": 42,
       "notes_ratio": 0.89,
       "activities": 5,
@@ -796,7 +796,7 @@
           "label": "Session 3",
           "title": "From offline suites to online monitoring",
           "slides": 8,
-          "words": 531,
+          "words": 535,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,

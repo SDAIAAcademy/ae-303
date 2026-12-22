@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:39:31Z",
-    "version": "2027.4.0",
-    "commit": "72fab57"
+    "at": "2026-12-22T12:33:43Z",
+    "version": "2027.5.0",
+    "commit": "59cbf4e"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1536,7 +1536,7 @@
       "n": 29,
       "session": 3,
       "title": "What a person reads each day",
-      "text": "The officer's reading list What a person reads each day Every missed handoff. Every conversation where a holder's phone reached the model. Every thumbs-down. 2% of the rest, at random, per language. 22 to 34 conversations a day, within the officer's 40",
+      "text": "The officer's reading list What a person reads each day Every missed handoff. Every conversation where a holder's phone reached the model. Every thumbs-down. 2% of the rest, at random, per language. 22 to 34 conversations a day from the sampled logs, within the officer's 40",
       "href": "../slides/day4.html#review-queue"
     },
     {

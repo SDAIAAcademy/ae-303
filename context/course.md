@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1924,7 +1924,7 @@ An update of LP-07 was indexed in English only.
 - Every thumbs-down.
 - 2% of the rest, at random, per language.
 
-**22 to 34** conversations a day, within the officer's 40
+**22 to 34** conversations a day from the sampled logs, within the officer's 40
 
 #### [day4#classify-fields] Classify every trace field before any of it leaves the office
 
