@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.5.0 (2026-12-22)
+
+- Changed (wording only): Lab 4.3 and the Day 4 slides now say that the week of logs is a sample of 260 conversations a day, about one in four of the 1,050 the service handles in Labs 2.4 and 4.4. The officer's limit of 40 reviews a day applies to that sample. No data, code or result changed.
+
 ## 2027.4.0 (2026-12-20)
 
 The public text promises only what the course has. No lab, data, checkpoint or answer key changed.

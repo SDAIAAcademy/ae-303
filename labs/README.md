@@ -76,7 +76,7 @@ Synthetic and deterministic (seed 303, written by `prepare_data.py`); no real pe
 | Labels | `data/labels/` | a second reader's codes on 50 traces; 60 answers labelled for over-promising (train, dev, held-out); an audit of 360 live answers, 30 per intent and language (Lab 2.4) |
 | Agent | `data/agent/tasks.jsonl`, `data/agent/sample_runs.jsonl` | ten renewal tasks; five recorded runs |
 | Golden set | `data/golden/` | 120 items; `golden_v1.jsonl` (113 items, seven overlaps with prompt examples removed) frozen with its manifest |
-| Online | `data/online/` | a week of synthetic production logs (Lab 4.3); the production mix of four weeks (Labs 2.4, 3.4); two weeks of a randomised A/B test with its plan (Lab 4.4) |
+| Online | `data/online/` | a week of synthetic production logs, a sample of about one conversation in four (Lab 4.3); the production mix of four weeks (Labs 2.4, 3.4); two weeks of a randomised A/B test with its plan (Lab 4.4) |
 | Reference states | `data/reference/` | every lab's starting point and safety net |
 | Prompt examples | `data/prompt_examples.jsonl` | the six few-shot examples in the assistant's prompt |
 

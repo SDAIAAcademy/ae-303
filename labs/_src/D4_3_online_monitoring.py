@@ -9,12 +9,14 @@
 # Day 4 · Session 3 (From offline suites to online monitoring) · 25 min.
 #
 # The golden set covers questions someone thought of. The live service gets the rest. You have a week of the assistant's
-# conversation logs (synthetic, 260 a day): define three signals that track critical failure modes, a daily review
+# conversation logs (synthetic): a sample of 260 conversations a day, about one in four of the 1,050 the service
+# handles. Define three signals that track critical failure modes, a daily review
 # queue that the licensing officer can actually work through, alert thresholds from the first days, and you decide which trace fields
 # may leave the office for a hosted trace viewer.
 #
 # **Reference state.** `data/online/week_logs.jsonl` (1,820 conversations over seven days, one row each, with the
-# flags the service records). Something changed during the week; the signals should find when. The evidence for LO1
+# flags the service records). The sample is spread over all the question types, so complaints are a smaller share here than
+# in the live mix of Lab 2.4. Something changed during the week; the signals should find when. The evidence for LO1
 # is the signal table, the queue rule and the field classification.
 #
 # **Tasks**
@@ -88,7 +90,8 @@ K.check(len(signals) == 7 and {"uncited", "down", "missed_handoff"} <= set(signa
 #
 # Signals say *that* something moved; people find out *what*. The licensing officer can review about **40 conversations a day**. A
 # queue rule sends her every high-impact case and a small random sample of the rest (so that failures nobody flagged
-# can still be found), stratified by language.
+# can still be found), stratified by language. Her limit of 40 applies to this sample: the same rules on all 1,050
+# conversations would send her at least four times as many.
 #
 # ✏️ **Exercise** · Write `queue(day_logs, rate, seed)`: every missed handoff, every conversation where a holder's
 # phone number was in the model's context, every thumbs-down, plus a random `rate` share of the remaining
