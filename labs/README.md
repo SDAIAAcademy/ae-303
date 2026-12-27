@@ -51,10 +51,10 @@ Free models change often. If a default disappears, pick another free model from 
 | 2 | Model graders with binary criteria | [`D2_3_grader.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_3_grader.ipynb) |
 | 2 | Is the grader valid in every category? | [`D2_4_calibration.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D2_4_calibration.ipynb) |
 | 3 | Grading a transcript and an outcome | [`D3_1_outcome_process.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb) |
-| 3 | Consistency over repeated trials | [`D3_2_trials.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb) |
+| 3 | Consistency and simulated users | [`D3_2_trials.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb) |
 | 3 | Is B better than A | [`D3_3_paired_bootstrap.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_3_paired_bootstrap.ipynb) |
 | 3 | Slices and the production mix | [`D3_4_production_mix.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_4_production_mix.ipynb) |
-| 4 | Golden sets, versions and leakage | [`D4_1_golden_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb) |
+| 4 | Golden sets, leakage and generated cases | [`D4_1_golden_set.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb) |
 | 4 | A regression gate in continuous integration | [`D4_2_regression_gate.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_2_regression_gate.ipynb) |
 | 4 | From offline suites to online monitoring | [`D4_3_online_monitoring.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_3_online_monitoring.ipynb) |
 | 4 | Online A/B tests when offline gains do not transfer | [`D4_4_online_ab.ipynb`](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_4_online_ab.ipynb) |
@@ -75,7 +75,9 @@ Synthetic and deterministic (seed 303, written by `prepare_data.py`); no real pe
 | Traces | `data/traces/traces_100.jsonl` | The assistant's 100 traces (configuration A, stand-in) |
 | Labels | `data/labels/` | a second reader's codes on 50 traces; 60 answers labelled for over-promising (train, dev, held-out); an audit of 360 live answers, 30 per intent and language (Lab 2.4) |
 | Agent | `data/agent/tasks.jsonl`, `data/agent/sample_runs.jsonl` | ten renewal tasks; five recorded runs |
+| Simulated applicants | `data/agent/user_cards.jsonl`, `data/reference/sim_runs_30.jsonl` | ten applicant cards, one for each task; thirty conversations with both sides scripted, planted faults included |
 | Golden set | `data/golden/` | 120 items; `golden_v1.jsonl` (113 items, seven overlaps with prompt examples removed) frozen with its manifest |
+| Generated candidates | `data/golden/seeds_3.jsonl`, `data/golden/candidates_30.jsonl` | three seed questions and thirty Arabic renewal candidates with an English gloss, written by a script in a model's place, planted faults included; the officer's verdicts on eight are in `data/reference/candidate_verdicts.json` |
 | Online | `data/online/` | a week of synthetic production logs, a sample of about one conversation in four (Lab 4.3); the production mix of four weeks (Labs 2.4, 3.4); two weeks of a randomised A/B test with its plan (Lab 4.4) |
 | Reference states | `data/reference/` | every lab's starting point and safety net |
 | Prompt examples | `data/prompt_examples.jsonl` | the six few-shot examples in the assistant's prompt |
@@ -88,6 +90,7 @@ Synthetic and deterministic (seed 303, written by `prepare_data.py`); no real pe
 | `assistant.py` | the assistant: retrieval, the prompts of configurations A, B and v3, `answer()`; the agent with its tools and `agent_run()` |
 | `assistant_suite.py` | the course's reference suite (from Day 3 on), the reference over-promise grader, and the agent's outcome and process graders |
 | `standin.py` | the scripted stand-in model |
+| `simuser.py` | the simulated applicant of Lab 3.2: reading a card, the stop rule, the turn loop, and the scripts for both sides when no key works |
 | `case.py` | the facts of the case: fees, documents, processing times |
 | `compare.py` | A against B in one JSON: quality with the paired interval, cost, latency, the decision (Labs 3.3, 3.4); `--rerun` answers the items again |
 | `ci/eval_gate.py` | the regression gate (Lab 4.2), a single-file script; `ci/baseline.json` is configuration A on golden v1; `ci/eval-gate.yml` is a GitHub Actions workflow to copy into `.github/workflows/` |

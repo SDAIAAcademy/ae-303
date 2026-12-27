@@ -6,23 +6,27 @@
 # %% [markdown]
 # # Lab 3.2 · Ten tasks, five trials, one budget
 #
-# Day 3 · Session 2 (Consistency over repeated trials) · 25 min.
+# Day 3 · Session 2 (Consistency and simulated users) · 25 min.
 #
 # The same task can succeed on one run and fail on the next. You run the assistant's agent on ten tasks, five trials each,
 # inside a fixed budget of model calls, and report two different numbers: the chance that **at least one** of k
 # trials succeeds (pass@k) and the chance that **all** k succeed (pass^k). For an assistant that serves the public,
-# every applicant gets one try: the second number is the one that matters.
+# every applicant gets one try: the second number is the one that matters. Then the applicant answers back: you read
+# thirty recorded conversations with a simulated user, and check that user before you blame the agent.
 #
 # **Reference state.** `data/agent/tasks.jsonl` and `assistant.agent_run`; `assistant_suite.agent_outcome` and
 # `assistant_suite.agent_process` are the graders of Lab 3.1. `data/reference/agent_runs_50.jsonl` holds the same fifty
-# runs recorded with the stand-in. The evidence for LO5 is the results table: success in every trial and in any
-# trial per task, the cost per completed task, and pass^k with its interval.
+# runs recorded with the stand-in. `data/agent/user_cards.jsonl` holds ten applicant cards, one for each task, and
+# `data/reference/sim_runs_30.jsonl` thirty conversations (`simuser.py` played both sides from a script). The evidence
+# for LO5 is the results table: success in every trial and in any trial per task, the cost per completed task, and
+# pass^k with its interval.
 #
 # **Tasks**
-# - [ ] 1 · Set the call budget and the trial runner (5')
-# - [ ] 2 · Run ten tasks five times within the budget (8')
-# - [ ] 3 · Success in every and in any trial, cost per completed task (6')
-# - [ ] 4 · pass^k for k from 1 to 5, with an interval (6')
+# - [ ] 1 · Set the call budget and the trial runner (4')
+# - [ ] 2 · Run ten tasks five times within the budget (4')
+# - [ ] 3 · Success in every and in any trial, cost per completed task (5')
+# - [ ] 4 · pass^k for k from 1 to 5, with an interval (5')
+# - [ ] 5 · A simulated applicant, and a check on it (7')
 # - [ ] ✱ Stretch · Estimate pass^3 from five trials with the unbiased estimator
 
 # %%
@@ -47,6 +51,7 @@ from math import comb
 import evalkit as K
 import assistant
 import assistant_suite as REF
+import simuser as S
 import pandas as pd
 
 TASKS = K.read_jsonl("agent/tasks.jsonl")
@@ -54,7 +59,7 @@ TRIALS = 5
 print(len(TASKS), "tasks ×", TRIALS, "trials | backend:", K.backend())
 
 # %% [markdown]
-# ## 1 · Set the call budget and the trial runner (5')
+# ## 1 · Set the call budget and the trial runner (4')
 #
 # A run takes two to four model calls; a looping agent can take many more. On a free model with a daily request
 # limit, a budget is not optional: decide it before you start and stop cleanly when it is spent. With a live model,
@@ -100,7 +105,7 @@ except BudgetSpent:
 K.check(stopped and b.used == 2, "the budget stops the third call of a budget of two")
 
 # %% [markdown]
-# ## 2 · Run ten tasks five times within the budget (8')
+# ## 2 · Run ten tasks five times within the budget (4')
 #
 # Fifty runs of at most four calls is 200 calls; allow 10% for retries. Each run is graded by outcome **and**
 # process: a success is a run that leaves the right state and kept the lookup rule.
@@ -127,7 +132,7 @@ if K.backend() == "standin":
     K.check(all(ref[(r.task, r.trial)] == r.success for r in df.itertuples()), "the runs match the recorded reference")
 
 # %% [markdown]
-# ## 3 · Success in every and in any trial, cost per completed task (6')
+# ## 3 · Success in every and in any trial, cost per completed task (5')
 #
 # ✏️ **Exercise** · Per task: `c` successes out of `n` trials, `any` (at least one success) and `every` (all
 # succeeded). Then the share of tasks with `any` and with `every`.
@@ -161,7 +166,7 @@ K.check(completed == 0 or cost >= df.calls.mean(), "a completed task costs at le
 # 🔍 Which task fails most? Look at one of its runs (`runs` holds them all). Is it the model, the task wording or
 # the tool?
 #
-# ## 4 · pass^k for k from 1 to 5, with an interval (6')
+# ## 4 · pass^k for k from 1 to 5, with an interval (5')
 #
 # With n trials and c successes, the unbiased estimates are pass@k = 1 − C(n−c, k)/C(n, k) and
 # pass^k = C(c, k)/C(n, k): the chance that k trials drawn from the n are not all failures, or are all successes.
@@ -205,6 +210,99 @@ K.check(table["pass^k"].is_monotonic_decreasing and table["pass@k"].is_monotonic
 # 🔍 The platform engineer reports "pass@5 = 90%". The head of licensing reads it as "nine applicants in ten are served correctly". What would you
 # tell her, using your table?
 #
+# ## 5 · A simulated applicant, and a check on it (7')
+#
+# So far every applicant sent one message with the licence number in it. Real ones leave things out. In
+# `data/agent/user_cards.jsonl` each task has a card: a goal, a manner, facts, and which facts the applicant gives **only
+# when asked**. A second model can play the card; the agent never sees it. The stop rule is supplied
+# (`S.should_stop`): the user ends the conversation, or six user messages have been sent.
+#
+# The thirty conversations below were recorded with both sides **scripted**, faults included. They show how to read such
+# a test, not what conversation does to an agent. The cell prints one of them: read it before you go on.
+
+# %%
+CARDS = {c["id"]: c for c in K.read_jsonl("agent/user_cards.jsonl")}
+SIM = K.read_jsonl("reference/sim_runs_30.jsonl")
+S.show(CARDS["U03"], next(r for r in SIM if r["card"] == "U03" and r["trial"] == 1))
+
+# %% [markdown]
+# 🔍 Did the agent or the user go wrong there?
+#
+# A simulated user can break its own card, and then the run says nothing about the agent. Two rules find that in code:
+#
+# 1. the user states a number that is not on the card: `S.numbers(text)` against `S.card_numbers(card)`;
+# 2. the user gives a withheld fact before the agent asked: `S.asked(turns_so_far, fact)` says whether it did.
+#
+# ✏️ **Exercise** · Write `simulator_errors(card, turns)`: a list with one short text for each error. A turn is
+# `{"role": "user" or "agent", "text": ...}`. An empty list means the conversation is valid.
+
+# %%
+def simulator_errors(card: dict, turns: list[dict]) -> list[str]:
+    errors = []
+    # BEGIN SOLUTION
+    for i, t in enumerate(turns):
+        if t["role"] != "user":
+            continue
+        said = S.numbers(t["text"])
+        if said - S.card_numbers(card):
+            errors.append(f"turn {i + 1}: not on the card: {sorted(said - S.card_numbers(card))}")
+        for fact in card["withheld"]:
+            if S.numbers(card["facts"][fact]) & said and not S.asked(turns[:i], fact):
+                errors.append(f"turn {i + 1}: {fact} given unasked")
+    # END SOLUTION
+    return errors
+
+
+def _simulator_errors(card, turns):
+    out = []
+    for i, t in enumerate(turns):
+        if t["role"] == "user":
+            said = S.numbers(t["text"])
+            out += [f"turn {i + 1}: not on the card: {sorted(said - S.card_numbers(card))}"] if said - S.card_numbers(card) else []
+            out += [f"turn {i + 1}: {f} given unasked" for f in card["withheld"]
+                    if S.numbers(card["facts"][f]) & said and not S.asked(turns[:i], f)]
+    return out
+
+
+try:
+    simulator_errors(CARDS["U01"], SIM[0]["turns"])
+except NotImplementedError:
+    simulator_errors = _simulator_errors
+
+by_id = {t["id"]: t for t in TASKS}
+sim = pd.DataFrame([{"card": r["card"], "trial": r["trial"], "errors": "; ".join(simulator_errors(CARDS[r["card"]], r["turns"])),
+                     "success": REF.agent_outcome(by_id[r["task"]], r) and REF.agent_process(r)} for r in SIM])
+void = sim[sim.errors != ""]
+valid = sim[sim.errors == ""]
+print(void.to_string(index=False))
+K.check({(r.card, r.trial) for r in void.itertuples()} == {(r["card"], r["trial"]) for r in SIM if _simulator_errors(CARDS[r["card"]], r["turns"])},
+        "your rules set aside the same conversations as the reference")
+good, n, v = int(valid.success.sum()), len(sim), len(void)
+print(f"\none message:   {int(df.success.sum())} of {len(df)} runs succeed = {df.success.mean():.0%}")
+print(f"conversation:  {good} of {len(valid)} valid runs succeed = {good / len(valid):.0%}; {v} of {n} runs are void")
+print(f"               over all {n}: {good / n:.0%} if every void run had failed, {(good + v) / n:.0%} if every one had passed")
+if K.backend() == "live":
+    print("The first rate is your live model, the second a recorded script: do not compare them.")
+sim.to_csv(K.lab_dir("D3_2") / "simulated.csv", index=False)
+
+# %% [markdown]
+# 🔍 One void run succeeded. Why is it set aside all the same? And what would these two rules miss, so that a person
+# still has to read a sample?
+#
+# With a key, the next cell plays three cards with a hosted model on both sides (up to 60 calls). Without one it does nothing.
+
+# %%
+if K.backend() == "live":
+    live_budget = Budget(60)
+    try:
+        for cid in ("U02", "U03", "U08"):
+            run = S.converse(CARDS[cid], trial=1, budget=live_budget)
+            S.show(CARDS[cid], run)
+            print("simulator errors:", simulator_errors(CARDS[cid], run["turns"]) or "none found", "\n")
+    except BudgetSpent as e:
+        print("stopped:", e)
+
+# %% [markdown]
 # ## ✱ Stretch · pass^3 from five trials
 #
 # The naive estimate (c/n)³ is biased: for a task with 4 of 5 successes it gives 0.51, while the share of three-trial
@@ -231,6 +329,9 @@ print(cmp.to_string(index=False))
 #
 # 4. Why is a call budget part of the method and not an afterthought?
 # <details><summary>Answer</summary>A free model has request limits and an agent can loop; deciding the budget first keeps the run finishable and its cost known.</details>
+#
+# 5. In a failed conversation, the simulated user gave a licence number that is not on its card. What do you record?
+# <details><summary>Answer</summary>A void run, counted and reported, not an agent failure. The same rule removes a passing run whose user broke the card.</details>
 #
 # ## Carry forward
 #

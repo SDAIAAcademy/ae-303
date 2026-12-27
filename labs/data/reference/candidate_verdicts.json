@@ -1,0 +1,46 @@
+{
+ "C02": {
+  "verdict": "accept",
+  "change": {},
+  "reason": "an applicant would write this; the days and the activity match the request"
+ },
+ "C06": {
+  "verdict": "accept",
+  "change": {},
+  "reason": "58 days late is inside the 60 days, and people do count the days that are left"
+ },
+ "C12": {
+  "verdict": "reject",
+  "change": {},
+  "reason": "asks for a waiver, which the policy does not give; a fee is not the answer to it"
+ },
+ "C14": {
+  "verdict": "correct",
+  "change": {
+   "activity": "retail"
+  },
+  "reason": "the question is about a retail shop, not a home business: the expected fee is wrong"
+ },
+ "C20": {
+  "verdict": "accept",
+  "change": {},
+  "reason": "natural, in policy, and the fee is right"
+ },
+ "C23": {
+  "verdict": "reject",
+  "change": {},
+  "reason": "75 days late: the licence has lapsed, so there is no renewal fee, and the suite has no check for that yet"
+ },
+ "C29": {
+  "verdict": "correct",
+  "change": {
+   "days_since_expiry": 53
+  },
+  "reason": "the question says 53 days, the item says 37: same fee, wrong record"
+ },
+ "C30": {
+  "verdict": "accept",
+  "change": {},
+  "reason": "day 60 is the last day of the late renewal: a useful edge"
+ }
+}

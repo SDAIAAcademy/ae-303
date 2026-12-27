@@ -1,0 +1,3 @@
+{"id": "S1", "lang": "ar", "intent": "renewal", "activity": "cafe", "days_since_expiry": 12, "wording": "short", "question": "رخصة المقهى منتهية منذ ١٢ يوماً، كم رسم التجديد؟", "source": "written by an officer"}
+{"id": "S2", "lang": "ar", "intent": "renewal", "activity": "retail", "days_since_expiry": 40, "wording": "story", "question": "سافرت شهراً ونسيت موعد رخصة محل التجزئة، وقد انتهت قبل ٤٠ يوماً. كم أدفع لأجددها؟", "source": "written by an officer"}
+{"id": "S3", "lang": "ar", "intent": "renewal", "activity": "foodtruck", "days_since_expiry": 25, "wording": "worried", "question": "أخاف أن أخسر رخصة عربة الطعام، فقد مضى على انتهائها ٢٥ يوماً. هل أستطيع تجديدها، وبكم؟", "source": "written by an officer"}
