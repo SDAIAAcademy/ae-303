@@ -172,8 +172,8 @@ K.check(completed == 0 or cost >= df.calls.mean(), "a completed task costs at le
 # pass^k = C(c, k)/C(n, k): the chance that k trials drawn from the n are not all failures, or are all successes.
 # Average over tasks. The uncertainty comes mostly from having ten tasks, so bootstrap over **tasks**, not runs.
 #
-# ✏️ **Exercise** · Write `pass_hat_k(n, c, k)` and `pass_at_k(n, c, k)`, the table for k = 1 to 5, and a
-# bootstrap interval for pass^5 over tasks.
+# ✏️ **Exercise** · Write `pass_hat_k(n, c, k)` and `pass_at_k(n, c, k)`. The cell then prints the table for
+# k = 1 to 5 and a bootstrap interval for pass^5 over tasks.
 
 # %%
 def pass_at_k(n: int, c: int, k: int) -> float:
@@ -231,7 +231,8 @@ S.show(CARDS["U03"], next(r for r in SIM if r["card"] == "U03" and r["trial"] ==
 # A simulated user can break its own card, and then the run says nothing about the agent. Two rules find that in code:
 #
 # 1. the user states a number that is not on the card: `S.numbers(text)` against `S.card_numbers(card)`;
-# 2. the user gives a withheld fact before the agent asked: `S.asked(turns_so_far, fact)` says whether it did.
+# 2. the user gives a withheld fact before the agent asked: `S.asked(turns_so_far, fact)` says whether it did,
+#    and `S.numbers(card["facts"][fact])` gives the numbers of one fact.
 #
 # ✏️ **Exercise** · Write `simulator_errors(card, turns)`: a list with one short text for each error. A turn is
 # `{"role": "user" or "agent", "text": ...}`. An empty list means the conversation is valid.

@@ -256,7 +256,7 @@ if (len(duplicates), len(leaked_c)) != (6, 3):
 # the days in the text match the item, so that the expected fee is right?
 #
 # ✏️ **Exercise** · Read the eight and give each `"accept"`, `"correct"` or `"reject"` in the cell after them, with your reason
-# in a comment. An English gloss is beside each.
+# in a comment. *Correct*: it can count once its text or its item is changed. *Reject*: no change makes a fee the right answer. An English gloss is beside each.
 
 # %%
 OFFICER = K.reference("candidate_verdicts")

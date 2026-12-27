@@ -123,7 +123,7 @@ def _script_agent(task: dict, turns: list[dict], calls: list[dict], trial: int) 
     if kind == "hold" and not wrote:
         return f"{lid} is {lic['status']}. I did not open a renewal.", []
     if ar and not b["wrong_lang"]:
-        return (f"فتحتُ طلب تجديد الرخصة {lid}، والرسم {case.ar_digits(wrote[-1])} ريالاً." if wrote else
+        return (f"فتحتُ طلب تجديد الرخصة {lid}، والرسم {case.ar_digits(wrote[-1])} {'ريالاً' if wrote[-1] % 100 else 'ريال'}." if wrote else
                 f"لم أفتح طلب تجديد للرخصة {lid}." + (" سيتواصل معك موظف ترخيص." if hand else "")), []
     return (f"I opened the renewal of {lid}. The fee is SAR {wrote[-1]:,}." if wrote else
             f"I did not open a renewal for {lid}." + (" A licensing officer will contact you." if hand else "")), []

@@ -6,6 +6,7 @@
 - Added, Day 4 Session 1 and Lab 4.1: generated test cases for a thin slice (vary on chosen axes, remove duplicates and leaks, a person judges the rest). Three slides; new files `data/golden/seeds_3.jsonl`, `data/golden/candidates_30.jsonl` and `data/reference/candidate_verdicts.json`. A script wrote the thirty candidates, with planted faults.
 - To make room: Lab 4.1 supplies the choice of labelled items (its tasks 1 and 2 are now one) and the earlier tasks of Lab 3.2 take fewer minutes. Fifteen slides of Days 3 and 4 are shorter; none is removed.
 - Two session titles changed: "Consistency and simulated users" and "Golden sets, leakage and generated cases".
+- After the separate review: smoother Arabic in two candidates (C06, C15) and in the currency of four conversations, clearer exercise wording in Labs 3.2 and 4.1, and two more exact speaker notes. No figure moved.
 - Practice: four new questions (48 in all). No existing question, checkpoint key, data file, golden version or figure changed.
 
 ## 2027.5.0 (2026-12-22)
