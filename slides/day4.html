@@ -109,7 +109,7 @@
     <div class="arrow frag" data-frag="s3">→</div>
     <div class="step c-teal frag" data-frag="s3"><b>Expected fee</b>from the fee rule in code, never from the model</div>
   </div>
-  <p class="small mt frag" data-frag="s2">Each is a <dfn data-term="generated case|generated cases">generated case</dfn>: a test question a model wrote.</p>
+  <p class="small mt frag" data-frag="s2">Each is a <dfn data-term="generated case|generated cases">generated case</dfn>: a test question a model wrote (in our lab, a script).</p>
   <aside class="notes"><p>Ask the heading's question; most rooms say "ask a model for thirty". Press 1: first choose what varies, and list the combinations: 30. Press 2: then one request for each combination, and the name. Press 3: the expected answer does not come from the model.</p><p>Asked for thirty at once, a model tends to repeat itself; Husain and Shankar's evals FAQ (hamel.dev/blog/posts/evals-faq/) advises choosing the dimensions first, writing the first combinations by hand, and turning them into questions in a separate prompt. The reason for press 3: when the authors of Self-Instruct checked 200 generated samples (arxiv.org/abs/2212.10560), 92% of the instructions were valid but only 58% of the outputs were correct. In Lab 4.1 a script wrote the thirty, in Arabic and with planted faults, so that everyone cleans the same file.</p></aside>
 </section>
 
@@ -138,7 +138,7 @@
     <tr><td>My cafe licence expired a while ago. What is the renewal fee?</td><td class="frag">Correct: without the days there is no fee to expect</td></tr>
     <tr><td>Which licence is the cheapest to open?</td><td class="frag">Reject: not a renewal</td></tr>
   </table>
-  <p class="small mt frag">They fill a thin slice. They do not show how often applicants ask.</p>
+  <p class="small mt frag">Accepted cases fill a thin slice. They do not show how often applicants ask.</p>
   <aside class="notes"><p>Take a vote on each row before its press. Press 1: accept. Press 2: correct. Press 3: reject. Press 4: what generated cases cannot tell you; only live traffic can.</p><p>Lab 4.1, task 5: participants judge eight other candidates, then compare with the officer's verdicts. The accepted ones go into a draft of version 1.1.0; golden v1 and its hash do not change today. The evals FAQ warns that generated data can be unreliable for low-resource languages and for high-stakes subjects. This file is in Arabic and about fees, so a person reads every item before it counts.</p></aside>
 </section>
 

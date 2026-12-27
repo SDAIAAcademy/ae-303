@@ -590,7 +590,7 @@
       "sessions": [
         {
           "title": "Golden sets, leakage and generated cases",
-          "summary": "A golden set is frozen, versioned and kept apart from everything the system was tuned on; generated cases join it only after a person has judged them",
+          "summary": "A golden set is frozen, versioned and kept apart from tuning; generated cases join it only after a person has judged them",
           "outcomes": [
             "Freeze a golden set with a content hash and a manifest, and record a change as a new version",
             "Detect exact and near-duplicate overlap with prompt examples",
