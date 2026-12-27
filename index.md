@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ae-303/index.html"
@@ -86,10 +86,10 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day3.md
   - Write a process rule over a transcript
   - Explain what outcome grading and process grading each miss
   - [Lab 3.1: Five runs, outcome and process](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_1_outcome_process.ipynb)
-- **Session 2: Consistency over repeated trials**
+- **Session 2: Consistency and simulated users**
   - Plan repeated trials within a fixed budget of model calls
-  - Compute success in every trial and in any trial
-  - Report pass^k with an interval over tasks
+  - Compute success in every trial and in any trial, with an interval over tasks
+  - Test an agent in conversation with a simulated user, and report the result with its limits
   - [Lab 3.2: Ten tasks, five trials, one budget](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 - **Session 3: Is B better than A**
   - Run two configurations on the same items and pair the results
@@ -106,10 +106,10 @@ Slides: https://sdaiaacademy.github.io/ae-303/slides/day3.md
 
 Slides: https://sdaiaacademy.github.io/ae-303/slides/day4.md
 
-- **Session 1: Golden sets, versions and leakage**
-  - Freeze a golden set with a content hash and a manifest
+- **Session 1: Golden sets, leakage and generated cases**
+  - Freeze a golden set with a content hash and a manifest, and record a change as a new version
   - Detect exact and near-duplicate overlap with prompt examples
-  - Record a change to the golden set as a new version
+  - Grow a golden set with generated cases that a person has checked
   - [Lab 4.1: Freeze golden v1](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 - **Session 2: A regression gate in continuous integration**
   - Set a threshold per critical failure mode with a noise margin
@@ -182,11 +182,15 @@ An evaluation suite and release gate for an application of the participant's cho
 - [Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences](https://arxiv.org/abs/2404.12272)
 - [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Eugene Yan: Evaluating the effectiveness of LLM-evaluators](https://eugeneyan.com/writing/llm-evaluators)
+- [Wang et al.: Self-Instruct, aligning language models with self-generated instructions](https://arxiv.org/abs/2212.10560)
 
 ### Agents, trials and statistics
 
 - [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k)](https://arxiv.org/abs/2406.12045)
+- [Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k, simulated users)](https://arxiv.org/abs/2406.12045)
+- [Barres et al.: τ²-bench, evaluating conversational agents (errors of the user simulator)](https://arxiv.org/abs/2506.07982)
+- [Mind the Sim2Real Gap in User Simulation for Agentic Tasks](https://arxiv.org/abs/2603.11245)
+- [Seshadri et al.: Lost in Simulation, LLM-simulated users are unreliable proxies for human users in agentic evaluations](https://arxiv.org/abs/2601.17087)
 - [Evan Miller: Adding error bars to evals](https://arxiv.org/abs/2411.00640)
 - [Anthropic: A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 - [SciPy: scipy.stats.bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
@@ -197,6 +201,7 @@ An evaluation suite and release gate for an application of the participant's cho
 
 - [Inspect (UK AI Security Institute)](https://inspect.aisi.org.uk/)
 - [promptfoo documentation](https://www.promptfoo.dev/docs/intro/)
+- [promptfoo: simulated user](https://www.promptfoo.dev/docs/providers/simulated-user/)
 - [Langfuse documentation](https://langfuse.com/docs)
 - [Arize Phoenix documentation](https://arize.com/docs/phoenix)
 - [OpenTelemetry: semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
@@ -216,4 +221,4 @@ An evaluation suite and release gate for an application of the participant's cho
 
 SDAIA Academy · AI Engineering Track · Evaluation-Driven Development for Language Model Applications
 
-Course version 2027.5.0 · engine 1.1.3 · built 2026-12-22 · commit 59cbf4e
+Course version 2027.6.0 · engine 1.1.3 · built 2026-12-27 · commit ab27cd4

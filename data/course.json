@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.3",
   "build": {
-    "at": "2026-12-22T12:33:43Z",
-    "version": "2027.5.0",
-    "commit": "59cbf4e"
+    "at": "2026-12-27T17:13:48Z",
+    "version": "2027.6.0",
+    "commit": "ab27cd4"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ae-303",
     "code": "AE-303",
-    "version": "2027.5.0",
+    "version": "2027.6.0",
     "title": "Evaluation-Driven Development for Language Model Applications",
     "tagline": "Turn the failures of a language model application into checks you trust, and let them decide what ships",
     "description": "Participants treat evaluation as the specification of a language model application. Working on one synthetic case, a bilingual service assistant for a fictional licensing office, they read traces, name the failure modes, turn them into code-based checks and calibrated model-graded checks, evaluate an agent over repeated trials, compare two configurations with a sound statistical test, and wire the suite into a regression gate. Every number a participant reports comes from a run they executed.",
@@ -520,12 +520,12 @@
           {
             "n": 2,
             "label": "Session 2",
-            "title": "Consistency over repeated trials",
-            "summary": "Run each task several times within a budget and report success in every trial and in any trial",
+            "title": "Consistency and simulated users",
+            "summary": "Run each task several times within a budget, report success in every trial and in any trial, then let a simulated user answer back",
             "outcomes": [
               "Plan repeated trials within a fixed budget of model calls",
-              "Compute success in every trial and in any trial",
-              "Report pass^k with an interval over tasks"
+              "Compute success in every trial and in any trial, with an interval over tasks",
+              "Test an agent in conversation with a simulated user, and report the result with its limits"
             ],
             "lo": [
               "LO5"
@@ -534,25 +534,29 @@
             "lab": {
               "id": "3.2",
               "title": "Ten tasks, five trials, one budget",
-              "summary": "Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.",
+              "summary": "Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task. Then check a simulated applicant before grading the agent it talked to.",
               "minutes": 25,
               "href": "../labs/D3_2_trials.ipynb",
               "steps": [
                 {
                   "text": "Set the call budget and the trial runner",
-                  "minutes": 5
+                  "minutes": 4
                 },
                 {
                   "text": "Run ten tasks five times within the budget",
-                  "minutes": 8
+                  "minutes": 4
                 },
                 {
                   "text": "Success in every and in any trial, cost per completed task",
-                  "minutes": 6
+                  "minutes": 5
                 },
                 {
                   "text": "pass^k for k from 1 to 5, with an interval",
-                  "minutes": 6
+                  "minutes": 5
+                },
+                {
+                  "text": "A simulated applicant, and a check on it",
+                  "minutes": 7
                 }
               ],
               "stretch": "Estimate pass^3 from five trials with the unbiased estimator"
@@ -658,12 +662,12 @@
           {
             "n": 1,
             "label": "Session 1",
-            "title": "Golden sets, versions and leakage",
-            "summary": "A golden set is frozen, versioned and kept apart from everything the system was tuned on",
+            "title": "Golden sets, leakage and generated cases",
+            "summary": "A golden set is frozen, versioned and kept apart from tuning; generated cases join it only after a person has judged them",
             "outcomes": [
-              "Freeze a golden set with a content hash and a manifest",
+              "Freeze a golden set with a content hash and a manifest, and record a change as a new version",
               "Detect exact and near-duplicate overlap with prompt examples",
-              "Record a change to the golden set as a new version"
+              "Grow a golden set with generated cases that a person has checked"
             ],
             "lo": [
               "LO7"
@@ -672,25 +676,29 @@
             "lab": {
               "id": "4.1",
               "title": "Freeze golden v1",
-              "summary": "Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.",
+              "summary": "Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English. Then clean and judge generated candidates for its thinnest slice.",
               "minutes": 25,
               "href": "../labs/D4_1_golden_set.ipynb",
               "steps": [
                 {
-                  "text": "Assemble the golden set from labelled items",
-                  "minutes": 5
-                },
-                {
-                  "text": "Version it with a content hash and a manifest",
+                  "text": "Version the labelled items with a content hash and a manifest",
                   "minutes": 6
                 },
                 {
                   "text": "Exact and near-duplicate overlap with prompt examples",
-                  "minutes": 8
+                  "minutes": 6
                 },
                 {
                   "text": "Remove the leaks, freeze again, record the change",
-                  "minutes": 6
+                  "minutes": 4
+                },
+                {
+                  "text": "Clean thirty generated candidates: duplicates, then leaks",
+                  "minutes": 5
+                },
+                {
+                  "text": "Judge eight of them as the officer",
+                  "minutes": 4
                 }
               ],
               "stretch": "Check the golden set against the grader's development examples too"
@@ -939,6 +947,10 @@
           {
             "title": "Eugene Yan: Evaluating the effectiveness of LLM-evaluators",
             "url": "https://eugeneyan.com/writing/llm-evaluators"
+          },
+          {
+            "title": "Wang et al.: Self-Instruct, aligning language models with self-generated instructions",
+            "url": "https://arxiv.org/abs/2212.10560"
           }
         ]
       },
@@ -950,8 +962,20 @@
             "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
           },
           {
-            "title": "Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k)",
+            "title": "Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k, simulated users)",
             "url": "https://arxiv.org/abs/2406.12045"
+          },
+          {
+            "title": "Barres et al.: τ²-bench, evaluating conversational agents (errors of the user simulator)",
+            "url": "https://arxiv.org/abs/2506.07982"
+          },
+          {
+            "title": "Mind the Sim2Real Gap in User Simulation for Agentic Tasks",
+            "url": "https://arxiv.org/abs/2603.11245"
+          },
+          {
+            "title": "Seshadri et al.: Lost in Simulation, LLM-simulated users are unreliable proxies for human users in agentic evaluations",
+            "url": "https://arxiv.org/abs/2601.17087"
           },
           {
             "title": "Evan Miller: Adding error bars to evals",
@@ -985,6 +1009,10 @@
           {
             "title": "promptfoo documentation",
             "url": "https://www.promptfoo.dev/docs/intro/"
+          },
+          {
+            "title": "promptfoo: simulated user",
+            "url": "https://www.promptfoo.dev/docs/providers/simulated-user/"
           },
           {
             "title": "Langfuse documentation",

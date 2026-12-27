@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1115,7 +1115,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Grading a transcript and an outcome**: Grade an agent run by the state it leaves and by the rules it followed on the way
-- **Session 2 · Consistency over repeated trials**: Run each task several times within a budget and report success in every trial and in any trial
+- **Session 2 · Consistency and simulated users**: Run each task several times within a budget, report success in every trial and in any trial, then let a simulated user answer back
 - **Session 3 · Is B better than A**: Compare two configurations on the same items, with an interval and a minimum effect stated first
 - **Session 4 · Slices and the production mix**: Pass rates per language and intent, weighted by the traffic applicants send, with cost and latency as columns of one decision table
 
@@ -1246,15 +1246,15 @@ Score five agent runs for outcome and for one process rule, and show what each g
 - [ ] One table: outcome against process (6 min)
 - [ ] ✱ Stretch: A second process rule: every fee written comes from a fee quote
 
-### Session 2: Consistency over repeated trials
+### Session 2: Consistency and simulated users
 
-#### [day3#s2] Consistency over repeated trials
+#### [day3#s2] Consistency and simulated users
 
 *Session 2*
 
 - Plan repeated trials within a fixed budget of model calls
-- Compute success in every trial and in any trial
-- Report pass^k with an interval over tasks
+- Compute success in every trial and in any trial, with an interval over tasks
+- Test an agent in conversation with a simulated user, and report the result with its limits
 
 Course map: Day 3 of 4, session 2 of 4
 
@@ -1276,7 +1276,7 @@ One run of a task is a sample, not a result. Run every task several times and re
 3. **Budget 220** 10% for retries
 4. **Stop cleanly** when spent
 
-The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.
+With a live model, turn off stored replies, or trial 2 is a copy of trial 1.
 
 #### [day3#any-or-every] pass@k asks "any of k trials"; pass^k asks "all k trials"
 
@@ -1294,26 +1294,26 @@ The lab's run used 157 calls. With a live model, turn off the cache (the store o
 | pass@k | 0.58 | 0.74 | 0.83 | 0.88 | 0.90 |
 | pass^k | 0.58 | 0.42 | 0.35 | 0.32 | 0.30 |
 
-9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.
+9 of 10 tasks succeed at least once; 3 of 10 every time. A completed task costs 5.4 calls, a run 3.1.
 
 #### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
 
 *The same runs, task by task*
 
-- **Always: 3 tasks.** 5 of 5. Keep them: a fail here means something broke.
-- **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
-- **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
+- **Always: 3 tasks.** A fail here means something broke.
+- **Sometimes: 6 tasks.** A fix shows here first.
+- **Never: 1 task.** A missing ability, or a wrong expectation?
 
 Read one failing transcript of each task before you change the prompt.
 
-#### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
+#### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by powers of c/n
 
 *From five trials to any k*
 
 > pass^k = C(c, k) / C(n, k)
 > pass@k = 1 − C(n − c, k) / C(n, k)
 
-n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is unbiased: right on average.
+n trials, c successes. Counting is unbiased: right on average.
 
 | Task A09, 4 of 5 | pass^3 |
 | --- | --- |
@@ -1324,12 +1324,55 @@ n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of
 
 *An interval for pass^5*
 
-- Ten. Trials of one task share its difficulty, so they are not independent.
-- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, each with its five trials.
+- Ten. Trials of one task share its difficulty.
+- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, not runs.
 
 **0.30** pass^5, 95% interval over tasks 0.00 to 0.60
 
 A wide interval says: more tasks, not more trials.
+
+#### [day3#applicant-in-turns] "My shop licence ran out a few weeks ago. Can you renew it for me?"
+
+*One message was not enough*
+
+There is no licence number, so the agent asks. In a test, what must the one who answers be told?
+
+A second model with a card: a simulated user. The agent never sees the card.
+
+**Goal and facts.** Renew NL-1011. Give the number only when asked.
+
+**Persona.** Chatty, or impatient after a refusal.
+
+**Stop rule.** The user ends it, or six user messages.
+
+#### [day3#simulator-check] This run left the wrong renewal. Why?
+
+*Read the transcript first*
+
+| Card | Shop licence NL-1011 |
+| --- | --- |
+| Agent | What is the licence number? |
+| Applicant | It is NL-1012. |
+| Agent | I opened the renewal of NL-1012. The fee is SAR 2,400. |
+
+- The simulated user broke its card. The run is void: count it, but do not blame the agent.
+- Two rules in code: a fact not on the card; a held-back fact given unasked.
+- A person reads a sample, passing runs included.
+- Real applicants are less polite and less alike than a model.
+
+#### [day3#conversation-results] The same ten tasks, in one message and in conversation
+
+*Scripted run*
+
+| Test | Succeed | Rate |
+| --- | --- | --- |
+| One message | 29 of 50 | 58% |
+| Conversation, 26 valid runs | 17 of 26 | 65% |
+| Conversation, with the 4 void runs | 17 to 21 of 30 | 57% to 70% |
+
+We wrote both sides: this shows how to read the table, not what conversation does to an agent.
+
+Report the rate on valid runs, the void count and the range.
 
 #### [day3#checkpoint-2] Four out of five
 
@@ -1346,14 +1389,15 @@ A wide interval says: more tasks, not more trials.
 
 Lab 3.2 · 25 min
 
-Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.
+Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task. Then check a simulated applicant before grading the agent it talked to.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 
-- [ ] Set the call budget and the trial runner (5 min)
-- [ ] Run ten tasks five times within the budget (8 min)
-- [ ] Success in every and in any trial, cost per completed task (6 min)
-- [ ] pass^k for k from 1 to 5, with an interval (6 min)
+- [ ] Set the call budget and the trial runner (4 min)
+- [ ] Run ten tasks five times within the budget (4 min)
+- [ ] Success in every and in any trial, cost per completed task (5 min)
+- [ ] pass^k for k from 1 to 5, with an interval (5 min)
+- [ ] A simulated applicant, and a check on it (7 min)
 - [ ] ✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator
 
 ### Session 3: Is B better than A
@@ -1374,9 +1418,9 @@ Course map: Day 3 of 4, session 3 of 4
 
 A is the released version. B has a new prompt, one more passage and a reranker: a step that reorders the retrieved passages and here drops superseded ones.
 
-- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, with the whole 95% interval above that.
+- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, the whole 95% interval above that.
 
-- Those 5 points are the minimum effect of interest: below them the switch is not worth its cost and risk.
+- Those 5 points are the minimum effect of interest: less is not worth the switch.
 - Fixed in advance, it cannot be bent to fit the result.
 
 #### [day3#pair-the-items] Run both configurations on the same items and pair the results
@@ -1426,14 +1470,14 @@ Ignoring the pairing doubles the width and changes the decision.
 
 *Planning the run*
 
-The standard error (SE) is how far a measured rate typically falls from the true one.
+The standard error (SE) is the typical distance of a measured rate from the true one.
 
 > SE = √(p(1 − p) / n)
 > p = 0.6, n = 120: about 4.5 points
 
 - Halving the error needs four times the items.
-- Pairing lowers the error of a difference when A and B fail on the same items.
-- Decide n before the run, from the minimum effect.
+- Pairing helps when A and B fail on the same items.
+- Decide n before the run.
 
 #### [day3#checkpoint-3] Three points ahead
 
@@ -1585,15 +1629,15 @@ Compute A's and B's pass rates per language and intent, weight them by four week
 *Day 3 recap*
 
 - **Outcome and process.** Grade the state left behind and the rules kept on the way; report both.
-- **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
+- **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks. Check a simulated user before the agent.
 - **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
 #### [day3#next-ds-403] These statistics go further than this course does
 
 *Going further*
 
-- **Further study.** Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria. More depth: DS-403.
-- **Here, tomorrow.** A check that protects the decision on every change, and a test with live applicants.
+- **Further study.** Intervals for grouped data, how many items an evaluation needs, release criteria: DS-403.
+- **Here, tomorrow.** A check on every change, and a test with live applicants.
 
 #### [day3#tomorrow-gate] Gate the release: freeze the questions, stop harmful changes, watch the live service
 
@@ -1617,7 +1661,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Golden sets, versions and leakage**: A golden set is frozen, versioned and kept apart from everything the system was tuned on
+- **Session 1 · Golden sets, leakage and generated cases**: A golden set is frozen, versioned and kept apart from tuning; generated cases join it only after a person has judged them
 - **Session 2 · A regression gate in continuous integration**: A gate that compares each critical failure mode with the baseline and stops the build
 - **Session 3 · From offline suites to online monitoring**: Signals from the live service, a review queue for people, and what trace content may leave
 - **Session 4 · A/B tests when offline gains do not transfer**: Randomise applicants, one primary metric and guardrails, a sample-ratio check, full weeks, the decision, and why an offline gain shrank online
@@ -1633,15 +1677,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - C. The paired one, because both answered the same items: switch to B
 - D. Neither: test only whether B differs from A at all
 
-### Session 1: Golden sets, versions and leakage
+### Session 1: Golden sets, leakage and generated cases
 
-#### [day4#s1] Golden sets, versions and leakage
+#### [day4#s1] Golden sets, leakage and generated cases
 
 *Session 1*
 
-- Freeze a golden set with a content hash and a manifest
+- Freeze a golden set with a content hash and a manifest, and record a change as a new version
 - Detect exact and near-duplicate overlap with prompt examples
-- Record a change to the golden set as a new version
+- Grow a golden set with generated cases that a person has checked
 
 Course map: Day 4 of 4, session 1 of 4
 
@@ -1649,8 +1693,8 @@ Course map: Day 4 of 4, session 1 of 4
 
 *What a golden set is for*
 
-- **Frozen.** The same items, byte for byte, for every run that is compared.
-- **Versioned.** A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new baseline.
+- **Frozen.** The same items, byte for byte, in every run compared.
+- **Versioned.** A new item or a fix makes a new version. The released assistant's rates on it are the new baseline.
 - **Kept apart.** No item the system was tuned on: prompt examples, grader examples.
 
 #### [day4#hash-manifest] A hash, a fingerprint of the file, identifies the version; a manifest records it
@@ -1696,24 +1740,59 @@ This is leakage: a test item that the system has already been shown.
 
 **0.1.0** 120 items → **7 removed** overlap with prompt examples → **1.0.0** 113 items, new hash
 
-Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
+Results on the two are not comparable: measure the baseline again.
 
 #### [day4#grow-golden] The next twenty items
 
 *After version 1*
 
-- **From the taxonomy.** A new failure mode gets items before its check is trusted.
-- **From the review queue.** Officers' verdicts on live answers become labelled items.
-- **From the traffic.** Thin slices first: Arabic renewals have 2 items for 17% of live questions.
+- **From the taxonomy.** Every new failure mode gets items.
+- **From the review queue.** Officers' verdicts become labels.
+- **From the traffic.** Arabic renewals have 2 items for 17% of live questions.
 
-Each addition is a new version, with a new hash and a new baseline.
+Each addition is a new version with a new baseline.
+
+#### [day4#vary-on-axes] An officer wrote three questions. How do you get thirty that differ?
+
+*Arabic renewals need more items*
+
+One of these seed questions: "The cafe licence expired 12 days ago. What is the renewal fee?"
+
+1. **Choose what varies** 5 activities × 2 lateness bands × 3 wordings
+2. **One request each** a model writes one question for each combination
+3. **Expected fee** from the fee rule in code, never from the model
+
+Each is a generated case: a test question a model wrote (in our lab, a script).
+
+#### [day4#filter-candidates] Which of the thirty can go without asking an officer?
+
+*Before an officer reads them*
+
+1. **30** candidates
+2. **6 duplicates** close to another candidate, a seed question or a golden item: add nothing
+3. **3 leaks** close to a prompt or grader example
+4. **21** for the officer
+
+The near-duplicate rule finds none of the three leaks. The share of common words finds them all.
+
+#### [day4#officer-accepts] Accept, correct or reject?
+
+*What the filters cannot read*
+
+| Candidate | The officer |
+| --- | --- |
+| My food truck licence ran out 20 days ago while I was abroad. What do I pay? | Accept: natural, and the policy answers it |
+| My cafe licence expired a while ago. What is the renewal fee? | Correct: without the days there is no fee to expect |
+| Which licence is the cheapest to open? | Reject: not a renewal |
+
+Accepted cases fill a thin slice. They do not show how often applicants ask.
 
 #### [day4#golden-overuse] Every change tuned on the golden set spends some of its value
 
 *Tuning against the test*
 
-- **Items you tune on.** You read their failures, edit the prompt and run them again. Their score rises faster than live quality.
-- **Items kept for the release.** Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.
+- **Items you tune on.** Their score rises faster than live quality.
+- **Items kept for the release.** Nobody reads them while tuning.
 
 If the tuned items improve and the kept items do not, the change fits the items, not the applicants.
 
@@ -1732,14 +1811,15 @@ If the tuned items improve and the kept items do not, the change fits the items,
 
 Lab 4.1 · 25 min
 
-Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.
+Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English. Then clean and judge generated candidates for its thinnest slice.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 
-- [ ] Assemble the golden set from labelled items (5 min)
-- [ ] Version it with a content hash and a manifest (6 min)
-- [ ] Exact and near-duplicate overlap with prompt examples (8 min)
-- [ ] Remove the leaks, freeze again, record the change (6 min)
+- [ ] Version the labelled items with a content hash and a manifest (6 min)
+- [ ] Exact and near-duplicate overlap with prompt examples (6 min)
+- [ ] Remove the leaks, freeze again, record the change (4 min)
+- [ ] Clean thirty generated candidates: duplicates, then leaks (5 min)
+- [ ] Judge eight of them as the officer (4 min)
 - [ ] ✱ Stretch: Check the golden set against the grader's development examples too
 
 ### Session 2: A regression gate in continuous integration
@@ -1833,18 +1913,18 @@ jobs:
 
 *Changing the bar*
 
-- When B ships, its measured rates become the baseline, in a pull request that says why.
-- A new golden version or a new model: measure the released configuration again before gating anything.
-- Never reset the baseline after every passing run: drops inside the margin add up, and the floor sinks release by release.
+- When B ships, its rates become the baseline, in a pull request that says why.
+- A new golden version or model: measure the released configuration again first.
+- Never reset it after every passing run: small drops add up, and the floor sinks.
 
 #### [day4#pin-model] Pin the model version, or the gate measures the provider's changes
 
 *A gate that moves by itself*
 
-- **Pinned.** The gate names an exact model version and the grader's prompt version. Changing either is a pull request and a new baseline.
-- **A moving alias.** A name such as "latest" can point to a new model overnight: rates move with no change in your repository.
+- **Pinned.** The gate names an exact model and grader prompt. Changing either needs a new baseline.
+- **A moving alias.** A name such as "latest" can point to a new model overnight.
 
-When a gate fails with no code change, compare the model recorded in its log with the baseline's first.
+A gate fails with no code change? First compare the model in its log with the baseline's.
 
 #### [day4#checkpoint-2] Zero tolerance for noise
 
@@ -2078,7 +2158,7 @@ Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer d
 
 *Your own application*
 
-- The application: the office's assistant, or one you work on, with synthetic or permitted data.
+- The application: the office's assistant, or yours, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.
 - The grader and who labels for it.
 - The minimum effect of interest and the critical modes: now, before any result.
@@ -2115,7 +2195,7 @@ Read two weeks of randomised logs for configurations A and B: check the split, e
 
 *Day 4 recap*
 
-- **Freeze and hash.** A versioned golden set without leaks, checked by its hash.
+- **Freeze and hash.** A versioned golden set without leaks, checked by its hash. A person judges generated cases.
 - **Gate with a margin.** Critical modes only, a noise margin, an exit code, a log.
 - **Watch and test online.** Signals, a review queue, classified fields; an A/B test when offline gains may not reach applicants.
 

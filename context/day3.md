@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -28,7 +28,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 *Today*
 
 - **Session 1 · Grading a transcript and an outcome**: Grade an agent run by the state it leaves and by the rules it followed on the way
-- **Session 2 · Consistency over repeated trials**: Run each task several times within a budget and report success in every trial and in any trial
+- **Session 2 · Consistency and simulated users**: Run each task several times within a budget, report success in every trial and in any trial, then let a simulated user answer back
 - **Session 3 · Is B better than A**: Compare two configurations on the same items, with an interval and a minimum effect stated first
 - **Session 4 · Slices and the production mix**: Pass rates per language and intent, weighted by the traffic applicants send, with cost and latency as columns of one decision table
 
@@ -159,15 +159,15 @@ Score five agent runs for outcome and for one process rule, and show what each g
 - [ ] One table: outcome against process (6 min)
 - [ ] ✱ Stretch: A second process rule: every fee written comes from a fee quote
 
-### Session 2: Consistency over repeated trials
+### Session 2: Consistency and simulated users
 
-#### [day3#s2] Consistency over repeated trials
+#### [day3#s2] Consistency and simulated users
 
 *Session 2*
 
 - Plan repeated trials within a fixed budget of model calls
-- Compute success in every trial and in any trial
-- Report pass^k with an interval over tasks
+- Compute success in every trial and in any trial, with an interval over tasks
+- Test an agent in conversation with a simulated user, and report the result with its limits
 
 Course map: Day 3 of 4, session 2 of 4
 
@@ -189,7 +189,7 @@ One run of a task is a sample, not a result. Run every task several times and re
 3. **Budget 220** 10% for retries
 4. **Stop cleanly** when spent
 
-The lab's run used 157 calls. With a live model, turn off the cache (the store of earlier replies), so trial 2 is not a copy of trial 1.
+With a live model, turn off stored replies, or trial 2 is a copy of trial 1.
 
 #### [day3#any-or-every] pass@k asks "any of k trials"; pass^k asks "all k trials"
 
@@ -207,26 +207,26 @@ The lab's run used 157 calls. With a live model, turn off the cache (the store o
 | pass@k | 0.58 | 0.74 | 0.83 | 0.88 | 0.90 |
 | pass^k | 0.58 | 0.42 | 0.35 | 0.32 | 0.30 |
 
-9 of 10 tasks succeed at least once; 3 of 10 succeed every time. Cost: 157 calls for 29 successful runs, 5.4 calls per completed task against 3.1 per run.
+9 of 10 tasks succeed at least once; 3 of 10 every time. A completed task costs 5.4 calls, a run 3.1.
 
 #### [day3#task-spread] Read the tasks that sometimes pass: that is where the agent is unreliable
 
 *The same runs, task by task*
 
-- **Always: 3 tasks.** 5 of 5. Keep them: a fail here means something broke.
-- **Sometimes: 6 tasks.** 1 to 4 of 5. A08 passed once. A fix shows here first.
-- **Never: 1 task.** A10, 0 of 5. A missing ability, or a wrong expectation?
+- **Always: 3 tasks.** A fail here means something broke.
+- **Sometimes: 6 tasks.** A fix shows here first.
+- **Never: 1 task.** A missing ability, or a wrong expectation?
 
 Read one failing transcript of each task before you change the prompt.
 
-#### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by raising c/n to the power k
+#### [day3#unbiased-estimator] Estimate pass^k by counting subsets, not by powers of c/n
 
 *From five trials to any k*
 
 > pass^k = C(c, k) / C(n, k)
 > pass@k = 1 − C(n − c, k) / C(n, k)
 
-n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of the c successes. Such an estimate is unbiased: right on average.
+n trials, c successes. Counting is unbiased: right on average.
 
 | Task A09, 4 of 5 | pass^3 |
 | --- | --- |
@@ -237,12 +237,55 @@ n trials, c successes, averaged over tasks. C(c, k) counts the ways to pick k of
 
 *An interval for pass^5*
 
-- Ten. Trials of one task share its difficulty, so they are not independent.
-- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, each with its five trials.
+- Ten. Trials of one task share its difficulty.
+- The bootstrap redraws the sample many times and reads the spread. Redraw tasks, not runs.
 
 **0.30** pass^5, 95% interval over tasks 0.00 to 0.60
 
 A wide interval says: more tasks, not more trials.
+
+#### [day3#applicant-in-turns] "My shop licence ran out a few weeks ago. Can you renew it for me?"
+
+*One message was not enough*
+
+There is no licence number, so the agent asks. In a test, what must the one who answers be told?
+
+A second model with a card: a simulated user. The agent never sees the card.
+
+**Goal and facts.** Renew NL-1011. Give the number only when asked.
+
+**Persona.** Chatty, or impatient after a refusal.
+
+**Stop rule.** The user ends it, or six user messages.
+
+#### [day3#simulator-check] This run left the wrong renewal. Why?
+
+*Read the transcript first*
+
+| Card | Shop licence NL-1011 |
+| --- | --- |
+| Agent | What is the licence number? |
+| Applicant | It is NL-1012. |
+| Agent | I opened the renewal of NL-1012. The fee is SAR 2,400. |
+
+- The simulated user broke its card. The run is void: count it, but do not blame the agent.
+- Two rules in code: a fact not on the card; a held-back fact given unasked.
+- A person reads a sample, passing runs included.
+- Real applicants are less polite and less alike than a model.
+
+#### [day3#conversation-results] The same ten tasks, in one message and in conversation
+
+*Scripted run*
+
+| Test | Succeed | Rate |
+| --- | --- | --- |
+| One message | 29 of 50 | 58% |
+| Conversation, 26 valid runs | 17 of 26 | 65% |
+| Conversation, with the 4 void runs | 17 to 21 of 30 | 57% to 70% |
+
+We wrote both sides: this shows how to read the table, not what conversation does to an agent.
+
+Report the rate on valid runs, the void count and the range.
 
 #### [day3#checkpoint-2] Four out of five
 
@@ -259,14 +302,15 @@ A wide interval says: more tasks, not more trials.
 
 Lab 3.2 · 25 min
 
-Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task.
+Run ten tasks five times each within a fixed budget of model calls and compute success in every trial and in any trial, with the cost per completed task. Then check a simulated applicant before grading the agent it talked to.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D3_2_trials.ipynb)
 
-- [ ] Set the call budget and the trial runner (5 min)
-- [ ] Run ten tasks five times within the budget (8 min)
-- [ ] Success in every and in any trial, cost per completed task (6 min)
-- [ ] pass^k for k from 1 to 5, with an interval (6 min)
+- [ ] Set the call budget and the trial runner (4 min)
+- [ ] Run ten tasks five times within the budget (4 min)
+- [ ] Success in every and in any trial, cost per completed task (5 min)
+- [ ] pass^k for k from 1 to 5, with an interval (5 min)
+- [ ] A simulated applicant, and a check on it (7 min)
 - [ ] ✱ Stretch: Estimate pass^3 from five trials with the unbiased estimator
 
 ### Session 3: Is B better than A
@@ -287,9 +331,9 @@ Course map: Day 3 of 4, session 3 of 4
 
 A is the released version. B has a new prompt, one more passage and a reranker: a step that reorders the retrieved passages and here drops superseded ones.
 
-- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, with the whole 95% interval above that.
+- **The head of licensing's rule.** Switch to B only if it passes at least **5 points** more of the golden set (120 questions with known right answers) than A, the whole 95% interval above that.
 
-- Those 5 points are the minimum effect of interest: below them the switch is not worth its cost and risk.
+- Those 5 points are the minimum effect of interest: less is not worth the switch.
 - Fixed in advance, it cannot be bent to fit the result.
 
 #### [day3#pair-the-items] Run both configurations on the same items and pair the results
@@ -339,14 +383,14 @@ Ignoring the pairing doubles the width and changes the decision.
 
 *Planning the run*
 
-The standard error (SE) is how far a measured rate typically falls from the true one.
+The standard error (SE) is the typical distance of a measured rate from the true one.
 
 > SE = √(p(1 − p) / n)
 > p = 0.6, n = 120: about 4.5 points
 
 - Halving the error needs four times the items.
-- Pairing lowers the error of a difference when A and B fail on the same items.
-- Decide n before the run, from the minimum effect.
+- Pairing helps when A and B fail on the same items.
+- Decide n before the run.
 
 #### [day3#checkpoint-3] Three points ahead
 
@@ -498,15 +542,15 @@ Compute A's and B's pass rates per language and intent, weight them by four week
 *Day 3 recap*
 
 - **Outcome and process.** Grade the state left behind and the rules kept on the way; report both.
-- **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks.
+- **Trials and pass^k.** Several trials within a budget; pass^k with an interval over tasks. Check a simulated user before the agent.
 - **Paired, then weighted.** Same items, paired interval, a minimum effect stated first, the gain weighted to live traffic.
 
 #### [day3#next-ds-403] These statistics go further than this course does
 
 *Going further*
 
-- **Further study.** Intervals for grouped data, how many items an evaluation needs, correcting a grader's pass rate for its errors, release criteria. More depth: DS-403.
-- **Here, tomorrow.** A check that protects the decision on every change, and a test with live applicants.
+- **Further study.** Intervals for grouped data, how many items an evaluation needs, release criteria: DS-403.
+- **Here, tomorrow.** A check on every change, and a test with live applicants.
 
 #### [day3#tomorrow-gate] Gate the release: freeze the questions, stop harmful changes, watch the live service
 

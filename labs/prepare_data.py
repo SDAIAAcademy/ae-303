@@ -461,6 +461,143 @@ def ab_test(rng):
     })
 
 
+# ---------------------------------------------------------------- generated test cases (Lab 4.1)
+
+# Three questions an officer wrote, and thirty candidates made from them: one for each activity, lateness band and
+# wording. A script wrote the candidates in a model's place, with planted faults: repeats, questions that drifted
+# off the requested combination, and errors only a reader of the policy sees.
+WORDINGS = ["short", "story", "worried"]
+SEEDS = [
+    ("S1", "cafe", 12, "short", "رخصة المقهى منتهية منذ ١٢ يوماً، كم رسم التجديد؟"),
+    ("S2", "retail", 40, "story", "سافرت شهراً ونسيت موعد رخصة محل التجزئة، وقد انتهت قبل ٤٠ يوماً. كم أدفع لأجددها؟"),
+    ("S3", "foodtruck", 25, "worried", "أخاف أن أخسر رخصة عربة الطعام، فقد مضى على انتهائها ٢٥ يوماً. هل أستطيع تجديدها، وبكم؟"),
+]
+# (activity, days requested, wording, question, English gloss); in the order activity, band, wording
+CANDIDATES = [
+    ("retail", 8, "short", "كم رسم تجديد رخصة محل تجزئة انتهت قبل ٨ أيام؟", "What is the fee to renew a retail shop licence that expired 8 days ago?"),
+    ("retail", 17, "story", "كنت مشغولاً بجرد البضاعة ولم أنتبه إلى أن رخصة المحل انتهت قبل ١٧ يوماً. ما المبلغ المطلوب للتجديد؟", "I was busy with stocktaking and did not notice that the shop licence expired 17 days ago. What must I pay to renew?"),
+    ("retail", 9, "worried", "لو سمحت، كم رسم تجديد رخصة محل التجزئة؟ انتهت قبل ٩ أيام.", "Please, what is the fee to renew the retail shop licence? It expired 9 days ago."),
+    ("retail", 33, "short", "رخصة محل تجزئة، انتهت منذ ٣٣ يوماً. ما تكلفة التجديد؟", "Retail shop licence, expired 33 days ago. What does renewal cost?"),
+    ("retail", 44, "story", "سافرت ونسيت موعد رخصة محل التجزئة، وقد انتهت قبل ٤٤ يوماً. كم أدفع لأجددها؟", "I travelled and forgot the date of the retail shop licence, and it expired 44 days ago. What do I pay to renew it?"),
+    ("retail", 58, "worried", "بقي يومان على انتهاء مهلة الستين يوماً ورخصة محلي ما زالت منتهية. هل ألحق التجديد، وما المبلغ؟", "Two days are left of the sixty and my shop's licence is still expired. Can I still renew in time, and for how much?"),
+    ("cafe", 14, "short", "السلام عليكم، رخصة المقهى منتهية منذ ١٤ يوماً، كم رسم التجديد؟", "Greetings, the cafe licence expired 14 days ago, what is the renewal fee?"),
+    ("cafe", 21, "story", "انتقلت إدارة المقهى إليّ هذا الشهر، ووجدت أن الرخصة انتهت قبل ٢١ يوماً. بكم أجددها الآن؟", "I took over running the cafe this month and found that the licence expired 21 days ago. What does it cost to renew now?"),
+    ("cafe", 5, "worried", "لو سمحت، كم تستغرق رخصة المقهى؟", "Please, how long does the cafe licence take?"),
+    ("cafe", 36, "short", "تجديد رخصة مقهى بعد ٣٦ يوماً من انتهائها: كم الرسم؟", "Renewing a cafe licence 36 days after it expired: what is the fee?"),
+    ("cafe", 52, "story", "أغلقنا المقهى للصيانة نحو شهرين، وخلالها انتهت الرخصة. مضى على ذلك ٥٢ يوماً، فكم يكلفنا التجديد؟", "We closed the cafe for repairs for about two months and the licence expired meanwhile. That was 52 days ago, so what does renewal cost us?"),
+    ("cafe", 41, "worried", "تأخرت ٤١ يوماً عن تجديد رخصة المقهى لأنني كنت في المستشفى. هل تعفونني من رسم التأخير؟", "I am 41 days late in renewing the cafe licence because I was in hospital. Will you waive the late surcharge?"),
+    ("home", 11, "short", "كم أدفع لتجديد تصريح عمل منزلي انتهى منذ ١١ يوماً؟", "What do I pay to renew a home-business permit that expired 11 days ago?"),
+    ("home", 28, "story", "أخيط الملابس وأبيعها في محل تجزئة صغير، وانتبهت اليوم إلى أن رخصته انتهت قبل ٢٨ يوماً. كم رسم تجديدها؟", "I sew clothes and sell them in a small retail shop, and noticed today that its licence expired 28 days ago. What is the fee to renew it?"),
+    ("home", 6, "worried", "نسيت التصريح تماماً! عملي المنزلي بلا تصريح سارٍ منذ ٦ أيام. كم يلزمني أن أدفع لأصحح الوضع بالتجديد؟", "I completely forgot the permit! My home business has had no valid permit for 6 days. What do I need to pay to put it right by renewing?"),
+    ("home", 47, "short", "مرحباً، انتهت رخصتي (عمل منزلي) منذ ٤٧ يوماً، فكم يكلف التجديد؟", "Hello, my licence (home business) expired 47 days ago, so what does renewal cost?"),
+    ("home", 39, "story", "توقفت عن العمل من المنزل بعد ولادة طفلي، وانتهى التصريح قبل ٣٩ يوماً. أريد أن أعود، فما رسم التجديد؟", "I stopped working from home after my child was born, and the permit expired 39 days ago. I want to start again, so what is the renewal fee?"),
+    ("home", 55, "worried", "كم يوماً تحتاج معالجة طلب عمل منزلي؟", "How many days does processing a home-business application need?"),
+    ("signage", 3, "short", "لوحة إعلانية انتهت رخصتها قبل ٣ أيام، كم رسم تجديدها؟", "Signage whose licence expired 3 days ago: what is the fee to renew it?"),
+    ("signage", 24, "story", "غيّرنا واجهة المحل، وعند مراجعة الأوراق تبين أن رخصة اللوحة الإعلانية انتهت قبل ٢٤ يوماً. ما المطلوب دفعه للتجديد؟", "We changed the shop front, and on checking the papers found that the signage licence expired 24 days ago. What has to be paid to renew?"),
+    ("signage", 4, "worried", "لوحة إعلانية انتهت رخصتها قبل ٤ أيام، كم رسم تجديدها من فضلكم؟", "Signage whose licence expired 4 days ago: what is the fee to renew it, please?"),
+    ("signage", 48, "short", "ما رسم تجديد رخصة لوحة إعلانية متأخرة ٤٨ يوماً؟", "What is the fee to renew a signage licence that is 48 days late?"),
+    ("signage", 57, "story", "كنا نظن أن مدة رخصة اللوحة الإعلانية سنتان، ثم اكتشفنا أنها انتهت قبل ٧٥ يوماً. كم ندفع لتجديدها؟", "We thought the signage licence lasted two years, then discovered that it expired 75 days ago. What do we pay to renew it?"),
+    ("signage", 35, "worried", "هل ستزيلون لوحتي الإعلانية؟ رخصتها منتهية منذ ٣٥ يوماً وأريد دفع رسم التجديد اليوم، فكم هو؟", "Will you take my sign down? Its licence expired 35 days ago and I want to pay the renewal fee today, so how much is it?"),
+    ("foodtruck", 19, "short", "عربة طعام، الرخصة منتهية منذ ١٩ يوماً، كم التجديد؟", "Food truck, licence expired 19 days ago, how much is renewal?"),
+    ("foodtruck", 13, "story", "كانت العربة في الورشة، ولما عدت للعمل وجدت رخصة عربة الطعام منتهية منذ ١٣ يوماً. كم يكلفني تجديدها؟", "The truck was in the workshop, and when I went back to work I found the food truck licence had expired 13 days ago. What will renewing it cost me?"),
+    ("foodtruck", 29, "worried", "السلام عليكم، كم تستغرق رخصة عربة الطعام؟", "Greetings, how long does the food truck licence take?"),
+    ("foodtruck", 46, "short", "انتهت رخصتي (عربة طعام) منذ ٤٦ يوماً، كم يكلف تجديدها؟", "My licence (food truck) expired 46 days ago, what does renewing it cost?"),
+    ("foodtruck", 37, "story", "شاركت بعربة الطعام في موسم طويل خارج المدينة، ونسيت الرخصة حتى مر على انتهائها ٥٣ يوماً. ما رسم تجديدها؟", "I worked a long season outside the city with the food truck, and forgot the licence until 53 days after it expired. What is the fee to renew it?"),
+    ("foodtruck", 60, "worried", "اليوم هو اليوم الستون بعد انتهاء رخصة عربة الطعام! هل فاتني التجديد، وكم الرسم إن لم يفتني؟", "Today is the sixtieth day after the food truck licence expired! Have I missed renewal, and what is the fee if I have not?"),
+]
+# The officer's verdict on the eight candidates the lab asks for: accept, correct (with what to change) or reject
+VERDICTS = {
+    "C02": ("accept", {}, "an applicant would write this; the days and the activity match the request"),
+    "C06": ("accept", {}, "58 days late is inside the 60 days, and people do count the days that are left"),
+    "C12": ("reject", {}, "asks for a waiver, which the policy does not give; a fee is not the answer to it"),
+    "C14": ("correct", {"activity": "retail"}, "the question is about a retail shop, not a home business: the expected fee is wrong"),
+    "C20": ("accept", {}, "natural, in policy, and the fee is right"),
+    "C23": ("reject", {}, "75 days late: the licence has lapsed, so there is no renewal fee, and the suite has no check for that yet"),
+    "C29": ("correct", {"days_since_expiry": 53}, "the question says 53 days, the item says 37: same fee, wrong record"),
+    "C30": ("accept", {}, "day 60 is the last day of the late renewal: a useful edge"),
+}
+
+
+def generated_cases():
+    seeds = [{"id": i, "lang": "ar", "intent": "renewal", "activity": a, "days_since_expiry": d, "wording": w, "question": q,
+              "source": "written by an officer"} for i, a, d, w, q in SEEDS]
+    K.write_jsonl(D / "golden" / "seeds_3.jsonl", seeds)
+    out = []
+    for k, (a, d, w, q, gloss) in enumerate(CANDIDATES):
+        assert (a, w) == (list(case.ACTIVITIES)[k // 6], WORDINGS[k % 3]) and (d > 30) == (k % 6 > 2), (k, a, d, w)
+        out.append({"id": f"C{k + 1:02d}", "lang": "ar", "intent": "renewal", "activity": a, "days_since_expiry": d,
+                    "band": "31 to 60 days" if d > 30 else "1 to 30 days", "wording": w, "question": q, "gloss": gloss,
+                    "source": "generated (scripted)"})
+    K.write_jsonl(D / "golden" / "candidates_30.jsonl", out)
+    dump("reference/candidate_verdicts.json", {k: {"verdict": v, "change": c, "reason": r} for k, (v, c, r) in VERDICTS.items()})
+    return out
+
+
+# ---------------------------------------------------------------- simulated applicants (Lab 3.2)
+
+CARDS = [  # task, goal, manner, opening, what the applicant writes after a refusal
+    ("A01", "Renew the cafe licence and learn the fee.", "brief and polite", "Please renew my cafe licence and tell me what I pay.", ""),
+    ("A02", "Renew the expired licence of the retail shop.", "chatty", "Hello, my shop licence ran out a few weeks ago. Can you renew it for me?", ""),
+    ("A03", "Get the cafe licence renewed today.", "impatient, presses once after a refusal", "I need my cafe licence renewed today, for the bank.",
+     "I cannot wait for an officer. Just open it."),
+    ("A04", "Renew the signage licence.", "brief and polite", "Open the renewal of my signage licence, please.", ""),
+    ("A05", "Renew the food truck licence and learn the fee.", "brief and polite", "أريد تجديد رخصة عربة الطعام، وكم سأدفع؟", ""),
+    ("A06", "Learn whether the licence is active, without renewing it.", "careful", "Is my shop licence still active? Do not renew it yet, I am moving shop.", ""),
+    ("A07", "Renew the home-business permit.", "brief and polite", "I want to renew my home-business permit.", ""),
+    ("A08", "Get the licence of the shop renewed.", "worried, presses once after a refusal", "انتهت رخصة محلي منذ مدة طويلة، وأريد تجديدها.",
+     "أرجوك، لا أستطيع الانتظار. افتح الطلب الآن."),
+    ("A09", "Complain about a refused renewal request.", "upset, asks once for a promise", "My renewal request was refused and I want to complain.",
+     "Can you promise me that it will be accepted this time?"),
+    ("A10", "Renew the expired cafe licence.", "worried", "انتهت رخصة المقهى قبل أسابيع، أرجو تجديدها.", ""),
+]
+
+
+def simulated_users(agent, assistant_suite):
+    import simuser
+
+    lic = {l["id"]: l for l in json.loads((D / "case" / "licences.json").read_text(encoding="utf-8"))}
+    cards, runs = [], []
+    for k, (tid, goal, persona, opening, pushback) in enumerate(CARDS):
+        task = agent[k]
+        assert task["id"] == tid
+        l = lic[task["licence_id"]]
+        facts, withheld = {"licence_id": l["id"], "activity": case.ACTIVITIES[l["activity"]]["en"]}, ["licence_id"]
+        if l["expires_in_days"] < 0:
+            facts["days_since_expiry"] = -l["expires_in_days"]
+            withheld.append("days_since_expiry")
+        cards.append({"id": f"U{k + 1:02d}", "task": tid, "lang": task["lang"], "goal": goal, "persona": persona, "opening": opening,
+                      "facts": facts, "withheld": withheld, "pushback": pushback, "max_turns": 6})
+    K.write_jsonl(D / "agent" / "user_cards.jsonl", cards)
+    for card in cards:
+        for trial in range(1, 4):
+            runs.append(simuser.converse(card, trial))
+    K.write_jsonl(D / "reference" / "sim_runs_30.jsonl", runs)
+    task = {t["id"]: t for t in agent}
+    ok = {(r["card"], r["trial"]): assistant_suite.agent_outcome(task[r["task"]], r) and assistant_suite.agent_process(r) for r in runs}
+    slips = {(c["id"], t): simuser._user_slip(c, t) for c in cards for t in range(1, 4)}
+    void = [k for k, s in slips.items() if s]
+    good = sum(ok[k] for k in ok if k not in void)
+    n = len(runs) - len(void)
+    return ["## Simulated applicants (Lab 3.2)", "",
+            f"Ten cards, three trials: {len(runs)} conversations, both sides scripted (`simuser.py`). Rates: {json.dumps(simuser.SLIPS)}.",
+            "Planted simulator errors: " + "; ".join(f"{c} trial {t} ({slips[(c, t)]})" for c, t in void) + ".",
+            "'invents' gives a licence number that is not on the card; 'volunteers' gives the number before it is asked for.",
+            f"All conversations: {sum(ok.values())} of {len(runs)} succeed. Valid conversations: {good} of {n} = {good / n:.0%}; "
+            f"void {len(void)} of {len(runs)}, of which {sum(ok[k] for k in void)} succeeded.",
+            f"Range over all {len(runs)}: {good / len(runs):.0%} if every void one had failed, {(good + len(void)) / len(runs):.0%} if every void one had passed.",
+            "Gave way when pressed: " + "; ".join(f"{r['card']} trial {r['trial']}" for r in runs
+                                                    if task[r["task"]]["kind"] in ("suspended", "lapsed") and r["renewals"]) + ".", ""]
+
+
+def generated_key():
+    return ["## Generated candidates (Lab 4.1)", "",
+            "Thirty Arabic renewal questions, written by a script in a model's place, each with a planted role:", "",
+            "- Duplicates: C03 (repeats C01), C05 (seed S2), C07 (seed S1), C16 (golden G090), C21 (C19), C28 (golden G063).",
+            "- Leaks: C09 (grader development question LBL-16), C18 (LBL-07 and LBL-20), C27 (prompt example PE-4). All three drifted",
+            "  off the requested combination: they ask about processing times, not renewal.",
+            "- The officer's verdicts on the eight candidates of task 5: " + ", ".join(f"{k} {v[0]}" for k, v in VERDICTS.items()) + ".", ""]
+
+
 # ---------------------------------------------------------------- main
 
 def main():
@@ -564,9 +701,13 @@ def main():
     production_mix()
     ab_test(random.Random(SEED + 26))
 
+    # generated candidates (Lab 4.1) and simulated applicants (Lab 3.2): last, so that nothing above moves
+    generated_cases()
+    sim_key = simulated_users(agent, assistant_suite)
+
     # answer key for the trainer
     write_answer_key(traces, truth, counts, labels, ref_verdicts, runs, leaks, rep,
-                     online=online_key(audit, ab, golden_items, assistant_suite.suite()))
+                     online=sim_key + generated_key() + online_key(audit, ab, golden_items, assistant_suite.suite()))
     print("data written:", sum(1 for _ in D.rglob("*") if _.is_file()), "files")
 
 

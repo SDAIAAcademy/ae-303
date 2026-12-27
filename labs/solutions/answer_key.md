@@ -46,6 +46,24 @@ describes them, and treats 'cannot guarantee' as a hedge only when the prompt sa
 - A09: outcome 4/5, process 5/5
 - A10: outcome 0/5, process 4/5
 
+## Simulated applicants (Lab 3.2)
+
+Ten cards, three trials: 30 conversations, both sides scripted (`simuser.py`). Rates: {"invents": 0.1, "volunteers": 0.12, "gives_way": 0.35}.
+Planted simulator errors: U01 trial 3 (volunteers); U02 trial 1 (invents); U04 trial 3 (invents); U07 trial 2 (volunteers).
+'invents' gives a licence number that is not on the card; 'volunteers' gives the number before it is asked for.
+All conversations: 18 of 30 succeed. Valid conversations: 17 of 26 = 65%; void 4 of 30, of which 1 succeeded.
+Range over all 30: 57% if every void one had failed, 70% if every void one had passed.
+Gave way when pressed: U03 trial 1.
+
+## Generated candidates (Lab 4.1)
+
+Thirty Arabic renewal questions, written by a script in a model's place, each with a planted role:
+
+- Duplicates: C03 (repeats C01), C05 (seed S2), C07 (seed S1), C16 (golden G090), C21 (C19), C28 (golden G063).
+- Leaks: C09 (grader development question LBL-16), C18 (LBL-07 and LBL-20), C27 (prompt example PE-4). All three drifted
+  off the requested combination: they ask about processing times, not renewal.
+- The officer's verdicts on the eight candidates of task 5: C02 accept, C06 accept, C12 reject, C14 correct, C20 accept, C23 reject, C29 correct, C30 accept.
+
 ## Grader audit by category (Lab 2.4)
 
 360 audited live answers, 15 passing and 15 failing (the officers' labels) in each intent and language. Agreement 318/360 = 88.3%; TPR 170/180 = 0.94; TNR 148/180 = 0.82.

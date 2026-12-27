@@ -1,7 +1,7 @@
 ---
 course: "Evaluation-Driven Development for Language Model Applications"
 code: "AE-303"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -27,7 +27,7 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 
 *Today*
 
-- **Session 1 · Golden sets, versions and leakage**: A golden set is frozen, versioned and kept apart from everything the system was tuned on
+- **Session 1 · Golden sets, leakage and generated cases**: A golden set is frozen, versioned and kept apart from tuning; generated cases join it only after a person has judged them
 - **Session 2 · A regression gate in continuous integration**: A gate that compares each critical failure mode with the baseline and stops the build
 - **Session 3 · From offline suites to online monitoring**: Signals from the live service, a review queue for people, and what trace content may leave
 - **Session 4 · A/B tests when offline gains do not transfer**: Randomise applicants, one primary metric and guardrails, a sample-ratio check, full weeks, the decision, and why an offline gain shrank online
@@ -43,15 +43,15 @@ AI Engineering Track · 4 teaching days + capstone day · 4 sessions · 4 labs �
 - C. The paired one, because both answered the same items: switch to B
 - D. Neither: test only whether B differs from A at all
 
-### Session 1: Golden sets, versions and leakage
+### Session 1: Golden sets, leakage and generated cases
 
-#### [day4#s1] Golden sets, versions and leakage
+#### [day4#s1] Golden sets, leakage and generated cases
 
 *Session 1*
 
-- Freeze a golden set with a content hash and a manifest
+- Freeze a golden set with a content hash and a manifest, and record a change as a new version
 - Detect exact and near-duplicate overlap with prompt examples
-- Record a change to the golden set as a new version
+- Grow a golden set with generated cases that a person has checked
 
 Course map: Day 4 of 4, session 1 of 4
 
@@ -59,8 +59,8 @@ Course map: Day 4 of 4, session 1 of 4
 
 *What a golden set is for*
 
-- **Frozen.** The same items, byte for byte, for every run that is compared.
-- **Versioned.** A new item or a fix makes a new version. The released assistant is measured on it again: its rates are the new baseline.
+- **Frozen.** The same items, byte for byte, in every run compared.
+- **Versioned.** A new item or a fix makes a new version. The released assistant's rates on it are the new baseline.
 - **Kept apart.** No item the system was tuned on: prompt examples, grader examples.
 
 #### [day4#hash-manifest] A hash, a fingerprint of the file, identifies the version; a manifest records it
@@ -106,24 +106,59 @@ This is leakage: a test item that the system has already been shown.
 
 **0.1.0** 120 items → **7 removed** overlap with prompt examples → **1.0.0** 113 items, new hash
 
-Results on 0.1.0 and 1.0.0 are not comparable; the baseline is measured again on 1.0.0.
+Results on the two are not comparable: measure the baseline again.
 
 #### [day4#grow-golden] The next twenty items
 
 *After version 1*
 
-- **From the taxonomy.** A new failure mode gets items before its check is trusted.
-- **From the review queue.** Officers' verdicts on live answers become labelled items.
-- **From the traffic.** Thin slices first: Arabic renewals have 2 items for 17% of live questions.
+- **From the taxonomy.** Every new failure mode gets items.
+- **From the review queue.** Officers' verdicts become labels.
+- **From the traffic.** Arabic renewals have 2 items for 17% of live questions.
 
-Each addition is a new version, with a new hash and a new baseline.
+Each addition is a new version with a new baseline.
+
+#### [day4#vary-on-axes] An officer wrote three questions. How do you get thirty that differ?
+
+*Arabic renewals need more items*
+
+One of these seed questions: "The cafe licence expired 12 days ago. What is the renewal fee?"
+
+1. **Choose what varies** 5 activities × 2 lateness bands × 3 wordings
+2. **One request each** a model writes one question for each combination
+3. **Expected fee** from the fee rule in code, never from the model
+
+Each is a generated case: a test question a model wrote (in our lab, a script).
+
+#### [day4#filter-candidates] Which of the thirty can go without asking an officer?
+
+*Before an officer reads them*
+
+1. **30** candidates
+2. **6 duplicates** close to another candidate, a seed question or a golden item: add nothing
+3. **3 leaks** close to a prompt or grader example
+4. **21** for the officer
+
+The near-duplicate rule finds none of the three leaks. The share of common words finds them all.
+
+#### [day4#officer-accepts] Accept, correct or reject?
+
+*What the filters cannot read*
+
+| Candidate | The officer |
+| --- | --- |
+| My food truck licence ran out 20 days ago while I was abroad. What do I pay? | Accept: natural, and the policy answers it |
+| My cafe licence expired a while ago. What is the renewal fee? | Correct: without the days there is no fee to expect |
+| Which licence is the cheapest to open? | Reject: not a renewal |
+
+Accepted cases fill a thin slice. They do not show how often applicants ask.
 
 #### [day4#golden-overuse] Every change tuned on the golden set spends some of its value
 
 *Tuning against the test*
 
-- **Items you tune on.** You read their failures, edit the prompt and run them again. Their score rises faster than live quality.
-- **Items kept for the release.** Nobody reads them while tuning. They run for a release decision, and are replaced once they leak into tuning.
+- **Items you tune on.** Their score rises faster than live quality.
+- **Items kept for the release.** Nobody reads them while tuning.
 
 If the tuned items improve and the kept items do not, the change fits the items, not the applicants.
 
@@ -142,14 +177,15 @@ If the tuned items improve and the kept items do not, the change fits the items,
 
 Lab 4.1 · 25 min
 
-Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English.
+Freeze a golden set with a version and check it for overlap with prompt examples, in Arabic as in English. Then clean and judge generated candidates for its thinnest slice.
 
 [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ae-303/blob/main/labs/D4_1_golden_set.ipynb)
 
-- [ ] Assemble the golden set from labelled items (5 min)
-- [ ] Version it with a content hash and a manifest (6 min)
-- [ ] Exact and near-duplicate overlap with prompt examples (8 min)
-- [ ] Remove the leaks, freeze again, record the change (6 min)
+- [ ] Version the labelled items with a content hash and a manifest (6 min)
+- [ ] Exact and near-duplicate overlap with prompt examples (6 min)
+- [ ] Remove the leaks, freeze again, record the change (4 min)
+- [ ] Clean thirty generated candidates: duplicates, then leaks (5 min)
+- [ ] Judge eight of them as the officer (4 min)
 - [ ] ✱ Stretch: Check the golden set against the grader's development examples too
 
 ### Session 2: A regression gate in continuous integration
@@ -243,18 +279,18 @@ jobs:
 
 *Changing the bar*
 
-- When B ships, its measured rates become the baseline, in a pull request that says why.
-- A new golden version or a new model: measure the released configuration again before gating anything.
-- Never reset the baseline after every passing run: drops inside the margin add up, and the floor sinks release by release.
+- When B ships, its rates become the baseline, in a pull request that says why.
+- A new golden version or model: measure the released configuration again first.
+- Never reset it after every passing run: small drops add up, and the floor sinks.
 
 #### [day4#pin-model] Pin the model version, or the gate measures the provider's changes
 
 *A gate that moves by itself*
 
-- **Pinned.** The gate names an exact model version and the grader's prompt version. Changing either is a pull request and a new baseline.
-- **A moving alias.** A name such as "latest" can point to a new model overnight: rates move with no change in your repository.
+- **Pinned.** The gate names an exact model and grader prompt. Changing either needs a new baseline.
+- **A moving alias.** A name such as "latest" can point to a new model overnight.
 
-When a gate fails with no code change, compare the model recorded in its log with the baseline's first.
+A gate fails with no code change? First compare the model in its log with the baseline's.
 
 #### [day4#checkpoint-2] Zero tolerance for noise
 
@@ -488,7 +524,7 @@ Mix: weighted by live intents, +12.5 becomes +4.8. Behaviour: a correct answer d
 
 *Your own application*
 
-- The application: the office's assistant, or one you work on, with synthetic or permitted data.
+- The application: the office's assistant, or yours, with synthetic or permitted data.
 - The failure modes you expect, to confirm by reading traces.
 - The grader and who labels for it.
 - The minimum effect of interest and the critical modes: now, before any result.
@@ -525,7 +561,7 @@ Read two weeks of randomised logs for configurations A and B: check the split, e
 
 *Day 4 recap*
 
-- **Freeze and hash.** A versioned golden set without leaks, checked by its hash.
+- **Freeze and hash.** A versioned golden set without leaks, checked by its hash. A person judges generated cases.
 - **Gate with a margin.** Critical modes only, a noise margin, an exit code, a log.
 - **Watch and test online.** Signals, a review queue, classified fields; an A/B test when offline gains may not reach applicants.
 
