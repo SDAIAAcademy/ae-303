@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.6.0 (2026-12-27)
+
+- Added, Day 3 Session 2 and Lab 3.2: a simulated user for a text agent (a card with a goal, facts and a persona, and a stop rule) and the check that comes before any grade: did the simulated user keep to its card? Three slides; new files `labs/simuser.py`, `data/agent/user_cards.jsonl` and `data/reference/sim_runs_30.jsonl`. Both sides of the thirty conversations are scripted, and the slides and the lab say so.
+- Added, Day 4 Session 1 and Lab 4.1: generated test cases for a thin slice (vary on chosen axes, remove duplicates and leaks, a person judges the rest). Three slides; new files `data/golden/seeds_3.jsonl`, `data/golden/candidates_30.jsonl` and `data/reference/candidate_verdicts.json`. A script wrote the thirty candidates, with planted faults.
+- To make room: Lab 4.1 supplies the choice of labelled items (its tasks 1 and 2 are now one) and the earlier tasks of Lab 3.2 take fewer minutes. Fifteen slides of Days 3 and 4 are shorter; none is removed.
+- Two session titles changed: "Consistency and simulated users" and "Golden sets, leakage and generated cases".
+- Practice: four new questions (48 in all). No existing question, checkpoint key, data file, golden version or figure changed.
+
 ## 2027.5.0 (2026-12-22)
 
 - Changed (wording only): Lab 4.3 and the Day 4 slides now say that the week of logs is a sample of 260 conversations a day, about one in four of the 1,050 the service handles in Labs 2.4 and 4.4. The officer's limit of 40 reviews a day applies to that sample. No data, code or result changed.

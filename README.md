@@ -34,8 +34,8 @@ Participants treat evaluation as the specification of a language model applicati
 |---|---|---|---|
 | Day 1 | See the failures | Evaluation is the specification; Traces are the raw material; Open coding; From codes to a failure taxonomy | [`slides/day1.html`](slides/day1.html) |
 | Day 2 | Build the instruments | Checks you can write in code; Grounding and citation checks; Model graders with binary criteria; Is the grader valid in every category? | [`slides/day2.html`](slides/day2.html) |
-| Day 3 | Agents and comparisons | Grading a transcript and an outcome; Consistency over repeated trials; Is B better than A; Slices and the production mix | [`slides/day3.html`](slides/day3.html) |
-| Day 4 | Gate the release | Golden sets, versions and leakage; A regression gate in continuous integration; From offline suites to online monitoring; A/B tests when offline gains do not transfer | [`slides/day4.html`](slides/day4.html) |
+| Day 3 | Agents and comparisons | Grading a transcript and an outcome; Consistency and simulated users; Is B better than A; Slices and the production mix | [`slides/day3.html`](slides/day3.html) |
+| Day 4 | Gate the release | Golden sets, leakage and generated cases; A regression gate in continuous integration; From offline suites to online monitoring; A/B tests when offline gains do not transfer | [`slides/day4.html`](slides/day4.html) |
 | Capstone | Capstone: an evaluation suite and its release gate |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
 
@@ -139,11 +139,15 @@ Each line is a capability; the examples are interchangeable.
 - [Shankar et al.: Who Validates the Validators? Aligning LLM-assisted evaluation with human preferences](https://arxiv.org/abs/2404.12272)
 - [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
 - [Eugene Yan: Evaluating the effectiveness of LLM-evaluators](https://eugeneyan.com/writing/llm-evaluators)
+- [Wang et al.: Self-Instruct, aligning language models with self-generated instructions](https://arxiv.org/abs/2212.10560)
 
 ### Agents, trials and statistics
 
 - [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
-- [Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k)](https://arxiv.org/abs/2406.12045)
+- [Yao et al.: tau-bench, a benchmark for tool-agent-user interaction (pass^k, simulated users)](https://arxiv.org/abs/2406.12045)
+- [Barres et al.: τ²-bench, evaluating conversational agents (errors of the user simulator)](https://arxiv.org/abs/2506.07982)
+- [Mind the Sim2Real Gap in User Simulation for Agentic Tasks](https://arxiv.org/abs/2603.11245)
+- [Seshadri et al.: Lost in Simulation, LLM-simulated users are unreliable proxies for human users in agentic evaluations](https://arxiv.org/abs/2601.17087)
 - [Evan Miller: Adding error bars to evals](https://arxiv.org/abs/2411.00640)
 - [Anthropic: A statistical approach to model evaluations](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 - [SciPy: scipy.stats.bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
@@ -154,6 +158,7 @@ Each line is a capability; the examples are interchangeable.
 
 - [Inspect (UK AI Security Institute)](https://inspect.aisi.org.uk/)
 - [promptfoo documentation](https://www.promptfoo.dev/docs/intro/)
+- [promptfoo: simulated user](https://www.promptfoo.dev/docs/providers/simulated-user/)
 - [Langfuse documentation](https://langfuse.com/docs)
 - [Arize Phoenix documentation](https://arize.com/docs/phoenix)
 - [OpenTelemetry: semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)
